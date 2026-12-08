@@ -1,0 +1,180 @@
+# SEEKSPY – dizajnový manuál
+
+SEEKSPY má hravý kreslený štýl so svetlými farbami, maznáčika a avatara ku každej téme. Všetka grafika je pôvodná.
+
+## Štýl a nálada
+
+Hra vyzerá ako farebná kreslená ilustrácia z detskej knižky: priateľská, prehľadná a s množstvom drobných detailov na objavovanie.
+
+- **Kresba:** 2D, mäkké zaoblené tvary, jemné tiene, bez ostrých a strašidelných detailov (aj Halloween je skôr veselý ako desivý).
+- **Perspektíva:** pohľad mierne zhora, aby bolo na obrázku vidieť čo najviac predmetov.
+- **Svetlo:** denné a teplé, pri večerných témach (Vianoce, Halloween) mäkké svetlo lámp a sviečok.
+- **Rozhranie:** veľké zaoblené tlačidlá, jasné ikonky, málo textu.
+- **Originalita:** postavy, grafika aj logo sú naše vlastné; screenshoty inej hry slúžia len ako ukážka žánru.
+
+## Farby a písmo
+
+Rozhranie má stále rovnaké farby; každá téma má navyše vlastnú farbu pozadia (pozri 10 tém).
+
+| Farba | Kód | Použitie |
+| --- | --- | --- |
+| Večerná modrá | #2F5597 | Hlavná farba, horná lišta, tlačidlá |
+| Nebeská modrá | #8EC5F0 | Pozadie menu a výberu levelov |
+| Slnečná žltá | #FFC83D | Mince, hviezdy, zvýraznenie |
+| Svieža zelená | #3DBE7A | Zásah, čas, ktorého je ešte dosť, tlačidlo štart |
+| Koralová červená | #F2645A | Chyba, posledných 10 s, blokovanie |
+| Krémová biela | #FFF8EC | Karty, okná, pozadie textu |
+| Tmavá čokoládová | #3B2F2F | Text |
+
+**Písmo**
+
+- Nadpisy a čísla: **Baloo 2** (okrúhle, hravé).
+- Texty a zoznam predmetov: **Nunito** (dobre čitateľné aj na malom displeji).
+- Obe písma sú zadarmo (Google Fonts) a majú všetky znaky pre sk, de, es, fr (ä, ô, ß, ñ, ç, œ).
+- Najmenšie písmo v hre je 16 bodov, slovíčka v zozname predmetov aspoň 20 bodov.
+
+## Interaktívni maznáčikovia
+
+Každá téma má vlastného maznáčika; hráč začína s jedným a ďalšie získava ako bonus za dokončenie tém. Vybraný maznáčik ho sprevádza v hre a reaguje na jeho ťahy.
+
+| Téma | Maznáčik | Meno (návrh) | Typická vlastnosť |
+| --- | --- | --- | --- |
+| Vianoce | Sobík | Tinko | Svietiaci nos, zvonček na krku |
+| Halloween | Netopierik | Flip | Visí hore nohami, veľké uši |
+| Dovolenka pri mori | Krabík | Kiko | Chodí bokom, má slnečné okuliare |
+| Zvieratá a farma | Kuriatko | Pipi | Vykukuje z vajíčkovej škrupinky |
+| Škola | Sovička | Lia | Okuliare, malá knižka pod krídlom |
+| Domov | Mačiatko | Mimi | Hrá sa s klbkom vlny |
+| Záhrada a park | Chameleón | Seeky | Mení farbu a vie sa schovať |
+| Jedlo a nápoje | Škrečok | Nibs | Plné líčka jedla |
+| Mesto a doprava | Holubík | Rolo | Čiapka taxikára |
+| Šport a pohyb | Psík | Dash | Čelenka a píšťalka |
+
+- Na začiatku má hráč sobíka Tinka z prvej témy.
+- Dokončenie levelu 10 v téme odomkne jej maznáčika.
+- Maznáčika sa dá kedykoľvek vymeniť v časti Moja izba.
+
+**Spoločný vzhľad**
+
+- Všetci maznáčikovia sú malé mláďatká s veľkými očami a okrúhlymi tvarmi, nakreslené v rovnakom štýle.
+- Každý má na krku malú lupu ako znak hry.
+- Mená sú krátke a znejú rovnako vo všetkých 5 jazykoch.
+
+**Kedy a ako reaguje**
+
+| Situácia | Reakcia maznáčika |
+| --- | --- |
+| Ťuknutie na maznáčika | Zasmeje sa, zamáva alebo povie tip alebo zaujímavosť k téme |
+| Zásah predmetu | Pokýve hlavou, pri 3 zásahoch rýchlo za sebou zatlieska |
+| Chyba | Zatvorí oči a pokrúti hlavou, nikdy sa nesmeje hráčovi |
+| Blokovanie po 3 chybách | Zakryje si oči na 3 sekundy, potom ich otvorí |
+| Použitie lupy | Ukáže labkou, krídlom alebo klepetami na miesto, kde je predmet |
+| Posledných 10 s | Nervózne bubnuje prstami |
+| Výhra | Tancuje, pri 3 hviezdach urobí svoj špeciálny tanec |
+| Prehra | Povzbudí hráča: „Skúsime znova?“ |
+| Nový deň | Privíta hráča menom a dá mu dennú lupu |
+
+**Starostlivosť a obliekanie**
+
+- Za mince sa dajú kúpiť doplnky: čiapky, okuliare, šály a kostýmy podľa tém (napr. vianočná čiapka, čarodejnícky klobúk).
+- Doplnky sú len na ozdobu, nemenia pravidlá. Hra tak má ďalšie využitie mincí popri lupách.
+- Maznáčik má v profile časť „Moja izba“, kde si ho hráč prezrie, oblečie a hrá sa s ním.
+
+## Avatary hráča
+
+Každá téma má jedného avatara v jej štýle. Pri prvom spustení si hráč zvolí prezývku a jedného z 10 avatarov; ten ho zastupuje v profile, na konci levelu a neskôr v rebríčku.
+
+**Prihlásenie v prvej verzii**
+
+1. Úvodná obrazovka: sobík Tinko pozdraví a spýta sa na jazyk.
+2. Hráč napíše prezývku (3 – 12 znakov).
+3. Vyberie si avatara z ponuky a farbu pozadia.
+4. Na jednom zariadení môže byť viac profilov, napríklad pre súrodencov.
+
+**Avatary podľa tém**
+
+| Téma | Avatar |
+| --- | --- |
+| Vianoce | Dievča v zimnej čiapke a šále |
+| Halloween | Chlapec v kostýme čarodejníka s plášťom |
+| Dovolenka pri mori | Dievča so slamákom a slnečnými okuliarmi |
+| Zvieratá a farma | Chlapec farmár v klobúku a montérkach |
+| Škola | Dievča so školskou taškou a okuliarmi |
+| Domov | Chlapec v pyžame s vankúšom |
+| Záhrada a park | Dievča záhradníčka s kanvou |
+| Jedlo a nápoje | Chlapec kuchár v kuchárskej čiapke |
+| Mesto a doprava | Dievča prieskumníčka s mapou a batohom |
+| Šport a pohyb | Chlapec v drese s loptou |
+
+- Všetkých 10 avatarov je na výber hneď od začiatku, aby si každý našiel svojho; avatary majú rôzne farby pleti a účesy.
+- Za 30 hviezd v téme sa odomkne zlatý rámček pre avatara tejto témy.
+- Avatar sa dá kedykoľvek zmeniť v profile.
+- Keďže hra je verejná aj pre deti, nikde sa nepýta skutočné meno ani fotka, len prezývka.
+
+## Obrazovky
+
+Hra má 8 obrazoviek; najdôležitejšia je hracia obrazovka, kde obrázok zaberá väčšinu miesta.
+
+**Hracia obrazovka na mobile (zhora nadol):** lišta (späť, téma a level, mince) → obrázok scény so zoomom, maznáčik v rohu → časomiera a lupa → zoznam predmetov v jazyku učenia → ukazovateľ postupu.
+
+| Obrazovka | Čo na nej je |
+| --- | --- |
+| Prihlásenie | Jazyk, prezývka, výber avatara |
+| Menu | Avatar, mince, lupy, tlačidlá Hrať, Moja izba, Obchod, Nastavenia |
+| Výber témy | Karty 10 tém s počtom hviezd, zamknuté témy so zámkom |
+| Výber levelu | Cestička 10 levelov s hviezdami, maznáčik stojí pri aktuálnom leveli |
+| Úvod levelu | Číslo levelu, 60 s, počet lúp, „Ťukni pre štart“ |
+| Hra | Ako je popísané vyššie |
+| Výhra / Prehra | Hviezdy, mince, nové slovíčka z levelu, tlačidlá Ďalej a Znova |
+| Moja izba a Obchod | Obliekanie maznáčika, nákup lúp a doplnkov |
+
+Na tablete a PC sa obrázok zobrazí na šírku a zoznam predmetov sa presunie do stĺpca vpravo.
+
+## Obrázky scén a predmety
+
+Každý level má vlastný obrázok scény; čím vyšší level, tým viac predmetov a tým lepšie sú schované.
+
+**Pre všetky scény**
+
+- Rozmer 1536 × 2048 px na výšku a 2048 × 1536 px na šírku, formát WebP.
+- Každý hľadaný predmet je na obrázku len raz a musí byť jasne rozpoznateľný, aby hráč vedel, že našiel správnu vec.
+- Predmet vyzerá ako typická verzia slova (červené jablko, nie nezvyčajná odroda), lebo hráč sa učí slovíčko.
+- Na obrázku sú aj „naťahovacie“ predmety, ktoré sa nehľadajú, aby scéna pôsobila živo.
+- Žiadne texty ani písmená v obrázku, aby sedel pre všetkých 5 jazykov.
+
+| Levely | Predmety | Veľkosť predmetu | Schovanie |
+| --- | --- | --- | --- |
+| 1 – 3 | 5 – 7 | Veľký, cca 1/15 šírky obrázka | Celý viditeľný, na kontrastnom pozadí |
+| 4 – 6 | 8 – 10 | Stredný | Môže byť čiastočne zakrytý (do 25 %) |
+| 7 – 9 | 11 – 13 | Menší | Zakrytý do 40 %, farebne splýva s okolím |
+| 10 | 15 | Malý, ale stále na ťuknutie prstom | Najviac detailov a podobných naťahovacích predmetov |
+
+## 10 tém
+
+Každá téma má vlastné prostredie a farby; chameleón Seeky sa v nej prefarbí. 10 levelov témy je 10 rôznych miest z toho prostredia.
+
+| Téma | Prostredie scén | Hlavné farby | Seeky |
+| --- | --- | --- | --- |
+| Vianoce | Obývačka so stromčekom, zasnežený dvor, vianočné trhy | červená, zelená, zlatá | červeno-biely |
+| Halloween | Tekvicové pole, starý dom, večerná ulica | oranžová, fialová | oranžový |
+| Dovolenka pri mori | Pláž, prístav, plachetnica | tyrkysová, piesková | modrý |
+| Zvieratá a farma | Dvor, stodola, lúka | zelená, červenohnedá | zelený s fliačikmi |
+| Škola | Trieda, chodba, školský dvor | modrá, žltá | žltý |
+| Domov | Kuchyňa, izba, kúpeľňa | béžová, pastelové | béžový |
+| Záhrada a park | Záhrada, ihrisko, park s jazierkom | svetlozelená, ružová | svetlozelený |
+| Jedlo a nápoje | Kuchyňa, trh, raňajky na stole | oranžová, červená | paradajkovo červený |
+| Mesto a doprava | Križovatka, stanica, námestie | sivá, žltá, modrá | žltý ako taxík |
+| Šport a pohyb | Štadión, telocvičňa, ihrisko | modrá, oranžová | v drese |
+
+**Vzorové zadanie pre ilustrátora alebo AI** (v angličtine, lebo nástroje na obrázky jej rozumejú najlepšie):
+
+```
+Cheerful 2D cartoon illustration for a children's hidden-object game,
+slightly top-down view, soft rounded shapes, warm light, no text or letters.
+Scene: cozy living room on Christmas Eve with a decorated tree.
+Clearly visible, each only once: Christmas tree, present, bauble, star, candle.
+Add extra decorative objects so the scene feels lively.
+Portrait 1536x2048.
+```
+
+Pre každý level sa mení scéna a zoznam predmetov podľa súboru témy; pri vyšších leveloch sa pridá „some objects partly hidden behind others“.

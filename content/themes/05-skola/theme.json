@@ -1,0 +1,445 @@
+{
+  "id": "skola",
+  "poradie": 5,
+  "nazov": {
+    "sk": "Škola",
+    "en": "School",
+    "de": "Schule",
+    "es": "Escuela",
+    "fr": "École"
+  },
+  "predmety": [
+    {
+      "id": "skola-skola",
+      "nazov": {
+        "sk": "škola",
+        "en": "school",
+        "de": "die Schule",
+        "es": "la escuela",
+        "fr": "l'école"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-skola.mp3",
+        "en": "audio/en/skola-skola.mp3",
+        "de": "audio/de/skola-skola.mp3",
+        "es": "audio/es/skola-skola.mp3",
+        "fr": "audio/fr/skola-skola.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-trieda",
+      "nazov": {
+        "sk": "trieda",
+        "en": "classroom",
+        "de": "das Klassenzimmer",
+        "es": "el aula",
+        "fr": "la salle de classe"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-trieda.mp3",
+        "en": "audio/en/skola-trieda.mp3",
+        "de": "audio/de/skola-trieda.mp3",
+        "es": "audio/es/skola-trieda.mp3",
+        "fr": "audio/fr/skola-trieda.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-ucitel",
+      "nazov": {
+        "sk": "učiteľ",
+        "en": "teacher",
+        "de": "der Lehrer",
+        "es": "el profesor",
+        "fr": "le professeur"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-ucitel.mp3",
+        "en": "audio/en/skola-ucitel.mp3",
+        "de": "audio/de/skola-ucitel.mp3",
+        "es": "audio/es/skola-ucitel.mp3",
+        "fr": "audio/fr/skola-ucitel.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-ziak",
+      "nazov": {
+        "sk": "žiak",
+        "en": "pupil",
+        "de": "der Schüler",
+        "es": "el alumno",
+        "fr": "l'élève"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-ziak.mp3",
+        "en": "audio/en/skola-ziak.mp3",
+        "de": "audio/de/skola-ziak.mp3",
+        "es": "audio/es/skola-ziak.mp3",
+        "fr": "audio/fr/skola-ziak.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-lavica",
+      "nazov": {
+        "sk": "lavica",
+        "en": "desk",
+        "de": "die Schulbank",
+        "es": "el pupitre",
+        "fr": "le pupitre"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-lavica.mp3",
+        "en": "audio/en/skola-lavica.mp3",
+        "de": "audio/de/skola-lavica.mp3",
+        "es": "audio/es/skola-lavica.mp3",
+        "fr": "audio/fr/skola-lavica.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-stolicka",
+      "nazov": {
+        "sk": "stolička",
+        "en": "chair",
+        "de": "der Stuhl",
+        "es": "la silla",
+        "fr": "la chaise"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-stolicka.mp3",
+        "en": "audio/en/skola-stolicka.mp3",
+        "de": "audio/de/skola-stolicka.mp3",
+        "es": "audio/es/skola-stolicka.mp3",
+        "fr": "audio/fr/skola-stolicka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-tabula",
+      "nazov": {
+        "sk": "tabuľa",
+        "en": "blackboard",
+        "de": "die Tafel",
+        "es": "la pizarra",
+        "fr": "le tableau"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-tabula.mp3",
+        "en": "audio/en/skola-tabula.mp3",
+        "de": "audio/de/skola-tabula.mp3",
+        "es": "audio/es/skola-tabula.mp3",
+        "fr": "audio/fr/skola-tabula.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-kniha",
+      "nazov": {
+        "sk": "kniha",
+        "en": "book",
+        "de": "das Buch",
+        "es": "el libro",
+        "fr": "le livre"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-kniha.mp3",
+        "en": "audio/en/skola-kniha.mp3",
+        "de": "audio/de/skola-kniha.mp3",
+        "es": "audio/es/skola-kniha.mp3",
+        "fr": "audio/fr/skola-kniha.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-zosit",
+      "nazov": {
+        "sk": "zošit",
+        "en": "exercise book",
+        "de": "das Heft",
+        "es": "el cuaderno",
+        "fr": "le cahier"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-zosit.mp3",
+        "en": "audio/en/skola-zosit.mp3",
+        "de": "audio/de/skola-zosit.mp3",
+        "es": "audio/es/skola-zosit.mp3",
+        "fr": "audio/fr/skola-zosit.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-papier",
+      "nazov": {
+        "sk": "papier",
+        "en": "paper",
+        "de": "das Papier",
+        "es": "el papel",
+        "fr": "le papier"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-papier.mp3",
+        "en": "audio/en/skola-papier.mp3",
+        "de": "audio/de/skola-papier.mp3",
+        "es": "audio/es/skola-papier.mp3",
+        "fr": "audio/fr/skola-papier.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-ceruzka",
+      "nazov": {
+        "sk": "ceruzka",
+        "en": "pencil",
+        "de": "der Bleistift",
+        "es": "el lápiz",
+        "fr": "le crayon"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-ceruzka.mp3",
+        "en": "audio/en/skola-ceruzka.mp3",
+        "de": "audio/de/skola-ceruzka.mp3",
+        "es": "audio/es/skola-ceruzka.mp3",
+        "fr": "audio/fr/skola-ceruzka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-pero",
+      "nazov": {
+        "sk": "pero",
+        "en": "pen",
+        "de": "der Kugelschreiber",
+        "es": "el bolígrafo",
+        "fr": "le stylo"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-pero.mp3",
+        "en": "audio/en/skola-pero.mp3",
+        "de": "audio/de/skola-pero.mp3",
+        "es": "audio/es/skola-pero.mp3",
+        "fr": "audio/fr/skola-pero.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-guma",
+      "nazov": {
+        "sk": "guma",
+        "en": "rubber",
+        "de": "der Radiergummi",
+        "es": "la goma",
+        "fr": "la gomme"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-guma.mp3",
+        "en": "audio/en/skola-guma.mp3",
+        "de": "audio/de/skola-guma.mp3",
+        "es": "audio/es/skola-guma.mp3",
+        "fr": "audio/fr/skola-guma.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-pravitko",
+      "nazov": {
+        "sk": "pravítko",
+        "en": "ruler",
+        "de": "das Lineal",
+        "es": "la regla",
+        "fr": "la règle"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-pravitko.mp3",
+        "en": "audio/en/skola-pravitko.mp3",
+        "de": "audio/de/skola-pravitko.mp3",
+        "es": "audio/es/skola-pravitko.mp3",
+        "fr": "audio/fr/skola-pravitko.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-taska",
+      "nazov": {
+        "sk": "taška",
+        "en": "school bag",
+        "de": "die Schultasche",
+        "es": "la mochila escolar",
+        "fr": "le cartable"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-taska.mp3",
+        "en": "audio/en/skola-taska.mp3",
+        "de": "audio/de/skola-taska.mp3",
+        "es": "audio/es/skola-taska.mp3",
+        "fr": "audio/fr/skola-taska.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-peracnik",
+      "nazov": {
+        "sk": "peračník",
+        "en": "pencil case",
+        "de": "das Federmäppchen",
+        "es": "el estuche",
+        "fr": "la trousse"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-peracnik.mp3",
+        "en": "audio/en/skola-peracnik.mp3",
+        "de": "audio/de/skola-peracnik.mp3",
+        "es": "audio/es/skola-peracnik.mp3",
+        "fr": "audio/fr/skola-peracnik.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-farbicka",
+      "nazov": {
+        "sk": "farbička",
+        "en": "coloured pencil",
+        "de": "der Buntstift",
+        "es": "el lápiz de color",
+        "fr": "le crayon de couleur"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-farbicka.mp3",
+        "en": "audio/en/skola-farbicka.mp3",
+        "de": "audio/de/skola-farbicka.mp3",
+        "es": "audio/es/skola-farbicka.mp3",
+        "fr": "audio/fr/skola-farbicka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-noznice",
+      "nazov": {
+        "sk": "nožnice",
+        "en": "scissors",
+        "de": "die Schere",
+        "es": "las tijeras",
+        "fr": "les ciseaux"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-noznice.mp3",
+        "en": "audio/en/skola-noznice.mp3",
+        "de": "audio/de/skola-noznice.mp3",
+        "es": "audio/es/skola-noznice.mp3",
+        "fr": "audio/fr/skola-noznice.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-lepidlo",
+      "nazov": {
+        "sk": "lepidlo",
+        "en": "glue",
+        "de": "der Kleber",
+        "es": "el pegamento",
+        "fr": "la colle"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-lepidlo.mp3",
+        "en": "audio/en/skola-lepidlo.mp3",
+        "de": "audio/de/skola-lepidlo.mp3",
+        "es": "audio/es/skola-lepidlo.mp3",
+        "fr": "audio/fr/skola-lepidlo.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "skola-desiata",
+      "nazov": {
+        "sk": "desiata",
+        "en": "snack",
+        "de": "das Pausenbrot",
+        "es": "la merienda",
+        "fr": "le goûter"
+      },
+      "zvuk": {
+        "sk": "audio/sk/skola-desiata.mp3",
+        "en": "audio/en/skola-desiata.mp3",
+        "de": "audio/de/skola-desiata.mp3",
+        "es": "audio/es/skola-desiata.mp3",
+        "fr": "audio/fr/skola-desiata.mp3"
+      },
+      "oblast": null
+    }
+  ],
+  "levely": [
+    {
+      "cislo": 1,
+      "obrazok": "images/level-01.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 5,
+      "predmety": []
+    },
+    {
+      "cislo": 2,
+      "obrazok": "images/level-02.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 6,
+      "predmety": []
+    },
+    {
+      "cislo": 3,
+      "obrazok": "images/level-03.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 7,
+      "predmety": []
+    },
+    {
+      "cislo": 4,
+      "obrazok": "images/level-04.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 8,
+      "predmety": []
+    },
+    {
+      "cislo": 5,
+      "obrazok": "images/level-05.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 9,
+      "predmety": []
+    },
+    {
+      "cislo": 6,
+      "obrazok": "images/level-06.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 10,
+      "predmety": []
+    },
+    {
+      "cislo": 7,
+      "obrazok": "images/level-07.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 11,
+      "predmety": []
+    },
+    {
+      "cislo": 8,
+      "obrazok": "images/level-08.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 12,
+      "predmety": []
+    },
+    {
+      "cislo": 9,
+      "obrazok": "images/level-09.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 13,
+      "predmety": []
+    },
+    {
+      "cislo": 10,
+      "obrazok": "images/level-10.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 15,
+      "predmety": []
+    }
+  ]
+}

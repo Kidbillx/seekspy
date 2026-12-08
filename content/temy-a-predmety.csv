@@ -1,0 +1,201 @@
+﻿tema_cislo,tema,id,sk,en,de,es,fr
+1,Vianoce,vianoce-stromcek,stromček,Christmas tree,der Weihnachtsbaum,el árbol de Navidad,le sapin de Noël
+1,Vianoce,vianoce-darcek,darček,present,das Geschenk,el regalo,le cadeau
+1,Vianoce,vianoce-gula,guľa,bauble,die Christbaumkugel,la bola de Navidad,la boule de Noël
+1,Vianoce,vianoce-hviezda,hviezda,star,der Stern,la estrella,l'étoile
+1,Vianoce,vianoce-svetielko,svetielko,fairy lights,die Lichterkette,las luces de Navidad,la guirlande lumineuse
+1,Vianoce,vianoce-sviecka,sviečka,candle,die Kerze,la vela,la bougie
+1,Vianoce,vianoce-zvoncek,zvonček,bell,das Glöckchen,la campanilla,la clochette
+1,Vianoce,vianoce-ponozka,ponožka,stocking,der Strumpf,el calcetín,la chaussette
+1,Vianoce,vianoce-snehuliak,snehuliak,snowman,der Schneemann,el muñeco de nieve,le bonhomme de neige
+1,Vianoce,vianoce-sneh,sneh,snow,der Schnee,la nieve,la neige
+1,Vianoce,vianoce-vlocka,vločka,snowflake,die Schneeflocke,el copo de nieve,le flocon de neige
+1,Vianoce,vianoce-ciapka,čiapka,woolly hat,die Mütze,el gorro,le bonnet
+1,Vianoce,vianoce-rukavica,rukavica,glove,der Handschuh,el guante,le gant
+1,Vianoce,vianoce-sal,šál,scarf,der Schal,la bufanda,l'écharpe
+1,Vianoce,vianoce-sob,sob,reindeer,das Rentier,el reno,le renne
+1,Vianoce,vianoce-sane,sane,sleigh,der Schlitten,el trineo,le traîneau
+1,Vianoce,vianoce-pernik,perník,gingerbread,der Lebkuchen,el pan de jengibre,le pain d'épices
+1,Vianoce,vianoce-cukrovinka,cukrovinka,Christmas cookie,das Plätzchen,la galleta navideña,le biscuit de Noël
+1,Vianoce,vianoce-pohladnica,pohľadnica,Christmas card,die Weihnachtskarte,la tarjeta navideña,la carte de Noël
+1,Vianoce,vianoce-krabica,krabica,box,die Schachtel,la caja,la boîte
+2,Halloween,halloween-tekvica,tekvica,pumpkin,der Kürbis,la calabaza,la citrouille
+2,Halloween,halloween-maska,maska,mask,die Maske,la máscara,le masque
+2,Halloween,halloween-kostym,kostým,costume,das Kostüm,el disfraz,le déguisement
+2,Halloween,halloween-klobuk,klobúk,hat,der Hut,el sombrero,le chapeau
+2,Halloween,halloween-metla,metla,broom,der Besen,la escoba,le balai
+2,Halloween,halloween-duch,duch,ghost,das Gespenst,el fantasma,le fantôme
+2,Halloween,halloween-netopier,netopier,bat,die Fledermaus,el murciélago,la chauve-souris
+2,Halloween,halloween-pavuk,pavúk,spider,die Spinne,la araña,l'araignée
+2,Halloween,halloween-pavucina,pavučina,spider web,das Spinnennetz,la telaraña,la toile d'araignée
+2,Halloween,halloween-cierna-macka,čierna mačka,black cat,die schwarze Katze,el gato negro,le chat noir
+2,Halloween,halloween-sladkost,sladkosť,sweet,die Süßigkeit,el caramelo,le bonbon
+2,Halloween,halloween-vedro,vedro,bucket,der Eimer,el cubo,le seau
+2,Halloween,halloween-sviecka,sviečka,candle,die Kerze,la vela,la bougie
+2,Halloween,halloween-mesiac,mesiac,moon,der Mond,la luna,la lune
+2,Halloween,halloween-hviezda,hviezda,star,der Stern,la estrella,l'étoile
+2,Halloween,halloween-carodejnica,čarodejnica,witch,die Hexe,la bruja,la sorcière
+2,Halloween,halloween-kostra,kostra,skeleton,das Skelett,el esqueleto,le squelette
+2,Halloween,halloween-prisera,príšera,monster,das Monster,el monstruo,le monstre
+2,Halloween,halloween-plast,plášť,cloak,der Umhang,la capa,la cape
+2,Halloween,halloween-lampas,lampáš,lantern,die Laterne,el farol,la lanterne
+3,Dovolenka pri mori,dovolenka-pri-mori-plaz,pláž,beach,der Strand,la playa,la plage
+3,Dovolenka pri mori,dovolenka-pri-mori-more,more,sea,das Meer,el mar,la mer
+3,Dovolenka pri mori,dovolenka-pri-mori-piesok,piesok,sand,der Sand,la arena,le sable
+3,Dovolenka pri mori,dovolenka-pri-mori-musla,mušľa,shell,die Muschel,la concha,le coquillage
+3,Dovolenka pri mori,dovolenka-pri-mori-uterak,uterák,towel,das Handtuch,la toalla,la serviette
+3,Dovolenka pri mori,dovolenka-pri-mori-plavky,plavky,swimsuit,der Badeanzug,el bañador,le maillot de bain
+3,Dovolenka pri mori,dovolenka-pri-mori-okuliare,okuliare,sunglasses,die Sonnenbrille,las gafas de sol,les lunettes de soleil
+3,Dovolenka pri mori,dovolenka-pri-mori-klobuk,klobúk,hat,der Hut,el sombrero,le chapeau
+3,Dovolenka pri mori,dovolenka-pri-mori-opalovaci-krem,opaľovací krém,sun cream,die Sonnencreme,la crema solar,la crème solaire
+3,Dovolenka pri mori,dovolenka-pri-mori-lopta,lopta,ball,der Ball,la pelota,le ballon
+3,Dovolenka pri mori,dovolenka-pri-mori-vedro,vedro,bucket,der Eimer,el cubo,le seau
+3,Dovolenka pri mori,dovolenka-pri-mori-lopatka,lopatka,spade,die Schaufel,la pala,la pelle
+3,Dovolenka pri mori,dovolenka-pri-mori-zmrzlina,zmrzlina,ice cream,das Eis,el helado,la glace
+3,Dovolenka pri mori,dovolenka-pri-mori-voda,voda,water,das Wasser,el agua,l'eau
+3,Dovolenka pri mori,dovolenka-pri-mori-lod,loď,boat,das Boot,el barco,le bateau
+3,Dovolenka pri mori,dovolenka-pri-mori-ryba,ryba,fish,der Fisch,el pez,le poisson
+3,Dovolenka pri mori,dovolenka-pri-mori-krab,krab,crab,die Krabbe,el cangrejo,le crabe
+3,Dovolenka pri mori,dovolenka-pri-mori-slnko,slnko,sun,die Sonne,el sol,le soleil
+3,Dovolenka pri mori,dovolenka-pri-mori-taska,taška,bag,die Tasche,la bolsa,le sac
+3,Dovolenka pri mori,dovolenka-pri-mori-slapky,šľapky,flip-flops,die Flip-Flops,las chanclas,les tongs
+4,Zvieratá a farma,zvierata-a-farma-pes,pes,dog,der Hund,el perro,le chien
+4,Zvieratá a farma,zvierata-a-farma-macka,mačka,cat,die Katze,el gato,le chat
+4,Zvieratá a farma,zvierata-a-farma-krava,krava,cow,die Kuh,la vaca,la vache
+4,Zvieratá a farma,zvierata-a-farma-kon,kôň,horse,das Pferd,el caballo,le cheval
+4,Zvieratá a farma,zvierata-a-farma-ovca,ovca,sheep,das Schaf,la oveja,le mouton
+4,Zvieratá a farma,zvierata-a-farma-koza,koza,goat,die Ziege,la cabra,la chèvre
+4,Zvieratá a farma,zvierata-a-farma-prasa,prasa,pig,das Schwein,el cerdo,le cochon
+4,Zvieratá a farma,zvierata-a-farma-sliepka,sliepka,hen,das Huhn,la gallina,la poule
+4,Zvieratá a farma,zvierata-a-farma-kohut,kohút,rooster,der Hahn,el gallo,le coq
+4,Zvieratá a farma,zvierata-a-farma-kacka,kačka,duck,die Ente,el pato,le canard
+4,Zvieratá a farma,zvierata-a-farma-hus,hus,goose,die Gans,el ganso,l'oie
+4,Zvieratá a farma,zvierata-a-farma-kralik,králik,rabbit,das Kaninchen,el conejo,le lapin
+4,Zvieratá a farma,zvierata-a-farma-mys,myš,mouse,die Maus,el ratón,la souris
+4,Zvieratá a farma,zvierata-a-farma-stodola,stodola,barn,die Scheune,el granero,la grange
+4,Zvieratá a farma,zvierata-a-farma-plot,plot,fence,der Zaun,la valla,la clôture
+4,Zvieratá a farma,zvierata-a-farma-seno,seno,hay,das Heu,el heno,le foin
+4,Zvieratá a farma,zvierata-a-farma-vedro,vedro,bucket,der Eimer,el cubo,le seau
+4,Zvieratá a farma,zvierata-a-farma-vajce,vajce,egg,das Ei,el huevo,l'œuf
+4,Zvieratá a farma,zvierata-a-farma-mlieko,mlieko,milk,die Milch,la leche,le lait
+4,Zvieratá a farma,zvierata-a-farma-traktor,traktor,tractor,der Traktor,el tractor,le tracteur
+5,Škola,skola-skola,škola,school,die Schule,la escuela,l'école
+5,Škola,skola-trieda,trieda,classroom,das Klassenzimmer,el aula,la salle de classe
+5,Škola,skola-ucitel,učiteľ,teacher,der Lehrer,el profesor,le professeur
+5,Škola,skola-ziak,žiak,pupil,der Schüler,el alumno,l'élève
+5,Škola,skola-lavica,lavica,desk,die Schulbank,el pupitre,le pupitre
+5,Škola,skola-stolicka,stolička,chair,der Stuhl,la silla,la chaise
+5,Škola,skola-tabula,tabuľa,blackboard,die Tafel,la pizarra,le tableau
+5,Škola,skola-kniha,kniha,book,das Buch,el libro,le livre
+5,Škola,skola-zosit,zošit,exercise book,das Heft,el cuaderno,le cahier
+5,Škola,skola-papier,papier,paper,das Papier,el papel,le papier
+5,Škola,skola-ceruzka,ceruzka,pencil,der Bleistift,el lápiz,le crayon
+5,Škola,skola-pero,pero,pen,der Kugelschreiber,el bolígrafo,le stylo
+5,Škola,skola-guma,guma,rubber,der Radiergummi,la goma,la gomme
+5,Škola,skola-pravitko,pravítko,ruler,das Lineal,la regla,la règle
+5,Škola,skola-taska,taška,school bag,die Schultasche,la mochila escolar,le cartable
+5,Škola,skola-peracnik,peračník,pencil case,das Federmäppchen,el estuche,la trousse
+5,Škola,skola-farbicka,farbička,coloured pencil,der Buntstift,el lápiz de color,le crayon de couleur
+5,Škola,skola-noznice,nožnice,scissors,die Schere,las tijeras,les ciseaux
+5,Škola,skola-lepidlo,lepidlo,glue,der Kleber,el pegamento,la colle
+5,Škola,skola-desiata,desiata,snack,das Pausenbrot,la merienda,le goûter
+6,Domov,domov-dom,dom,house,das Haus,la casa,la maison
+6,Domov,domov-izba,izba,room,das Zimmer,la habitación,la pièce
+6,Domov,domov-kuchyna,kuchyňa,kitchen,die Küche,la cocina,la cuisine
+6,Domov,domov-kupelna,kúpeľňa,bathroom,das Badezimmer,el baño,la salle de bain
+6,Domov,domov-dvere,dvere,door,die Tür,la puerta,la porte
+6,Domov,domov-okno,okno,window,das Fenster,la ventana,la fenêtre
+6,Domov,domov-stol,stôl,table,der Tisch,la mesa,la table
+6,Domov,domov-stolicka,stolička,chair,der Stuhl,la silla,la chaise
+6,Domov,domov-postel,posteľ,bed,das Bett,la cama,le lit
+6,Domov,domov-vankus,vankúš,pillow,das Kissen,la almohada,l'oreiller
+6,Domov,domov-deka,deka,blanket,die Decke,la manta,la couverture
+6,Domov,domov-lampa,lampa,lamp,die Lampe,la lámpara,la lampe
+6,Domov,domov-hodiny,hodiny,clock,die Uhr,el reloj,l'horloge
+6,Domov,domov-zrkadlo,zrkadlo,mirror,der Spiegel,el espejo,le miroir
+6,Domov,domov-kluc,kľúč,key,der Schlüssel,la llave,la clé
+6,Domov,domov-pohar,pohár,glass,das Glas,el vaso,le verre
+6,Domov,domov-tanier,tanier,plate,der Teller,el plato,l'assiette
+6,Domov,domov-lyzica,lyžica,spoon,der Löffel,la cuchara,la cuillère
+6,Domov,domov-uterak,uterák,towel,das Handtuch,la toalla,la serviette
+6,Domov,domov-telefon,telefón,phone,das Telefon,el teléfono,le téléphone
+7,Záhrada a park,zahrada-a-park-strom,strom,tree,der Baum,el árbol,l'arbre
+7,Záhrada a park,zahrada-a-park-kvet,kvet,flower,die Blume,la flor,la fleur
+7,Záhrada a park,zahrada-a-park-trava,tráva,grass,das Gras,la hierba,l'herbe
+7,Záhrada a park,zahrada-a-park-list,list,leaf,das Blatt,la hoja,la feuille
+7,Záhrada a park,zahrada-a-park-konar,konár,branch,der Ast,la rama,la branche
+7,Záhrada a park,zahrada-a-park-krik,krík,bush,der Busch,el arbusto,le buisson
+7,Záhrada a park,zahrada-a-park-lavicka,lavička,bench,die Bank,el banco,le banc
+7,Záhrada a park,zahrada-a-park-hojdacka,hojdačka,swing,die Schaukel,el columpio,la balançoire
+7,Záhrada a park,zahrada-a-park-smyklavka,šmykľavka,slide,die Rutsche,el tobogán,le toboggan
+7,Záhrada a park,zahrada-a-park-lopta,lopta,ball,der Ball,la pelota,le ballon
+7,Záhrada a park,zahrada-a-park-bicykel,bicykel,bicycle,das Fahrrad,la bicicleta,le vélo
+7,Záhrada a park,zahrada-a-park-vtak,vták,bird,der Vogel,el pájaro,l'oiseau
+7,Záhrada a park,zahrada-a-park-motyl,motýľ,butterfly,der Schmetterling,la mariposa,le papillon
+7,Záhrada a park,zahrada-a-park-vcela,včela,bee,die Biene,la abeja,l'abeille
+7,Záhrada a park,zahrada-a-park-mravec,mravec,ant,die Ameise,la hormiga,la fourmi
+7,Záhrada a park,zahrada-a-park-slimak,slimák,snail,die Schnecke,el caracol,l'escargot
+7,Záhrada a park,zahrada-a-park-kanva,kanva,watering can,die Gießkanne,la regadera,l'arrosoir
+7,Záhrada a park,zahrada-a-park-lopatka,lopatka,trowel,die Schaufel,la pala,la pelle
+7,Záhrada a park,zahrada-a-park-jablko,jablko,apple,der Apfel,la manzana,la pomme
+7,Záhrada a park,zahrada-a-park-kosik,košík,basket,der Korb,la cesta,le panier
+8,Jedlo a nápoje,jedlo-a-napoje-chlieb,chlieb,bread,das Brot,el pan,le pain
+8,Jedlo a nápoje,jedlo-a-napoje-rozok,rožok,bread roll,das Brötchen,el panecillo,le petit pain
+8,Jedlo a nápoje,jedlo-a-napoje-maslo,maslo,butter,die Butter,la mantequilla,le beurre
+8,Jedlo a nápoje,jedlo-a-napoje-syr,syr,cheese,der Käse,el queso,le fromage
+8,Jedlo a nápoje,jedlo-a-napoje-vajce,vajce,egg,das Ei,el huevo,l'œuf
+8,Jedlo a nápoje,jedlo-a-napoje-mlieko,mlieko,milk,die Milch,la leche,le lait
+8,Jedlo a nápoje,jedlo-a-napoje-jogurt,jogurt,yoghurt,der Joghurt,el yogur,le yaourt
+8,Jedlo a nápoje,jedlo-a-napoje-jablko,jablko,apple,der Apfel,la manzana,la pomme
+8,Jedlo a nápoje,jedlo-a-napoje-banan,banán,banana,die Banane,el plátano,la banane
+8,Jedlo a nápoje,jedlo-a-napoje-hruska,hruška,pear,die Birne,la pera,la poire
+8,Jedlo a nápoje,jedlo-a-napoje-mrkva,mrkva,carrot,die Karotte,la zanahoria,la carotte
+8,Jedlo a nápoje,jedlo-a-napoje-paradajka,paradajka,tomato,die Tomate,el tomate,la tomate
+8,Jedlo a nápoje,jedlo-a-napoje-zemiak,zemiak,potato,die Kartoffel,la patata,la pomme de terre
+8,Jedlo a nápoje,jedlo-a-napoje-ryza,ryža,rice,der Reis,el arroz,le riz
+8,Jedlo a nápoje,jedlo-a-napoje-cestoviny,cestoviny,pasta,die Nudeln,la pasta,les pâtes
+8,Jedlo a nápoje,jedlo-a-napoje-polievka,polievka,soup,die Suppe,la sopa,la soupe
+8,Jedlo a nápoje,jedlo-a-napoje-kolac,koláč,cake,der Kuchen,el pastel,le gâteau
+8,Jedlo a nápoje,jedlo-a-napoje-voda,voda,water,das Wasser,el agua,l'eau
+8,Jedlo a nápoje,jedlo-a-napoje-dzus,džús,juice,der Saft,el zumo,le jus
+8,Jedlo a nápoje,jedlo-a-napoje-caj,čaj,tea,der Tee,el té,le thé
+9,Mesto a doprava,mesto-a-doprava-ulica,ulica,street,die Straße,la calle,la rue
+9,Mesto a doprava,mesto-a-doprava-cesta,cesta,road,die Fahrbahn,la carretera,la route
+9,Mesto a doprava,mesto-a-doprava-chodnik,chodník,pavement,der Gehweg,la acera,le trottoir
+9,Mesto a doprava,mesto-a-doprava-dom,dom,house,das Haus,la casa,la maison
+9,Mesto a doprava,mesto-a-doprava-obchod,obchod,shop,das Geschäft,la tienda,le magasin
+9,Mesto a doprava,mesto-a-doprava-skola,škola,school,die Schule,la escuela,l'école
+9,Mesto a doprava,mesto-a-doprava-park,park,park,der Park,el parque,le parc
+9,Mesto a doprava,mesto-a-doprava-autobus,autobus,bus,der Bus,el autobús,le bus
+9,Mesto a doprava,mesto-a-doprava-auto,auto,car,das Auto,el coche,la voiture
+9,Mesto a doprava,mesto-a-doprava-bicykel,bicykel,bicycle,das Fahrrad,la bicicleta,le vélo
+9,Mesto a doprava,mesto-a-doprava-vlak,vlak,train,der Zug,el tren,le train
+9,Mesto a doprava,mesto-a-doprava-elektricka,električka,tram,die Straßenbahn,el tranvía,le tramway
+9,Mesto a doprava,mesto-a-doprava-semafor,semafor,traffic light,die Ampel,el semáforo,le feu de signalisation
+9,Mesto a doprava,mesto-a-doprava-znacka,značka,road sign,das Verkehrsschild,la señal de tráfico,le panneau
+9,Mesto a doprava,mesto-a-doprava-zastavka,zastávka,stop,die Haltestelle,la parada,l'arrêt
+9,Mesto a doprava,mesto-a-doprava-stanica,stanica,station,der Bahnhof,la estación,la gare
+9,Mesto a doprava,mesto-a-doprava-most,most,bridge,die Brücke,el puente,le pont
+9,Mesto a doprava,mesto-a-doprava-kluc,kľúč,key,der Schlüssel,la llave,la clé
+9,Mesto a doprava,mesto-a-doprava-taska,taška,bag,die Tasche,la bolsa,le sac
+9,Mesto a doprava,mesto-a-doprava-telefon,telefón,phone,das Telefon,el teléfono,le téléphone
+10,Šport a pohyb,sport-a-pohyb-lopta,lopta,ball,der Ball,la pelota,le ballon
+10,Šport a pohyb,sport-a-pohyb-teniska,teniska,trainer,der Turnschuh,la zapatilla,la basket
+10,Šport a pohyb,sport-a-pohyb-dres,dres,jersey,das Trikot,la camiseta,le maillot
+10,Šport a pohyb,sport-a-pohyb-ponozka,ponožka,sock,die Socke,el calcetín,la chaussette
+10,Šport a pohyb,sport-a-pohyb-pistalka,píšťalka,whistle,die Pfeife,el silbato,le sifflet
+10,Šport a pohyb,sport-a-pohyb-medaila,medaila,medal,die Medaille,la medalla,la médaille
+10,Šport a pohyb,sport-a-pohyb-pohar,pohár,trophy,der Pokal,el trofeo,le trophée
+10,Šport a pohyb,sport-a-pohyb-prilba,prilba,helmet,der Helm,el casco,le casque
+10,Šport a pohyb,sport-a-pohyb-bicykel,bicykel,bicycle,das Fahrrad,la bicicleta,le vélo
+10,Šport a pohyb,sport-a-pohyb-kolobezka,kolobežka,scooter,der Roller,el patinete,la trottinette
+10,Šport a pohyb,sport-a-pohyb-raketa,raketa,racket,der Tennisschläger,la raqueta,la raquette
+10,Šport a pohyb,sport-a-pohyb-palka,pálka,bat,der Baseballschläger,el bate,la batte
+10,Šport a pohyb,sport-a-pohyb-branka,bránka,goal,das Tor,la portería,le but
+10,Šport a pohyb,sport-a-pohyb-siet,sieť,net,das Netz,la red,le filet
+10,Šport a pohyb,sport-a-pohyb-kuzel,kužeľ,cone,das Hütchen,el cono,le plot
+10,Šport a pohyb,sport-a-pohyb-stopky,stopky,stopwatch,die Stoppuhr,el cronómetro,le chronomètre
+10,Šport a pohyb,sport-a-pohyb-flasa,fľaša,bottle,die Flasche,la botella,la bouteille
+10,Šport a pohyb,sport-a-pohyb-uterak,uterák,towel,das Handtuch,la toalla,la serviette
+10,Šport a pohyb,sport-a-pohyb-batoh,batoh,backpack,der Rucksack,la mochila,le sac à dos
+10,Šport a pohyb,sport-a-pohyb-chranic,chránič,knee pad,der Knieschoner,la rodillera,la genouillère

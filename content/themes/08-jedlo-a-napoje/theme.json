@@ -1,0 +1,445 @@
+{
+  "id": "jedlo-a-napoje",
+  "poradie": 8,
+  "nazov": {
+    "sk": "Jedlo a nápoje",
+    "en": "Food and drinks",
+    "de": "Essen und Trinken",
+    "es": "Comida y bebidas",
+    "fr": "Nourriture et boissons"
+  },
+  "predmety": [
+    {
+      "id": "jedlo-a-napoje-chlieb",
+      "nazov": {
+        "sk": "chlieb",
+        "en": "bread",
+        "de": "das Brot",
+        "es": "el pan",
+        "fr": "le pain"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-chlieb.mp3",
+        "en": "audio/en/jedlo-a-napoje-chlieb.mp3",
+        "de": "audio/de/jedlo-a-napoje-chlieb.mp3",
+        "es": "audio/es/jedlo-a-napoje-chlieb.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-chlieb.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-rozok",
+      "nazov": {
+        "sk": "rožok",
+        "en": "bread roll",
+        "de": "das Brötchen",
+        "es": "el panecillo",
+        "fr": "le petit pain"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-rozok.mp3",
+        "en": "audio/en/jedlo-a-napoje-rozok.mp3",
+        "de": "audio/de/jedlo-a-napoje-rozok.mp3",
+        "es": "audio/es/jedlo-a-napoje-rozok.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-rozok.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-maslo",
+      "nazov": {
+        "sk": "maslo",
+        "en": "butter",
+        "de": "die Butter",
+        "es": "la mantequilla",
+        "fr": "le beurre"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-maslo.mp3",
+        "en": "audio/en/jedlo-a-napoje-maslo.mp3",
+        "de": "audio/de/jedlo-a-napoje-maslo.mp3",
+        "es": "audio/es/jedlo-a-napoje-maslo.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-maslo.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-syr",
+      "nazov": {
+        "sk": "syr",
+        "en": "cheese",
+        "de": "der Käse",
+        "es": "el queso",
+        "fr": "le fromage"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-syr.mp3",
+        "en": "audio/en/jedlo-a-napoje-syr.mp3",
+        "de": "audio/de/jedlo-a-napoje-syr.mp3",
+        "es": "audio/es/jedlo-a-napoje-syr.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-syr.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-vajce",
+      "nazov": {
+        "sk": "vajce",
+        "en": "egg",
+        "de": "das Ei",
+        "es": "el huevo",
+        "fr": "l'œuf"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-vajce.mp3",
+        "en": "audio/en/jedlo-a-napoje-vajce.mp3",
+        "de": "audio/de/jedlo-a-napoje-vajce.mp3",
+        "es": "audio/es/jedlo-a-napoje-vajce.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-vajce.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-mlieko",
+      "nazov": {
+        "sk": "mlieko",
+        "en": "milk",
+        "de": "die Milch",
+        "es": "la leche",
+        "fr": "le lait"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-mlieko.mp3",
+        "en": "audio/en/jedlo-a-napoje-mlieko.mp3",
+        "de": "audio/de/jedlo-a-napoje-mlieko.mp3",
+        "es": "audio/es/jedlo-a-napoje-mlieko.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-mlieko.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-jogurt",
+      "nazov": {
+        "sk": "jogurt",
+        "en": "yoghurt",
+        "de": "der Joghurt",
+        "es": "el yogur",
+        "fr": "le yaourt"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-jogurt.mp3",
+        "en": "audio/en/jedlo-a-napoje-jogurt.mp3",
+        "de": "audio/de/jedlo-a-napoje-jogurt.mp3",
+        "es": "audio/es/jedlo-a-napoje-jogurt.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-jogurt.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-jablko",
+      "nazov": {
+        "sk": "jablko",
+        "en": "apple",
+        "de": "der Apfel",
+        "es": "la manzana",
+        "fr": "la pomme"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-jablko.mp3",
+        "en": "audio/en/jedlo-a-napoje-jablko.mp3",
+        "de": "audio/de/jedlo-a-napoje-jablko.mp3",
+        "es": "audio/es/jedlo-a-napoje-jablko.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-jablko.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-banan",
+      "nazov": {
+        "sk": "banán",
+        "en": "banana",
+        "de": "die Banane",
+        "es": "el plátano",
+        "fr": "la banane"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-banan.mp3",
+        "en": "audio/en/jedlo-a-napoje-banan.mp3",
+        "de": "audio/de/jedlo-a-napoje-banan.mp3",
+        "es": "audio/es/jedlo-a-napoje-banan.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-banan.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-hruska",
+      "nazov": {
+        "sk": "hruška",
+        "en": "pear",
+        "de": "die Birne",
+        "es": "la pera",
+        "fr": "la poire"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-hruska.mp3",
+        "en": "audio/en/jedlo-a-napoje-hruska.mp3",
+        "de": "audio/de/jedlo-a-napoje-hruska.mp3",
+        "es": "audio/es/jedlo-a-napoje-hruska.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-hruska.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-mrkva",
+      "nazov": {
+        "sk": "mrkva",
+        "en": "carrot",
+        "de": "die Karotte",
+        "es": "la zanahoria",
+        "fr": "la carotte"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-mrkva.mp3",
+        "en": "audio/en/jedlo-a-napoje-mrkva.mp3",
+        "de": "audio/de/jedlo-a-napoje-mrkva.mp3",
+        "es": "audio/es/jedlo-a-napoje-mrkva.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-mrkva.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-paradajka",
+      "nazov": {
+        "sk": "paradajka",
+        "en": "tomato",
+        "de": "die Tomate",
+        "es": "el tomate",
+        "fr": "la tomate"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-paradajka.mp3",
+        "en": "audio/en/jedlo-a-napoje-paradajka.mp3",
+        "de": "audio/de/jedlo-a-napoje-paradajka.mp3",
+        "es": "audio/es/jedlo-a-napoje-paradajka.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-paradajka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-zemiak",
+      "nazov": {
+        "sk": "zemiak",
+        "en": "potato",
+        "de": "die Kartoffel",
+        "es": "la patata",
+        "fr": "la pomme de terre"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-zemiak.mp3",
+        "en": "audio/en/jedlo-a-napoje-zemiak.mp3",
+        "de": "audio/de/jedlo-a-napoje-zemiak.mp3",
+        "es": "audio/es/jedlo-a-napoje-zemiak.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-zemiak.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-ryza",
+      "nazov": {
+        "sk": "ryža",
+        "en": "rice",
+        "de": "der Reis",
+        "es": "el arroz",
+        "fr": "le riz"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-ryza.mp3",
+        "en": "audio/en/jedlo-a-napoje-ryza.mp3",
+        "de": "audio/de/jedlo-a-napoje-ryza.mp3",
+        "es": "audio/es/jedlo-a-napoje-ryza.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-ryza.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-cestoviny",
+      "nazov": {
+        "sk": "cestoviny",
+        "en": "pasta",
+        "de": "die Nudeln",
+        "es": "la pasta",
+        "fr": "les pâtes"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-cestoviny.mp3",
+        "en": "audio/en/jedlo-a-napoje-cestoviny.mp3",
+        "de": "audio/de/jedlo-a-napoje-cestoviny.mp3",
+        "es": "audio/es/jedlo-a-napoje-cestoviny.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-cestoviny.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-polievka",
+      "nazov": {
+        "sk": "polievka",
+        "en": "soup",
+        "de": "die Suppe",
+        "es": "la sopa",
+        "fr": "la soupe"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-polievka.mp3",
+        "en": "audio/en/jedlo-a-napoje-polievka.mp3",
+        "de": "audio/de/jedlo-a-napoje-polievka.mp3",
+        "es": "audio/es/jedlo-a-napoje-polievka.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-polievka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-kolac",
+      "nazov": {
+        "sk": "koláč",
+        "en": "cake",
+        "de": "der Kuchen",
+        "es": "el pastel",
+        "fr": "le gâteau"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-kolac.mp3",
+        "en": "audio/en/jedlo-a-napoje-kolac.mp3",
+        "de": "audio/de/jedlo-a-napoje-kolac.mp3",
+        "es": "audio/es/jedlo-a-napoje-kolac.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-kolac.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-voda",
+      "nazov": {
+        "sk": "voda",
+        "en": "water",
+        "de": "das Wasser",
+        "es": "el agua",
+        "fr": "l'eau"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-voda.mp3",
+        "en": "audio/en/jedlo-a-napoje-voda.mp3",
+        "de": "audio/de/jedlo-a-napoje-voda.mp3",
+        "es": "audio/es/jedlo-a-napoje-voda.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-voda.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-dzus",
+      "nazov": {
+        "sk": "džús",
+        "en": "juice",
+        "de": "der Saft",
+        "es": "el zumo",
+        "fr": "le jus"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-dzus.mp3",
+        "en": "audio/en/jedlo-a-napoje-dzus.mp3",
+        "de": "audio/de/jedlo-a-napoje-dzus.mp3",
+        "es": "audio/es/jedlo-a-napoje-dzus.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-dzus.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "jedlo-a-napoje-caj",
+      "nazov": {
+        "sk": "čaj",
+        "en": "tea",
+        "de": "der Tee",
+        "es": "el té",
+        "fr": "le thé"
+      },
+      "zvuk": {
+        "sk": "audio/sk/jedlo-a-napoje-caj.mp3",
+        "en": "audio/en/jedlo-a-napoje-caj.mp3",
+        "de": "audio/de/jedlo-a-napoje-caj.mp3",
+        "es": "audio/es/jedlo-a-napoje-caj.mp3",
+        "fr": "audio/fr/jedlo-a-napoje-caj.mp3"
+      },
+      "oblast": null
+    }
+  ],
+  "levely": [
+    {
+      "cislo": 1,
+      "obrazok": "images/level-01.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 5,
+      "predmety": []
+    },
+    {
+      "cislo": 2,
+      "obrazok": "images/level-02.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 6,
+      "predmety": []
+    },
+    {
+      "cislo": 3,
+      "obrazok": "images/level-03.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 7,
+      "predmety": []
+    },
+    {
+      "cislo": 4,
+      "obrazok": "images/level-04.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 8,
+      "predmety": []
+    },
+    {
+      "cislo": 5,
+      "obrazok": "images/level-05.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 9,
+      "predmety": []
+    },
+    {
+      "cislo": 6,
+      "obrazok": "images/level-06.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 10,
+      "predmety": []
+    },
+    {
+      "cislo": 7,
+      "obrazok": "images/level-07.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 11,
+      "predmety": []
+    },
+    {
+      "cislo": 8,
+      "obrazok": "images/level-08.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 12,
+      "predmety": []
+    },
+    {
+      "cislo": 9,
+      "obrazok": "images/level-09.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 13,
+      "predmety": []
+    },
+    {
+      "cislo": 10,
+      "obrazok": "images/level-10.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 15,
+      "predmety": []
+    }
+  ]
+}

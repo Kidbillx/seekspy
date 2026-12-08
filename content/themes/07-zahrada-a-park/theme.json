@@ -1,0 +1,445 @@
+{
+  "id": "zahrada-a-park",
+  "poradie": 7,
+  "nazov": {
+    "sk": "Záhrada a park",
+    "en": "Garden and park",
+    "de": "Garten und Park",
+    "es": "Jardín y parque",
+    "fr": "Jardin et parc"
+  },
+  "predmety": [
+    {
+      "id": "zahrada-a-park-strom",
+      "nazov": {
+        "sk": "strom",
+        "en": "tree",
+        "de": "der Baum",
+        "es": "el árbol",
+        "fr": "l'arbre"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-strom.mp3",
+        "en": "audio/en/zahrada-a-park-strom.mp3",
+        "de": "audio/de/zahrada-a-park-strom.mp3",
+        "es": "audio/es/zahrada-a-park-strom.mp3",
+        "fr": "audio/fr/zahrada-a-park-strom.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-kvet",
+      "nazov": {
+        "sk": "kvet",
+        "en": "flower",
+        "de": "die Blume",
+        "es": "la flor",
+        "fr": "la fleur"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-kvet.mp3",
+        "en": "audio/en/zahrada-a-park-kvet.mp3",
+        "de": "audio/de/zahrada-a-park-kvet.mp3",
+        "es": "audio/es/zahrada-a-park-kvet.mp3",
+        "fr": "audio/fr/zahrada-a-park-kvet.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-trava",
+      "nazov": {
+        "sk": "tráva",
+        "en": "grass",
+        "de": "das Gras",
+        "es": "la hierba",
+        "fr": "l'herbe"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-trava.mp3",
+        "en": "audio/en/zahrada-a-park-trava.mp3",
+        "de": "audio/de/zahrada-a-park-trava.mp3",
+        "es": "audio/es/zahrada-a-park-trava.mp3",
+        "fr": "audio/fr/zahrada-a-park-trava.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-list",
+      "nazov": {
+        "sk": "list",
+        "en": "leaf",
+        "de": "das Blatt",
+        "es": "la hoja",
+        "fr": "la feuille"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-list.mp3",
+        "en": "audio/en/zahrada-a-park-list.mp3",
+        "de": "audio/de/zahrada-a-park-list.mp3",
+        "es": "audio/es/zahrada-a-park-list.mp3",
+        "fr": "audio/fr/zahrada-a-park-list.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-konar",
+      "nazov": {
+        "sk": "konár",
+        "en": "branch",
+        "de": "der Ast",
+        "es": "la rama",
+        "fr": "la branche"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-konar.mp3",
+        "en": "audio/en/zahrada-a-park-konar.mp3",
+        "de": "audio/de/zahrada-a-park-konar.mp3",
+        "es": "audio/es/zahrada-a-park-konar.mp3",
+        "fr": "audio/fr/zahrada-a-park-konar.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-krik",
+      "nazov": {
+        "sk": "krík",
+        "en": "bush",
+        "de": "der Busch",
+        "es": "el arbusto",
+        "fr": "le buisson"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-krik.mp3",
+        "en": "audio/en/zahrada-a-park-krik.mp3",
+        "de": "audio/de/zahrada-a-park-krik.mp3",
+        "es": "audio/es/zahrada-a-park-krik.mp3",
+        "fr": "audio/fr/zahrada-a-park-krik.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-lavicka",
+      "nazov": {
+        "sk": "lavička",
+        "en": "bench",
+        "de": "die Bank",
+        "es": "el banco",
+        "fr": "le banc"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-lavicka.mp3",
+        "en": "audio/en/zahrada-a-park-lavicka.mp3",
+        "de": "audio/de/zahrada-a-park-lavicka.mp3",
+        "es": "audio/es/zahrada-a-park-lavicka.mp3",
+        "fr": "audio/fr/zahrada-a-park-lavicka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-hojdacka",
+      "nazov": {
+        "sk": "hojdačka",
+        "en": "swing",
+        "de": "die Schaukel",
+        "es": "el columpio",
+        "fr": "la balançoire"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-hojdacka.mp3",
+        "en": "audio/en/zahrada-a-park-hojdacka.mp3",
+        "de": "audio/de/zahrada-a-park-hojdacka.mp3",
+        "es": "audio/es/zahrada-a-park-hojdacka.mp3",
+        "fr": "audio/fr/zahrada-a-park-hojdacka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-smyklavka",
+      "nazov": {
+        "sk": "šmykľavka",
+        "en": "slide",
+        "de": "die Rutsche",
+        "es": "el tobogán",
+        "fr": "le toboggan"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-smyklavka.mp3",
+        "en": "audio/en/zahrada-a-park-smyklavka.mp3",
+        "de": "audio/de/zahrada-a-park-smyklavka.mp3",
+        "es": "audio/es/zahrada-a-park-smyklavka.mp3",
+        "fr": "audio/fr/zahrada-a-park-smyklavka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-lopta",
+      "nazov": {
+        "sk": "lopta",
+        "en": "ball",
+        "de": "der Ball",
+        "es": "la pelota",
+        "fr": "le ballon"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-lopta.mp3",
+        "en": "audio/en/zahrada-a-park-lopta.mp3",
+        "de": "audio/de/zahrada-a-park-lopta.mp3",
+        "es": "audio/es/zahrada-a-park-lopta.mp3",
+        "fr": "audio/fr/zahrada-a-park-lopta.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-bicykel",
+      "nazov": {
+        "sk": "bicykel",
+        "en": "bicycle",
+        "de": "das Fahrrad",
+        "es": "la bicicleta",
+        "fr": "le vélo"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-bicykel.mp3",
+        "en": "audio/en/zahrada-a-park-bicykel.mp3",
+        "de": "audio/de/zahrada-a-park-bicykel.mp3",
+        "es": "audio/es/zahrada-a-park-bicykel.mp3",
+        "fr": "audio/fr/zahrada-a-park-bicykel.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-vtak",
+      "nazov": {
+        "sk": "vták",
+        "en": "bird",
+        "de": "der Vogel",
+        "es": "el pájaro",
+        "fr": "l'oiseau"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-vtak.mp3",
+        "en": "audio/en/zahrada-a-park-vtak.mp3",
+        "de": "audio/de/zahrada-a-park-vtak.mp3",
+        "es": "audio/es/zahrada-a-park-vtak.mp3",
+        "fr": "audio/fr/zahrada-a-park-vtak.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-motyl",
+      "nazov": {
+        "sk": "motýľ",
+        "en": "butterfly",
+        "de": "der Schmetterling",
+        "es": "la mariposa",
+        "fr": "le papillon"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-motyl.mp3",
+        "en": "audio/en/zahrada-a-park-motyl.mp3",
+        "de": "audio/de/zahrada-a-park-motyl.mp3",
+        "es": "audio/es/zahrada-a-park-motyl.mp3",
+        "fr": "audio/fr/zahrada-a-park-motyl.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-vcela",
+      "nazov": {
+        "sk": "včela",
+        "en": "bee",
+        "de": "die Biene",
+        "es": "la abeja",
+        "fr": "l'abeille"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-vcela.mp3",
+        "en": "audio/en/zahrada-a-park-vcela.mp3",
+        "de": "audio/de/zahrada-a-park-vcela.mp3",
+        "es": "audio/es/zahrada-a-park-vcela.mp3",
+        "fr": "audio/fr/zahrada-a-park-vcela.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-mravec",
+      "nazov": {
+        "sk": "mravec",
+        "en": "ant",
+        "de": "die Ameise",
+        "es": "la hormiga",
+        "fr": "la fourmi"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-mravec.mp3",
+        "en": "audio/en/zahrada-a-park-mravec.mp3",
+        "de": "audio/de/zahrada-a-park-mravec.mp3",
+        "es": "audio/es/zahrada-a-park-mravec.mp3",
+        "fr": "audio/fr/zahrada-a-park-mravec.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-slimak",
+      "nazov": {
+        "sk": "slimák",
+        "en": "snail",
+        "de": "die Schnecke",
+        "es": "el caracol",
+        "fr": "l'escargot"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-slimak.mp3",
+        "en": "audio/en/zahrada-a-park-slimak.mp3",
+        "de": "audio/de/zahrada-a-park-slimak.mp3",
+        "es": "audio/es/zahrada-a-park-slimak.mp3",
+        "fr": "audio/fr/zahrada-a-park-slimak.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-kanva",
+      "nazov": {
+        "sk": "kanva",
+        "en": "watering can",
+        "de": "die Gießkanne",
+        "es": "la regadera",
+        "fr": "l'arrosoir"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-kanva.mp3",
+        "en": "audio/en/zahrada-a-park-kanva.mp3",
+        "de": "audio/de/zahrada-a-park-kanva.mp3",
+        "es": "audio/es/zahrada-a-park-kanva.mp3",
+        "fr": "audio/fr/zahrada-a-park-kanva.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-lopatka",
+      "nazov": {
+        "sk": "lopatka",
+        "en": "trowel",
+        "de": "die Schaufel",
+        "es": "la pala",
+        "fr": "la pelle"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-lopatka.mp3",
+        "en": "audio/en/zahrada-a-park-lopatka.mp3",
+        "de": "audio/de/zahrada-a-park-lopatka.mp3",
+        "es": "audio/es/zahrada-a-park-lopatka.mp3",
+        "fr": "audio/fr/zahrada-a-park-lopatka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-jablko",
+      "nazov": {
+        "sk": "jablko",
+        "en": "apple",
+        "de": "der Apfel",
+        "es": "la manzana",
+        "fr": "la pomme"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-jablko.mp3",
+        "en": "audio/en/zahrada-a-park-jablko.mp3",
+        "de": "audio/de/zahrada-a-park-jablko.mp3",
+        "es": "audio/es/zahrada-a-park-jablko.mp3",
+        "fr": "audio/fr/zahrada-a-park-jablko.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zahrada-a-park-kosik",
+      "nazov": {
+        "sk": "košík",
+        "en": "basket",
+        "de": "der Korb",
+        "es": "la cesta",
+        "fr": "le panier"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zahrada-a-park-kosik.mp3",
+        "en": "audio/en/zahrada-a-park-kosik.mp3",
+        "de": "audio/de/zahrada-a-park-kosik.mp3",
+        "es": "audio/es/zahrada-a-park-kosik.mp3",
+        "fr": "audio/fr/zahrada-a-park-kosik.mp3"
+      },
+      "oblast": null
+    }
+  ],
+  "levely": [
+    {
+      "cislo": 1,
+      "obrazok": "images/level-01.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 5,
+      "predmety": []
+    },
+    {
+      "cislo": 2,
+      "obrazok": "images/level-02.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 6,
+      "predmety": []
+    },
+    {
+      "cislo": 3,
+      "obrazok": "images/level-03.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 7,
+      "predmety": []
+    },
+    {
+      "cislo": 4,
+      "obrazok": "images/level-04.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 8,
+      "predmety": []
+    },
+    {
+      "cislo": 5,
+      "obrazok": "images/level-05.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 9,
+      "predmety": []
+    },
+    {
+      "cislo": 6,
+      "obrazok": "images/level-06.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 10,
+      "predmety": []
+    },
+    {
+      "cislo": 7,
+      "obrazok": "images/level-07.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 11,
+      "predmety": []
+    },
+    {
+      "cislo": 8,
+      "obrazok": "images/level-08.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 12,
+      "predmety": []
+    },
+    {
+      "cislo": 9,
+      "obrazok": "images/level-09.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 13,
+      "predmety": []
+    },
+    {
+      "cislo": 10,
+      "obrazok": "images/level-10.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 15,
+      "predmety": []
+    }
+  ]
+}

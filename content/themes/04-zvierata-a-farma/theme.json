@@ -1,0 +1,445 @@
+{
+  "id": "zvierata-a-farma",
+  "poradie": 4,
+  "nazov": {
+    "sk": "Zvieratá a farma",
+    "en": "Animals and farm",
+    "de": "Tiere und Bauernhof",
+    "es": "Animales y granja",
+    "fr": "Animaux et ferme"
+  },
+  "predmety": [
+    {
+      "id": "zvierata-a-farma-pes",
+      "nazov": {
+        "sk": "pes",
+        "en": "dog",
+        "de": "der Hund",
+        "es": "el perro",
+        "fr": "le chien"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-pes.mp3",
+        "en": "audio/en/zvierata-a-farma-pes.mp3",
+        "de": "audio/de/zvierata-a-farma-pes.mp3",
+        "es": "audio/es/zvierata-a-farma-pes.mp3",
+        "fr": "audio/fr/zvierata-a-farma-pes.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-macka",
+      "nazov": {
+        "sk": "mačka",
+        "en": "cat",
+        "de": "die Katze",
+        "es": "el gato",
+        "fr": "le chat"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-macka.mp3",
+        "en": "audio/en/zvierata-a-farma-macka.mp3",
+        "de": "audio/de/zvierata-a-farma-macka.mp3",
+        "es": "audio/es/zvierata-a-farma-macka.mp3",
+        "fr": "audio/fr/zvierata-a-farma-macka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-krava",
+      "nazov": {
+        "sk": "krava",
+        "en": "cow",
+        "de": "die Kuh",
+        "es": "la vaca",
+        "fr": "la vache"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-krava.mp3",
+        "en": "audio/en/zvierata-a-farma-krava.mp3",
+        "de": "audio/de/zvierata-a-farma-krava.mp3",
+        "es": "audio/es/zvierata-a-farma-krava.mp3",
+        "fr": "audio/fr/zvierata-a-farma-krava.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-kon",
+      "nazov": {
+        "sk": "kôň",
+        "en": "horse",
+        "de": "das Pferd",
+        "es": "el caballo",
+        "fr": "le cheval"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-kon.mp3",
+        "en": "audio/en/zvierata-a-farma-kon.mp3",
+        "de": "audio/de/zvierata-a-farma-kon.mp3",
+        "es": "audio/es/zvierata-a-farma-kon.mp3",
+        "fr": "audio/fr/zvierata-a-farma-kon.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-ovca",
+      "nazov": {
+        "sk": "ovca",
+        "en": "sheep",
+        "de": "das Schaf",
+        "es": "la oveja",
+        "fr": "le mouton"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-ovca.mp3",
+        "en": "audio/en/zvierata-a-farma-ovca.mp3",
+        "de": "audio/de/zvierata-a-farma-ovca.mp3",
+        "es": "audio/es/zvierata-a-farma-ovca.mp3",
+        "fr": "audio/fr/zvierata-a-farma-ovca.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-koza",
+      "nazov": {
+        "sk": "koza",
+        "en": "goat",
+        "de": "die Ziege",
+        "es": "la cabra",
+        "fr": "la chèvre"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-koza.mp3",
+        "en": "audio/en/zvierata-a-farma-koza.mp3",
+        "de": "audio/de/zvierata-a-farma-koza.mp3",
+        "es": "audio/es/zvierata-a-farma-koza.mp3",
+        "fr": "audio/fr/zvierata-a-farma-koza.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-prasa",
+      "nazov": {
+        "sk": "prasa",
+        "en": "pig",
+        "de": "das Schwein",
+        "es": "el cerdo",
+        "fr": "le cochon"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-prasa.mp3",
+        "en": "audio/en/zvierata-a-farma-prasa.mp3",
+        "de": "audio/de/zvierata-a-farma-prasa.mp3",
+        "es": "audio/es/zvierata-a-farma-prasa.mp3",
+        "fr": "audio/fr/zvierata-a-farma-prasa.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-sliepka",
+      "nazov": {
+        "sk": "sliepka",
+        "en": "hen",
+        "de": "das Huhn",
+        "es": "la gallina",
+        "fr": "la poule"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-sliepka.mp3",
+        "en": "audio/en/zvierata-a-farma-sliepka.mp3",
+        "de": "audio/de/zvierata-a-farma-sliepka.mp3",
+        "es": "audio/es/zvierata-a-farma-sliepka.mp3",
+        "fr": "audio/fr/zvierata-a-farma-sliepka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-kohut",
+      "nazov": {
+        "sk": "kohút",
+        "en": "rooster",
+        "de": "der Hahn",
+        "es": "el gallo",
+        "fr": "le coq"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-kohut.mp3",
+        "en": "audio/en/zvierata-a-farma-kohut.mp3",
+        "de": "audio/de/zvierata-a-farma-kohut.mp3",
+        "es": "audio/es/zvierata-a-farma-kohut.mp3",
+        "fr": "audio/fr/zvierata-a-farma-kohut.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-kacka",
+      "nazov": {
+        "sk": "kačka",
+        "en": "duck",
+        "de": "die Ente",
+        "es": "el pato",
+        "fr": "le canard"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-kacka.mp3",
+        "en": "audio/en/zvierata-a-farma-kacka.mp3",
+        "de": "audio/de/zvierata-a-farma-kacka.mp3",
+        "es": "audio/es/zvierata-a-farma-kacka.mp3",
+        "fr": "audio/fr/zvierata-a-farma-kacka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-hus",
+      "nazov": {
+        "sk": "hus",
+        "en": "goose",
+        "de": "die Gans",
+        "es": "el ganso",
+        "fr": "l'oie"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-hus.mp3",
+        "en": "audio/en/zvierata-a-farma-hus.mp3",
+        "de": "audio/de/zvierata-a-farma-hus.mp3",
+        "es": "audio/es/zvierata-a-farma-hus.mp3",
+        "fr": "audio/fr/zvierata-a-farma-hus.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-kralik",
+      "nazov": {
+        "sk": "králik",
+        "en": "rabbit",
+        "de": "das Kaninchen",
+        "es": "el conejo",
+        "fr": "le lapin"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-kralik.mp3",
+        "en": "audio/en/zvierata-a-farma-kralik.mp3",
+        "de": "audio/de/zvierata-a-farma-kralik.mp3",
+        "es": "audio/es/zvierata-a-farma-kralik.mp3",
+        "fr": "audio/fr/zvierata-a-farma-kralik.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-mys",
+      "nazov": {
+        "sk": "myš",
+        "en": "mouse",
+        "de": "die Maus",
+        "es": "el ratón",
+        "fr": "la souris"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-mys.mp3",
+        "en": "audio/en/zvierata-a-farma-mys.mp3",
+        "de": "audio/de/zvierata-a-farma-mys.mp3",
+        "es": "audio/es/zvierata-a-farma-mys.mp3",
+        "fr": "audio/fr/zvierata-a-farma-mys.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-stodola",
+      "nazov": {
+        "sk": "stodola",
+        "en": "barn",
+        "de": "die Scheune",
+        "es": "el granero",
+        "fr": "la grange"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-stodola.mp3",
+        "en": "audio/en/zvierata-a-farma-stodola.mp3",
+        "de": "audio/de/zvierata-a-farma-stodola.mp3",
+        "es": "audio/es/zvierata-a-farma-stodola.mp3",
+        "fr": "audio/fr/zvierata-a-farma-stodola.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-plot",
+      "nazov": {
+        "sk": "plot",
+        "en": "fence",
+        "de": "der Zaun",
+        "es": "la valla",
+        "fr": "la clôture"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-plot.mp3",
+        "en": "audio/en/zvierata-a-farma-plot.mp3",
+        "de": "audio/de/zvierata-a-farma-plot.mp3",
+        "es": "audio/es/zvierata-a-farma-plot.mp3",
+        "fr": "audio/fr/zvierata-a-farma-plot.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-seno",
+      "nazov": {
+        "sk": "seno",
+        "en": "hay",
+        "de": "das Heu",
+        "es": "el heno",
+        "fr": "le foin"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-seno.mp3",
+        "en": "audio/en/zvierata-a-farma-seno.mp3",
+        "de": "audio/de/zvierata-a-farma-seno.mp3",
+        "es": "audio/es/zvierata-a-farma-seno.mp3",
+        "fr": "audio/fr/zvierata-a-farma-seno.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-vedro",
+      "nazov": {
+        "sk": "vedro",
+        "en": "bucket",
+        "de": "der Eimer",
+        "es": "el cubo",
+        "fr": "le seau"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-vedro.mp3",
+        "en": "audio/en/zvierata-a-farma-vedro.mp3",
+        "de": "audio/de/zvierata-a-farma-vedro.mp3",
+        "es": "audio/es/zvierata-a-farma-vedro.mp3",
+        "fr": "audio/fr/zvierata-a-farma-vedro.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-vajce",
+      "nazov": {
+        "sk": "vajce",
+        "en": "egg",
+        "de": "das Ei",
+        "es": "el huevo",
+        "fr": "l'œuf"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-vajce.mp3",
+        "en": "audio/en/zvierata-a-farma-vajce.mp3",
+        "de": "audio/de/zvierata-a-farma-vajce.mp3",
+        "es": "audio/es/zvierata-a-farma-vajce.mp3",
+        "fr": "audio/fr/zvierata-a-farma-vajce.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-mlieko",
+      "nazov": {
+        "sk": "mlieko",
+        "en": "milk",
+        "de": "die Milch",
+        "es": "la leche",
+        "fr": "le lait"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-mlieko.mp3",
+        "en": "audio/en/zvierata-a-farma-mlieko.mp3",
+        "de": "audio/de/zvierata-a-farma-mlieko.mp3",
+        "es": "audio/es/zvierata-a-farma-mlieko.mp3",
+        "fr": "audio/fr/zvierata-a-farma-mlieko.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "zvierata-a-farma-traktor",
+      "nazov": {
+        "sk": "traktor",
+        "en": "tractor",
+        "de": "der Traktor",
+        "es": "el tractor",
+        "fr": "le tracteur"
+      },
+      "zvuk": {
+        "sk": "audio/sk/zvierata-a-farma-traktor.mp3",
+        "en": "audio/en/zvierata-a-farma-traktor.mp3",
+        "de": "audio/de/zvierata-a-farma-traktor.mp3",
+        "es": "audio/es/zvierata-a-farma-traktor.mp3",
+        "fr": "audio/fr/zvierata-a-farma-traktor.mp3"
+      },
+      "oblast": null
+    }
+  ],
+  "levely": [
+    {
+      "cislo": 1,
+      "obrazok": "images/level-01.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 5,
+      "predmety": []
+    },
+    {
+      "cislo": 2,
+      "obrazok": "images/level-02.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 6,
+      "predmety": []
+    },
+    {
+      "cislo": 3,
+      "obrazok": "images/level-03.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 7,
+      "predmety": []
+    },
+    {
+      "cislo": 4,
+      "obrazok": "images/level-04.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 8,
+      "predmety": []
+    },
+    {
+      "cislo": 5,
+      "obrazok": "images/level-05.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 9,
+      "predmety": []
+    },
+    {
+      "cislo": 6,
+      "obrazok": "images/level-06.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 10,
+      "predmety": []
+    },
+    {
+      "cislo": 7,
+      "obrazok": "images/level-07.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 11,
+      "predmety": []
+    },
+    {
+      "cislo": 8,
+      "obrazok": "images/level-08.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 12,
+      "predmety": []
+    },
+    {
+      "cislo": 9,
+      "obrazok": "images/level-09.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 13,
+      "predmety": []
+    },
+    {
+      "cislo": 10,
+      "obrazok": "images/level-10.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 15,
+      "predmety": []
+    }
+  ]
+}

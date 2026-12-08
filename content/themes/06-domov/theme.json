@@ -1,0 +1,445 @@
+{
+  "id": "domov",
+  "poradie": 6,
+  "nazov": {
+    "sk": "Domov",
+    "en": "Home",
+    "de": "Zuhause",
+    "es": "Hogar",
+    "fr": "Maison"
+  },
+  "predmety": [
+    {
+      "id": "domov-dom",
+      "nazov": {
+        "sk": "dom",
+        "en": "house",
+        "de": "das Haus",
+        "es": "la casa",
+        "fr": "la maison"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-dom.mp3",
+        "en": "audio/en/domov-dom.mp3",
+        "de": "audio/de/domov-dom.mp3",
+        "es": "audio/es/domov-dom.mp3",
+        "fr": "audio/fr/domov-dom.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-izba",
+      "nazov": {
+        "sk": "izba",
+        "en": "room",
+        "de": "das Zimmer",
+        "es": "la habitación",
+        "fr": "la pièce"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-izba.mp3",
+        "en": "audio/en/domov-izba.mp3",
+        "de": "audio/de/domov-izba.mp3",
+        "es": "audio/es/domov-izba.mp3",
+        "fr": "audio/fr/domov-izba.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-kuchyna",
+      "nazov": {
+        "sk": "kuchyňa",
+        "en": "kitchen",
+        "de": "die Küche",
+        "es": "la cocina",
+        "fr": "la cuisine"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-kuchyna.mp3",
+        "en": "audio/en/domov-kuchyna.mp3",
+        "de": "audio/de/domov-kuchyna.mp3",
+        "es": "audio/es/domov-kuchyna.mp3",
+        "fr": "audio/fr/domov-kuchyna.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-kupelna",
+      "nazov": {
+        "sk": "kúpeľňa",
+        "en": "bathroom",
+        "de": "das Badezimmer",
+        "es": "el baño",
+        "fr": "la salle de bain"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-kupelna.mp3",
+        "en": "audio/en/domov-kupelna.mp3",
+        "de": "audio/de/domov-kupelna.mp3",
+        "es": "audio/es/domov-kupelna.mp3",
+        "fr": "audio/fr/domov-kupelna.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-dvere",
+      "nazov": {
+        "sk": "dvere",
+        "en": "door",
+        "de": "die Tür",
+        "es": "la puerta",
+        "fr": "la porte"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-dvere.mp3",
+        "en": "audio/en/domov-dvere.mp3",
+        "de": "audio/de/domov-dvere.mp3",
+        "es": "audio/es/domov-dvere.mp3",
+        "fr": "audio/fr/domov-dvere.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-okno",
+      "nazov": {
+        "sk": "okno",
+        "en": "window",
+        "de": "das Fenster",
+        "es": "la ventana",
+        "fr": "la fenêtre"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-okno.mp3",
+        "en": "audio/en/domov-okno.mp3",
+        "de": "audio/de/domov-okno.mp3",
+        "es": "audio/es/domov-okno.mp3",
+        "fr": "audio/fr/domov-okno.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-stol",
+      "nazov": {
+        "sk": "stôl",
+        "en": "table",
+        "de": "der Tisch",
+        "es": "la mesa",
+        "fr": "la table"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-stol.mp3",
+        "en": "audio/en/domov-stol.mp3",
+        "de": "audio/de/domov-stol.mp3",
+        "es": "audio/es/domov-stol.mp3",
+        "fr": "audio/fr/domov-stol.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-stolicka",
+      "nazov": {
+        "sk": "stolička",
+        "en": "chair",
+        "de": "der Stuhl",
+        "es": "la silla",
+        "fr": "la chaise"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-stolicka.mp3",
+        "en": "audio/en/domov-stolicka.mp3",
+        "de": "audio/de/domov-stolicka.mp3",
+        "es": "audio/es/domov-stolicka.mp3",
+        "fr": "audio/fr/domov-stolicka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-postel",
+      "nazov": {
+        "sk": "posteľ",
+        "en": "bed",
+        "de": "das Bett",
+        "es": "la cama",
+        "fr": "le lit"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-postel.mp3",
+        "en": "audio/en/domov-postel.mp3",
+        "de": "audio/de/domov-postel.mp3",
+        "es": "audio/es/domov-postel.mp3",
+        "fr": "audio/fr/domov-postel.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-vankus",
+      "nazov": {
+        "sk": "vankúš",
+        "en": "pillow",
+        "de": "das Kissen",
+        "es": "la almohada",
+        "fr": "l'oreiller"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-vankus.mp3",
+        "en": "audio/en/domov-vankus.mp3",
+        "de": "audio/de/domov-vankus.mp3",
+        "es": "audio/es/domov-vankus.mp3",
+        "fr": "audio/fr/domov-vankus.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-deka",
+      "nazov": {
+        "sk": "deka",
+        "en": "blanket",
+        "de": "die Decke",
+        "es": "la manta",
+        "fr": "la couverture"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-deka.mp3",
+        "en": "audio/en/domov-deka.mp3",
+        "de": "audio/de/domov-deka.mp3",
+        "es": "audio/es/domov-deka.mp3",
+        "fr": "audio/fr/domov-deka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-lampa",
+      "nazov": {
+        "sk": "lampa",
+        "en": "lamp",
+        "de": "die Lampe",
+        "es": "la lámpara",
+        "fr": "la lampe"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-lampa.mp3",
+        "en": "audio/en/domov-lampa.mp3",
+        "de": "audio/de/domov-lampa.mp3",
+        "es": "audio/es/domov-lampa.mp3",
+        "fr": "audio/fr/domov-lampa.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-hodiny",
+      "nazov": {
+        "sk": "hodiny",
+        "en": "clock",
+        "de": "die Uhr",
+        "es": "el reloj",
+        "fr": "l'horloge"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-hodiny.mp3",
+        "en": "audio/en/domov-hodiny.mp3",
+        "de": "audio/de/domov-hodiny.mp3",
+        "es": "audio/es/domov-hodiny.mp3",
+        "fr": "audio/fr/domov-hodiny.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-zrkadlo",
+      "nazov": {
+        "sk": "zrkadlo",
+        "en": "mirror",
+        "de": "der Spiegel",
+        "es": "el espejo",
+        "fr": "le miroir"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-zrkadlo.mp3",
+        "en": "audio/en/domov-zrkadlo.mp3",
+        "de": "audio/de/domov-zrkadlo.mp3",
+        "es": "audio/es/domov-zrkadlo.mp3",
+        "fr": "audio/fr/domov-zrkadlo.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-kluc",
+      "nazov": {
+        "sk": "kľúč",
+        "en": "key",
+        "de": "der Schlüssel",
+        "es": "la llave",
+        "fr": "la clé"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-kluc.mp3",
+        "en": "audio/en/domov-kluc.mp3",
+        "de": "audio/de/domov-kluc.mp3",
+        "es": "audio/es/domov-kluc.mp3",
+        "fr": "audio/fr/domov-kluc.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-pohar",
+      "nazov": {
+        "sk": "pohár",
+        "en": "glass",
+        "de": "das Glas",
+        "es": "el vaso",
+        "fr": "le verre"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-pohar.mp3",
+        "en": "audio/en/domov-pohar.mp3",
+        "de": "audio/de/domov-pohar.mp3",
+        "es": "audio/es/domov-pohar.mp3",
+        "fr": "audio/fr/domov-pohar.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-tanier",
+      "nazov": {
+        "sk": "tanier",
+        "en": "plate",
+        "de": "der Teller",
+        "es": "el plato",
+        "fr": "l'assiette"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-tanier.mp3",
+        "en": "audio/en/domov-tanier.mp3",
+        "de": "audio/de/domov-tanier.mp3",
+        "es": "audio/es/domov-tanier.mp3",
+        "fr": "audio/fr/domov-tanier.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-lyzica",
+      "nazov": {
+        "sk": "lyžica",
+        "en": "spoon",
+        "de": "der Löffel",
+        "es": "la cuchara",
+        "fr": "la cuillère"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-lyzica.mp3",
+        "en": "audio/en/domov-lyzica.mp3",
+        "de": "audio/de/domov-lyzica.mp3",
+        "es": "audio/es/domov-lyzica.mp3",
+        "fr": "audio/fr/domov-lyzica.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-uterak",
+      "nazov": {
+        "sk": "uterák",
+        "en": "towel",
+        "de": "das Handtuch",
+        "es": "la toalla",
+        "fr": "la serviette"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-uterak.mp3",
+        "en": "audio/en/domov-uterak.mp3",
+        "de": "audio/de/domov-uterak.mp3",
+        "es": "audio/es/domov-uterak.mp3",
+        "fr": "audio/fr/domov-uterak.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "domov-telefon",
+      "nazov": {
+        "sk": "telefón",
+        "en": "phone",
+        "de": "das Telefon",
+        "es": "el teléfono",
+        "fr": "le téléphone"
+      },
+      "zvuk": {
+        "sk": "audio/sk/domov-telefon.mp3",
+        "en": "audio/en/domov-telefon.mp3",
+        "de": "audio/de/domov-telefon.mp3",
+        "es": "audio/es/domov-telefon.mp3",
+        "fr": "audio/fr/domov-telefon.mp3"
+      },
+      "oblast": null
+    }
+  ],
+  "levely": [
+    {
+      "cislo": 1,
+      "obrazok": "images/level-01.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 5,
+      "predmety": []
+    },
+    {
+      "cislo": 2,
+      "obrazok": "images/level-02.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 6,
+      "predmety": []
+    },
+    {
+      "cislo": 3,
+      "obrazok": "images/level-03.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 7,
+      "predmety": []
+    },
+    {
+      "cislo": 4,
+      "obrazok": "images/level-04.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 8,
+      "predmety": []
+    },
+    {
+      "cislo": 5,
+      "obrazok": "images/level-05.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 9,
+      "predmety": []
+    },
+    {
+      "cislo": 6,
+      "obrazok": "images/level-06.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 10,
+      "predmety": []
+    },
+    {
+      "cislo": 7,
+      "obrazok": "images/level-07.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 11,
+      "predmety": []
+    },
+    {
+      "cislo": 8,
+      "obrazok": "images/level-08.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 12,
+      "predmety": []
+    },
+    {
+      "cislo": 9,
+      "obrazok": "images/level-09.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 13,
+      "predmety": []
+    },
+    {
+      "cislo": 10,
+      "obrazok": "images/level-10.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 15,
+      "predmety": []
+    }
+  ]
+}

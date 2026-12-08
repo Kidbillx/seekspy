@@ -1,0 +1,44 @@
+# SEEKSPY
+
+Náučná hra o hľadaní predmetov na obrázku. Hráč hľadá skryté predmety a popri tom sa učí slovíčka v piatich jazykoch: slovenčina, angličtina, nemčina, španielčina a francúzština.
+
+*An educational hidden-object game: find the items in the picture and learn their names in Slovak, English, German, Spanish and French.*
+
+## Stav projektu
+
+Projekt je vo fáze **konceptu a návrhu**. Kód hry ešte nie je napísaný.
+
+| Hotové | Dokument |
+| --- | --- |
+| Koncept hry | [docs/01-koncept-hry.md](docs/01-koncept-hry.md) |
+| Logika a pravidlá | [docs/02-logika-a-pravidla.md](docs/02-logika-a-pravidla.md) |
+| Technický návrh | [docs/03-technicky-navrh.md](docs/03-technicky-navrh.md) |
+| Dizajnový manuál | [docs/04-dizajnovy-manual.md](docs/04-dizajnovy-manual.md) |
+| 10 tém, 200 predmetov v 5 jazykoch | [content/themes](content/themes), [tabuľka CSV](content/temy-a-predmety.csv) |
+
+## Ako sa hrá
+
+- Hra má témy (Vianoce, Halloween, Dovolenka pri mori, ...) a každá téma má 10 levelov.
+- V každom leveli treba do 60 sekúnd nájsť na obrázku všetky predmety zo zoznamu.
+- Za splnený level sú 1 až 3 hviezdy a mince. Lupa raz za level ukáže, kde je jeden predmet.
+- Po nájdení predmetu zaznie jeho výslovnosť a ukáže sa preklad do ostatných jazykov.
+- Ku každej téme patrí maznáčik, ktorého hráč získa za jej dokončenie, a avatar.
+
+## Technológie
+
+TypeScript, [Phaser 4](https://phaser.io), Vite, PWA. Hra pobeží v prehliadači na PC, mobile aj tablete a bude zverejnená cez GitHub Pages.
+
+## Štruktúra
+
+```
+docs/        návrhové dokumenty
+content/     témy a predmety (theme.json pre každú tému)
+src/         kód hry (logic, scenes, ui, i18n, save)
+locales/     texty rozhrania v 5 jazykoch
+audio/       výslovnosť predmetov
+tests/       testy pravidiel
+```
+
+## Licencia
+
+Kód je pod licenciou [MIT](LICENSE).

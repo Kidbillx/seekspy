@@ -1,0 +1,445 @@
+{
+  "id": "vianoce",
+  "poradie": 1,
+  "nazov": {
+    "sk": "Vianoce",
+    "en": "Christmas",
+    "de": "Weihnachten",
+    "es": "Navidad",
+    "fr": "Noël"
+  },
+  "predmety": [
+    {
+      "id": "vianoce-stromcek",
+      "nazov": {
+        "sk": "stromček",
+        "en": "Christmas tree",
+        "de": "der Weihnachtsbaum",
+        "es": "el árbol de Navidad",
+        "fr": "le sapin de Noël"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-stromcek.mp3",
+        "en": "audio/en/vianoce-stromcek.mp3",
+        "de": "audio/de/vianoce-stromcek.mp3",
+        "es": "audio/es/vianoce-stromcek.mp3",
+        "fr": "audio/fr/vianoce-stromcek.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-darcek",
+      "nazov": {
+        "sk": "darček",
+        "en": "present",
+        "de": "das Geschenk",
+        "es": "el regalo",
+        "fr": "le cadeau"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-darcek.mp3",
+        "en": "audio/en/vianoce-darcek.mp3",
+        "de": "audio/de/vianoce-darcek.mp3",
+        "es": "audio/es/vianoce-darcek.mp3",
+        "fr": "audio/fr/vianoce-darcek.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-gula",
+      "nazov": {
+        "sk": "guľa",
+        "en": "bauble",
+        "de": "die Christbaumkugel",
+        "es": "la bola de Navidad",
+        "fr": "la boule de Noël"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-gula.mp3",
+        "en": "audio/en/vianoce-gula.mp3",
+        "de": "audio/de/vianoce-gula.mp3",
+        "es": "audio/es/vianoce-gula.mp3",
+        "fr": "audio/fr/vianoce-gula.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-hviezda",
+      "nazov": {
+        "sk": "hviezda",
+        "en": "star",
+        "de": "der Stern",
+        "es": "la estrella",
+        "fr": "l'étoile"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-hviezda.mp3",
+        "en": "audio/en/vianoce-hviezda.mp3",
+        "de": "audio/de/vianoce-hviezda.mp3",
+        "es": "audio/es/vianoce-hviezda.mp3",
+        "fr": "audio/fr/vianoce-hviezda.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-svetielko",
+      "nazov": {
+        "sk": "svetielko",
+        "en": "fairy lights",
+        "de": "die Lichterkette",
+        "es": "las luces de Navidad",
+        "fr": "la guirlande lumineuse"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-svetielko.mp3",
+        "en": "audio/en/vianoce-svetielko.mp3",
+        "de": "audio/de/vianoce-svetielko.mp3",
+        "es": "audio/es/vianoce-svetielko.mp3",
+        "fr": "audio/fr/vianoce-svetielko.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-sviecka",
+      "nazov": {
+        "sk": "sviečka",
+        "en": "candle",
+        "de": "die Kerze",
+        "es": "la vela",
+        "fr": "la bougie"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-sviecka.mp3",
+        "en": "audio/en/vianoce-sviecka.mp3",
+        "de": "audio/de/vianoce-sviecka.mp3",
+        "es": "audio/es/vianoce-sviecka.mp3",
+        "fr": "audio/fr/vianoce-sviecka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-zvoncek",
+      "nazov": {
+        "sk": "zvonček",
+        "en": "bell",
+        "de": "das Glöckchen",
+        "es": "la campanilla",
+        "fr": "la clochette"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-zvoncek.mp3",
+        "en": "audio/en/vianoce-zvoncek.mp3",
+        "de": "audio/de/vianoce-zvoncek.mp3",
+        "es": "audio/es/vianoce-zvoncek.mp3",
+        "fr": "audio/fr/vianoce-zvoncek.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-ponozka",
+      "nazov": {
+        "sk": "ponožka",
+        "en": "stocking",
+        "de": "der Strumpf",
+        "es": "el calcetín",
+        "fr": "la chaussette"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-ponozka.mp3",
+        "en": "audio/en/vianoce-ponozka.mp3",
+        "de": "audio/de/vianoce-ponozka.mp3",
+        "es": "audio/es/vianoce-ponozka.mp3",
+        "fr": "audio/fr/vianoce-ponozka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-snehuliak",
+      "nazov": {
+        "sk": "snehuliak",
+        "en": "snowman",
+        "de": "der Schneemann",
+        "es": "el muñeco de nieve",
+        "fr": "le bonhomme de neige"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-snehuliak.mp3",
+        "en": "audio/en/vianoce-snehuliak.mp3",
+        "de": "audio/de/vianoce-snehuliak.mp3",
+        "es": "audio/es/vianoce-snehuliak.mp3",
+        "fr": "audio/fr/vianoce-snehuliak.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-sneh",
+      "nazov": {
+        "sk": "sneh",
+        "en": "snow",
+        "de": "der Schnee",
+        "es": "la nieve",
+        "fr": "la neige"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-sneh.mp3",
+        "en": "audio/en/vianoce-sneh.mp3",
+        "de": "audio/de/vianoce-sneh.mp3",
+        "es": "audio/es/vianoce-sneh.mp3",
+        "fr": "audio/fr/vianoce-sneh.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-vlocka",
+      "nazov": {
+        "sk": "vločka",
+        "en": "snowflake",
+        "de": "die Schneeflocke",
+        "es": "el copo de nieve",
+        "fr": "le flocon de neige"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-vlocka.mp3",
+        "en": "audio/en/vianoce-vlocka.mp3",
+        "de": "audio/de/vianoce-vlocka.mp3",
+        "es": "audio/es/vianoce-vlocka.mp3",
+        "fr": "audio/fr/vianoce-vlocka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-ciapka",
+      "nazov": {
+        "sk": "čiapka",
+        "en": "woolly hat",
+        "de": "die Mütze",
+        "es": "el gorro",
+        "fr": "le bonnet"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-ciapka.mp3",
+        "en": "audio/en/vianoce-ciapka.mp3",
+        "de": "audio/de/vianoce-ciapka.mp3",
+        "es": "audio/es/vianoce-ciapka.mp3",
+        "fr": "audio/fr/vianoce-ciapka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-rukavica",
+      "nazov": {
+        "sk": "rukavica",
+        "en": "glove",
+        "de": "der Handschuh",
+        "es": "el guante",
+        "fr": "le gant"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-rukavica.mp3",
+        "en": "audio/en/vianoce-rukavica.mp3",
+        "de": "audio/de/vianoce-rukavica.mp3",
+        "es": "audio/es/vianoce-rukavica.mp3",
+        "fr": "audio/fr/vianoce-rukavica.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-sal",
+      "nazov": {
+        "sk": "šál",
+        "en": "scarf",
+        "de": "der Schal",
+        "es": "la bufanda",
+        "fr": "l'écharpe"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-sal.mp3",
+        "en": "audio/en/vianoce-sal.mp3",
+        "de": "audio/de/vianoce-sal.mp3",
+        "es": "audio/es/vianoce-sal.mp3",
+        "fr": "audio/fr/vianoce-sal.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-sob",
+      "nazov": {
+        "sk": "sob",
+        "en": "reindeer",
+        "de": "das Rentier",
+        "es": "el reno",
+        "fr": "le renne"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-sob.mp3",
+        "en": "audio/en/vianoce-sob.mp3",
+        "de": "audio/de/vianoce-sob.mp3",
+        "es": "audio/es/vianoce-sob.mp3",
+        "fr": "audio/fr/vianoce-sob.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-sane",
+      "nazov": {
+        "sk": "sane",
+        "en": "sleigh",
+        "de": "der Schlitten",
+        "es": "el trineo",
+        "fr": "le traîneau"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-sane.mp3",
+        "en": "audio/en/vianoce-sane.mp3",
+        "de": "audio/de/vianoce-sane.mp3",
+        "es": "audio/es/vianoce-sane.mp3",
+        "fr": "audio/fr/vianoce-sane.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-pernik",
+      "nazov": {
+        "sk": "perník",
+        "en": "gingerbread",
+        "de": "der Lebkuchen",
+        "es": "el pan de jengibre",
+        "fr": "le pain d'épices"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-pernik.mp3",
+        "en": "audio/en/vianoce-pernik.mp3",
+        "de": "audio/de/vianoce-pernik.mp3",
+        "es": "audio/es/vianoce-pernik.mp3",
+        "fr": "audio/fr/vianoce-pernik.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-cukrovinka",
+      "nazov": {
+        "sk": "cukrovinka",
+        "en": "Christmas cookie",
+        "de": "das Plätzchen",
+        "es": "la galleta navideña",
+        "fr": "le biscuit de Noël"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-cukrovinka.mp3",
+        "en": "audio/en/vianoce-cukrovinka.mp3",
+        "de": "audio/de/vianoce-cukrovinka.mp3",
+        "es": "audio/es/vianoce-cukrovinka.mp3",
+        "fr": "audio/fr/vianoce-cukrovinka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-pohladnica",
+      "nazov": {
+        "sk": "pohľadnica",
+        "en": "Christmas card",
+        "de": "die Weihnachtskarte",
+        "es": "la tarjeta navideña",
+        "fr": "la carte de Noël"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-pohladnica.mp3",
+        "en": "audio/en/vianoce-pohladnica.mp3",
+        "de": "audio/de/vianoce-pohladnica.mp3",
+        "es": "audio/es/vianoce-pohladnica.mp3",
+        "fr": "audio/fr/vianoce-pohladnica.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "vianoce-krabica",
+      "nazov": {
+        "sk": "krabica",
+        "en": "box",
+        "de": "die Schachtel",
+        "es": "la caja",
+        "fr": "la boîte"
+      },
+      "zvuk": {
+        "sk": "audio/sk/vianoce-krabica.mp3",
+        "en": "audio/en/vianoce-krabica.mp3",
+        "de": "audio/de/vianoce-krabica.mp3",
+        "es": "audio/es/vianoce-krabica.mp3",
+        "fr": "audio/fr/vianoce-krabica.mp3"
+      },
+      "oblast": null
+    }
+  ],
+  "levely": [
+    {
+      "cislo": 1,
+      "obrazok": "images/level-01.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 5,
+      "predmety": []
+    },
+    {
+      "cislo": 2,
+      "obrazok": "images/level-02.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 6,
+      "predmety": []
+    },
+    {
+      "cislo": 3,
+      "obrazok": "images/level-03.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 7,
+      "predmety": []
+    },
+    {
+      "cislo": 4,
+      "obrazok": "images/level-04.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 8,
+      "predmety": []
+    },
+    {
+      "cislo": 5,
+      "obrazok": "images/level-05.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 9,
+      "predmety": []
+    },
+    {
+      "cislo": 6,
+      "obrazok": "images/level-06.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 10,
+      "predmety": []
+    },
+    {
+      "cislo": 7,
+      "obrazok": "images/level-07.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 11,
+      "predmety": []
+    },
+    {
+      "cislo": 8,
+      "obrazok": "images/level-08.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 12,
+      "predmety": []
+    },
+    {
+      "cislo": 9,
+      "obrazok": "images/level-09.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 13,
+      "predmety": []
+    },
+    {
+      "cislo": 10,
+      "obrazok": "images/level-10.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 15,
+      "predmety": []
+    }
+  ]
+}

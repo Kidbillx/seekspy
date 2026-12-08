@@ -1,0 +1,445 @@
+{
+  "id": "halloween",
+  "poradie": 2,
+  "nazov": {
+    "sk": "Halloween",
+    "en": "Halloween",
+    "de": "Halloween",
+    "es": "Halloween",
+    "fr": "Halloween"
+  },
+  "predmety": [
+    {
+      "id": "halloween-tekvica",
+      "nazov": {
+        "sk": "tekvica",
+        "en": "pumpkin",
+        "de": "der Kürbis",
+        "es": "la calabaza",
+        "fr": "la citrouille"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-tekvica.mp3",
+        "en": "audio/en/halloween-tekvica.mp3",
+        "de": "audio/de/halloween-tekvica.mp3",
+        "es": "audio/es/halloween-tekvica.mp3",
+        "fr": "audio/fr/halloween-tekvica.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-maska",
+      "nazov": {
+        "sk": "maska",
+        "en": "mask",
+        "de": "die Maske",
+        "es": "la máscara",
+        "fr": "le masque"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-maska.mp3",
+        "en": "audio/en/halloween-maska.mp3",
+        "de": "audio/de/halloween-maska.mp3",
+        "es": "audio/es/halloween-maska.mp3",
+        "fr": "audio/fr/halloween-maska.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-kostym",
+      "nazov": {
+        "sk": "kostým",
+        "en": "costume",
+        "de": "das Kostüm",
+        "es": "el disfraz",
+        "fr": "le déguisement"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-kostym.mp3",
+        "en": "audio/en/halloween-kostym.mp3",
+        "de": "audio/de/halloween-kostym.mp3",
+        "es": "audio/es/halloween-kostym.mp3",
+        "fr": "audio/fr/halloween-kostym.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-klobuk",
+      "nazov": {
+        "sk": "klobúk",
+        "en": "hat",
+        "de": "der Hut",
+        "es": "el sombrero",
+        "fr": "le chapeau"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-klobuk.mp3",
+        "en": "audio/en/halloween-klobuk.mp3",
+        "de": "audio/de/halloween-klobuk.mp3",
+        "es": "audio/es/halloween-klobuk.mp3",
+        "fr": "audio/fr/halloween-klobuk.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-metla",
+      "nazov": {
+        "sk": "metla",
+        "en": "broom",
+        "de": "der Besen",
+        "es": "la escoba",
+        "fr": "le balai"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-metla.mp3",
+        "en": "audio/en/halloween-metla.mp3",
+        "de": "audio/de/halloween-metla.mp3",
+        "es": "audio/es/halloween-metla.mp3",
+        "fr": "audio/fr/halloween-metla.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-duch",
+      "nazov": {
+        "sk": "duch",
+        "en": "ghost",
+        "de": "das Gespenst",
+        "es": "el fantasma",
+        "fr": "le fantôme"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-duch.mp3",
+        "en": "audio/en/halloween-duch.mp3",
+        "de": "audio/de/halloween-duch.mp3",
+        "es": "audio/es/halloween-duch.mp3",
+        "fr": "audio/fr/halloween-duch.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-netopier",
+      "nazov": {
+        "sk": "netopier",
+        "en": "bat",
+        "de": "die Fledermaus",
+        "es": "el murciélago",
+        "fr": "la chauve-souris"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-netopier.mp3",
+        "en": "audio/en/halloween-netopier.mp3",
+        "de": "audio/de/halloween-netopier.mp3",
+        "es": "audio/es/halloween-netopier.mp3",
+        "fr": "audio/fr/halloween-netopier.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-pavuk",
+      "nazov": {
+        "sk": "pavúk",
+        "en": "spider",
+        "de": "die Spinne",
+        "es": "la araña",
+        "fr": "l'araignée"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-pavuk.mp3",
+        "en": "audio/en/halloween-pavuk.mp3",
+        "de": "audio/de/halloween-pavuk.mp3",
+        "es": "audio/es/halloween-pavuk.mp3",
+        "fr": "audio/fr/halloween-pavuk.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-pavucina",
+      "nazov": {
+        "sk": "pavučina",
+        "en": "spider web",
+        "de": "das Spinnennetz",
+        "es": "la telaraña",
+        "fr": "la toile d'araignée"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-pavucina.mp3",
+        "en": "audio/en/halloween-pavucina.mp3",
+        "de": "audio/de/halloween-pavucina.mp3",
+        "es": "audio/es/halloween-pavucina.mp3",
+        "fr": "audio/fr/halloween-pavucina.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-cierna-macka",
+      "nazov": {
+        "sk": "čierna mačka",
+        "en": "black cat",
+        "de": "die schwarze Katze",
+        "es": "el gato negro",
+        "fr": "le chat noir"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-cierna-macka.mp3",
+        "en": "audio/en/halloween-cierna-macka.mp3",
+        "de": "audio/de/halloween-cierna-macka.mp3",
+        "es": "audio/es/halloween-cierna-macka.mp3",
+        "fr": "audio/fr/halloween-cierna-macka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-sladkost",
+      "nazov": {
+        "sk": "sladkosť",
+        "en": "sweet",
+        "de": "die Süßigkeit",
+        "es": "el caramelo",
+        "fr": "le bonbon"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-sladkost.mp3",
+        "en": "audio/en/halloween-sladkost.mp3",
+        "de": "audio/de/halloween-sladkost.mp3",
+        "es": "audio/es/halloween-sladkost.mp3",
+        "fr": "audio/fr/halloween-sladkost.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-vedro",
+      "nazov": {
+        "sk": "vedro",
+        "en": "bucket",
+        "de": "der Eimer",
+        "es": "el cubo",
+        "fr": "le seau"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-vedro.mp3",
+        "en": "audio/en/halloween-vedro.mp3",
+        "de": "audio/de/halloween-vedro.mp3",
+        "es": "audio/es/halloween-vedro.mp3",
+        "fr": "audio/fr/halloween-vedro.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-sviecka",
+      "nazov": {
+        "sk": "sviečka",
+        "en": "candle",
+        "de": "die Kerze",
+        "es": "la vela",
+        "fr": "la bougie"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-sviecka.mp3",
+        "en": "audio/en/halloween-sviecka.mp3",
+        "de": "audio/de/halloween-sviecka.mp3",
+        "es": "audio/es/halloween-sviecka.mp3",
+        "fr": "audio/fr/halloween-sviecka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-mesiac",
+      "nazov": {
+        "sk": "mesiac",
+        "en": "moon",
+        "de": "der Mond",
+        "es": "la luna",
+        "fr": "la lune"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-mesiac.mp3",
+        "en": "audio/en/halloween-mesiac.mp3",
+        "de": "audio/de/halloween-mesiac.mp3",
+        "es": "audio/es/halloween-mesiac.mp3",
+        "fr": "audio/fr/halloween-mesiac.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-hviezda",
+      "nazov": {
+        "sk": "hviezda",
+        "en": "star",
+        "de": "der Stern",
+        "es": "la estrella",
+        "fr": "l'étoile"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-hviezda.mp3",
+        "en": "audio/en/halloween-hviezda.mp3",
+        "de": "audio/de/halloween-hviezda.mp3",
+        "es": "audio/es/halloween-hviezda.mp3",
+        "fr": "audio/fr/halloween-hviezda.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-carodejnica",
+      "nazov": {
+        "sk": "čarodejnica",
+        "en": "witch",
+        "de": "die Hexe",
+        "es": "la bruja",
+        "fr": "la sorcière"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-carodejnica.mp3",
+        "en": "audio/en/halloween-carodejnica.mp3",
+        "de": "audio/de/halloween-carodejnica.mp3",
+        "es": "audio/es/halloween-carodejnica.mp3",
+        "fr": "audio/fr/halloween-carodejnica.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-kostra",
+      "nazov": {
+        "sk": "kostra",
+        "en": "skeleton",
+        "de": "das Skelett",
+        "es": "el esqueleto",
+        "fr": "le squelette"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-kostra.mp3",
+        "en": "audio/en/halloween-kostra.mp3",
+        "de": "audio/de/halloween-kostra.mp3",
+        "es": "audio/es/halloween-kostra.mp3",
+        "fr": "audio/fr/halloween-kostra.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-prisera",
+      "nazov": {
+        "sk": "príšera",
+        "en": "monster",
+        "de": "das Monster",
+        "es": "el monstruo",
+        "fr": "le monstre"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-prisera.mp3",
+        "en": "audio/en/halloween-prisera.mp3",
+        "de": "audio/de/halloween-prisera.mp3",
+        "es": "audio/es/halloween-prisera.mp3",
+        "fr": "audio/fr/halloween-prisera.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-plast",
+      "nazov": {
+        "sk": "plášť",
+        "en": "cloak",
+        "de": "der Umhang",
+        "es": "la capa",
+        "fr": "la cape"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-plast.mp3",
+        "en": "audio/en/halloween-plast.mp3",
+        "de": "audio/de/halloween-plast.mp3",
+        "es": "audio/es/halloween-plast.mp3",
+        "fr": "audio/fr/halloween-plast.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "halloween-lampas",
+      "nazov": {
+        "sk": "lampáš",
+        "en": "lantern",
+        "de": "die Laterne",
+        "es": "el farol",
+        "fr": "la lanterne"
+      },
+      "zvuk": {
+        "sk": "audio/sk/halloween-lampas.mp3",
+        "en": "audio/en/halloween-lampas.mp3",
+        "de": "audio/de/halloween-lampas.mp3",
+        "es": "audio/es/halloween-lampas.mp3",
+        "fr": "audio/fr/halloween-lampas.mp3"
+      },
+      "oblast": null
+    }
+  ],
+  "levely": [
+    {
+      "cislo": 1,
+      "obrazok": "images/level-01.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 5,
+      "predmety": []
+    },
+    {
+      "cislo": 2,
+      "obrazok": "images/level-02.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 6,
+      "predmety": []
+    },
+    {
+      "cislo": 3,
+      "obrazok": "images/level-03.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 7,
+      "predmety": []
+    },
+    {
+      "cislo": 4,
+      "obrazok": "images/level-04.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 8,
+      "predmety": []
+    },
+    {
+      "cislo": 5,
+      "obrazok": "images/level-05.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 9,
+      "predmety": []
+    },
+    {
+      "cislo": 6,
+      "obrazok": "images/level-06.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 10,
+      "predmety": []
+    },
+    {
+      "cislo": 7,
+      "obrazok": "images/level-07.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 11,
+      "predmety": []
+    },
+    {
+      "cislo": 8,
+      "obrazok": "images/level-08.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 12,
+      "predmety": []
+    },
+    {
+      "cislo": 9,
+      "obrazok": "images/level-09.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 13,
+      "predmety": []
+    },
+    {
+      "cislo": 10,
+      "obrazok": "images/level-10.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 15,
+      "predmety": []
+    }
+  ]
+}

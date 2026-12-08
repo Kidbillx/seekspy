@@ -1,0 +1,153 @@
+# SEEKSPY – logika a pravidlá
+
+Presný popis toho, ako hra funguje, aby sa podľa neho dala naprogramovať. Vychádza z dokumentu [Koncept hry](01-koncept-hry.md).
+
+## Dáta hry
+
+Hra sa skladá z tém, téma z 10 levelov a level z jedného obrázka s predmetmi. Všetky texty sú v 5 jazykoch: sk, en, de, es, fr.
+
+| Objekt | Čo obsahuje |
+| --- | --- |
+| Téma | id, názov v 5 jazykoch, ikonka, poradie, zoznam predmetov, 10 levelov |
+| Level | číslo 1 – 10, obrázok scény, časový limit (60 s), zoznam predmetov na nájdenie |
+| Predmet | id, názov v 5 jazykoch, zvuk výslovnosti v 5 jazykoch, oblasť kliknutia, voliteľná zaujímavosť v 5 jazykoch |
+| Oblasť kliknutia | tvar (kruh alebo mnohouholník) v percentách obrázka, aby fungovala na každej veľkosti obrazovky |
+
+Príklad predmetu v dátach (pozri [content/themes](../content/themes)):
+
+```json
+{
+  "id": "vianoce-zvoncek",
+  "nazov": { "sk": "zvonček", "en": "bell", "de": "das Glöckchen", "es": "la campanilla", "fr": "la clochette" },
+  "zvuk": { "sk": "audio/sk/vianoce-zvoncek.mp3", "en": "audio/en/vianoce-zvoncek.mp3" },
+  "oblast": { "tvar": "kruh", "x": 62.5, "y": 30.0, "r": 3.5 }
+}
+```
+
+Pozície sú v percentách (0 – 100) od ľavého horného rohu obrázka.
+
+## Stavy hry
+
+Hra je vždy v jednom stave; level končí výhrou, keď sú nájdené všetky predmety, alebo prehrou, keď vyprší čas.
+
+```mermaid
+stateDiagram-v2
+    Menu --> VyberLevelu: štart
+    VyberLevelu --> UvodLevelu
+    UvodLevelu --> Hra: ťuk
+    Hra --> Pauza
+    Pauza --> Hra
+    Hra --> Vyhra: všetky nájdené
+    Hra --> Prehra: čas vypršal
+    Prehra --> UvodLevelu: skúsiť znova
+    Vyhra --> VyberLevelu: ďalší level
+```
+
+Po prehre hráč skúsi ten istý level znova; po výhre sa vráti do výberu levelov, kde je odomknutý ďalší level.
+
+## Pravidlá počas levelu
+
+Hráč má 60 s na nájdenie všetkých predmetov zo zoznamu; každé kliknutie je buď zásah, alebo chyba.
+
+**Čas**
+
+- Čas beží od prvého ťuknutia po úvodnej obrazovke.
+- Pri pozastavení (pauza, odchod z aplikácie) sa čas zastaví a obrázok sa skryje, aby sa nedalo hľadať zadarmo.
+
+**Kliknutie**
+
+1. Hra zistí, či bod kliknutia leží v oblasti niektorého ešte nenájdeného predmetu zo zoznamu.
+2. Zásah: predmet sa označí ako nájdený, zmizne z obrázka aj zo zoznamu, prehrá sa výslovnosť a ukáže sa preklad.
+3. Chyba: kliknutie mimo hľadaných predmetov prehrá zvuk chyby a pripočíta sa k počtu chýb. Čas sa neuberá.
+4. Každé 3 chyby zablokujú hľadanie na 3 s. Počas blokovania sa nedá vybrať žiadny predmet a čas beží ďalej.
+5. Ak sa oblasti dvoch predmetov prekrývajú, zásah platí pre ten, ktorého stred je bližšie.
+
+**Lupa**
+
+- Dá sa použiť iba 1× za level, ak má hráč aspoň 1 lupu a level ešte beží.
+- Zakrúžkuje náhodný nenájdený predmet na 3 s; predmet treba stále kliknutím nájsť.
+
+**Koniec levelu**
+
+- Výhra: posledný predmet nájdený, kým zostávajúci čas je väčší ako 0.
+- Prehra: čas klesne na 0. Odmena 0, postup sa neuloží, použité lupy sa nevracajú.
+
+## Výpočet hviezd a mincí
+
+Hviezdy a mince sa počítajú iba pri výhre, z dvoch údajov: zostávajúci čas a počet chýb. Použitie lupy hodnotenie neovplyvní.
+
+**Hviezdy**
+
+```
+hviezdy = 1
+ak zostavajuciCas >= 20:
+    hviezdy = 2
+    ak chyby <= 2:
+        hviezdy = 3
+```
+
+**Mince**
+
+```
+zaklad   = 10 × cisloLevelu
+nasobok  = 1 (1 hviezda) | 1,5 (2 hviezdy) | 2 (3 hviezdy)
+odmena   = zaokruhli_dole(zaklad × nasobok) + zaokruhli_dole(zostavajuciCas)
+```
+
+**Opakovanie levelu**
+
+- Hra si pre každý level pamätá najlepší počet hviezd a najvyššiu vyplatenú odmenu.
+- Ak hráč získa viac hviezd ako predtým, dostane rozdiel: nová odmena mínus doteraz vyplatená.
+- Ak hviezdy nezlepší, dostane 0 mincí.
+
+| Príklad | Výpočet | Mince |
+| --- | --- | --- |
+| Level 1, 1 hviezda, ostalo 8 s | 10 × 1 + 8 | 18 |
+| Level 5, 3 hviezdy, ostalo 25 s | 50 × 2 + 25 | 125 |
+| Level 10, 2 hviezdy, ostalo 21 s | 100 × 1,5 + 21 | 171 |
+
+## Postup a profil hráča
+
+Postup je lineárny: level sa odomkne výhrou v predchádzajúcom leveli a téma výhrou v leveli 10 predchádzajúcej témy.
+
+**Odomykanie**
+
+- Na začiatku je odomknutý len level 1 prvej témy.
+- Výhra v leveli N odomkne level N + 1 tej istej témy.
+- Výhra v leveli 10 odomkne level 1 ďalšej témy a ako bonus dá +3 lupy a maznáčika tejto témy (len prvýkrát).
+- Každý už odomknutý level sa dá kedykoľvek hrať znova.
+
+**Uložený profil hráča**
+
+| Údaj | Popis |
+| --- | --- |
+| prezývka a avatar | Zvolené pri prvom spustení |
+| jazyk hry | Jazyk menu a tlačidiel |
+| jazyk učenia | Jazyk zoznamu predmetov a výslovnosti |
+| mince | Aktuálny počet mincí |
+| lupy | Aktuálny počet lúp, na začiatku 3 |
+| maznáčikovia | Odomknutí maznáčikovia a vybraný maznáčik |
+| výsledky levelov | Pre každý level: najlepšie hviezdy, vyplatená odmena, či boli prvé 3 hviezdy už odmenené lupou |
+| odomknuté | Najvyšší odomknutý level v každej téme |
+| denný bonus | Dátum posledného prevzatia dennej lupy |
+
+V prvej verzii sa profil ukladá v zariadení hráča. Pre rebríček a multiplayer ho neskôr prenesieme na server.
+
+**Denný bonus**
+
+- Pri prvom spustení v nový deň (podľa dátumu v zariadení) dostane hráč +1 lupu.
+
+**Obchod**
+
+- 1 lupa = 10 mincí. Nákup sa nedá dokončiť, ak hráč nemá dosť mincí.
+
+## Hraničné prípady a férovosť
+
+Tieto pravidlá zabránia chybám a podvádzaniu, aby hra bola fér na každom zariadení.
+
+- Zásah posledného predmetu v tej istej chvíli, ako vyprší čas, sa ráta ako výhra.
+- Klikanie naslepo sa neoplatí: každé 3 chyby zablokujú hľadanie na 3 s (pozri Kliknutie).
+- Priblíženie obrázka (zoom dvoma prstami) je povolené na mobile aj tablete, oblasti kliknutia sa prepočítajú v percentách.
+- Na malých obrazovkách má každá oblasť kliknutia minimálnu veľkosť asi 44 × 44 bodov, aby sa dala trafiť prstom.
+- Ak hráč zavrie hru počas levelu, level sa po návrate začína odznova a použité lupy sa nevracajú.
+- Zmena dátumu v zariadení môže dať dennú lupu navyše; v prvej verzii to akceptujeme, neskôr to overí server.
