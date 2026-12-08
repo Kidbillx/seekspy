@@ -143,7 +143,9 @@ Na tablete a PC sa obrázok zobrazí na šírku a zoznam predmetov sa presunie d
 
 **Pauza:** ťuknutie na časomieru hru zastaví, obrázok sa rozmaže a bubliny s predmetmi zmiznú, aby sa počas pauzy nedalo hľadať. V strede je symbol pauzy; po ukázaní myšou alebo prvom ťuknutí sa zmení na play a potvrdením sa hra spustí.
 
-**Nastavenia** (ozubené koliesko v hre aj v menu): hlasitosť hudby, efektov a hlasu slov, každé sa dá aj úplne vypnúť; rýchlosť hlasu (pomaly, normálne); vibrácie; jazyk. Hra a časomiera počas nastavení stoja, voľby sa uložia v zariadení.
+**Jazyk hry a jazyk slovíčok:** pri prvom spustení si hráč vyberie jazyk hry a celé rozhranie je potom v ňom (menu, nastavenia, pauza, výhra, prehra, názvy tém). Jazyk slovíčok v bublinách a hlasu je na začiatku rovnaký a dá sa zmeniť v nastaveniach.
+
+**Nastavenia** (ozubené koliesko v hre aj v menu): hlasitosť hudby, efektov a hlasu slov, každé sa dá aj úplne vypnúť; hlas podľa avatara (dievča, chlapec); rýchlosť hlasu (pomaly, normálne); vibrácie; jazyk hry; jazyk slovíčok. Hra a časomiera počas nastavení stoja, voľby sa uložia v zariadení.
 
 ## Obrázky scén a predmety
 
