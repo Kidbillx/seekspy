@@ -6,10 +6,10 @@ SEEKSPY má hravý kreslený štýl so svetlými farbami, maznáčika a avatara 
 
 Hra vyzerá ako farebná kreslená ilustrácia z detskej knižky: priateľská, prehľadná a s množstvom drobných detailov na objavovanie.
 
-- **Kresba:** 2D, mäkké zaoblené tvary, jemné tiene, bez ostrých a strašidelných detailov (aj Halloween je skôr veselý ako desivý).
+- **Kresba:** bohatá ilustrácia s 3D vzhľadom (predmety pôsobia vymodelovane, so svetlom a tieňom), mäkké zaoblené tvary, jemné tiene, bez ostrých a strašidelných detailov (aj Halloween je skôr veselý ako desivý).
 - **Perspektíva:** pohľad mierne zhora, aby bolo na obrázku vidieť čo najviac predmetov.
 - **Svetlo:** denné a teplé, pri večerných témach (Vianoce, Halloween) mäkké svetlo lámp a sviečok.
-- **Rozhranie:** veľké zaoblené tlačidlá, jasné ikonky, málo textu.
+- **Rozhranie:** sklenené 3D bubliny a tlačidlá (pozri Tlačidlá a bubliny), jasné ikonky, málo textu.
 - **Originalita:** postavy, grafika aj logo sú naše vlastné; screenshoty inej hry slúžia len ako ukážka žánru.
 
 ## Farby a písmo
@@ -32,6 +32,16 @@ Rozhranie má stále rovnaké farby; každá téma má navyše vlastnú farbu po
 - Texty a zoznam predmetov: **Nunito** (dobre čitateľné aj na malom displeji).
 - Obe písma sú zadarmo (Google Fonts) a majú všetky znaky pre sk, de, es, fr (ä, ô, ß, ñ, ç, œ).
 - Najmenšie písmo v hre je 16 bodov, slovíčka v zozname predmetov aspoň 20 bodov.
+
+## Tlačidlá a bubliny
+
+Vybraný štýl je **sklenená bublina**: priehľadné 3D bubliny s odleskom, ako mydlové bubliny. Vyskúšať sa dá v [hrateľnom prototype](https://claude.ai/artifact/5ym6C4tiS7aqfFvHdHqgfM).
+
+- **Vzhľad:** priehľadná výplň s jemným modrým nádychom, biely okraj, svetlá škvrna vľavo hore a malý odlesk vpravo dole; text biely s tmavým tieňom.
+- **Bubliny predmetov:** zaoblené pilulky, vľavo z nich vykukuje 3D obrázok predmetu v bielom krúžku; nájdený predmet zozelenie a dostane fajku.
+- **Pohyb:** bublina sa nakláňa pod prstom alebo myšou, pri stlačení sa zmenší; nájdený predmet vyletí z obrázka do svojej bubliny.
+- **Ostatné prvky v rovnakom štýle:** späť, mince, časomiera, lupa s červeným počítadlom, ozubené koliesko nastavení a ukazovateľ postupu.
+- **Pozadie obrazovky:** modrý prechod podľa témy, aby bubliny vynikli.
 
 ## Interaktívni maznáčikovia
 
@@ -130,6 +140,8 @@ Hra má 8 obrazoviek; najdôležitejšia je hracia obrazovka, kde obrázok zaber
 
 Na tablete a PC sa obrázok zobrazí na šírku a zoznam predmetov sa presunie do stĺpca vpravo.
 
+**Nastavenia** (ozubené koliesko v hre aj v menu): hlasitosť hudby, efektov a hlasu slov, každé sa dá aj úplne vypnúť; rýchlosť hlasu (pomaly, normálne); vibrácie; jazyk. Hra a časomiera počas nastavení stoja, voľby sa uložia v zariadení.
+
 ## Obrázky scén a predmety
 
 Každý level má vlastný obrázok scény; čím vyšší level, tým viac predmetov a tým lepšie sú schované.
@@ -141,6 +153,8 @@ Každý level má vlastný obrázok scény; čím vyšší level, tým viac pred
 - Predmet vyzerá ako typická verzia slova (červené jablko, nie nezvyčajná odroda), lebo hráč sa učí slovíčko.
 - Na obrázku sú aj „naťahovacie“ predmety, ktoré sa nehľadajú, aby scéna pôsobila živo.
 - Žiadne texty ani písmená v obrázku, aby sedel pre všetkých 5 jazykov.
+- Predmety zapadajú do scény, akoby boli jej súčasťou, nie nalepené navrch.
+- Každá scéna sa kreslí vo vrstvách: čisté pozadie bez hľadaných predmetov a každý predmet ako samostatný obrázok s priehľadnosťou. Po nájdení predmet z obrázka zmizne a ostane pod ním dokreslené pozadie, akoby tam nikdy nebol.
 
 | Levely | Predmety | Veľkosť predmetu | Schovanie |
 | --- | --- | --- | --- |
@@ -169,7 +183,7 @@ Každá téma má vlastné prostredie a farby; chameleón Seeky sa v nej prefarb
 **Vzorové zadanie pre ilustrátora alebo AI** (v angličtine, lebo nástroje na obrázky jej rozumejú najlepšie):
 
 ```
-Cheerful 2D cartoon illustration for a children's hidden-object game,
+Cheerful cartoon illustration with a soft 3D render look for a children's hidden-object game,
 slightly top-down view, soft rounded shapes, warm light, no text or letters.
 Scene: cozy living room on Christmas Eve with a decorated tree.
 Clearly visible, each only once: Christmas tree, present, bauble, star, candle.
