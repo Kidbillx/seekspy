@@ -141,6 +141,8 @@ Hra má 8 obrazoviek; najdôležitejšia je hracia obrazovka, kde obrázok zaber
 
 Na tablete a PC sa obrázok zobrazí na šírku a zoznam predmetov sa presunie do stĺpca vpravo.
 
+**Pauza:** ťuknutie na časomieru hru zastaví, obrázok sa rozmaže a bubliny s predmetmi zmiznú, aby sa počas pauzy nedalo hľadať. Ďalšie ťuknutie hru spustí.
+
 **Nastavenia** (ozubené koliesko v hre aj v menu): hlasitosť hudby, efektov a hlasu slov, každé sa dá aj úplne vypnúť; rýchlosť hlasu (pomaly, normálne); vibrácie; jazyk. Hra a časomiera počas nastavení stoja, voľby sa uložia v zariadení.
 
 ## Obrázky scén a predmety
