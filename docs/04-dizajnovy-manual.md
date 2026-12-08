@@ -126,7 +126,7 @@ Každá téma má jedného avatara v jej štýle. Pri prvom spustení si hráč 
 
 Hra má 8 obrazoviek; najdôležitejšia je hracia obrazovka, kde obrázok zaberá väčšinu miesta.
 
-**Hracia obrazovka na mobile (zhora nadol):** lišta (späť, téma a level, mince, nastavenia) → časomiera a lupa → obrázok scény so zoomom, maznáčik v rohu → 2 riadky bublín s predmetmi v jazyku učenia (rôzne tvary a dĺžky podľa slova, naraz 4) → ukazovateľ postupu.
+**Hracia obrazovka na mobile (zhora nadol):** lišta (späť, téma a level, mince, nastavenia) → časomiera a lupa → obrázok scény so zoomom, maznáčik v rohu → ukazovateľ postupu → 2 riadky bublín s predmetmi v jazyku učenia (rôzne tvary a dĺžky podľa slova, naraz 4).
 
 | Obrazovka | Čo na nej je |
 | --- | --- |
