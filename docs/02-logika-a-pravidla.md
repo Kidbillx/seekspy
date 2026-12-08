@@ -49,6 +49,11 @@ Po prehre hráč skúsi ten istý level znova; po výhre sa vráti do výberu le
 
 Hráč má 60 s na nájdenie všetkých predmetov zo zoznamu; každé kliknutie je buď zásah, alebo chyba.
 
+**Poradie bubliniek**
+
+- Na začiatku každej hry sa predmety levelu náhodne zamiešajú. Každá hra tak začína inými bublinkami a predmety idú v inom poradí.
+- Prvé štyri bublinky sa nezhodujú s prvými štyrmi z predchádzajúcej hry, ak to počet predmetov dovolí.
+
 **Čas**
 
 - Čas beží od prvého ťuknutia po úvodnej obrazovke.
