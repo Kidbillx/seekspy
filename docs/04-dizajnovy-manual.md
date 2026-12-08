@@ -26,6 +26,8 @@ Rozhranie má stále rovnaké farby; každá téma má navyše vlastnú farbu po
 | Krémová biela | #FFF8EC | Karty, okná, pozadie textu |
 | Tmavá čokoládová | #3B2F2F | Text |
 
+**Hviezdy:** lesklá 3D zlatá hviezda s plôškami (svetlo zľava hore, tmavší okraj #D98A00, biely odlesk). Prázdna hviezda je sivomodrá v rovnakom tvare. Na výhernej karte je stredná hviezda väčšia a vyššie. Minca má rovnakú hviezdu na zlatom podklade.
+
 **Písmo**
 
 - Nadpisy a čísla: **Baloo 2** (okrúhle, hravé).
