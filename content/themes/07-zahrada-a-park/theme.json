@@ -19,11 +19,11 @@
         "fr": "l'arbre"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-strom.mp3",
-        "en": "audio/en/zahrada-a-park-strom.mp3",
-        "de": "audio/de/zahrada-a-park-strom.mp3",
-        "es": "audio/es/zahrada-a-park-strom.mp3",
-        "fr": "audio/fr/zahrada-a-park-strom.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-strom.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-strom.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-strom.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-strom.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-strom.mp3"
       },
       "oblast": null
     },
@@ -37,11 +37,11 @@
         "fr": "la fleur"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-kvet.mp3",
-        "en": "audio/en/zahrada-a-park-kvet.mp3",
-        "de": "audio/de/zahrada-a-park-kvet.mp3",
-        "es": "audio/es/zahrada-a-park-kvet.mp3",
-        "fr": "audio/fr/zahrada-a-park-kvet.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-kvet.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-kvet.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-kvet.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-kvet.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-kvet.mp3"
       },
       "oblast": null
     },
@@ -55,11 +55,11 @@
         "fr": "l'herbe"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-trava.mp3",
-        "en": "audio/en/zahrada-a-park-trava.mp3",
-        "de": "audio/de/zahrada-a-park-trava.mp3",
-        "es": "audio/es/zahrada-a-park-trava.mp3",
-        "fr": "audio/fr/zahrada-a-park-trava.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-trava.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-trava.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-trava.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-trava.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-trava.mp3"
       },
       "oblast": null
     },
@@ -73,11 +73,11 @@
         "fr": "la feuille"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-list.mp3",
-        "en": "audio/en/zahrada-a-park-list.mp3",
-        "de": "audio/de/zahrada-a-park-list.mp3",
-        "es": "audio/es/zahrada-a-park-list.mp3",
-        "fr": "audio/fr/zahrada-a-park-list.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-list.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-list.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-list.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-list.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-list.mp3"
       },
       "oblast": null
     },
@@ -91,11 +91,11 @@
         "fr": "la branche"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-konar.mp3",
-        "en": "audio/en/zahrada-a-park-konar.mp3",
-        "de": "audio/de/zahrada-a-park-konar.mp3",
-        "es": "audio/es/zahrada-a-park-konar.mp3",
-        "fr": "audio/fr/zahrada-a-park-konar.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-konar.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-konar.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-konar.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-konar.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-konar.mp3"
       },
       "oblast": null
     },
@@ -109,11 +109,11 @@
         "fr": "le buisson"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-krik.mp3",
-        "en": "audio/en/zahrada-a-park-krik.mp3",
-        "de": "audio/de/zahrada-a-park-krik.mp3",
-        "es": "audio/es/zahrada-a-park-krik.mp3",
-        "fr": "audio/fr/zahrada-a-park-krik.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-krik.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-krik.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-krik.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-krik.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-krik.mp3"
       },
       "oblast": null
     },
@@ -127,11 +127,11 @@
         "fr": "le banc"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-lavicka.mp3",
-        "en": "audio/en/zahrada-a-park-lavicka.mp3",
-        "de": "audio/de/zahrada-a-park-lavicka.mp3",
-        "es": "audio/es/zahrada-a-park-lavicka.mp3",
-        "fr": "audio/fr/zahrada-a-park-lavicka.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-lavicka.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-lavicka.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-lavicka.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-lavicka.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-lavicka.mp3"
       },
       "oblast": null
     },
@@ -145,11 +145,11 @@
         "fr": "la balançoire"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-hojdacka.mp3",
-        "en": "audio/en/zahrada-a-park-hojdacka.mp3",
-        "de": "audio/de/zahrada-a-park-hojdacka.mp3",
-        "es": "audio/es/zahrada-a-park-hojdacka.mp3",
-        "fr": "audio/fr/zahrada-a-park-hojdacka.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-hojdacka.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-hojdacka.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-hojdacka.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-hojdacka.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-hojdacka.mp3"
       },
       "oblast": null
     },
@@ -163,11 +163,11 @@
         "fr": "le toboggan"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-smyklavka.mp3",
-        "en": "audio/en/zahrada-a-park-smyklavka.mp3",
-        "de": "audio/de/zahrada-a-park-smyklavka.mp3",
-        "es": "audio/es/zahrada-a-park-smyklavka.mp3",
-        "fr": "audio/fr/zahrada-a-park-smyklavka.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-smyklavka.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-smyklavka.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-smyklavka.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-smyklavka.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-smyklavka.mp3"
       },
       "oblast": null
     },
@@ -181,11 +181,11 @@
         "fr": "le ballon"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-lopta.mp3",
-        "en": "audio/en/zahrada-a-park-lopta.mp3",
-        "de": "audio/de/zahrada-a-park-lopta.mp3",
-        "es": "audio/es/zahrada-a-park-lopta.mp3",
-        "fr": "audio/fr/zahrada-a-park-lopta.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-lopta.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-lopta.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-lopta.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-lopta.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-lopta.mp3"
       },
       "oblast": null
     },
@@ -199,11 +199,11 @@
         "fr": "le vélo"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-bicykel.mp3",
-        "en": "audio/en/zahrada-a-park-bicykel.mp3",
-        "de": "audio/de/zahrada-a-park-bicykel.mp3",
-        "es": "audio/es/zahrada-a-park-bicykel.mp3",
-        "fr": "audio/fr/zahrada-a-park-bicykel.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-bicykel.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-bicykel.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-bicykel.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-bicykel.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-bicykel.mp3"
       },
       "oblast": null
     },
@@ -217,11 +217,11 @@
         "fr": "l'oiseau"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-vtak.mp3",
-        "en": "audio/en/zahrada-a-park-vtak.mp3",
-        "de": "audio/de/zahrada-a-park-vtak.mp3",
-        "es": "audio/es/zahrada-a-park-vtak.mp3",
-        "fr": "audio/fr/zahrada-a-park-vtak.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-vtak.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-vtak.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-vtak.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-vtak.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-vtak.mp3"
       },
       "oblast": null
     },
@@ -235,11 +235,11 @@
         "fr": "le papillon"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-motyl.mp3",
-        "en": "audio/en/zahrada-a-park-motyl.mp3",
-        "de": "audio/de/zahrada-a-park-motyl.mp3",
-        "es": "audio/es/zahrada-a-park-motyl.mp3",
-        "fr": "audio/fr/zahrada-a-park-motyl.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-motyl.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-motyl.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-motyl.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-motyl.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-motyl.mp3"
       },
       "oblast": null
     },
@@ -253,11 +253,11 @@
         "fr": "l'abeille"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-vcela.mp3",
-        "en": "audio/en/zahrada-a-park-vcela.mp3",
-        "de": "audio/de/zahrada-a-park-vcela.mp3",
-        "es": "audio/es/zahrada-a-park-vcela.mp3",
-        "fr": "audio/fr/zahrada-a-park-vcela.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-vcela.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-vcela.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-vcela.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-vcela.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-vcela.mp3"
       },
       "oblast": null
     },
@@ -271,11 +271,11 @@
         "fr": "la fourmi"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-mravec.mp3",
-        "en": "audio/en/zahrada-a-park-mravec.mp3",
-        "de": "audio/de/zahrada-a-park-mravec.mp3",
-        "es": "audio/es/zahrada-a-park-mravec.mp3",
-        "fr": "audio/fr/zahrada-a-park-mravec.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-mravec.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-mravec.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-mravec.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-mravec.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-mravec.mp3"
       },
       "oblast": null
     },
@@ -289,11 +289,11 @@
         "fr": "l'escargot"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-slimak.mp3",
-        "en": "audio/en/zahrada-a-park-slimak.mp3",
-        "de": "audio/de/zahrada-a-park-slimak.mp3",
-        "es": "audio/es/zahrada-a-park-slimak.mp3",
-        "fr": "audio/fr/zahrada-a-park-slimak.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-slimak.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-slimak.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-slimak.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-slimak.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-slimak.mp3"
       },
       "oblast": null
     },
@@ -307,11 +307,11 @@
         "fr": "l'arrosoir"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-kanva.mp3",
-        "en": "audio/en/zahrada-a-park-kanva.mp3",
-        "de": "audio/de/zahrada-a-park-kanva.mp3",
-        "es": "audio/es/zahrada-a-park-kanva.mp3",
-        "fr": "audio/fr/zahrada-a-park-kanva.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-kanva.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-kanva.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-kanva.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-kanva.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-kanva.mp3"
       },
       "oblast": null
     },
@@ -325,11 +325,11 @@
         "fr": "la pelle"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-lopatka.mp3",
-        "en": "audio/en/zahrada-a-park-lopatka.mp3",
-        "de": "audio/de/zahrada-a-park-lopatka.mp3",
-        "es": "audio/es/zahrada-a-park-lopatka.mp3",
-        "fr": "audio/fr/zahrada-a-park-lopatka.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-lopatka.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-lopatka.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-lopatka.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-lopatka.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-lopatka.mp3"
       },
       "oblast": null
     },
@@ -343,11 +343,11 @@
         "fr": "la pomme"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-jablko.mp3",
-        "en": "audio/en/zahrada-a-park-jablko.mp3",
-        "de": "audio/de/zahrada-a-park-jablko.mp3",
-        "es": "audio/es/zahrada-a-park-jablko.mp3",
-        "fr": "audio/fr/zahrada-a-park-jablko.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-jablko.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-jablko.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-jablko.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-jablko.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-jablko.mp3"
       },
       "oblast": null
     },
@@ -361,11 +361,11 @@
         "fr": "le panier"
       },
       "zvuk": {
-        "sk": "audio/sk/zahrada-a-park-kosik.mp3",
-        "en": "audio/en/zahrada-a-park-kosik.mp3",
-        "de": "audio/de/zahrada-a-park-kosik.mp3",
-        "es": "audio/es/zahrada-a-park-kosik.mp3",
-        "fr": "audio/fr/zahrada-a-park-kosik.mp3"
+        "sk": "audio/{hlas}/sk/zahrada-a-park-kosik.mp3",
+        "en": "audio/{hlas}/en/zahrada-a-park-kosik.mp3",
+        "de": "audio/{hlas}/de/zahrada-a-park-kosik.mp3",
+        "es": "audio/{hlas}/es/zahrada-a-park-kosik.mp3",
+        "fr": "audio/{hlas}/fr/zahrada-a-park-kosik.mp3"
       },
       "oblast": null
     }

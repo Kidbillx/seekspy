@@ -19,11 +19,11 @@
         "fr": "le chien"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-pes.mp3",
-        "en": "audio/en/zvierata-a-farma-pes.mp3",
-        "de": "audio/de/zvierata-a-farma-pes.mp3",
-        "es": "audio/es/zvierata-a-farma-pes.mp3",
-        "fr": "audio/fr/zvierata-a-farma-pes.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-pes.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-pes.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-pes.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-pes.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-pes.mp3"
       },
       "oblast": null
     },
@@ -37,11 +37,11 @@
         "fr": "le chat"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-macka.mp3",
-        "en": "audio/en/zvierata-a-farma-macka.mp3",
-        "de": "audio/de/zvierata-a-farma-macka.mp3",
-        "es": "audio/es/zvierata-a-farma-macka.mp3",
-        "fr": "audio/fr/zvierata-a-farma-macka.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-macka.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-macka.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-macka.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-macka.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-macka.mp3"
       },
       "oblast": null
     },
@@ -55,11 +55,11 @@
         "fr": "la vache"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-krava.mp3",
-        "en": "audio/en/zvierata-a-farma-krava.mp3",
-        "de": "audio/de/zvierata-a-farma-krava.mp3",
-        "es": "audio/es/zvierata-a-farma-krava.mp3",
-        "fr": "audio/fr/zvierata-a-farma-krava.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-krava.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-krava.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-krava.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-krava.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-krava.mp3"
       },
       "oblast": null
     },
@@ -73,11 +73,11 @@
         "fr": "le cheval"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-kon.mp3",
-        "en": "audio/en/zvierata-a-farma-kon.mp3",
-        "de": "audio/de/zvierata-a-farma-kon.mp3",
-        "es": "audio/es/zvierata-a-farma-kon.mp3",
-        "fr": "audio/fr/zvierata-a-farma-kon.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-kon.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-kon.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-kon.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-kon.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-kon.mp3"
       },
       "oblast": null
     },
@@ -91,11 +91,11 @@
         "fr": "le mouton"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-ovca.mp3",
-        "en": "audio/en/zvierata-a-farma-ovca.mp3",
-        "de": "audio/de/zvierata-a-farma-ovca.mp3",
-        "es": "audio/es/zvierata-a-farma-ovca.mp3",
-        "fr": "audio/fr/zvierata-a-farma-ovca.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-ovca.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-ovca.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-ovca.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-ovca.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-ovca.mp3"
       },
       "oblast": null
     },
@@ -109,11 +109,11 @@
         "fr": "la chèvre"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-koza.mp3",
-        "en": "audio/en/zvierata-a-farma-koza.mp3",
-        "de": "audio/de/zvierata-a-farma-koza.mp3",
-        "es": "audio/es/zvierata-a-farma-koza.mp3",
-        "fr": "audio/fr/zvierata-a-farma-koza.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-koza.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-koza.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-koza.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-koza.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-koza.mp3"
       },
       "oblast": null
     },
@@ -127,11 +127,11 @@
         "fr": "le cochon"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-prasa.mp3",
-        "en": "audio/en/zvierata-a-farma-prasa.mp3",
-        "de": "audio/de/zvierata-a-farma-prasa.mp3",
-        "es": "audio/es/zvierata-a-farma-prasa.mp3",
-        "fr": "audio/fr/zvierata-a-farma-prasa.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-prasa.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-prasa.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-prasa.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-prasa.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-prasa.mp3"
       },
       "oblast": null
     },
@@ -145,11 +145,11 @@
         "fr": "la poule"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-sliepka.mp3",
-        "en": "audio/en/zvierata-a-farma-sliepka.mp3",
-        "de": "audio/de/zvierata-a-farma-sliepka.mp3",
-        "es": "audio/es/zvierata-a-farma-sliepka.mp3",
-        "fr": "audio/fr/zvierata-a-farma-sliepka.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-sliepka.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-sliepka.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-sliepka.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-sliepka.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-sliepka.mp3"
       },
       "oblast": null
     },
@@ -163,11 +163,11 @@
         "fr": "le coq"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-kohut.mp3",
-        "en": "audio/en/zvierata-a-farma-kohut.mp3",
-        "de": "audio/de/zvierata-a-farma-kohut.mp3",
-        "es": "audio/es/zvierata-a-farma-kohut.mp3",
-        "fr": "audio/fr/zvierata-a-farma-kohut.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-kohut.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-kohut.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-kohut.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-kohut.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-kohut.mp3"
       },
       "oblast": null
     },
@@ -181,11 +181,11 @@
         "fr": "le canard"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-kacka.mp3",
-        "en": "audio/en/zvierata-a-farma-kacka.mp3",
-        "de": "audio/de/zvierata-a-farma-kacka.mp3",
-        "es": "audio/es/zvierata-a-farma-kacka.mp3",
-        "fr": "audio/fr/zvierata-a-farma-kacka.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-kacka.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-kacka.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-kacka.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-kacka.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-kacka.mp3"
       },
       "oblast": null
     },
@@ -199,11 +199,11 @@
         "fr": "l'oie"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-hus.mp3",
-        "en": "audio/en/zvierata-a-farma-hus.mp3",
-        "de": "audio/de/zvierata-a-farma-hus.mp3",
-        "es": "audio/es/zvierata-a-farma-hus.mp3",
-        "fr": "audio/fr/zvierata-a-farma-hus.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-hus.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-hus.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-hus.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-hus.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-hus.mp3"
       },
       "oblast": null
     },
@@ -217,11 +217,11 @@
         "fr": "le lapin"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-kralik.mp3",
-        "en": "audio/en/zvierata-a-farma-kralik.mp3",
-        "de": "audio/de/zvierata-a-farma-kralik.mp3",
-        "es": "audio/es/zvierata-a-farma-kralik.mp3",
-        "fr": "audio/fr/zvierata-a-farma-kralik.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-kralik.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-kralik.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-kralik.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-kralik.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-kralik.mp3"
       },
       "oblast": null
     },
@@ -235,11 +235,11 @@
         "fr": "la souris"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-mys.mp3",
-        "en": "audio/en/zvierata-a-farma-mys.mp3",
-        "de": "audio/de/zvierata-a-farma-mys.mp3",
-        "es": "audio/es/zvierata-a-farma-mys.mp3",
-        "fr": "audio/fr/zvierata-a-farma-mys.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-mys.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-mys.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-mys.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-mys.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-mys.mp3"
       },
       "oblast": null
     },
@@ -253,11 +253,11 @@
         "fr": "la grange"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-stodola.mp3",
-        "en": "audio/en/zvierata-a-farma-stodola.mp3",
-        "de": "audio/de/zvierata-a-farma-stodola.mp3",
-        "es": "audio/es/zvierata-a-farma-stodola.mp3",
-        "fr": "audio/fr/zvierata-a-farma-stodola.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-stodola.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-stodola.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-stodola.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-stodola.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-stodola.mp3"
       },
       "oblast": null
     },
@@ -271,11 +271,11 @@
         "fr": "la clôture"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-plot.mp3",
-        "en": "audio/en/zvierata-a-farma-plot.mp3",
-        "de": "audio/de/zvierata-a-farma-plot.mp3",
-        "es": "audio/es/zvierata-a-farma-plot.mp3",
-        "fr": "audio/fr/zvierata-a-farma-plot.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-plot.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-plot.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-plot.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-plot.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-plot.mp3"
       },
       "oblast": null
     },
@@ -289,11 +289,11 @@
         "fr": "le foin"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-seno.mp3",
-        "en": "audio/en/zvierata-a-farma-seno.mp3",
-        "de": "audio/de/zvierata-a-farma-seno.mp3",
-        "es": "audio/es/zvierata-a-farma-seno.mp3",
-        "fr": "audio/fr/zvierata-a-farma-seno.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-seno.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-seno.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-seno.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-seno.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-seno.mp3"
       },
       "oblast": null
     },
@@ -307,11 +307,11 @@
         "fr": "le seau"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-vedro.mp3",
-        "en": "audio/en/zvierata-a-farma-vedro.mp3",
-        "de": "audio/de/zvierata-a-farma-vedro.mp3",
-        "es": "audio/es/zvierata-a-farma-vedro.mp3",
-        "fr": "audio/fr/zvierata-a-farma-vedro.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-vedro.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-vedro.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-vedro.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-vedro.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-vedro.mp3"
       },
       "oblast": null
     },
@@ -325,11 +325,11 @@
         "fr": "l'œuf"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-vajce.mp3",
-        "en": "audio/en/zvierata-a-farma-vajce.mp3",
-        "de": "audio/de/zvierata-a-farma-vajce.mp3",
-        "es": "audio/es/zvierata-a-farma-vajce.mp3",
-        "fr": "audio/fr/zvierata-a-farma-vajce.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-vajce.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-vajce.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-vajce.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-vajce.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-vajce.mp3"
       },
       "oblast": null
     },
@@ -343,11 +343,11 @@
         "fr": "le lait"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-mlieko.mp3",
-        "en": "audio/en/zvierata-a-farma-mlieko.mp3",
-        "de": "audio/de/zvierata-a-farma-mlieko.mp3",
-        "es": "audio/es/zvierata-a-farma-mlieko.mp3",
-        "fr": "audio/fr/zvierata-a-farma-mlieko.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-mlieko.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-mlieko.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-mlieko.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-mlieko.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-mlieko.mp3"
       },
       "oblast": null
     },
@@ -361,11 +361,11 @@
         "fr": "le tracteur"
       },
       "zvuk": {
-        "sk": "audio/sk/zvierata-a-farma-traktor.mp3",
-        "en": "audio/en/zvierata-a-farma-traktor.mp3",
-        "de": "audio/de/zvierata-a-farma-traktor.mp3",
-        "es": "audio/es/zvierata-a-farma-traktor.mp3",
-        "fr": "audio/fr/zvierata-a-farma-traktor.mp3"
+        "sk": "audio/{hlas}/sk/zvierata-a-farma-traktor.mp3",
+        "en": "audio/{hlas}/en/zvierata-a-farma-traktor.mp3",
+        "de": "audio/{hlas}/de/zvierata-a-farma-traktor.mp3",
+        "es": "audio/{hlas}/es/zvierata-a-farma-traktor.mp3",
+        "fr": "audio/{hlas}/fr/zvierata-a-farma-traktor.mp3"
       },
       "oblast": null
     }

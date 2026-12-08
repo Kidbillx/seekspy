@@ -19,11 +19,11 @@
         "fr": "le ballon"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-lopta.mp3",
-        "en": "audio/en/sport-a-pohyb-lopta.mp3",
-        "de": "audio/de/sport-a-pohyb-lopta.mp3",
-        "es": "audio/es/sport-a-pohyb-lopta.mp3",
-        "fr": "audio/fr/sport-a-pohyb-lopta.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-lopta.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-lopta.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-lopta.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-lopta.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-lopta.mp3"
       },
       "oblast": null
     },
@@ -37,11 +37,11 @@
         "fr": "la basket"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-teniska.mp3",
-        "en": "audio/en/sport-a-pohyb-teniska.mp3",
-        "de": "audio/de/sport-a-pohyb-teniska.mp3",
-        "es": "audio/es/sport-a-pohyb-teniska.mp3",
-        "fr": "audio/fr/sport-a-pohyb-teniska.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-teniska.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-teniska.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-teniska.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-teniska.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-teniska.mp3"
       },
       "oblast": null
     },
@@ -55,11 +55,11 @@
         "fr": "le maillot"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-dres.mp3",
-        "en": "audio/en/sport-a-pohyb-dres.mp3",
-        "de": "audio/de/sport-a-pohyb-dres.mp3",
-        "es": "audio/es/sport-a-pohyb-dres.mp3",
-        "fr": "audio/fr/sport-a-pohyb-dres.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-dres.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-dres.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-dres.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-dres.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-dres.mp3"
       },
       "oblast": null
     },
@@ -73,11 +73,11 @@
         "fr": "la chaussette"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-ponozka.mp3",
-        "en": "audio/en/sport-a-pohyb-ponozka.mp3",
-        "de": "audio/de/sport-a-pohyb-ponozka.mp3",
-        "es": "audio/es/sport-a-pohyb-ponozka.mp3",
-        "fr": "audio/fr/sport-a-pohyb-ponozka.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-ponozka.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-ponozka.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-ponozka.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-ponozka.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-ponozka.mp3"
       },
       "oblast": null
     },
@@ -91,11 +91,11 @@
         "fr": "le sifflet"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-pistalka.mp3",
-        "en": "audio/en/sport-a-pohyb-pistalka.mp3",
-        "de": "audio/de/sport-a-pohyb-pistalka.mp3",
-        "es": "audio/es/sport-a-pohyb-pistalka.mp3",
-        "fr": "audio/fr/sport-a-pohyb-pistalka.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-pistalka.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-pistalka.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-pistalka.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-pistalka.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-pistalka.mp3"
       },
       "oblast": null
     },
@@ -109,11 +109,11 @@
         "fr": "la médaille"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-medaila.mp3",
-        "en": "audio/en/sport-a-pohyb-medaila.mp3",
-        "de": "audio/de/sport-a-pohyb-medaila.mp3",
-        "es": "audio/es/sport-a-pohyb-medaila.mp3",
-        "fr": "audio/fr/sport-a-pohyb-medaila.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-medaila.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-medaila.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-medaila.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-medaila.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-medaila.mp3"
       },
       "oblast": null
     },
@@ -127,11 +127,11 @@
         "fr": "le trophée"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-pohar.mp3",
-        "en": "audio/en/sport-a-pohyb-pohar.mp3",
-        "de": "audio/de/sport-a-pohyb-pohar.mp3",
-        "es": "audio/es/sport-a-pohyb-pohar.mp3",
-        "fr": "audio/fr/sport-a-pohyb-pohar.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-pohar.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-pohar.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-pohar.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-pohar.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-pohar.mp3"
       },
       "oblast": null
     },
@@ -145,11 +145,11 @@
         "fr": "le casque"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-prilba.mp3",
-        "en": "audio/en/sport-a-pohyb-prilba.mp3",
-        "de": "audio/de/sport-a-pohyb-prilba.mp3",
-        "es": "audio/es/sport-a-pohyb-prilba.mp3",
-        "fr": "audio/fr/sport-a-pohyb-prilba.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-prilba.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-prilba.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-prilba.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-prilba.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-prilba.mp3"
       },
       "oblast": null
     },
@@ -163,11 +163,11 @@
         "fr": "le vélo"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-bicykel.mp3",
-        "en": "audio/en/sport-a-pohyb-bicykel.mp3",
-        "de": "audio/de/sport-a-pohyb-bicykel.mp3",
-        "es": "audio/es/sport-a-pohyb-bicykel.mp3",
-        "fr": "audio/fr/sport-a-pohyb-bicykel.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-bicykel.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-bicykel.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-bicykel.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-bicykel.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-bicykel.mp3"
       },
       "oblast": null
     },
@@ -181,11 +181,11 @@
         "fr": "la trottinette"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-kolobezka.mp3",
-        "en": "audio/en/sport-a-pohyb-kolobezka.mp3",
-        "de": "audio/de/sport-a-pohyb-kolobezka.mp3",
-        "es": "audio/es/sport-a-pohyb-kolobezka.mp3",
-        "fr": "audio/fr/sport-a-pohyb-kolobezka.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-kolobezka.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-kolobezka.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-kolobezka.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-kolobezka.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-kolobezka.mp3"
       },
       "oblast": null
     },
@@ -199,11 +199,11 @@
         "fr": "la raquette"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-raketa.mp3",
-        "en": "audio/en/sport-a-pohyb-raketa.mp3",
-        "de": "audio/de/sport-a-pohyb-raketa.mp3",
-        "es": "audio/es/sport-a-pohyb-raketa.mp3",
-        "fr": "audio/fr/sport-a-pohyb-raketa.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-raketa.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-raketa.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-raketa.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-raketa.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-raketa.mp3"
       },
       "oblast": null
     },
@@ -217,11 +217,11 @@
         "fr": "la batte"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-palka.mp3",
-        "en": "audio/en/sport-a-pohyb-palka.mp3",
-        "de": "audio/de/sport-a-pohyb-palka.mp3",
-        "es": "audio/es/sport-a-pohyb-palka.mp3",
-        "fr": "audio/fr/sport-a-pohyb-palka.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-palka.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-palka.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-palka.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-palka.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-palka.mp3"
       },
       "oblast": null
     },
@@ -235,11 +235,11 @@
         "fr": "le but"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-branka.mp3",
-        "en": "audio/en/sport-a-pohyb-branka.mp3",
-        "de": "audio/de/sport-a-pohyb-branka.mp3",
-        "es": "audio/es/sport-a-pohyb-branka.mp3",
-        "fr": "audio/fr/sport-a-pohyb-branka.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-branka.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-branka.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-branka.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-branka.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-branka.mp3"
       },
       "oblast": null
     },
@@ -253,11 +253,11 @@
         "fr": "le filet"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-siet.mp3",
-        "en": "audio/en/sport-a-pohyb-siet.mp3",
-        "de": "audio/de/sport-a-pohyb-siet.mp3",
-        "es": "audio/es/sport-a-pohyb-siet.mp3",
-        "fr": "audio/fr/sport-a-pohyb-siet.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-siet.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-siet.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-siet.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-siet.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-siet.mp3"
       },
       "oblast": null
     },
@@ -271,11 +271,11 @@
         "fr": "le plot"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-kuzel.mp3",
-        "en": "audio/en/sport-a-pohyb-kuzel.mp3",
-        "de": "audio/de/sport-a-pohyb-kuzel.mp3",
-        "es": "audio/es/sport-a-pohyb-kuzel.mp3",
-        "fr": "audio/fr/sport-a-pohyb-kuzel.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-kuzel.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-kuzel.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-kuzel.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-kuzel.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-kuzel.mp3"
       },
       "oblast": null
     },
@@ -289,11 +289,11 @@
         "fr": "le chronomètre"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-stopky.mp3",
-        "en": "audio/en/sport-a-pohyb-stopky.mp3",
-        "de": "audio/de/sport-a-pohyb-stopky.mp3",
-        "es": "audio/es/sport-a-pohyb-stopky.mp3",
-        "fr": "audio/fr/sport-a-pohyb-stopky.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-stopky.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-stopky.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-stopky.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-stopky.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-stopky.mp3"
       },
       "oblast": null
     },
@@ -307,11 +307,11 @@
         "fr": "la bouteille"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-flasa.mp3",
-        "en": "audio/en/sport-a-pohyb-flasa.mp3",
-        "de": "audio/de/sport-a-pohyb-flasa.mp3",
-        "es": "audio/es/sport-a-pohyb-flasa.mp3",
-        "fr": "audio/fr/sport-a-pohyb-flasa.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-flasa.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-flasa.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-flasa.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-flasa.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-flasa.mp3"
       },
       "oblast": null
     },
@@ -325,11 +325,11 @@
         "fr": "la serviette"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-uterak.mp3",
-        "en": "audio/en/sport-a-pohyb-uterak.mp3",
-        "de": "audio/de/sport-a-pohyb-uterak.mp3",
-        "es": "audio/es/sport-a-pohyb-uterak.mp3",
-        "fr": "audio/fr/sport-a-pohyb-uterak.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-uterak.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-uterak.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-uterak.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-uterak.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-uterak.mp3"
       },
       "oblast": null
     },
@@ -343,11 +343,11 @@
         "fr": "le sac à dos"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-batoh.mp3",
-        "en": "audio/en/sport-a-pohyb-batoh.mp3",
-        "de": "audio/de/sport-a-pohyb-batoh.mp3",
-        "es": "audio/es/sport-a-pohyb-batoh.mp3",
-        "fr": "audio/fr/sport-a-pohyb-batoh.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-batoh.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-batoh.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-batoh.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-batoh.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-batoh.mp3"
       },
       "oblast": null
     },
@@ -361,11 +361,11 @@
         "fr": "la genouillère"
       },
       "zvuk": {
-        "sk": "audio/sk/sport-a-pohyb-chranic.mp3",
-        "en": "audio/en/sport-a-pohyb-chranic.mp3",
-        "de": "audio/de/sport-a-pohyb-chranic.mp3",
-        "es": "audio/es/sport-a-pohyb-chranic.mp3",
-        "fr": "audio/fr/sport-a-pohyb-chranic.mp3"
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-chranic.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-chranic.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-chranic.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-chranic.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-chranic.mp3"
       },
       "oblast": null
     }

@@ -19,11 +19,11 @@
         "fr": "la citrouille"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-tekvica.mp3",
-        "en": "audio/en/halloween-tekvica.mp3",
-        "de": "audio/de/halloween-tekvica.mp3",
-        "es": "audio/es/halloween-tekvica.mp3",
-        "fr": "audio/fr/halloween-tekvica.mp3"
+        "sk": "audio/{hlas}/sk/halloween-tekvica.mp3",
+        "en": "audio/{hlas}/en/halloween-tekvica.mp3",
+        "de": "audio/{hlas}/de/halloween-tekvica.mp3",
+        "es": "audio/{hlas}/es/halloween-tekvica.mp3",
+        "fr": "audio/{hlas}/fr/halloween-tekvica.mp3"
       },
       "oblast": null
     },
@@ -37,11 +37,11 @@
         "fr": "le masque"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-maska.mp3",
-        "en": "audio/en/halloween-maska.mp3",
-        "de": "audio/de/halloween-maska.mp3",
-        "es": "audio/es/halloween-maska.mp3",
-        "fr": "audio/fr/halloween-maska.mp3"
+        "sk": "audio/{hlas}/sk/halloween-maska.mp3",
+        "en": "audio/{hlas}/en/halloween-maska.mp3",
+        "de": "audio/{hlas}/de/halloween-maska.mp3",
+        "es": "audio/{hlas}/es/halloween-maska.mp3",
+        "fr": "audio/{hlas}/fr/halloween-maska.mp3"
       },
       "oblast": null
     },
@@ -55,11 +55,11 @@
         "fr": "le déguisement"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-kostym.mp3",
-        "en": "audio/en/halloween-kostym.mp3",
-        "de": "audio/de/halloween-kostym.mp3",
-        "es": "audio/es/halloween-kostym.mp3",
-        "fr": "audio/fr/halloween-kostym.mp3"
+        "sk": "audio/{hlas}/sk/halloween-kostym.mp3",
+        "en": "audio/{hlas}/en/halloween-kostym.mp3",
+        "de": "audio/{hlas}/de/halloween-kostym.mp3",
+        "es": "audio/{hlas}/es/halloween-kostym.mp3",
+        "fr": "audio/{hlas}/fr/halloween-kostym.mp3"
       },
       "oblast": null
     },
@@ -73,11 +73,11 @@
         "fr": "le chapeau"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-klobuk.mp3",
-        "en": "audio/en/halloween-klobuk.mp3",
-        "de": "audio/de/halloween-klobuk.mp3",
-        "es": "audio/es/halloween-klobuk.mp3",
-        "fr": "audio/fr/halloween-klobuk.mp3"
+        "sk": "audio/{hlas}/sk/halloween-klobuk.mp3",
+        "en": "audio/{hlas}/en/halloween-klobuk.mp3",
+        "de": "audio/{hlas}/de/halloween-klobuk.mp3",
+        "es": "audio/{hlas}/es/halloween-klobuk.mp3",
+        "fr": "audio/{hlas}/fr/halloween-klobuk.mp3"
       },
       "oblast": null
     },
@@ -91,11 +91,11 @@
         "fr": "le balai"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-metla.mp3",
-        "en": "audio/en/halloween-metla.mp3",
-        "de": "audio/de/halloween-metla.mp3",
-        "es": "audio/es/halloween-metla.mp3",
-        "fr": "audio/fr/halloween-metla.mp3"
+        "sk": "audio/{hlas}/sk/halloween-metla.mp3",
+        "en": "audio/{hlas}/en/halloween-metla.mp3",
+        "de": "audio/{hlas}/de/halloween-metla.mp3",
+        "es": "audio/{hlas}/es/halloween-metla.mp3",
+        "fr": "audio/{hlas}/fr/halloween-metla.mp3"
       },
       "oblast": null
     },
@@ -109,11 +109,11 @@
         "fr": "le fantôme"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-duch.mp3",
-        "en": "audio/en/halloween-duch.mp3",
-        "de": "audio/de/halloween-duch.mp3",
-        "es": "audio/es/halloween-duch.mp3",
-        "fr": "audio/fr/halloween-duch.mp3"
+        "sk": "audio/{hlas}/sk/halloween-duch.mp3",
+        "en": "audio/{hlas}/en/halloween-duch.mp3",
+        "de": "audio/{hlas}/de/halloween-duch.mp3",
+        "es": "audio/{hlas}/es/halloween-duch.mp3",
+        "fr": "audio/{hlas}/fr/halloween-duch.mp3"
       },
       "oblast": null
     },
@@ -127,11 +127,11 @@
         "fr": "la chauve-souris"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-netopier.mp3",
-        "en": "audio/en/halloween-netopier.mp3",
-        "de": "audio/de/halloween-netopier.mp3",
-        "es": "audio/es/halloween-netopier.mp3",
-        "fr": "audio/fr/halloween-netopier.mp3"
+        "sk": "audio/{hlas}/sk/halloween-netopier.mp3",
+        "en": "audio/{hlas}/en/halloween-netopier.mp3",
+        "de": "audio/{hlas}/de/halloween-netopier.mp3",
+        "es": "audio/{hlas}/es/halloween-netopier.mp3",
+        "fr": "audio/{hlas}/fr/halloween-netopier.mp3"
       },
       "oblast": null
     },
@@ -145,11 +145,11 @@
         "fr": "l'araignée"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-pavuk.mp3",
-        "en": "audio/en/halloween-pavuk.mp3",
-        "de": "audio/de/halloween-pavuk.mp3",
-        "es": "audio/es/halloween-pavuk.mp3",
-        "fr": "audio/fr/halloween-pavuk.mp3"
+        "sk": "audio/{hlas}/sk/halloween-pavuk.mp3",
+        "en": "audio/{hlas}/en/halloween-pavuk.mp3",
+        "de": "audio/{hlas}/de/halloween-pavuk.mp3",
+        "es": "audio/{hlas}/es/halloween-pavuk.mp3",
+        "fr": "audio/{hlas}/fr/halloween-pavuk.mp3"
       },
       "oblast": null
     },
@@ -163,11 +163,11 @@
         "fr": "la toile d'araignée"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-pavucina.mp3",
-        "en": "audio/en/halloween-pavucina.mp3",
-        "de": "audio/de/halloween-pavucina.mp3",
-        "es": "audio/es/halloween-pavucina.mp3",
-        "fr": "audio/fr/halloween-pavucina.mp3"
+        "sk": "audio/{hlas}/sk/halloween-pavucina.mp3",
+        "en": "audio/{hlas}/en/halloween-pavucina.mp3",
+        "de": "audio/{hlas}/de/halloween-pavucina.mp3",
+        "es": "audio/{hlas}/es/halloween-pavucina.mp3",
+        "fr": "audio/{hlas}/fr/halloween-pavucina.mp3"
       },
       "oblast": null
     },
@@ -181,11 +181,11 @@
         "fr": "le chat noir"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-cierna-macka.mp3",
-        "en": "audio/en/halloween-cierna-macka.mp3",
-        "de": "audio/de/halloween-cierna-macka.mp3",
-        "es": "audio/es/halloween-cierna-macka.mp3",
-        "fr": "audio/fr/halloween-cierna-macka.mp3"
+        "sk": "audio/{hlas}/sk/halloween-cierna-macka.mp3",
+        "en": "audio/{hlas}/en/halloween-cierna-macka.mp3",
+        "de": "audio/{hlas}/de/halloween-cierna-macka.mp3",
+        "es": "audio/{hlas}/es/halloween-cierna-macka.mp3",
+        "fr": "audio/{hlas}/fr/halloween-cierna-macka.mp3"
       },
       "oblast": null
     },
@@ -199,11 +199,11 @@
         "fr": "le bonbon"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-sladkost.mp3",
-        "en": "audio/en/halloween-sladkost.mp3",
-        "de": "audio/de/halloween-sladkost.mp3",
-        "es": "audio/es/halloween-sladkost.mp3",
-        "fr": "audio/fr/halloween-sladkost.mp3"
+        "sk": "audio/{hlas}/sk/halloween-sladkost.mp3",
+        "en": "audio/{hlas}/en/halloween-sladkost.mp3",
+        "de": "audio/{hlas}/de/halloween-sladkost.mp3",
+        "es": "audio/{hlas}/es/halloween-sladkost.mp3",
+        "fr": "audio/{hlas}/fr/halloween-sladkost.mp3"
       },
       "oblast": null
     },
@@ -217,11 +217,11 @@
         "fr": "le seau"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-vedro.mp3",
-        "en": "audio/en/halloween-vedro.mp3",
-        "de": "audio/de/halloween-vedro.mp3",
-        "es": "audio/es/halloween-vedro.mp3",
-        "fr": "audio/fr/halloween-vedro.mp3"
+        "sk": "audio/{hlas}/sk/halloween-vedro.mp3",
+        "en": "audio/{hlas}/en/halloween-vedro.mp3",
+        "de": "audio/{hlas}/de/halloween-vedro.mp3",
+        "es": "audio/{hlas}/es/halloween-vedro.mp3",
+        "fr": "audio/{hlas}/fr/halloween-vedro.mp3"
       },
       "oblast": null
     },
@@ -235,11 +235,11 @@
         "fr": "la bougie"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-sviecka.mp3",
-        "en": "audio/en/halloween-sviecka.mp3",
-        "de": "audio/de/halloween-sviecka.mp3",
-        "es": "audio/es/halloween-sviecka.mp3",
-        "fr": "audio/fr/halloween-sviecka.mp3"
+        "sk": "audio/{hlas}/sk/halloween-sviecka.mp3",
+        "en": "audio/{hlas}/en/halloween-sviecka.mp3",
+        "de": "audio/{hlas}/de/halloween-sviecka.mp3",
+        "es": "audio/{hlas}/es/halloween-sviecka.mp3",
+        "fr": "audio/{hlas}/fr/halloween-sviecka.mp3"
       },
       "oblast": null
     },
@@ -253,11 +253,11 @@
         "fr": "la lune"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-mesiac.mp3",
-        "en": "audio/en/halloween-mesiac.mp3",
-        "de": "audio/de/halloween-mesiac.mp3",
-        "es": "audio/es/halloween-mesiac.mp3",
-        "fr": "audio/fr/halloween-mesiac.mp3"
+        "sk": "audio/{hlas}/sk/halloween-mesiac.mp3",
+        "en": "audio/{hlas}/en/halloween-mesiac.mp3",
+        "de": "audio/{hlas}/de/halloween-mesiac.mp3",
+        "es": "audio/{hlas}/es/halloween-mesiac.mp3",
+        "fr": "audio/{hlas}/fr/halloween-mesiac.mp3"
       },
       "oblast": null
     },
@@ -271,11 +271,11 @@
         "fr": "l'étoile"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-hviezda.mp3",
-        "en": "audio/en/halloween-hviezda.mp3",
-        "de": "audio/de/halloween-hviezda.mp3",
-        "es": "audio/es/halloween-hviezda.mp3",
-        "fr": "audio/fr/halloween-hviezda.mp3"
+        "sk": "audio/{hlas}/sk/halloween-hviezda.mp3",
+        "en": "audio/{hlas}/en/halloween-hviezda.mp3",
+        "de": "audio/{hlas}/de/halloween-hviezda.mp3",
+        "es": "audio/{hlas}/es/halloween-hviezda.mp3",
+        "fr": "audio/{hlas}/fr/halloween-hviezda.mp3"
       },
       "oblast": null
     },
@@ -289,11 +289,11 @@
         "fr": "la sorcière"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-carodejnica.mp3",
-        "en": "audio/en/halloween-carodejnica.mp3",
-        "de": "audio/de/halloween-carodejnica.mp3",
-        "es": "audio/es/halloween-carodejnica.mp3",
-        "fr": "audio/fr/halloween-carodejnica.mp3"
+        "sk": "audio/{hlas}/sk/halloween-carodejnica.mp3",
+        "en": "audio/{hlas}/en/halloween-carodejnica.mp3",
+        "de": "audio/{hlas}/de/halloween-carodejnica.mp3",
+        "es": "audio/{hlas}/es/halloween-carodejnica.mp3",
+        "fr": "audio/{hlas}/fr/halloween-carodejnica.mp3"
       },
       "oblast": null
     },
@@ -307,11 +307,11 @@
         "fr": "le squelette"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-kostra.mp3",
-        "en": "audio/en/halloween-kostra.mp3",
-        "de": "audio/de/halloween-kostra.mp3",
-        "es": "audio/es/halloween-kostra.mp3",
-        "fr": "audio/fr/halloween-kostra.mp3"
+        "sk": "audio/{hlas}/sk/halloween-kostra.mp3",
+        "en": "audio/{hlas}/en/halloween-kostra.mp3",
+        "de": "audio/{hlas}/de/halloween-kostra.mp3",
+        "es": "audio/{hlas}/es/halloween-kostra.mp3",
+        "fr": "audio/{hlas}/fr/halloween-kostra.mp3"
       },
       "oblast": null
     },
@@ -325,11 +325,11 @@
         "fr": "le monstre"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-prisera.mp3",
-        "en": "audio/en/halloween-prisera.mp3",
-        "de": "audio/de/halloween-prisera.mp3",
-        "es": "audio/es/halloween-prisera.mp3",
-        "fr": "audio/fr/halloween-prisera.mp3"
+        "sk": "audio/{hlas}/sk/halloween-prisera.mp3",
+        "en": "audio/{hlas}/en/halloween-prisera.mp3",
+        "de": "audio/{hlas}/de/halloween-prisera.mp3",
+        "es": "audio/{hlas}/es/halloween-prisera.mp3",
+        "fr": "audio/{hlas}/fr/halloween-prisera.mp3"
       },
       "oblast": null
     },
@@ -343,11 +343,11 @@
         "fr": "la cape"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-plast.mp3",
-        "en": "audio/en/halloween-plast.mp3",
-        "de": "audio/de/halloween-plast.mp3",
-        "es": "audio/es/halloween-plast.mp3",
-        "fr": "audio/fr/halloween-plast.mp3"
+        "sk": "audio/{hlas}/sk/halloween-plast.mp3",
+        "en": "audio/{hlas}/en/halloween-plast.mp3",
+        "de": "audio/{hlas}/de/halloween-plast.mp3",
+        "es": "audio/{hlas}/es/halloween-plast.mp3",
+        "fr": "audio/{hlas}/fr/halloween-plast.mp3"
       },
       "oblast": null
     },
@@ -361,11 +361,11 @@
         "fr": "la lanterne"
       },
       "zvuk": {
-        "sk": "audio/sk/halloween-lampas.mp3",
-        "en": "audio/en/halloween-lampas.mp3",
-        "de": "audio/de/halloween-lampas.mp3",
-        "es": "audio/es/halloween-lampas.mp3",
-        "fr": "audio/fr/halloween-lampas.mp3"
+        "sk": "audio/{hlas}/sk/halloween-lampas.mp3",
+        "en": "audio/{hlas}/en/halloween-lampas.mp3",
+        "de": "audio/{hlas}/de/halloween-lampas.mp3",
+        "es": "audio/{hlas}/es/halloween-lampas.mp3",
+        "fr": "audio/{hlas}/fr/halloween-lampas.mp3"
       },
       "oblast": null
     }

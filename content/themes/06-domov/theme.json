@@ -19,11 +19,11 @@
         "fr": "la maison"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-dom.mp3",
-        "en": "audio/en/domov-dom.mp3",
-        "de": "audio/de/domov-dom.mp3",
-        "es": "audio/es/domov-dom.mp3",
-        "fr": "audio/fr/domov-dom.mp3"
+        "sk": "audio/{hlas}/sk/domov-dom.mp3",
+        "en": "audio/{hlas}/en/domov-dom.mp3",
+        "de": "audio/{hlas}/de/domov-dom.mp3",
+        "es": "audio/{hlas}/es/domov-dom.mp3",
+        "fr": "audio/{hlas}/fr/domov-dom.mp3"
       },
       "oblast": null
     },
@@ -37,11 +37,11 @@
         "fr": "la pièce"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-izba.mp3",
-        "en": "audio/en/domov-izba.mp3",
-        "de": "audio/de/domov-izba.mp3",
-        "es": "audio/es/domov-izba.mp3",
-        "fr": "audio/fr/domov-izba.mp3"
+        "sk": "audio/{hlas}/sk/domov-izba.mp3",
+        "en": "audio/{hlas}/en/domov-izba.mp3",
+        "de": "audio/{hlas}/de/domov-izba.mp3",
+        "es": "audio/{hlas}/es/domov-izba.mp3",
+        "fr": "audio/{hlas}/fr/domov-izba.mp3"
       },
       "oblast": null
     },
@@ -55,11 +55,11 @@
         "fr": "la cuisine"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-kuchyna.mp3",
-        "en": "audio/en/domov-kuchyna.mp3",
-        "de": "audio/de/domov-kuchyna.mp3",
-        "es": "audio/es/domov-kuchyna.mp3",
-        "fr": "audio/fr/domov-kuchyna.mp3"
+        "sk": "audio/{hlas}/sk/domov-kuchyna.mp3",
+        "en": "audio/{hlas}/en/domov-kuchyna.mp3",
+        "de": "audio/{hlas}/de/domov-kuchyna.mp3",
+        "es": "audio/{hlas}/es/domov-kuchyna.mp3",
+        "fr": "audio/{hlas}/fr/domov-kuchyna.mp3"
       },
       "oblast": null
     },
@@ -73,11 +73,11 @@
         "fr": "la salle de bain"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-kupelna.mp3",
-        "en": "audio/en/domov-kupelna.mp3",
-        "de": "audio/de/domov-kupelna.mp3",
-        "es": "audio/es/domov-kupelna.mp3",
-        "fr": "audio/fr/domov-kupelna.mp3"
+        "sk": "audio/{hlas}/sk/domov-kupelna.mp3",
+        "en": "audio/{hlas}/en/domov-kupelna.mp3",
+        "de": "audio/{hlas}/de/domov-kupelna.mp3",
+        "es": "audio/{hlas}/es/domov-kupelna.mp3",
+        "fr": "audio/{hlas}/fr/domov-kupelna.mp3"
       },
       "oblast": null
     },
@@ -91,11 +91,11 @@
         "fr": "la porte"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-dvere.mp3",
-        "en": "audio/en/domov-dvere.mp3",
-        "de": "audio/de/domov-dvere.mp3",
-        "es": "audio/es/domov-dvere.mp3",
-        "fr": "audio/fr/domov-dvere.mp3"
+        "sk": "audio/{hlas}/sk/domov-dvere.mp3",
+        "en": "audio/{hlas}/en/domov-dvere.mp3",
+        "de": "audio/{hlas}/de/domov-dvere.mp3",
+        "es": "audio/{hlas}/es/domov-dvere.mp3",
+        "fr": "audio/{hlas}/fr/domov-dvere.mp3"
       },
       "oblast": null
     },
@@ -109,11 +109,11 @@
         "fr": "la fenêtre"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-okno.mp3",
-        "en": "audio/en/domov-okno.mp3",
-        "de": "audio/de/domov-okno.mp3",
-        "es": "audio/es/domov-okno.mp3",
-        "fr": "audio/fr/domov-okno.mp3"
+        "sk": "audio/{hlas}/sk/domov-okno.mp3",
+        "en": "audio/{hlas}/en/domov-okno.mp3",
+        "de": "audio/{hlas}/de/domov-okno.mp3",
+        "es": "audio/{hlas}/es/domov-okno.mp3",
+        "fr": "audio/{hlas}/fr/domov-okno.mp3"
       },
       "oblast": null
     },
@@ -127,11 +127,11 @@
         "fr": "la table"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-stol.mp3",
-        "en": "audio/en/domov-stol.mp3",
-        "de": "audio/de/domov-stol.mp3",
-        "es": "audio/es/domov-stol.mp3",
-        "fr": "audio/fr/domov-stol.mp3"
+        "sk": "audio/{hlas}/sk/domov-stol.mp3",
+        "en": "audio/{hlas}/en/domov-stol.mp3",
+        "de": "audio/{hlas}/de/domov-stol.mp3",
+        "es": "audio/{hlas}/es/domov-stol.mp3",
+        "fr": "audio/{hlas}/fr/domov-stol.mp3"
       },
       "oblast": null
     },
@@ -145,11 +145,11 @@
         "fr": "la chaise"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-stolicka.mp3",
-        "en": "audio/en/domov-stolicka.mp3",
-        "de": "audio/de/domov-stolicka.mp3",
-        "es": "audio/es/domov-stolicka.mp3",
-        "fr": "audio/fr/domov-stolicka.mp3"
+        "sk": "audio/{hlas}/sk/domov-stolicka.mp3",
+        "en": "audio/{hlas}/en/domov-stolicka.mp3",
+        "de": "audio/{hlas}/de/domov-stolicka.mp3",
+        "es": "audio/{hlas}/es/domov-stolicka.mp3",
+        "fr": "audio/{hlas}/fr/domov-stolicka.mp3"
       },
       "oblast": null
     },
@@ -163,11 +163,11 @@
         "fr": "le lit"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-postel.mp3",
-        "en": "audio/en/domov-postel.mp3",
-        "de": "audio/de/domov-postel.mp3",
-        "es": "audio/es/domov-postel.mp3",
-        "fr": "audio/fr/domov-postel.mp3"
+        "sk": "audio/{hlas}/sk/domov-postel.mp3",
+        "en": "audio/{hlas}/en/domov-postel.mp3",
+        "de": "audio/{hlas}/de/domov-postel.mp3",
+        "es": "audio/{hlas}/es/domov-postel.mp3",
+        "fr": "audio/{hlas}/fr/domov-postel.mp3"
       },
       "oblast": null
     },
@@ -181,11 +181,11 @@
         "fr": "l'oreiller"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-vankus.mp3",
-        "en": "audio/en/domov-vankus.mp3",
-        "de": "audio/de/domov-vankus.mp3",
-        "es": "audio/es/domov-vankus.mp3",
-        "fr": "audio/fr/domov-vankus.mp3"
+        "sk": "audio/{hlas}/sk/domov-vankus.mp3",
+        "en": "audio/{hlas}/en/domov-vankus.mp3",
+        "de": "audio/{hlas}/de/domov-vankus.mp3",
+        "es": "audio/{hlas}/es/domov-vankus.mp3",
+        "fr": "audio/{hlas}/fr/domov-vankus.mp3"
       },
       "oblast": null
     },
@@ -199,11 +199,11 @@
         "fr": "la couverture"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-deka.mp3",
-        "en": "audio/en/domov-deka.mp3",
-        "de": "audio/de/domov-deka.mp3",
-        "es": "audio/es/domov-deka.mp3",
-        "fr": "audio/fr/domov-deka.mp3"
+        "sk": "audio/{hlas}/sk/domov-deka.mp3",
+        "en": "audio/{hlas}/en/domov-deka.mp3",
+        "de": "audio/{hlas}/de/domov-deka.mp3",
+        "es": "audio/{hlas}/es/domov-deka.mp3",
+        "fr": "audio/{hlas}/fr/domov-deka.mp3"
       },
       "oblast": null
     },
@@ -217,11 +217,11 @@
         "fr": "la lampe"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-lampa.mp3",
-        "en": "audio/en/domov-lampa.mp3",
-        "de": "audio/de/domov-lampa.mp3",
-        "es": "audio/es/domov-lampa.mp3",
-        "fr": "audio/fr/domov-lampa.mp3"
+        "sk": "audio/{hlas}/sk/domov-lampa.mp3",
+        "en": "audio/{hlas}/en/domov-lampa.mp3",
+        "de": "audio/{hlas}/de/domov-lampa.mp3",
+        "es": "audio/{hlas}/es/domov-lampa.mp3",
+        "fr": "audio/{hlas}/fr/domov-lampa.mp3"
       },
       "oblast": null
     },
@@ -235,11 +235,11 @@
         "fr": "l'horloge"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-hodiny.mp3",
-        "en": "audio/en/domov-hodiny.mp3",
-        "de": "audio/de/domov-hodiny.mp3",
-        "es": "audio/es/domov-hodiny.mp3",
-        "fr": "audio/fr/domov-hodiny.mp3"
+        "sk": "audio/{hlas}/sk/domov-hodiny.mp3",
+        "en": "audio/{hlas}/en/domov-hodiny.mp3",
+        "de": "audio/{hlas}/de/domov-hodiny.mp3",
+        "es": "audio/{hlas}/es/domov-hodiny.mp3",
+        "fr": "audio/{hlas}/fr/domov-hodiny.mp3"
       },
       "oblast": null
     },
@@ -253,11 +253,11 @@
         "fr": "le miroir"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-zrkadlo.mp3",
-        "en": "audio/en/domov-zrkadlo.mp3",
-        "de": "audio/de/domov-zrkadlo.mp3",
-        "es": "audio/es/domov-zrkadlo.mp3",
-        "fr": "audio/fr/domov-zrkadlo.mp3"
+        "sk": "audio/{hlas}/sk/domov-zrkadlo.mp3",
+        "en": "audio/{hlas}/en/domov-zrkadlo.mp3",
+        "de": "audio/{hlas}/de/domov-zrkadlo.mp3",
+        "es": "audio/{hlas}/es/domov-zrkadlo.mp3",
+        "fr": "audio/{hlas}/fr/domov-zrkadlo.mp3"
       },
       "oblast": null
     },
@@ -271,11 +271,11 @@
         "fr": "la clé"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-kluc.mp3",
-        "en": "audio/en/domov-kluc.mp3",
-        "de": "audio/de/domov-kluc.mp3",
-        "es": "audio/es/domov-kluc.mp3",
-        "fr": "audio/fr/domov-kluc.mp3"
+        "sk": "audio/{hlas}/sk/domov-kluc.mp3",
+        "en": "audio/{hlas}/en/domov-kluc.mp3",
+        "de": "audio/{hlas}/de/domov-kluc.mp3",
+        "es": "audio/{hlas}/es/domov-kluc.mp3",
+        "fr": "audio/{hlas}/fr/domov-kluc.mp3"
       },
       "oblast": null
     },
@@ -289,11 +289,11 @@
         "fr": "le verre"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-pohar.mp3",
-        "en": "audio/en/domov-pohar.mp3",
-        "de": "audio/de/domov-pohar.mp3",
-        "es": "audio/es/domov-pohar.mp3",
-        "fr": "audio/fr/domov-pohar.mp3"
+        "sk": "audio/{hlas}/sk/domov-pohar.mp3",
+        "en": "audio/{hlas}/en/domov-pohar.mp3",
+        "de": "audio/{hlas}/de/domov-pohar.mp3",
+        "es": "audio/{hlas}/es/domov-pohar.mp3",
+        "fr": "audio/{hlas}/fr/domov-pohar.mp3"
       },
       "oblast": null
     },
@@ -307,11 +307,11 @@
         "fr": "l'assiette"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-tanier.mp3",
-        "en": "audio/en/domov-tanier.mp3",
-        "de": "audio/de/domov-tanier.mp3",
-        "es": "audio/es/domov-tanier.mp3",
-        "fr": "audio/fr/domov-tanier.mp3"
+        "sk": "audio/{hlas}/sk/domov-tanier.mp3",
+        "en": "audio/{hlas}/en/domov-tanier.mp3",
+        "de": "audio/{hlas}/de/domov-tanier.mp3",
+        "es": "audio/{hlas}/es/domov-tanier.mp3",
+        "fr": "audio/{hlas}/fr/domov-tanier.mp3"
       },
       "oblast": null
     },
@@ -325,11 +325,11 @@
         "fr": "la cuillère"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-lyzica.mp3",
-        "en": "audio/en/domov-lyzica.mp3",
-        "de": "audio/de/domov-lyzica.mp3",
-        "es": "audio/es/domov-lyzica.mp3",
-        "fr": "audio/fr/domov-lyzica.mp3"
+        "sk": "audio/{hlas}/sk/domov-lyzica.mp3",
+        "en": "audio/{hlas}/en/domov-lyzica.mp3",
+        "de": "audio/{hlas}/de/domov-lyzica.mp3",
+        "es": "audio/{hlas}/es/domov-lyzica.mp3",
+        "fr": "audio/{hlas}/fr/domov-lyzica.mp3"
       },
       "oblast": null
     },
@@ -343,11 +343,11 @@
         "fr": "la serviette"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-uterak.mp3",
-        "en": "audio/en/domov-uterak.mp3",
-        "de": "audio/de/domov-uterak.mp3",
-        "es": "audio/es/domov-uterak.mp3",
-        "fr": "audio/fr/domov-uterak.mp3"
+        "sk": "audio/{hlas}/sk/domov-uterak.mp3",
+        "en": "audio/{hlas}/en/domov-uterak.mp3",
+        "de": "audio/{hlas}/de/domov-uterak.mp3",
+        "es": "audio/{hlas}/es/domov-uterak.mp3",
+        "fr": "audio/{hlas}/fr/domov-uterak.mp3"
       },
       "oblast": null
     },
@@ -361,11 +361,11 @@
         "fr": "le téléphone"
       },
       "zvuk": {
-        "sk": "audio/sk/domov-telefon.mp3",
-        "en": "audio/en/domov-telefon.mp3",
-        "de": "audio/de/domov-telefon.mp3",
-        "es": "audio/es/domov-telefon.mp3",
-        "fr": "audio/fr/domov-telefon.mp3"
+        "sk": "audio/{hlas}/sk/domov-telefon.mp3",
+        "en": "audio/{hlas}/en/domov-telefon.mp3",
+        "de": "audio/{hlas}/de/domov-telefon.mp3",
+        "es": "audio/{hlas}/es/domov-telefon.mp3",
+        "fr": "audio/{hlas}/fr/domov-telefon.mp3"
       },
       "oblast": null
     }

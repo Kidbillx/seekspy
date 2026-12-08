@@ -19,11 +19,11 @@
         "fr": "la plage"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-plaz.mp3",
-        "en": "audio/en/dovolenka-pri-mori-plaz.mp3",
-        "de": "audio/de/dovolenka-pri-mori-plaz.mp3",
-        "es": "audio/es/dovolenka-pri-mori-plaz.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-plaz.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-plaz.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-plaz.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-plaz.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-plaz.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-plaz.mp3"
       },
       "oblast": null
     },
@@ -37,11 +37,11 @@
         "fr": "la mer"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-more.mp3",
-        "en": "audio/en/dovolenka-pri-mori-more.mp3",
-        "de": "audio/de/dovolenka-pri-mori-more.mp3",
-        "es": "audio/es/dovolenka-pri-mori-more.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-more.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-more.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-more.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-more.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-more.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-more.mp3"
       },
       "oblast": null
     },
@@ -55,11 +55,11 @@
         "fr": "le sable"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-piesok.mp3",
-        "en": "audio/en/dovolenka-pri-mori-piesok.mp3",
-        "de": "audio/de/dovolenka-pri-mori-piesok.mp3",
-        "es": "audio/es/dovolenka-pri-mori-piesok.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-piesok.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-piesok.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-piesok.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-piesok.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-piesok.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-piesok.mp3"
       },
       "oblast": null
     },
@@ -73,11 +73,11 @@
         "fr": "le coquillage"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-musla.mp3",
-        "en": "audio/en/dovolenka-pri-mori-musla.mp3",
-        "de": "audio/de/dovolenka-pri-mori-musla.mp3",
-        "es": "audio/es/dovolenka-pri-mori-musla.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-musla.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-musla.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-musla.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-musla.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-musla.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-musla.mp3"
       },
       "oblast": null
     },
@@ -91,11 +91,11 @@
         "fr": "la serviette"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-uterak.mp3",
-        "en": "audio/en/dovolenka-pri-mori-uterak.mp3",
-        "de": "audio/de/dovolenka-pri-mori-uterak.mp3",
-        "es": "audio/es/dovolenka-pri-mori-uterak.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-uterak.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-uterak.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-uterak.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-uterak.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-uterak.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-uterak.mp3"
       },
       "oblast": null
     },
@@ -109,11 +109,11 @@
         "fr": "le maillot de bain"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-plavky.mp3",
-        "en": "audio/en/dovolenka-pri-mori-plavky.mp3",
-        "de": "audio/de/dovolenka-pri-mori-plavky.mp3",
-        "es": "audio/es/dovolenka-pri-mori-plavky.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-plavky.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-plavky.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-plavky.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-plavky.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-plavky.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-plavky.mp3"
       },
       "oblast": null
     },
@@ -127,11 +127,11 @@
         "fr": "les lunettes de soleil"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-okuliare.mp3",
-        "en": "audio/en/dovolenka-pri-mori-okuliare.mp3",
-        "de": "audio/de/dovolenka-pri-mori-okuliare.mp3",
-        "es": "audio/es/dovolenka-pri-mori-okuliare.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-okuliare.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-okuliare.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-okuliare.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-okuliare.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-okuliare.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-okuliare.mp3"
       },
       "oblast": null
     },
@@ -145,11 +145,11 @@
         "fr": "le chapeau"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-klobuk.mp3",
-        "en": "audio/en/dovolenka-pri-mori-klobuk.mp3",
-        "de": "audio/de/dovolenka-pri-mori-klobuk.mp3",
-        "es": "audio/es/dovolenka-pri-mori-klobuk.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-klobuk.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-klobuk.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-klobuk.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-klobuk.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-klobuk.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-klobuk.mp3"
       },
       "oblast": null
     },
@@ -163,11 +163,11 @@
         "fr": "la crème solaire"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-opalovaci-krem.mp3",
-        "en": "audio/en/dovolenka-pri-mori-opalovaci-krem.mp3",
-        "de": "audio/de/dovolenka-pri-mori-opalovaci-krem.mp3",
-        "es": "audio/es/dovolenka-pri-mori-opalovaci-krem.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-opalovaci-krem.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-opalovaci-krem.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-opalovaci-krem.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-opalovaci-krem.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-opalovaci-krem.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-opalovaci-krem.mp3"
       },
       "oblast": null
     },
@@ -181,11 +181,11 @@
         "fr": "le ballon"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-lopta.mp3",
-        "en": "audio/en/dovolenka-pri-mori-lopta.mp3",
-        "de": "audio/de/dovolenka-pri-mori-lopta.mp3",
-        "es": "audio/es/dovolenka-pri-mori-lopta.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-lopta.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-lopta.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-lopta.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-lopta.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-lopta.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-lopta.mp3"
       },
       "oblast": null
     },
@@ -199,11 +199,11 @@
         "fr": "le seau"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-vedro.mp3",
-        "en": "audio/en/dovolenka-pri-mori-vedro.mp3",
-        "de": "audio/de/dovolenka-pri-mori-vedro.mp3",
-        "es": "audio/es/dovolenka-pri-mori-vedro.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-vedro.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-vedro.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-vedro.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-vedro.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-vedro.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-vedro.mp3"
       },
       "oblast": null
     },
@@ -217,11 +217,11 @@
         "fr": "la pelle"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-lopatka.mp3",
-        "en": "audio/en/dovolenka-pri-mori-lopatka.mp3",
-        "de": "audio/de/dovolenka-pri-mori-lopatka.mp3",
-        "es": "audio/es/dovolenka-pri-mori-lopatka.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-lopatka.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-lopatka.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-lopatka.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-lopatka.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-lopatka.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-lopatka.mp3"
       },
       "oblast": null
     },
@@ -235,11 +235,11 @@
         "fr": "la glace"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-zmrzlina.mp3",
-        "en": "audio/en/dovolenka-pri-mori-zmrzlina.mp3",
-        "de": "audio/de/dovolenka-pri-mori-zmrzlina.mp3",
-        "es": "audio/es/dovolenka-pri-mori-zmrzlina.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-zmrzlina.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-zmrzlina.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-zmrzlina.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-zmrzlina.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-zmrzlina.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-zmrzlina.mp3"
       },
       "oblast": null
     },
@@ -253,11 +253,11 @@
         "fr": "l'eau"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-voda.mp3",
-        "en": "audio/en/dovolenka-pri-mori-voda.mp3",
-        "de": "audio/de/dovolenka-pri-mori-voda.mp3",
-        "es": "audio/es/dovolenka-pri-mori-voda.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-voda.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-voda.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-voda.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-voda.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-voda.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-voda.mp3"
       },
       "oblast": null
     },
@@ -271,11 +271,11 @@
         "fr": "le bateau"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-lod.mp3",
-        "en": "audio/en/dovolenka-pri-mori-lod.mp3",
-        "de": "audio/de/dovolenka-pri-mori-lod.mp3",
-        "es": "audio/es/dovolenka-pri-mori-lod.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-lod.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-lod.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-lod.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-lod.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-lod.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-lod.mp3"
       },
       "oblast": null
     },
@@ -289,11 +289,11 @@
         "fr": "le poisson"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-ryba.mp3",
-        "en": "audio/en/dovolenka-pri-mori-ryba.mp3",
-        "de": "audio/de/dovolenka-pri-mori-ryba.mp3",
-        "es": "audio/es/dovolenka-pri-mori-ryba.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-ryba.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-ryba.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-ryba.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-ryba.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-ryba.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-ryba.mp3"
       },
       "oblast": null
     },
@@ -307,11 +307,11 @@
         "fr": "le crabe"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-krab.mp3",
-        "en": "audio/en/dovolenka-pri-mori-krab.mp3",
-        "de": "audio/de/dovolenka-pri-mori-krab.mp3",
-        "es": "audio/es/dovolenka-pri-mori-krab.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-krab.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-krab.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-krab.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-krab.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-krab.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-krab.mp3"
       },
       "oblast": null
     },
@@ -325,11 +325,11 @@
         "fr": "le soleil"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-slnko.mp3",
-        "en": "audio/en/dovolenka-pri-mori-slnko.mp3",
-        "de": "audio/de/dovolenka-pri-mori-slnko.mp3",
-        "es": "audio/es/dovolenka-pri-mori-slnko.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-slnko.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-slnko.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-slnko.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-slnko.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-slnko.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-slnko.mp3"
       },
       "oblast": null
     },
@@ -343,11 +343,11 @@
         "fr": "le sac"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-taska.mp3",
-        "en": "audio/en/dovolenka-pri-mori-taska.mp3",
-        "de": "audio/de/dovolenka-pri-mori-taska.mp3",
-        "es": "audio/es/dovolenka-pri-mori-taska.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-taska.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-taska.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-taska.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-taska.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-taska.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-taska.mp3"
       },
       "oblast": null
     },
@@ -361,11 +361,11 @@
         "fr": "les tongs"
       },
       "zvuk": {
-        "sk": "audio/sk/dovolenka-pri-mori-slapky.mp3",
-        "en": "audio/en/dovolenka-pri-mori-slapky.mp3",
-        "de": "audio/de/dovolenka-pri-mori-slapky.mp3",
-        "es": "audio/es/dovolenka-pri-mori-slapky.mp3",
-        "fr": "audio/fr/dovolenka-pri-mori-slapky.mp3"
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-slapky.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-slapky.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-slapky.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-slapky.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-slapky.mp3"
       },
       "oblast": null
     }

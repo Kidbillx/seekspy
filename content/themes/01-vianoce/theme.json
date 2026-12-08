@@ -19,11 +19,11 @@
         "fr": "le sapin de Noël"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-stromcek.mp3",
-        "en": "audio/en/vianoce-stromcek.mp3",
-        "de": "audio/de/vianoce-stromcek.mp3",
-        "es": "audio/es/vianoce-stromcek.mp3",
-        "fr": "audio/fr/vianoce-stromcek.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-stromcek.mp3",
+        "en": "audio/{hlas}/en/vianoce-stromcek.mp3",
+        "de": "audio/{hlas}/de/vianoce-stromcek.mp3",
+        "es": "audio/{hlas}/es/vianoce-stromcek.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-stromcek.mp3"
       },
       "oblast": null
     },
@@ -37,11 +37,11 @@
         "fr": "le cadeau"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-darcek.mp3",
-        "en": "audio/en/vianoce-darcek.mp3",
-        "de": "audio/de/vianoce-darcek.mp3",
-        "es": "audio/es/vianoce-darcek.mp3",
-        "fr": "audio/fr/vianoce-darcek.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-darcek.mp3",
+        "en": "audio/{hlas}/en/vianoce-darcek.mp3",
+        "de": "audio/{hlas}/de/vianoce-darcek.mp3",
+        "es": "audio/{hlas}/es/vianoce-darcek.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-darcek.mp3"
       },
       "oblast": null
     },
@@ -55,11 +55,11 @@
         "fr": "la boule de Noël"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-gula.mp3",
-        "en": "audio/en/vianoce-gula.mp3",
-        "de": "audio/de/vianoce-gula.mp3",
-        "es": "audio/es/vianoce-gula.mp3",
-        "fr": "audio/fr/vianoce-gula.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-gula.mp3",
+        "en": "audio/{hlas}/en/vianoce-gula.mp3",
+        "de": "audio/{hlas}/de/vianoce-gula.mp3",
+        "es": "audio/{hlas}/es/vianoce-gula.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-gula.mp3"
       },
       "oblast": null
     },
@@ -73,11 +73,11 @@
         "fr": "l'étoile"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-hviezda.mp3",
-        "en": "audio/en/vianoce-hviezda.mp3",
-        "de": "audio/de/vianoce-hviezda.mp3",
-        "es": "audio/es/vianoce-hviezda.mp3",
-        "fr": "audio/fr/vianoce-hviezda.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-hviezda.mp3",
+        "en": "audio/{hlas}/en/vianoce-hviezda.mp3",
+        "de": "audio/{hlas}/de/vianoce-hviezda.mp3",
+        "es": "audio/{hlas}/es/vianoce-hviezda.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-hviezda.mp3"
       },
       "oblast": null
     },
@@ -91,11 +91,11 @@
         "fr": "la guirlande lumineuse"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-svetielko.mp3",
-        "en": "audio/en/vianoce-svetielko.mp3",
-        "de": "audio/de/vianoce-svetielko.mp3",
-        "es": "audio/es/vianoce-svetielko.mp3",
-        "fr": "audio/fr/vianoce-svetielko.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-svetielko.mp3",
+        "en": "audio/{hlas}/en/vianoce-svetielko.mp3",
+        "de": "audio/{hlas}/de/vianoce-svetielko.mp3",
+        "es": "audio/{hlas}/es/vianoce-svetielko.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-svetielko.mp3"
       },
       "oblast": null
     },
@@ -109,11 +109,11 @@
         "fr": "la bougie"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-sviecka.mp3",
-        "en": "audio/en/vianoce-sviecka.mp3",
-        "de": "audio/de/vianoce-sviecka.mp3",
-        "es": "audio/es/vianoce-sviecka.mp3",
-        "fr": "audio/fr/vianoce-sviecka.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-sviecka.mp3",
+        "en": "audio/{hlas}/en/vianoce-sviecka.mp3",
+        "de": "audio/{hlas}/de/vianoce-sviecka.mp3",
+        "es": "audio/{hlas}/es/vianoce-sviecka.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-sviecka.mp3"
       },
       "oblast": null
     },
@@ -127,11 +127,11 @@
         "fr": "la clochette"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-zvoncek.mp3",
-        "en": "audio/en/vianoce-zvoncek.mp3",
-        "de": "audio/de/vianoce-zvoncek.mp3",
-        "es": "audio/es/vianoce-zvoncek.mp3",
-        "fr": "audio/fr/vianoce-zvoncek.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-zvoncek.mp3",
+        "en": "audio/{hlas}/en/vianoce-zvoncek.mp3",
+        "de": "audio/{hlas}/de/vianoce-zvoncek.mp3",
+        "es": "audio/{hlas}/es/vianoce-zvoncek.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-zvoncek.mp3"
       },
       "oblast": null
     },
@@ -145,11 +145,11 @@
         "fr": "la chaussette"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-ponozka.mp3",
-        "en": "audio/en/vianoce-ponozka.mp3",
-        "de": "audio/de/vianoce-ponozka.mp3",
-        "es": "audio/es/vianoce-ponozka.mp3",
-        "fr": "audio/fr/vianoce-ponozka.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-ponozka.mp3",
+        "en": "audio/{hlas}/en/vianoce-ponozka.mp3",
+        "de": "audio/{hlas}/de/vianoce-ponozka.mp3",
+        "es": "audio/{hlas}/es/vianoce-ponozka.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-ponozka.mp3"
       },
       "oblast": null
     },
@@ -163,11 +163,11 @@
         "fr": "le bonhomme de neige"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-snehuliak.mp3",
-        "en": "audio/en/vianoce-snehuliak.mp3",
-        "de": "audio/de/vianoce-snehuliak.mp3",
-        "es": "audio/es/vianoce-snehuliak.mp3",
-        "fr": "audio/fr/vianoce-snehuliak.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-snehuliak.mp3",
+        "en": "audio/{hlas}/en/vianoce-snehuliak.mp3",
+        "de": "audio/{hlas}/de/vianoce-snehuliak.mp3",
+        "es": "audio/{hlas}/es/vianoce-snehuliak.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-snehuliak.mp3"
       },
       "oblast": null
     },
@@ -181,11 +181,11 @@
         "fr": "la neige"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-sneh.mp3",
-        "en": "audio/en/vianoce-sneh.mp3",
-        "de": "audio/de/vianoce-sneh.mp3",
-        "es": "audio/es/vianoce-sneh.mp3",
-        "fr": "audio/fr/vianoce-sneh.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-sneh.mp3",
+        "en": "audio/{hlas}/en/vianoce-sneh.mp3",
+        "de": "audio/{hlas}/de/vianoce-sneh.mp3",
+        "es": "audio/{hlas}/es/vianoce-sneh.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-sneh.mp3"
       },
       "oblast": null
     },
@@ -199,11 +199,11 @@
         "fr": "le flocon de neige"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-vlocka.mp3",
-        "en": "audio/en/vianoce-vlocka.mp3",
-        "de": "audio/de/vianoce-vlocka.mp3",
-        "es": "audio/es/vianoce-vlocka.mp3",
-        "fr": "audio/fr/vianoce-vlocka.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-vlocka.mp3",
+        "en": "audio/{hlas}/en/vianoce-vlocka.mp3",
+        "de": "audio/{hlas}/de/vianoce-vlocka.mp3",
+        "es": "audio/{hlas}/es/vianoce-vlocka.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-vlocka.mp3"
       },
       "oblast": null
     },
@@ -217,11 +217,11 @@
         "fr": "le bonnet"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-ciapka.mp3",
-        "en": "audio/en/vianoce-ciapka.mp3",
-        "de": "audio/de/vianoce-ciapka.mp3",
-        "es": "audio/es/vianoce-ciapka.mp3",
-        "fr": "audio/fr/vianoce-ciapka.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-ciapka.mp3",
+        "en": "audio/{hlas}/en/vianoce-ciapka.mp3",
+        "de": "audio/{hlas}/de/vianoce-ciapka.mp3",
+        "es": "audio/{hlas}/es/vianoce-ciapka.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-ciapka.mp3"
       },
       "oblast": null
     },
@@ -235,11 +235,11 @@
         "fr": "le gant"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-rukavica.mp3",
-        "en": "audio/en/vianoce-rukavica.mp3",
-        "de": "audio/de/vianoce-rukavica.mp3",
-        "es": "audio/es/vianoce-rukavica.mp3",
-        "fr": "audio/fr/vianoce-rukavica.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-rukavica.mp3",
+        "en": "audio/{hlas}/en/vianoce-rukavica.mp3",
+        "de": "audio/{hlas}/de/vianoce-rukavica.mp3",
+        "es": "audio/{hlas}/es/vianoce-rukavica.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-rukavica.mp3"
       },
       "oblast": null
     },
@@ -253,11 +253,11 @@
         "fr": "l'écharpe"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-sal.mp3",
-        "en": "audio/en/vianoce-sal.mp3",
-        "de": "audio/de/vianoce-sal.mp3",
-        "es": "audio/es/vianoce-sal.mp3",
-        "fr": "audio/fr/vianoce-sal.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-sal.mp3",
+        "en": "audio/{hlas}/en/vianoce-sal.mp3",
+        "de": "audio/{hlas}/de/vianoce-sal.mp3",
+        "es": "audio/{hlas}/es/vianoce-sal.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-sal.mp3"
       },
       "oblast": null
     },
@@ -271,11 +271,11 @@
         "fr": "le renne"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-sob.mp3",
-        "en": "audio/en/vianoce-sob.mp3",
-        "de": "audio/de/vianoce-sob.mp3",
-        "es": "audio/es/vianoce-sob.mp3",
-        "fr": "audio/fr/vianoce-sob.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-sob.mp3",
+        "en": "audio/{hlas}/en/vianoce-sob.mp3",
+        "de": "audio/{hlas}/de/vianoce-sob.mp3",
+        "es": "audio/{hlas}/es/vianoce-sob.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-sob.mp3"
       },
       "oblast": null
     },
@@ -289,11 +289,11 @@
         "fr": "le traîneau"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-sane.mp3",
-        "en": "audio/en/vianoce-sane.mp3",
-        "de": "audio/de/vianoce-sane.mp3",
-        "es": "audio/es/vianoce-sane.mp3",
-        "fr": "audio/fr/vianoce-sane.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-sane.mp3",
+        "en": "audio/{hlas}/en/vianoce-sane.mp3",
+        "de": "audio/{hlas}/de/vianoce-sane.mp3",
+        "es": "audio/{hlas}/es/vianoce-sane.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-sane.mp3"
       },
       "oblast": null
     },
@@ -307,11 +307,11 @@
         "fr": "le pain d'épices"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-pernik.mp3",
-        "en": "audio/en/vianoce-pernik.mp3",
-        "de": "audio/de/vianoce-pernik.mp3",
-        "es": "audio/es/vianoce-pernik.mp3",
-        "fr": "audio/fr/vianoce-pernik.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-pernik.mp3",
+        "en": "audio/{hlas}/en/vianoce-pernik.mp3",
+        "de": "audio/{hlas}/de/vianoce-pernik.mp3",
+        "es": "audio/{hlas}/es/vianoce-pernik.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-pernik.mp3"
       },
       "oblast": null
     },
@@ -325,11 +325,11 @@
         "fr": "le biscuit de Noël"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-cukrovinka.mp3",
-        "en": "audio/en/vianoce-cukrovinka.mp3",
-        "de": "audio/de/vianoce-cukrovinka.mp3",
-        "es": "audio/es/vianoce-cukrovinka.mp3",
-        "fr": "audio/fr/vianoce-cukrovinka.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-cukrovinka.mp3",
+        "en": "audio/{hlas}/en/vianoce-cukrovinka.mp3",
+        "de": "audio/{hlas}/de/vianoce-cukrovinka.mp3",
+        "es": "audio/{hlas}/es/vianoce-cukrovinka.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-cukrovinka.mp3"
       },
       "oblast": null
     },
@@ -343,11 +343,11 @@
         "fr": "la carte de Noël"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-pohladnica.mp3",
-        "en": "audio/en/vianoce-pohladnica.mp3",
-        "de": "audio/de/vianoce-pohladnica.mp3",
-        "es": "audio/es/vianoce-pohladnica.mp3",
-        "fr": "audio/fr/vianoce-pohladnica.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-pohladnica.mp3",
+        "en": "audio/{hlas}/en/vianoce-pohladnica.mp3",
+        "de": "audio/{hlas}/de/vianoce-pohladnica.mp3",
+        "es": "audio/{hlas}/es/vianoce-pohladnica.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-pohladnica.mp3"
       },
       "oblast": null
     },
@@ -361,11 +361,11 @@
         "fr": "la boîte"
       },
       "zvuk": {
-        "sk": "audio/sk/vianoce-krabica.mp3",
-        "en": "audio/en/vianoce-krabica.mp3",
-        "de": "audio/de/vianoce-krabica.mp3",
-        "es": "audio/es/vianoce-krabica.mp3",
-        "fr": "audio/fr/vianoce-krabica.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-krabica.mp3",
+        "en": "audio/{hlas}/en/vianoce-krabica.mp3",
+        "de": "audio/{hlas}/de/vianoce-krabica.mp3",
+        "es": "audio/{hlas}/es/vianoce-krabica.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-krabica.mp3"
       },
       "oblast": null
     }

@@ -19,11 +19,11 @@
         "fr": "l'école"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-skola.mp3",
-        "en": "audio/en/skola-skola.mp3",
-        "de": "audio/de/skola-skola.mp3",
-        "es": "audio/es/skola-skola.mp3",
-        "fr": "audio/fr/skola-skola.mp3"
+        "sk": "audio/{hlas}/sk/skola-skola.mp3",
+        "en": "audio/{hlas}/en/skola-skola.mp3",
+        "de": "audio/{hlas}/de/skola-skola.mp3",
+        "es": "audio/{hlas}/es/skola-skola.mp3",
+        "fr": "audio/{hlas}/fr/skola-skola.mp3"
       },
       "oblast": null
     },
@@ -37,11 +37,11 @@
         "fr": "la salle de classe"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-trieda.mp3",
-        "en": "audio/en/skola-trieda.mp3",
-        "de": "audio/de/skola-trieda.mp3",
-        "es": "audio/es/skola-trieda.mp3",
-        "fr": "audio/fr/skola-trieda.mp3"
+        "sk": "audio/{hlas}/sk/skola-trieda.mp3",
+        "en": "audio/{hlas}/en/skola-trieda.mp3",
+        "de": "audio/{hlas}/de/skola-trieda.mp3",
+        "es": "audio/{hlas}/es/skola-trieda.mp3",
+        "fr": "audio/{hlas}/fr/skola-trieda.mp3"
       },
       "oblast": null
     },
@@ -55,11 +55,11 @@
         "fr": "le professeur"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-ucitel.mp3",
-        "en": "audio/en/skola-ucitel.mp3",
-        "de": "audio/de/skola-ucitel.mp3",
-        "es": "audio/es/skola-ucitel.mp3",
-        "fr": "audio/fr/skola-ucitel.mp3"
+        "sk": "audio/{hlas}/sk/skola-ucitel.mp3",
+        "en": "audio/{hlas}/en/skola-ucitel.mp3",
+        "de": "audio/{hlas}/de/skola-ucitel.mp3",
+        "es": "audio/{hlas}/es/skola-ucitel.mp3",
+        "fr": "audio/{hlas}/fr/skola-ucitel.mp3"
       },
       "oblast": null
     },
@@ -73,11 +73,11 @@
         "fr": "l'élève"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-ziak.mp3",
-        "en": "audio/en/skola-ziak.mp3",
-        "de": "audio/de/skola-ziak.mp3",
-        "es": "audio/es/skola-ziak.mp3",
-        "fr": "audio/fr/skola-ziak.mp3"
+        "sk": "audio/{hlas}/sk/skola-ziak.mp3",
+        "en": "audio/{hlas}/en/skola-ziak.mp3",
+        "de": "audio/{hlas}/de/skola-ziak.mp3",
+        "es": "audio/{hlas}/es/skola-ziak.mp3",
+        "fr": "audio/{hlas}/fr/skola-ziak.mp3"
       },
       "oblast": null
     },
@@ -91,11 +91,11 @@
         "fr": "le pupitre"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-lavica.mp3",
-        "en": "audio/en/skola-lavica.mp3",
-        "de": "audio/de/skola-lavica.mp3",
-        "es": "audio/es/skola-lavica.mp3",
-        "fr": "audio/fr/skola-lavica.mp3"
+        "sk": "audio/{hlas}/sk/skola-lavica.mp3",
+        "en": "audio/{hlas}/en/skola-lavica.mp3",
+        "de": "audio/{hlas}/de/skola-lavica.mp3",
+        "es": "audio/{hlas}/es/skola-lavica.mp3",
+        "fr": "audio/{hlas}/fr/skola-lavica.mp3"
       },
       "oblast": null
     },
@@ -109,11 +109,11 @@
         "fr": "la chaise"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-stolicka.mp3",
-        "en": "audio/en/skola-stolicka.mp3",
-        "de": "audio/de/skola-stolicka.mp3",
-        "es": "audio/es/skola-stolicka.mp3",
-        "fr": "audio/fr/skola-stolicka.mp3"
+        "sk": "audio/{hlas}/sk/skola-stolicka.mp3",
+        "en": "audio/{hlas}/en/skola-stolicka.mp3",
+        "de": "audio/{hlas}/de/skola-stolicka.mp3",
+        "es": "audio/{hlas}/es/skola-stolicka.mp3",
+        "fr": "audio/{hlas}/fr/skola-stolicka.mp3"
       },
       "oblast": null
     },
@@ -127,11 +127,11 @@
         "fr": "le tableau"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-tabula.mp3",
-        "en": "audio/en/skola-tabula.mp3",
-        "de": "audio/de/skola-tabula.mp3",
-        "es": "audio/es/skola-tabula.mp3",
-        "fr": "audio/fr/skola-tabula.mp3"
+        "sk": "audio/{hlas}/sk/skola-tabula.mp3",
+        "en": "audio/{hlas}/en/skola-tabula.mp3",
+        "de": "audio/{hlas}/de/skola-tabula.mp3",
+        "es": "audio/{hlas}/es/skola-tabula.mp3",
+        "fr": "audio/{hlas}/fr/skola-tabula.mp3"
       },
       "oblast": null
     },
@@ -145,11 +145,11 @@
         "fr": "le livre"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-kniha.mp3",
-        "en": "audio/en/skola-kniha.mp3",
-        "de": "audio/de/skola-kniha.mp3",
-        "es": "audio/es/skola-kniha.mp3",
-        "fr": "audio/fr/skola-kniha.mp3"
+        "sk": "audio/{hlas}/sk/skola-kniha.mp3",
+        "en": "audio/{hlas}/en/skola-kniha.mp3",
+        "de": "audio/{hlas}/de/skola-kniha.mp3",
+        "es": "audio/{hlas}/es/skola-kniha.mp3",
+        "fr": "audio/{hlas}/fr/skola-kniha.mp3"
       },
       "oblast": null
     },
@@ -163,11 +163,11 @@
         "fr": "le cahier"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-zosit.mp3",
-        "en": "audio/en/skola-zosit.mp3",
-        "de": "audio/de/skola-zosit.mp3",
-        "es": "audio/es/skola-zosit.mp3",
-        "fr": "audio/fr/skola-zosit.mp3"
+        "sk": "audio/{hlas}/sk/skola-zosit.mp3",
+        "en": "audio/{hlas}/en/skola-zosit.mp3",
+        "de": "audio/{hlas}/de/skola-zosit.mp3",
+        "es": "audio/{hlas}/es/skola-zosit.mp3",
+        "fr": "audio/{hlas}/fr/skola-zosit.mp3"
       },
       "oblast": null
     },
@@ -181,11 +181,11 @@
         "fr": "le papier"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-papier.mp3",
-        "en": "audio/en/skola-papier.mp3",
-        "de": "audio/de/skola-papier.mp3",
-        "es": "audio/es/skola-papier.mp3",
-        "fr": "audio/fr/skola-papier.mp3"
+        "sk": "audio/{hlas}/sk/skola-papier.mp3",
+        "en": "audio/{hlas}/en/skola-papier.mp3",
+        "de": "audio/{hlas}/de/skola-papier.mp3",
+        "es": "audio/{hlas}/es/skola-papier.mp3",
+        "fr": "audio/{hlas}/fr/skola-papier.mp3"
       },
       "oblast": null
     },
@@ -199,11 +199,11 @@
         "fr": "le crayon"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-ceruzka.mp3",
-        "en": "audio/en/skola-ceruzka.mp3",
-        "de": "audio/de/skola-ceruzka.mp3",
-        "es": "audio/es/skola-ceruzka.mp3",
-        "fr": "audio/fr/skola-ceruzka.mp3"
+        "sk": "audio/{hlas}/sk/skola-ceruzka.mp3",
+        "en": "audio/{hlas}/en/skola-ceruzka.mp3",
+        "de": "audio/{hlas}/de/skola-ceruzka.mp3",
+        "es": "audio/{hlas}/es/skola-ceruzka.mp3",
+        "fr": "audio/{hlas}/fr/skola-ceruzka.mp3"
       },
       "oblast": null
     },
@@ -217,11 +217,11 @@
         "fr": "le stylo"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-pero.mp3",
-        "en": "audio/en/skola-pero.mp3",
-        "de": "audio/de/skola-pero.mp3",
-        "es": "audio/es/skola-pero.mp3",
-        "fr": "audio/fr/skola-pero.mp3"
+        "sk": "audio/{hlas}/sk/skola-pero.mp3",
+        "en": "audio/{hlas}/en/skola-pero.mp3",
+        "de": "audio/{hlas}/de/skola-pero.mp3",
+        "es": "audio/{hlas}/es/skola-pero.mp3",
+        "fr": "audio/{hlas}/fr/skola-pero.mp3"
       },
       "oblast": null
     },
@@ -235,11 +235,11 @@
         "fr": "la gomme"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-guma.mp3",
-        "en": "audio/en/skola-guma.mp3",
-        "de": "audio/de/skola-guma.mp3",
-        "es": "audio/es/skola-guma.mp3",
-        "fr": "audio/fr/skola-guma.mp3"
+        "sk": "audio/{hlas}/sk/skola-guma.mp3",
+        "en": "audio/{hlas}/en/skola-guma.mp3",
+        "de": "audio/{hlas}/de/skola-guma.mp3",
+        "es": "audio/{hlas}/es/skola-guma.mp3",
+        "fr": "audio/{hlas}/fr/skola-guma.mp3"
       },
       "oblast": null
     },
@@ -253,11 +253,11 @@
         "fr": "la règle"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-pravitko.mp3",
-        "en": "audio/en/skola-pravitko.mp3",
-        "de": "audio/de/skola-pravitko.mp3",
-        "es": "audio/es/skola-pravitko.mp3",
-        "fr": "audio/fr/skola-pravitko.mp3"
+        "sk": "audio/{hlas}/sk/skola-pravitko.mp3",
+        "en": "audio/{hlas}/en/skola-pravitko.mp3",
+        "de": "audio/{hlas}/de/skola-pravitko.mp3",
+        "es": "audio/{hlas}/es/skola-pravitko.mp3",
+        "fr": "audio/{hlas}/fr/skola-pravitko.mp3"
       },
       "oblast": null
     },
@@ -271,11 +271,11 @@
         "fr": "le cartable"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-taska.mp3",
-        "en": "audio/en/skola-taska.mp3",
-        "de": "audio/de/skola-taska.mp3",
-        "es": "audio/es/skola-taska.mp3",
-        "fr": "audio/fr/skola-taska.mp3"
+        "sk": "audio/{hlas}/sk/skola-taska.mp3",
+        "en": "audio/{hlas}/en/skola-taska.mp3",
+        "de": "audio/{hlas}/de/skola-taska.mp3",
+        "es": "audio/{hlas}/es/skola-taska.mp3",
+        "fr": "audio/{hlas}/fr/skola-taska.mp3"
       },
       "oblast": null
     },
@@ -289,11 +289,11 @@
         "fr": "la trousse"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-peracnik.mp3",
-        "en": "audio/en/skola-peracnik.mp3",
-        "de": "audio/de/skola-peracnik.mp3",
-        "es": "audio/es/skola-peracnik.mp3",
-        "fr": "audio/fr/skola-peracnik.mp3"
+        "sk": "audio/{hlas}/sk/skola-peracnik.mp3",
+        "en": "audio/{hlas}/en/skola-peracnik.mp3",
+        "de": "audio/{hlas}/de/skola-peracnik.mp3",
+        "es": "audio/{hlas}/es/skola-peracnik.mp3",
+        "fr": "audio/{hlas}/fr/skola-peracnik.mp3"
       },
       "oblast": null
     },
@@ -307,11 +307,11 @@
         "fr": "le crayon de couleur"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-farbicka.mp3",
-        "en": "audio/en/skola-farbicka.mp3",
-        "de": "audio/de/skola-farbicka.mp3",
-        "es": "audio/es/skola-farbicka.mp3",
-        "fr": "audio/fr/skola-farbicka.mp3"
+        "sk": "audio/{hlas}/sk/skola-farbicka.mp3",
+        "en": "audio/{hlas}/en/skola-farbicka.mp3",
+        "de": "audio/{hlas}/de/skola-farbicka.mp3",
+        "es": "audio/{hlas}/es/skola-farbicka.mp3",
+        "fr": "audio/{hlas}/fr/skola-farbicka.mp3"
       },
       "oblast": null
     },
@@ -325,11 +325,11 @@
         "fr": "les ciseaux"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-noznice.mp3",
-        "en": "audio/en/skola-noznice.mp3",
-        "de": "audio/de/skola-noznice.mp3",
-        "es": "audio/es/skola-noznice.mp3",
-        "fr": "audio/fr/skola-noznice.mp3"
+        "sk": "audio/{hlas}/sk/skola-noznice.mp3",
+        "en": "audio/{hlas}/en/skola-noznice.mp3",
+        "de": "audio/{hlas}/de/skola-noznice.mp3",
+        "es": "audio/{hlas}/es/skola-noznice.mp3",
+        "fr": "audio/{hlas}/fr/skola-noznice.mp3"
       },
       "oblast": null
     },
@@ -343,11 +343,11 @@
         "fr": "la colle"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-lepidlo.mp3",
-        "en": "audio/en/skola-lepidlo.mp3",
-        "de": "audio/de/skola-lepidlo.mp3",
-        "es": "audio/es/skola-lepidlo.mp3",
-        "fr": "audio/fr/skola-lepidlo.mp3"
+        "sk": "audio/{hlas}/sk/skola-lepidlo.mp3",
+        "en": "audio/{hlas}/en/skola-lepidlo.mp3",
+        "de": "audio/{hlas}/de/skola-lepidlo.mp3",
+        "es": "audio/{hlas}/es/skola-lepidlo.mp3",
+        "fr": "audio/{hlas}/fr/skola-lepidlo.mp3"
       },
       "oblast": null
     },
@@ -361,11 +361,11 @@
         "fr": "le goûter"
       },
       "zvuk": {
-        "sk": "audio/sk/skola-desiata.mp3",
-        "en": "audio/en/skola-desiata.mp3",
-        "de": "audio/de/skola-desiata.mp3",
-        "es": "audio/es/skola-desiata.mp3",
-        "fr": "audio/fr/skola-desiata.mp3"
+        "sk": "audio/{hlas}/sk/skola-desiata.mp3",
+        "en": "audio/{hlas}/en/skola-desiata.mp3",
+        "de": "audio/{hlas}/de/skola-desiata.mp3",
+        "es": "audio/{hlas}/es/skola-desiata.mp3",
+        "fr": "audio/{hlas}/fr/skola-desiata.mp3"
       },
       "oblast": null
     }
