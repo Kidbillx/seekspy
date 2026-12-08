@@ -37,7 +37,7 @@ Rozhranie má stále rovnaké farby; každá téma má navyše vlastnú farbu po
 
 Vybraný štýl je **sklenená bublina**: priehľadné 3D bubliny s odleskom, ako mydlové bubliny. Vyskúšať sa dá v [hrateľnom prototype](https://claude.ai/artifact/5ym6C4tiS7aqfFvHdHqgfM).
 
-- **Vzhľad:** priehľadná výplň s jemným modrým nádychom, tmavomodrý obrys (#0B1A3A) s tenkým bielym vnútorným okrajom, svetlá škvrna vľavo hore a malý odlesk vpravo dole; text biely s tmavým tieňom.
+- **Vzhľad:** priehľadná výplň s jemným modrým nádychom, tmavomodrý obrys (#0B1A3A) s tenkým bielym vnútorným okrajom, svetlá škvrna vľavo hore a malý odlesk vpravo dole; text biely s tmavomodrým obrysom (#0B1A3A).
 - **Bubliny predmetov:** zaoblené pilulky, vľavo z nich vykukuje 3D obrázok predmetu v bielom krúžku; nájdený predmet zozelenie a dostane fajku.
 - **Pohyb:** bublina sa nakláňa pod prstom alebo myšou, pri stlačení sa zmenší; nájdený predmet vyletí z obrázka do svojej bubliny.
 - **Ostatné prvky v rovnakom štýle:** späť, mince, časomiera, lupa s červeným počítadlom, ozubené koliesko nastavení a ukazovateľ postupu.
