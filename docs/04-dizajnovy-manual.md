@@ -119,6 +119,7 @@ Každá téma má jedného avatara v jej štýle. Pri prvom spustení si hráč 
 - Všetkých 10 avatarov je na výber hneď od začiatku, aby si každý našiel svojho; avatary majú rôzne farby pleti a účesy.
 - Za 30 hviezd v téme sa odomkne zlatý rámček pre avatara tejto témy.
 - Avatar sa dá kedykoľvek zmeniť v profile.
+- Avatar určuje hlas, ktorý číta slovíčka: dievčenský alebo chlapčenský detský hlas (nahrávky v audio/dievca a audio/chlapec).
 - Keďže hra je verejná aj pre deti, nikde sa nepýta skutočné meno ani fotka, len prezývka.
 
 ## Obrazovky
