@@ -19,8 +19,8 @@ Hra je rozdelená na témy a každá téma má 10 levelov, od najľahšieho (1) 
 
 - Prvých 10 tém: Vianoce, Halloween, Dovolenka pri mori, Zvieratá a farma, Škola, Domov, Záhrada a park, Jedlo a nápoje, Mesto a doprava, Šport a pohyb. Ďalšie témy budeme pridávať.
 - Všetky obrázky a predmety v téme patria k nej, takže hráč sa učí slovíčka po témach.
-- Level sa odomkne splnením predchádzajúceho levelu.
-- Ďalšia téma sa odomkne po dokončení levelu 10 predchádzajúcej témy.
+- Všetky témy sú otvorené od začiatku, v každej je otvorený level 1.
+- Ďalší level sa odomkne až po plnom skóre (3 hviezdy, teda všetky predmety nájdené) v predchádzajúcom leveli.
 - V jednej téme sa dá získať najviac 30 hviezd (10 levelov × 3).
 
 ## Priebeh levelu

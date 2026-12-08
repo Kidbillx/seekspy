@@ -61,7 +61,7 @@ Každá téma má vlastného maznáčika; hráč začína s jedným a ďalšie z
 | Šport a pohyb | Psík | Dash | Čelenka a píšťalka |
 
 - Na začiatku má hráč sobíka Tinka z prvej témy.
-- Dokončenie levelu 10 v téme odomkne jej maznáčika.
+- 3 hviezdy v leveli 10 témy odomknú jej maznáčika.
 - Maznáčika sa dá kedykoľvek vymeniť v časti Moja izba.
 
 **Spoločný vzhľad**
@@ -132,7 +132,7 @@ Hra má 8 obrazoviek; najdôležitejšia je hracia obrazovka, kde obrázok zaber
 | --- | --- |
 | Prihlásenie | Jazyk, prezývka, výber avatara |
 | Menu | Avatar, mince, lupy, tlačidlá Hrať, Moja izba, Obchod, Nastavenia |
-| Výber témy | Karty 10 tém s počtom hviezd, zamknuté témy so zámkom |
+| Výber témy | Karty 10 tém s počtom hviezd (všetky otvorené) |
 | Výber levelu | Cestička 10 levelov s hviezdami, maznáčik stojí pri aktuálnom leveli |
 | Úvod levelu | Číslo levelu, 60 s, počet lúp, „Ťukni pre štart“ |
 | Hra | Ako je popísané vyššie |

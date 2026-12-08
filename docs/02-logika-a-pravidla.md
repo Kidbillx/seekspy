@@ -43,7 +43,7 @@ stateDiagram-v2
     Vyhra --> VyberLevelu: ďalší level
 ```
 
-Po prehre hráč skúsi ten istý level znova; po výhre sa vráti do výberu levelov, kde je odomknutý ďalší level.
+Po prehre hráč skúsi ten istý level znova; po výhre sa vráti do výberu levelov; ak získal 3 hviezdy, je tam odomknutý ďalší level.
 
 ## Pravidlá počas levelu
 
@@ -108,13 +108,13 @@ odmena   = zaokruhli_dole(zaklad × nasobok) + zaokruhli_dole(zostavajuciCas)
 
 ## Postup a profil hráča
 
-Postup je lineárny: level sa odomkne výhrou v predchádzajúcom leveli a téma výhrou v leveli 10 predchádzajúcej témy.
+Témy sú otvorené všetky naraz, levely v téme idú za sebou: ďalší level sa otvorí až po plnom skóre v predchádzajúcom.
 
 **Odomykanie**
 
-- Na začiatku je odomknutý len level 1 prvej témy.
-- Výhra v leveli N odomkne level N + 1 tej istej témy.
-- Výhra v leveli 10 odomkne level 1 ďalšej témy a ako bonus dá +3 lupy a maznáčika tejto témy (len prvýkrát).
+- Na začiatku je v každej téme odomknutý level 1.
+- 3 hviezdy v leveli N (všetky predmety nájdené, aspoň 20 s zostáva, najviac 2 chyby) odomknú level N + 1 tej istej témy. Výhra s 1 alebo 2 hviezdami dá mince, ale ďalší level neotvorí.
+- 3 hviezdy v leveli 10 dokončia tému a ako bonus dajú +3 lupy a maznáčika tejto témy (len prvýkrát).
 - Každý už odomknutý level sa dá kedykoľvek hrať znova.
 
 **Uložený profil hráča**
