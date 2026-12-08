@@ -181,6 +181,21 @@ Každá téma má vlastné prostredie a farby; chameleón Seeky sa v nej prefarb
 | Mesto a doprava | Križovatka, stanica, námestie | sivá, žltá, modrá | žltý ako taxík |
 | Šport a pohyb | Štadión, telocvičňa, ihrisko | modrá, oranžová | v drese |
 
+**Hudba tém.** Každá téma má známu skladbu, ktorá je voľné dielo (public domain): skladateľ zomrel pred viac ako 70 rokmi alebo ide o ľudovú pieseň. Nahrávky robíme sami, cudzie nahrávky nepoužívame.
+
+| Téma | Skladba | Pôvod |
+| --- | --- | --- |
+| Vianoce | Jingle Bells | J. L. Pierpont, 1857 |
+| Halloween | V sieni kráľa hôr | E. Grieg, 1875 |
+| Dovolenka pri mori | O sole mio | E. di Capua, 1898 |
+| Zvieratá a farma | Old MacDonald Had a Farm | ľudová |
+| Škola | Twinkle Twinkle (melódia abecedy) | ľudová, Francúzsko 18. st. |
+| Domov | Uspávanka (Wiegenlied) | J. Brahms, 1868 |
+| Záhrada a park | Jar zo Štyroch ročných období | A. Vivaldi, 1725 |
+| Jedlo a nápoje | Tanec cukrovej víly | P. I. Čajkovskij, 1892 |
+| Mesto a doprava | Radeckého pochod | J. Strauss st., 1848 |
+| Šport a pohyb | When the Saints Go Marching In | ľudová |
+
 **Vzorové zadanie pre ilustrátora alebo AI** (v angličtine, lebo nástroje na obrázky jej rozumejú najlepšie):
 
 ```
