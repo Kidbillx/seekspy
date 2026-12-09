@@ -161,6 +161,13 @@ Na tablete a PC sa obrázok zobrazí na šírku a zoznam predmetov sa presunie d
 
 **Denný bonus:** pri prvom spustení v nový deň sa ukáže okno „Denný bonus!“ s lupou a hráč dostane +1 lupu.
 
+**Veľká výzva (špeciálna téma):** hrá sa na školskej tabuli z Kidbillovho obrázka (art/scenes/special). Má zelený povrch, strieborný hliníkový rám a dole poličku s kriedami a špongiou.
+- Tabuľa má najviac 3 strany. Stredná strana má kriedové slniečko, obláčik, srdiečko, kvietok a domček. Ľavá má hviezdu, raketu, planétu a chlapca. Pravá má piškvorky, dúhu, hviezdu a dievča. Medzi stranami je kovový pásik a dole sú bodky so zobrazenou stranou. Na okrajoch sú polopriehľadné šípky.
+- Veci sú veľké výrezy s tieňom, mierne natočené. Veľké veci zo scén sú v okrúhlej sklenenej bubline s tmavým obrysom (#0B1A3A), pri ľavom alebo pravom okraji. Nájdená vec zmizne a ostane po nej kriedová fajka ✓.
+- Vo výbere tém má karta ako pozadie celú tabuľu. Zamknutá je sivá a má nápis „🔒 Dokonči 3 témy (x/3)“.
+- Tajní maznáčikovia Rexo, Lumi a Zip sú v Mojej izbe vo vlastnom rade pod ostatnými, tri vedľa seba. Kým ich hráč nemá, sú to čierne siluety s menom „???“.
+- Veci z obchodu pre túto tému sú sivé so zámkom, kým sa téma neotvorí.
+
 **Pauza:** ťuknutie na časomieru hru zastaví, obrázok sa rozmaže a bubliny s predmetmi zmiznú, aby sa počas pauzy nedalo hľadať. V strede je symbol pauzy; po ukázaní myšou alebo prvom ťuknutí sa zmení na play a potvrdením sa hra spustí.
 
 **Jazyk hry a jazyk slovíčok:** pri prvom spustení si hráč vyberie jazyk hry a celé rozhranie je potom v ňom (menu, nastavenia, pauza, výhra, prehra, názvy tém). Jazyk slovíčok v bublinách a hlasu je na začiatku rovnaký a dá sa zmeniť v nastaveniach.
