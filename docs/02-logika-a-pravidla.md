@@ -193,9 +193,14 @@ Extrémne ťažká bonusová téma, v ktorej hráč hľadá veci zo všetkých t
 - Dovtedy je vo výbere tém posledná, zamknutá, s nápisom „Dokonči 3 témy (x/3)“. Ťuknutie ukáže, ako ju otvoriť.
 - Keď hráč dokončí tretiu tému, po oslave maznáčika sa ukáže okno „Veľká výzva je otvorená!“ s konfetami a fanfárou.
 
-**Obsah:** všetky veci z dokončených tém, s ich obrázkami, prekladmi a nahratými hlasmi. Netreba novú grafiku ani preklady. Každá ďalšia dokončená téma pridá ďalších 20 vecí a jej scénu.
+**Obsah:** všetky veci z dokončených tém, s ich obrázkami, prekladmi a nahratými hlasmi. Netreba novú grafiku ani preklady. Každá ďalšia dokončená téma pridá ďalších 20 vecí.
 
-**Hranie:** pod obrázkom sú malé náhľady scén dokončených tém. Hráč medzi nimi prepína a hľadá, v ktorej scéne je vec z bubliny. Lupa prepne na správnu scénu a vec ukáže.
+**Pozadie a hranie:** pozadím je školská tabuľa (zelená, drevený rám, polička s kriedami, kriedové čmáranice). Veci levelu sú na nej ako samostatné výrezy, rozhádzané s miernym natočením.
+- Tabuľa má toľko strán, koľko treba pre počet vecí: najviac 10 vecí na stranu, takže 15 vecí = 2 strany, 60 vecí = 6 strán.
+- Medzi stranami sa posúva potiahnutím prstom alebo myšou do strany, šípkami na okrajoch alebo šípkami na klávesnici. Tabuľa sa plynule posunie, bodky dole ukazujú, na ktorej strane hráč je.
+- Veci sú na strany rozdelené náhodne, takže hráč musí hľadať aj to, na ktorej strane je vec z bubliny.
+- Nájdená vec zmizne a na jej mieste ostane kriedová fajka ✓. Ťuknutie na prázdnu tabuľu alebo na inú vec je chyba.
+- Lupa posunie tabuľu na stranu s vecou a vec ukáže.
 
 **Levely:** vždy 60 sekúnd, 4 bubliny naraz.
 
