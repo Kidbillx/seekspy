@@ -6,7 +6,7 @@
 UltraSeek ne retient que ce dont il a besoin pour jouer : ton pseudo, ton avatar, tes étoiles et tes réglages. Tout reste **uniquement sur ton appareil**. Nous ne l’envoyons nulle part et personne d’autre ne peut le voir. N’utilise jamais ton vrai nom comme pseudo.
 
 ## Qui est responsable du jeu
-UltraSeek est créé et géré par son auteur (« nous »). Contact : **[ajouter l’e-mail de contact]**.
+UltraSeek est créé et géré par son auteur (« nous »). Contact : [ultraseek@kidbill.eu](mailto:ultraseek@kidbill.eu).
 
 ## Quelles données le jeu conserve
 Le jeu enregistre dans le stockage du navigateur ou de l’application (localStorage) de ton appareil :

@@ -6,7 +6,7 @@
 UltraSeek si pamätá iba to, čo potrebuje na hranie: tvoju prezývku, avatara, hviezdy a nastavenia. Všetko zostáva **iba v tvojom zariadení**. Nikam to neposielame a nikto iný to nevidí. Ako prezývku nikdy nepoužívaj svoje skutočné meno.
 
 ## Kto je za hru zodpovedný
-Hru UltraSeek vytvára a prevádzkuje jej autor (ďalej „my“). Kontakt: **[doplniť kontaktný e-mail]**.
+Hru UltraSeek vytvára a prevádzkuje jej autor (ďalej „my“). Kontakt: [ultraseek@kidbill.eu](mailto:ultraseek@kidbill.eu).
 
 ## Aké údaje hra uchováva
 Hra ukladá do pamäte prehliadača alebo aplikácie (localStorage) v tvojom zariadení:

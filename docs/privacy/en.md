@@ -6,7 +6,7 @@
 UltraSeek only remembers what it needs for playing: your nickname, your avatar, your stars and your settings. Everything stays **only on your device**. We don't send it anywhere and nobody else can see it. Never use your real name as your nickname.
 
 ## Who is responsible for the game
-UltraSeek is made and run by its author ("we"). Contact: **[add contact e-mail]**.
+UltraSeek is made and run by its author ("we"). Contact: [ultraseek@kidbill.eu](mailto:ultraseek@kidbill.eu).
 
 ## What the game stores
 The game saves the following in the browser or app storage (localStorage) on your device:

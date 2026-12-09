@@ -6,7 +6,7 @@
 UltraSeek merkt sich nur, was es zum Spielen braucht: deinen Spitznamen, deinen Avatar, deine Sterne und deine Einstellungen. Alles bleibt **nur auf deinem Gerät**. Wir schicken nichts weg und niemand sonst kann es sehen. Nimm nie deinen echten Namen als Spitznamen.
 
 ## Wer für das Spiel verantwortlich ist
-UltraSeek wird von seinem Autor entwickelt und betrieben („wir“). Kontakt: **[Kontakt-E-Mail einfügen]**.
+UltraSeek wird von seinem Autor entwickelt und betrieben („wir“). Kontakt: [ultraseek@kidbill.eu](mailto:ultraseek@kidbill.eu).
 
 ## Welche Daten das Spiel speichert
 Das Spiel speichert im Browser- oder App-Speicher (localStorage) auf deinem Gerät:
