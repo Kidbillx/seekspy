@@ -79,7 +79,7 @@ Hráč má 60 s na nájdenie všetkých predmetov zo zoznamu; každé kliknutie 
 
 ## Výpočet hviezd a mincí
 
-Hviezdy a mince sa počítajú iba pri výhre, z dvoch údajov: zostávajúci čas a počet chýb. Použitie lupy hodnotenie neovplyvní.
+Hviezdy sa počítajú iba pri výhre, z dvoch údajov: zostávajúci čas a počet chýb. Mince závisia od nových hviezd. Použitie lupy hodnotenie neovplyvní.
 
 **Hviezdy**
 
@@ -93,23 +93,28 @@ ak zostavajuciCas >= 20:
 
 **Mince**
 
+Mince sa platia iba za nové hviezdy. Za každú hviezdu, ktorú hráč v leveli získa prvýkrát, dostane mince podľa čísla levelu:
+
+| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mince za 1 novú hviezdu | 3 | 3 | 4 | 4 | 5 | 5 | 6 | 6 | 7 | 7 |
+
 ```
-zaklad   = 10 × cisloLevelu
-nasobok  = 1 (1 hviezda) | 1,5 (2 hviezdy) | 2 (3 hviezdy)
-odmena   = zaokruhli_dole(zaklad × nasobok) + zaokruhli_dole(zostavajuciCas)
+nove_hviezdy = max(0, hviezdy - doterajsie_najlepsie_hviezdy)
+odmena       = nove_hviezdy × minceZaHviezdu[cisloLevelu]
 ```
 
-**Opakovanie levelu**
-
-- Hra si pre každý level pamätá najlepší počet hviezd a najvyššiu vyplatenú odmenu.
-- Ak hráč získa viac hviezd ako predtým, dostane rozdiel: nová odmena mínus doteraz vyplatená.
-- Ak hviezdy nezlepší, dostane 0 mincí.
+- Opakovanie levelu bez zlepšenia dá 0 mincí, takže sa mince nedajú „farmiť“.
+- Jedna téma na 3 hviezdy dá 150 mincí, všetkých 10 tém dá 1 500 mincí.
+- Všetko v obchode kúpené raz stojí 750 mincí. Za celú hru sa teda dá zarobiť najviac 2× toľko, ako stojí celý obchod.
 
 | Príklad | Výpočet | Mince |
 | --- | --- | --- |
-| Level 1, 1 hviezda, ostalo 8 s | 10 × 1 + 8 | 18 |
-| Level 5, 3 hviezdy, ostalo 25 s | 50 × 2 + 25 | 125 |
-| Level 10, 2 hviezdy, ostalo 21 s | 100 × 1,5 + 21 | 171 |
+| Level 1, prvýkrát 3 hviezdy | 3 × 3 | 9 |
+| Level 5, predtým 1 hviezda, teraz 3 | 2 × 5 | 10 |
+| Level 10, opakovanie, znova 3 hviezdy | 0 × 7 | 0 |
+
+Keďže ďalší level sa odomkne až pri 3 hviezdach, hráč, ktorý prejde všetky témy, má vždy presne 1 500 mincí. Po každej téme je to o 150 viac, čo stačí asi na 1/5 obchodu.
 
 ## Postup a profil hráča
 
@@ -148,7 +153,7 @@ V obchode sa platí iba mincami získanými hraním, nikdy skutočnými peniazmi
 
 | Časť | Položky | Cena | Ako funguje |
 | --- | --- | --- | --- |
-| Pomocníci | 1 lupa / balíček 3 lúp | 10 / 25 mincí | Pridá lupy do zásoby |
+| Pomocníci | 1 lupa / balíček 3 lúp | 10 / 30 mincí | Pridá lupy do zásoby |
 | Pomocníci | +15 sekúnd | 15 mincí | Pri 10 s do konca sa pri časomiere ukáže tlačidlo +15 s, najviac 1× za level |
 | Pomocníci | Štít | 20 mincí | Prvá chyba v leveli sa nepočíta a minie sa 1 štít |
 | Moja izba | Dekorácie (stromček, tekvica, surf, kvetináč, lampa, macko, lopta, obraz) | 25–40 mincí | Kúpené raz, natrvalo sa objavia v izbe |
