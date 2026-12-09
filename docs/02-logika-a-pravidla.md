@@ -144,7 +144,18 @@ V prvej verzii sa profil ukladá v zariadení hráča. Pre rebríček a multipla
 
 **Obchod**
 
-- 1 lupa = 10 mincí. Nákup sa nedá dokončiť, ak hráč nemá dosť mincí.
+V obchode sa platí iba mincami získanými hraním, nikdy skutočnými peniazmi. Nákup sa nedá dokončiť, ak hráč nemá dosť mincí. Obchod má tri časti.
+
+| Časť | Položky | Cena | Ako funguje |
+| --- | --- | --- | --- |
+| Pomocníci | 1 lupa / balíček 3 lúp | 10 / 25 mincí | Pridá lupy do zásoby |
+| Pomocníci | +15 sekúnd | 15 mincí | Pri 10 s do konca sa pri časomiere ukáže tlačidlo +15 s, najviac 1× za level |
+| Pomocníci | Štít | 20 mincí | Prvá chyba v leveli sa nepočíta a minie sa 1 štít |
+| Moja izba | Dekorácie (stromček, tekvica, surf, kvetináč, lampa, macko, lopta, obraz) | 25–40 mincí | Kúpené raz, natrvalo sa objavia v izbe |
+| Moja izba | Doplnky pre maznáčika (klobúk, okuliare, šál, korunka) | 25–60 mincí | Kúpené raz, maznáčik nosí jeden vybraný |
+| Môj štýl | Rámček avatara, farba bublín, zvuk pri náleze, konfety pri výhre | 20–50 mincí | Kúpené raz, v každej skupine je zapnutá jedna možnosť |
+
+Pomocníci (+15 s a štít) uľahčujú hru, ale nemenia pravidlá hviezd: +15 s sa pripočíta k času a štít len zruší prvú chybu. Všetky levely sa dajú prejsť aj bez nákupov. Veci z izby a štýlu sú iba kozmetické.
 
 ## Hraničné prípady a férovosť
 
