@@ -226,6 +226,9 @@ Každá téma má vlastné prostredie a farby; chameleón Seeky sa v nej prefarb
 | Jedlo a nápoje | Tanec cukrovej víly | P. I. Čajkovskij, 1892 |
 | Mesto a doprava | Radeckého pochod | J. Strauss st., 1848 |
 | Šport a pohyb | When the Saints Go Marching In | ľudová |
+| Veľká výzva | Kankán (Galop infernal) | J. Offenbach, 1858 |
+
+Nahrávky sú hotové (12-09) v priečinku `music/`: vlastné aranžmány s nástrojmi FluidR3_GM (MIT), MP3 96 kb/s, plynulá slučka, rovnaká hlasitosť. Halloween sa pri každom opakovaní zrýchľuje ako v originále. Robí ich skript `tools/music/render.py`.
 
 **Vzorové zadanie pre ilustrátora alebo AI** (v angličtine, lebo nástroje na obrázky jej rozumejú najlepšie):
 
