@@ -99,7 +99,7 @@ Hra bude rásť, preto nič z obsahu nie je napísané priamo v kóde. Kód čí
 4. **Téma ako balíček.** Priečinok témy obsahuje `theme.json`, scénu po vrstvách, predmety, hudbu a zvuky slov (jeden súbor na tému, hlas a jazyk). Téma odkazuje na svojho maznáčika a avatara cez ID.
 5. **Načítanie podľa potreby.** Hra pri štarte stiahne len katalógy a tému si stiahne až pri hraní. Odohraté témy si PWA uloží aj na hranie bez internetu. Hra tak ostane malá, aj keď bude mať 50 tém.
 6. **Nový obsah bez novej aplikácie.** Katalógy sa načítajú z webu, takže novú tému dostane aj aplikácia z obchodu bez aktualizácie.
-7. **Kontrola obsahu.** Skript pred zverejnením skontroluje každý balíček: chýbajúci preklad, zvuk, obrázok alebo neznáme ID.
+7. **Kontrola obsahu.** Skript pred zverejnením skontroluje každý balíček: chýbajúci preklad, zvuk, obrázok alebo neznáme ID. Skontroluje aj rovnováhu mincí: mince za všetky témy musia byť 1,8 až 2× cena celého obchodu (pravidlo v časti Logika a pravidlá).
 
 **Bonusy.** Každý typ bonusu (napríklad mince, lupy, nový avatar, maznáčik, téma, ozdoba do Mojej izby, sezónna udalosť) sa naprogramuje raz. Potom stačí do `bonuses.json` pridať záznam s cenou, podmienkou a dátumami. Konkrétne bonusy a obchod navrhneme neskôr.
 

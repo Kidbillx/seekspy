@@ -116,6 +116,30 @@ odmena       = nove_hviezdy × minceZaHviezdu[cisloLevelu]
 
 Keďže ďalší level sa odomkne až pri 3 hviezdach, hráč, ktorý prejde všetky témy, má vždy presne 1 500 mincí. Po každej téme je to o 150 viac, čo stačí asi na 1/5 obchodu.
 
+**Rovnováha pri novom obsahu**
+
+Pravidlo platí stále: všetky mince, ktoré sa dajú zarobiť, sú najviac 2× cena celého obchodu.
+
+```
+zarobitelne_mince = pocet_tem × 150
+cena_obchodu      = sucet cien vsetkych veci (pomocnik raz, ostatne raz)
+pomer             = zarobitelne_mince / cena_obchodu   → musí byť medzi 1,8 a 2,0
+```
+
+| Čo pribudne | Čo sa zmení | Čo treba urobiť |
+| --- | --- | --- |
+| Nová téma | Zarobiť sa dá o 150 mincí viac | Pridať do obchodu veci za približne 75 mincí, napríklad dekoráciu a doplnok v štýle témy |
+| Nový maznáčik | Nič, maznáčik sa nekupuje, získa sa za 3 hviezdy v leveli 10 svojej témy | Nič |
+| Nový avatar | Nič, ak je zadarmo. Ak sa kupuje, je to vec v obchode | Cenu započítať do obchodu |
+| Nové veci v obchode bez novej témy | Obchod zdražie | Pridať spôsob, ako ich zarobiť, napríklad sezónnu udalosť s mincami za 2× ich cenu, alebo počkať s nimi na ďalšiu tému |
+| Odstránená vec z obchodu | Obchod zlacnie | Nahradiť ju inou vecou s podobnou cenou |
+
+- Mince za hviezdu (3 až 7) sa nikdy nemenia. Hráči, ktorí už hrajú, by inak prišli o férovosť alebo by dostali mince navyše.
+- Ceny už existujúcich vecí sa nezvyšujú. Upravovať sa smú len ceny nových vecí.
+- Kontrola obsahu pred zverejnením vypočíta pomer. Ak je mimo 1,8 až 2,0, zverejnenie zastaví a ukáže, o koľko mincí treba obchod doplniť alebo zmenšiť.
+
+Príklad: 12 tém dá 1 800 mincí, takže obchod má mať veci za 900 až 1 000 mincí.
+
 ## Postup a profil hráča
 
 Témy sú otvorené všetky naraz, levely v téme idú za sebou: ďalší level sa otvorí až po plnom skóre v predchádzajúcom.
