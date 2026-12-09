@@ -45,4 +45,4 @@ tests/       testy pravidiel
 
 ## Licencia
 
-Kód je pod licenciou [MIT](LICENSE).
+Kód je pod licenciou [MIT](LICENSE). Obrázky, hlasy, hudba a texty tém sú pod licenciou [CC BY-NC 4.0](ASSETS-LICENSE.md), písma pod SIL OFL 1.1.
