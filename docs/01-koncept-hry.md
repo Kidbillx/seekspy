@@ -1,8 +1,8 @@
-# SEEKSPY – koncept hry
+# UltraSeek – koncept hry
 
 ## Hlavná myšlienka
 
-SEEKSPY je náučná hra, v ktorej hráč hľadá na obrázku interaktívne predmety a popri tom sa učí slovíčka v cudzích jazykoch.
+UltraSeek je náučná hra, v ktorej hráč hľadá na obrázku interaktívne predmety a popri tom sa učí slovíčka v cudzích jazykoch.
 
 | Vlastnosť | Rozhodnutie |
 | --- | --- |

@@ -1,8 +1,10 @@
-# SEEKSPY
+# UltraSeek
 
 Náučná hra o hľadaní predmetov na obrázku. Hráč hľadá skryté predmety a popri tom sa učí slovíčka v piatich jazykoch: slovenčina, angličtina, nemčina, španielčina a francúzština.
 
 *An educational hidden-object game: find the items in the picture and learn their names in Slovak, English, German, Spanish and French.*
+
+> Pracovný názov bol SEEKSPY. 9. 12. 2026 sme ho zmenili na **UltraSeek**, lebo na Google Play už je hra „Seek Spy“. Repozitár sa zatiaľ volá `seekspy`.
 
 ## Stav projektu
 

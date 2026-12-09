@@ -1,6 +1,6 @@
-# SEEKSPY – dizajnový manuál
+# UltraSeek – dizajnový manuál
 
-SEEKSPY má hravý kreslený štýl so svetlými farbami, maznáčika a avatara ku každej téme. Všetka grafika je pôvodná.
+UltraSeek má hravý kreslený štýl so svetlými farbami, maznáčika a avatara ku každej téme. Všetka grafika je pôvodná.
 
 ## Štýl a nálada
 

@@ -1,6 +1,6 @@
-# SEEKSPY – technický návrh
+# UltraSeek – technický návrh
 
-SEEKSPY bude webová hra v TypeScripte s hernou knižnicou Phaser 4. Jeden kód tak pobeží v prehliadači na PC, mobile aj tablete a dá sa nainštalovať ako aplikácia.
+UltraSeek bude webová hra v TypeScripte s hernou knižnicou Phaser 4. Jeden kód tak pobeží v prehliadači na PC, mobile aj tablete a dá sa nainštalovať ako aplikácia.
 
 ## Technológie
 

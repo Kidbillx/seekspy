@@ -1,4 +1,4 @@
-# SEEKSPY – logika a pravidlá
+# UltraSeek – logika a pravidlá
 
 Presný popis toho, ako hra funguje, aby sa podľa neho dala naprogramovať. Vychádza z dokumentu [Koncept hry](01-koncept-hry.md).
 
