@@ -185,6 +185,35 @@ V obchode sa platí iba mincami získanými hraním, nikdy skutočnými peniazmi
 
 Pomocníci (+15 s a štít) uľahčujú hru, ale nemenia pravidlá hviezd: +15 s sa pripočíta k času a štít len zruší prvú chybu. Všetky levely sa dajú prejsť aj bez nákupov. Veci z izby a štýlu sú iba kozmetické.
 
+## Špeciálna téma: Seekyho tajná povala
+
+Extrémne ťažká bonusová téma so všetkými svetmi hry naraz.
+
+**Obsah**
+- Jedna veľká scéna, tajná povala, s 80 vecami: 8 z každej z 10 tém. Každé slovo je na obrázku iba raz, napríklad lopta len zo Športu.
+- Veci používajú existujúce ID, preklady a nahraté hlasy svojich tém, takže netreba nové preklady ani zvuky.
+- Kvôli malým veciam má táto téma zoom: dvoma prstami alebo kolieskom myši.
+
+**Odomknutie:** téma je zamknutá, kým hráč nezíska všetkých 10 maznáčikov (3 hviezdy v leveli 10 každej témy). Dovtedy je vo výbere tém ako posledná, so zámkom a otáznikom.
+
+**Levely:** vždy 60 sekúnd. Počty vecí sa zvyšujú až na 1 vec za sekundu.
+
+| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Vecí | 15 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 55 | 60 |
+| Bublín naraz | 4 | 4 | 4 | 4 | 4 | 6 | 6 | 6 | 6 | 6 |
+
+**Hviezdy v špeciálnej téme:** pri 60 veciach za 60 s by pravidlo „zostáva aspoň 20 s“ nebolo splniteľné, preto tu platí:
+- 3 hviezdy: všetko nájdené a najviac 2 chyby (čas nerozhoduje),
+- 2 hviezdy: všetko nájdené a 3 až 5 chýb,
+- 1 hviezda: všetko nájdené a viac ako 5 chýb.
+
+Ďalší level sa otvorí, rovnako ako inde, až pri 3 hviezdach.
+
+**Odmena:** 3 hviezdy v leveli 10 odomknú tajného maznáčika. Dovtedy je v Mojej izbe aj na mape len čierna silueta s otáznikom a bez mena. Pri odomknutí sa odhalí s veľkou oslavou.
+
+**Mince:** rovnaké ako v iných témach (3–7 za novú hviezdu, spolu 150). Podľa pravidla rovnováhy pribudnú do obchodu veci asi za 75 mincí, napríklad detektívny klobúk pre maznáčika a zlatý rámček avatara. Kupovať sa dajú až po odomknutí témy.
+
 ## Hraničné prípady a férovosť
 
 Tieto pravidlá zabránia chybám a podvádzaniu, aby hra bola fér na každom zariadení.
