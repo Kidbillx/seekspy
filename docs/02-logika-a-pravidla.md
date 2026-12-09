@@ -132,10 +132,9 @@ pomer             = zarobitelne_mince / cena_obchodu   → musí byť medzi 1,8 
 | Nový maznáčik | Nič, maznáčik sa nekupuje, získa sa za 3 hviezdy v leveli 10 svojej témy | Nič |
 | Nový avatar | Nič, ak je zadarmo. Ak sa kupuje, je to vec v obchode | Cenu započítať do obchodu |
 | Nové veci v obchode bez novej témy | Obchod zdražie | Pridať spôsob, ako ich zarobiť, napríklad sezónnu udalosť s mincami za 2× ich cenu, alebo počkať s nimi na ďalšiu tému |
-| Odstránená vec z obchodu | Obchod zlacnie | Nahradiť ju inou vecou s podobnou cenou |
 
 - Mince za hviezdu (3 až 7) sa nikdy nemenia. Hráči, ktorí už hrajú, by inak prišli o férovosť alebo by dostali mince navyše.
-- Ceny už existujúcich vecí sa nezvyšujú. Upravovať sa smú len ceny nových vecí.
+- **Ceny vecí, ktoré už sú v obchode, sa nikdy nemenia, ani nahor, ani nadol, počas celej doby fungovania hry.** Vec sa z obchodu ani neodstraňuje. Rovnováha sa dorovnáva iba cenami nových vecí, ktoré sa pridávajú.
 - Kontrola obsahu pred zverejnením vypočíta pomer. Ak je mimo 1,8 až 2,0, zverejnenie zastaví a ukáže, o koľko mincí treba obchod doplniť alebo zmenšiť.
 
 Príklad: 12 tém dá 1 800 mincí, takže obchod má mať veci za 900 až 1 000 mincí.
