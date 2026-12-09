@@ -16,6 +16,7 @@ Projekt je vo fáze **konceptu a návrhu**. Kód hry ešte nie je napísaný.
 | Logika a pravidlá | [docs/02-logika-a-pravidla.md](docs/02-logika-a-pravidla.md) |
 | Technický návrh | [docs/03-technicky-navrh.md](docs/03-technicky-navrh.md) |
 | Dizajnový manuál | [docs/04-dizajnovy-manual.md](docs/04-dizajnovy-manual.md) |
+| Zásady ochrany súkromia (SK, EN, DE, ES, FR) | [docs/privacy/](docs/privacy/sk.md) · [web/privacy.html](web/privacy.html) |
 | 10 tém, 200 predmetov v 5 jazykoch | [content/themes](content/themes), [tabuľka CSV](content/temy-a-predmety.csv) |
 
 ## Ako sa hrá
@@ -38,6 +39,7 @@ content/     témy a predmety (theme.json pre každú tému)
 src/         kód hry (logic, scenes, ui, i18n, save)
 locales/     texty rozhrania v 5 jazykoch
 audio/       výslovnosť predmetov
+web/         zásady súkromia (privacy.html) a vlastné písma (fonts/, OFL)
 tests/       testy pravidiel
 ```
 
