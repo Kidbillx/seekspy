@@ -105,8 +105,8 @@ odmena       = nove_hviezdy × minceZaHviezdu[cisloLevelu]
 ```
 
 - Opakovanie levelu bez zlepšenia dá 0 mincí, takže sa mince nedajú „farmiť“.
-- Jedna téma na 3 hviezdy dá 150 mincí, všetkých 10 tém dá 1 500 mincí.
-- Všetko v obchode kúpené raz stojí 750 mincí. Za celú hru sa teda dá zarobiť najviac 2× toľko, ako stojí celý obchod.
+- Jedna téma na 3 hviezdy dá 150 mincí, 10 tém a Veľká výzva spolu dajú 1 650 mincí.
+- Všetko v obchode kúpené raz stojí 825 mincí (750 základ + 75 za Veľkú výzvu). Za celú hru sa teda dá zarobiť najviac 2× toľko, ako stojí celý obchod.
 
 | Príklad | Výpočet | Mince |
 | --- | --- | --- |
@@ -114,7 +114,7 @@ odmena       = nove_hviezdy × minceZaHviezdu[cisloLevelu]
 | Level 5, predtým 1 hviezda, teraz 3 | 2 × 5 | 10 |
 | Level 10, opakovanie, znova 3 hviezdy | 0 × 7 | 0 |
 
-Keďže ďalší level sa odomkne až pri 3 hviezdach, hráč, ktorý prejde všetky témy, má vždy presne 1 500 mincí. Po každej téme je to o 150 viac, čo stačí asi na 1/5 obchodu.
+Keďže ďalší level sa odomkne až pri 3 hviezdach, hráč, ktorý prejde všetky témy, má vždy presne 1 500 mincí (s Veľkou výzvou 1 650). Po každej téme je to o 150 viac, čo stačí asi na 1/5 obchodu.
 
 **Rovnováha pri novom obsahu**
 
@@ -182,6 +182,7 @@ V obchode sa platí iba mincami získanými hraním, nikdy skutočnými peniazmi
 | Moja izba | Dekorácie (stromček, tekvica, surf, kvetináč, lampa, macko, lopta, obraz) | 25–40 mincí | Kúpené raz, natrvalo sa objavia v izbe |
 | Moja izba | Doplnky pre maznáčika (klobúk, okuliare, šál, korunka) | 25–60 mincí | Kúpené raz, maznáčik nosí jeden vybraný |
 | Môj štýl | Rámček avatara, farba bublín, zvuk pri náleze, konfety pri výhre | 20–50 mincí | Kúpené raz, v každej skupine je zapnutá jedna možnosť |
+| Veľká výzva | Kriedy (dekorácia), Detektív (doplnok), Kriedový rámček avatara | 20 / 30 / 25 mincí | Sú v obchode so zámkom a kúpiť sa dajú až po otvorení Veľkej výzvy |
 
 Pomocníci (+15 s a štít) uľahčujú hru, ale nemenia pravidlá hviezd: +15 s sa pripočíta k času a štít len zruší prvú chybu. Všetky levely sa dajú prejsť aj bez nákupov. Veci z izby a štýlu sú iba kozmetické.
 
@@ -224,7 +225,7 @@ Extrémne ťažká bonusová téma, v ktorej hráč hľadá veci zo všetkých t
 - Kým hráč maznáčika nemá, je v Mojej izbe ako čierna silueta s menom „???“. Ťuknutie ukáže, koľkokrát treba level 10 prejsť.
 - Bublina pri leveli 10 na mape ukazuje vždy najbližšieho maznáčika, ktorého hráč ešte nemá.
 
-**Mince:** rovnaké ako v iných témach (3–7 za novú hviezdu, spolu 150). Podľa pravidla rovnováhy pribudnú do obchodu veci asi za 75 mincí, napríklad detektívny klobúk pre maznáčika a zlatý rámček avatara.
+**Mince:** rovnaké ako v iných témach (3–7 za novú hviezdu, spolu 150). Podľa pravidla rovnováhy pribudli do obchodu veci za 75 mincí: Kriedy do izby (20), Detektív pre maznáčika (30) a Kriedový rámček avatara (25). Kým je téma zamknutá, sú v obchode sivé so zámkom a nápisom „Po otvorení Veľkej výzvy“. Pomer je 1 650 / 825 = 2,0.
 
 ## Hraničné prípady a férovosť
 
