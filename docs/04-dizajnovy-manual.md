@@ -37,13 +37,17 @@ Rozhranie má stále rovnaké farby; každá téma má navyše vlastnú farbu po
 
 ## Tlačidlá a bubliny
 
-Vybraný štýl je **sklenená bublina**: priehľadné 3D bubliny s odleskom, ako mydlové bubliny. Vyskúšať sa dá v [hrateľnom prototype](https://claude.ai/artifact/5ym6C4tiS7aqfFvHdHqgfM).
+Vzorom sú ikony tlačidiel (logo, Moja izba, Lupy, Obchod v `art/ui/`): **lesklé 3D tlačidlá bez odleskov**. Vyskúšať sa dajú v [hrateľnom prototype](https://claude.ai/artifact/5ym6C4tiS7aqfFvHdHqgfM).
 
-- **Vzhľad:** priehľadná výplň s jemným modrým nádychom, tmavomodrý obrys (#0B1A3A) s tenkým bielym vnútorným okrajom, svetlá škvrna vľavo hore a malý odlesk vpravo dole; text biely s tmavomodrým obrysom (#0B1A3A).
-- **Bubliny predmetov:** zaoblené pilulky, vľavo z nich vykukuje 3D obrázok predmetu v bielom krúžku; nájdený predmet zozelenie a dostane fajku.
-- **Pohyb:** bublina sa nakláňa pod prstom alebo myšou, pri stlačení sa zmenší; nájdený predmet vyletí z obrázka do svojej bubliny.
-- **Ostatné prvky v rovnakom štýle:** späť, mince, časomiera, lupa s červeným počítadlom, ozubené koliesko nastavení a ukazovateľ postupu.
-- **Pozadie obrazovky:** modrý prechod podľa témy, aby bubliny vynikli.
+- **Vzhľad:** plynulý zvislý modrý prechod (#6DB8FF → #1A5FC6), biely vnútorný okraj, zlatý vonkajší rám (#FFC21A / #D98A00) a tmavomodrý obrys (#0B1A3A). Žiadne biele škvrny ani bodky.
+- **3D hĺbka:** hrubá tmavomodrá spodná hrana. Pri stlačení sa tlačidlo zatlačí dole.
+- **Text:** biely s tenkým, čistým tmavomodrým obrysom, aby bol dobre čitateľný.
+- **Bubliny predmetov:** zaoblené pilulky, vľavo vykukuje obrázok predmetu v bielom krúžku. Nájdený predmet zozelenie a dostane fajku.
+- **Bez rušivých efektov:** bubliny sa nenakláňajú ani nehýbu, aby sa slovo dalo pokojne prečítať.
+- **Nájdený predmet:** malý predmet vyletí z obrázka do svojej bubliny a pozadie sa za ním domaľuje. Veľký predmet (stodola, cesta, more…) ostane na mieste a 3× zabliká vo svojom tvare, bez rámčeka.
+- **Ostatné prvky v rovnakom štýle:** späť, mince, časomiera, lupa s červeným počítadlom, nastavenia a ukazovateľ postupu.
+- **Horná lišta menu:** jedna bublina s avatarom, prezývkou (3–12 znakov), hviezdami, mincami a nastaveniami. Hviezdy sú zlaté 3D fazetované, mince v rovnakých žltých odtieňoch.
+- **Percentá v nastaveniach:** biele číslo v tmavomodrom štítku.
 
 ## Interaktívni maznáčikovia
 
@@ -142,6 +146,16 @@ Hra má 8 obrazoviek; najdôležitejšia je hracia obrazovka, kde obrázok zaber
 | Moja izba a Obchod | Obliekanie maznáčika, nákup lúp a doplnkov |
 
 Na tablete a PC sa obrázok zobrazí na šírku a zoznam predmetov sa presunie do stĺpca vpravo.
+
+**Mapa levelov a odmena:** kým hráč nedá level 10 na 3 hviezdy, je na mape označený otáznikom. Po prejdení myšou alebo ťuknutí z neho vyskočí bublina s maznáčikom témy, sivým a matným ako náznak odmeny. Po získaní sa maznáčik rozžiari, dostane fajku a pribudne v Mojej izbe.
+
+**Oslava maznáčika:** keď hráč prvýkrát dá level 10 na 3 hviezdy, zaznie fanfára, padajú konfety a maznáčik poskočí. Zobrazí sa „Gratulujeme!“, nový maznáčik a +3 lupy, s tlačidlom Do mojej izby.
+
+**Výhra:** pri 3 hviezdach je hlavné tlačidlo Ďalší level, pod ním Hrať znova a Späť na levely.
+
+**Moja izba:** veľký maznáčik s dekoráciami okolo. Pod ním sú maznáčikovia v dvoch zvislých stĺpcoch po piatich, rovnako veľkí ako avatary. Izba sa dá posúvať.
+
+**Obchod:** tri karty Pomocníci, Moja izba a Môj štýl. Položky sú biele karty s obrázkom, názvom a tlačidlom s cenou. Kúpená vec má zelenú fajku a tlačidlo Použiť alebo Používaš. Ceny a pravidlá sú v Logike a pravidlách.
 
 **Pauza:** ťuknutie na časomieru hru zastaví, obrázok sa rozmaže a bubliny s predmetmi zmiznú, aby sa počas pauzy nedalo hľadať. V strede je symbol pauzy; po ukázaní myšou alebo prvom ťuknutí sa zmení na play a potvrdením sa hra spustí.
 
