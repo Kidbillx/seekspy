@@ -39,6 +39,7 @@ content/     témy a predmety (theme.json pre každú tému)
 src/         kód hry (logic, scenes, ui, i18n, save)
 locales/     texty rozhrania v 5 jazykoch
 audio/       výslovnosť predmetov
+music/       hudba tém (MP3, plynulá slučka)
 web/         zásady súkromia (privacy.html) a vlastné písma (fonts/, OFL)
 tests/       testy pravidiel
 ```
