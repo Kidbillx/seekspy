@@ -195,27 +195,34 @@ Extrémne ťažká bonusová téma, v ktorej hráč hľadá veci zo všetkých t
 
 **Obsah:** všetky veci z dokončených tém, s ich obrázkami, prekladmi a nahratými hlasmi. Netreba novú grafiku ani preklady. Každá ďalšia dokončená téma pridá ďalších 20 vecí.
 
-**Pozadie a hranie:** pozadím je školská tabuľa (zelená, drevený rám, polička s kriedami, kriedové čmáranice). Veci levelu sú na nej ako samostatné výrezy, rozhádzané s miernym natočením.
-- Tabuľa má toľko strán, koľko treba pre počet vecí: najviac 10 vecí na stranu, takže 15 vecí = 2 strany, 60 vecí = 6 strán.
-- Medzi stranami sa posúva potiahnutím prstom alebo myšou do strany, šípkami na okrajoch alebo šípkami na klávesnici. Tabuľa sa plynule posunie, bodky dole ukazujú, na ktorej strane hráč je.
-- Veci sú na strany rozdelené náhodne, takže hráč musí hľadať aj to, na ktorej strane je vec z bubliny.
+**Pozadie a hranie:** pozadím je školská tabuľa (zelená, drevený rám, polička s kriedami, kriedové čmáranice). Veci levelu sú na nej ako samostatné výrezy, veľké a mierne natočené.
+- Tabuľa má najviac 3 strany: hlavnú v strede a dve bočné. Na jednej strane je najviac 20 vecí.
+- Do 20 vecí je všetko na hlavnej strane. Viac vecí sa rozdelí rovnomerne: 30 = 15 + 15, 45 = 15 + 15 + 15, 60 = 20 + 20 + 20.
+- Bubliny pod tabuľou ukazujú vždy len veci zo strany, ktorú hráč práve vidí. Pri prechode na inú stranu sa bubliny vymenia. Keď hráč nájde na strane všetko, tabuľa sa sama posunie na stranu, kde ešte niečo ostalo.
+- Medzi stranami sa posúva potiahnutím prstom alebo myšou, šípkami na okrajoch alebo šípkami na klávesnici. Bodky dole ukazujú, na ktorej strane hráč je.
+- Veľké veci zo scén (napríklad more, uterák, posteľ) nie sú na hlavnej strane. Sú len na bočných stranách, v okrúhlej bubline pri ľavom alebo pravom okraji, najviac 3 na stranu. Pri leveli s jednou stranou sa nepoužijú.
 - Nájdená vec zmizne a na jej mieste ostane kriedová fajka ✓. Ťuknutie na prázdnu tabuľu alebo na inú vec je chyba.
 - Lupa posunie tabuľu na stranu s vecou a vec ukáže.
 
-**Levely:** vždy 60 sekúnd, 4 bubliny naraz.
+**Levely:** čas je 3 sekundy na vec, najmenej 60 s. Počet bublín rastie s levelom. Ak sa dlhé slová nezmestia do 2 radov, písmo sa mierne zmenší a ak to nestačí, ukáže sa menej bublín (najmenej 2).
 
 | Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Vecí | 15 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 55 | 60 |
+| Čas (s) | 60 | 60 | 75 | 90 | 105 | 120 | 135 | 150 | 165 | 180 |
+| Bublín | 3 | 3 | 4 | 4 | 4 | 5 | 5 | 5 | 6 | 6 |
 
-**Hviezdy:** pri 60 veciach za 60 s by pravidlo „zostáva aspoň 20 s“ nebolo splniteľné, preto tu platí:
+**Hviezdy:** v tejto téme rozhodujú len chyby:
 - 3 hviezdy: všetko nájdené a najviac 2 chyby (čas nerozhoduje),
 - 2 hviezdy: všetko nájdené a 3 až 5 chýb,
 - 1 hviezda: všetko nájdené a viac ako 5 chýb.
 
 Ďalší level sa otvorí, rovnako ako inde, až pri 3 hviezdach.
 
-**Odmena:** 3 hviezdy v leveli 10 odomknú tajného maznáčika. Dovtedy je v Mojej izbe, na mape aj v bubline len čierna silueta s otáznikom a menom „???“. Pri odomknutí sa odhalí s oslavou. V prototype je zatiaľ ako zástupca líška 🦊 s menom Spy, finálnu postavičku treba nakresliť.
+**Odmena: 3 tajní maznáčikovia.** Rexo (dinosaurus s okuliarmi), Lumi (jednorožec na obláčiku) a Zip (mimozemšťan v UFO).
+- Prvé prejdenie levelu 10 na 3 hviezdy dá Rexa, druhé Lumi a tretie Zipa. Každý maznáčik príde s oslavou a +3 lupami.
+- Kým hráč maznáčika nemá, je v Mojej izbe ako čierna silueta s menom „???“. Ťuknutie ukáže, koľkokrát treba level 10 prejsť.
+- Bublina pri leveli 10 na mape ukazuje vždy najbližšieho maznáčika, ktorého hráč ešte nemá.
 
 **Mince:** rovnaké ako v iných témach (3–7 za novú hviezdu, spolu 150). Podľa pravidla rovnováhy pribudnú do obchodu veci asi za 75 mincí, napríklad detektívny klobúk pre maznáčika a zlatý rámček avatara.
 
