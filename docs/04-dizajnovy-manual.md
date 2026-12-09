@@ -157,6 +157,10 @@ Na tablete a PC sa obrázok zobrazí na šírku a zoznam predmetov sa presunie d
 
 **Obchod:** tri karty Pomocníci, Moja izba a Môj štýl. Položky sú biele karty s obrázkom, názvom a tlačidlom s cenou. Kúpená vec má zelenú fajku a tlačidlo Použiť alebo Používaš. Ceny a pravidlá sú v Logike a pravidlách.
 
+**Návod pre prvú hru:** pri prvom leveli hra zastaví čas a maznáčik hráča v 5 krokoch ukáže bubliny so slovami, obrázok, časomieru, lupu a ukazovateľ postupu. Ukazovaný prvok svieti, zvyšok obrazovky je stmavený. Návod sa dá preskočiť a znova spustiť v nastaveniach cez „Ako hrať?“.
+
+**Denný bonus:** pri prvom spustení v nový deň sa ukáže okno „Denný bonus!“ s lupou a hráč dostane +1 lupu.
+
 **Pauza:** ťuknutie na časomieru hru zastaví, obrázok sa rozmaže a bubliny s predmetmi zmiznú, aby sa počas pauzy nedalo hľadať. V strede je symbol pauzy; po ukázaní myšou alebo prvom ťuknutí sa zmení na play a potvrdením sa hra spustí.
 
 **Jazyk hry a jazyk slovíčok:** pri prvom spustení si hráč vyberie jazyk hry a celé rozhranie je potom v ňom (menu, nastavenia, pauza, výhra, prehra, názvy tém). Jazyk slovíčok v bublinách a hlasu je na začiatku rovnaký a dá sa zmeniť v nastaveniach.
