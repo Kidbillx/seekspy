@@ -45,6 +45,7 @@ seekspy/
 │  ├─ i18n/               načítanie jazyka a prekladov
 │  └─ save/               uloženie a načítanie profilu hráča
 ├─ content/
+│  ├─ catalog/            themes.json, avatars.json, pets.json, bonuses.json
 │  └─ themes/
 │     └─ 01-vianoce/
 │        ├─ theme.json    názov témy, predmety v 5 jazykoch, 10 levelov
@@ -76,6 +77,31 @@ Najviac práce nebude kód, ale obsah: 10 obrázkov na každú tému a 20 predme
 3. V editore označiť predmety a ich oblasti pre každý level.
 4. Doplniť preklady a zvuky výslovnosti.
 5. Spustiť kontrolu obsahu, ktorá nájde chýbajúci preklad, zvuk alebo predmet bez oblasti.
+
+## Rozšíriteľnosť: nové témy, avatary, maznáčikovia a bonusy
+
+Hra bude rásť, preto nič z obsahu nie je napísané priamo v kóde. Kód číta zoznamy z dát. Novú tému, avatara, maznáčika alebo bonus pridáme novými súbormi, bez zmeny kódu.
+
+**Katalógy obsahu** v `content/catalog/`:
+
+| Súbor | Čo obsahuje |
+| --- | --- |
+| `themes.json` | poradie tém, stav (pripravená, zverejnená, sezónna od–do) a odkaz na priečinok témy |
+| `avatars.json` | avatar, jeho téma, hlas (dievča alebo chlapec) a spôsob odomknutia |
+| `pets.json` | maznáčik, jeho téma a spôsob odomknutia, napríklad 3 hviezdy v leveli 10 |
+| `bonuses.json` | bonusy a odmeny: typ, cena alebo podmienka, obdobie, kedy sú dostupné |
+
+**Pravidlá, aby nové veci nič nerozbili**
+
+1. **Stále ID.** Všetko má textové ID, napríklad `halloween` alebo `pet-flip`, ktoré sa nikdy nemení ani znova nepoužije. Uložená hra si pamätá ID, nie poradie.
+2. **Žiadne pevné počty.** Počet tém, levelov, avatarov aj maximum hviezd (3 × levely × témy) hra počíta z katalógov. Nemyslí si, že tém je vždy 10.
+3. **Verzia uloženej hry.** Profil hráča má číslo verzie. Pri novej verzii hry sa starý profil automaticky prevedie. Nové témy a odmeny začnú v predvolenom stave a o nič sa nepríde.
+4. **Téma ako balíček.** Priečinok témy obsahuje `theme.json`, scénu po vrstvách, predmety, hudbu a zvuky slov (jeden súbor na tému, hlas a jazyk). Téma odkazuje na svojho maznáčika a avatara cez ID.
+5. **Načítanie podľa potreby.** Hra pri štarte stiahne len katalógy a tému si stiahne až pri hraní. Odohraté témy si PWA uloží aj na hranie bez internetu. Hra tak ostane malá, aj keď bude mať 50 tém.
+6. **Nový obsah bez novej aplikácie.** Katalógy sa načítajú z webu, takže novú tému dostane aj aplikácia z obchodu bez aktualizácie.
+7. **Kontrola obsahu.** Skript pred zverejnením skontroluje každý balíček: chýbajúci preklad, zvuk, obrázok alebo neznáme ID.
+
+**Bonusy.** Každý typ bonusu (napríklad mince, lupy, nový avatar, maznáčik, téma, ozdoba do Mojej izby, sezónna udalosť) sa naprogramuje raz. Potom stačí do `bonuses.json` pridať záznam s cenou, podmienkou a dátumami. Konkrétne bonusy a obchod navrhneme neskôr.
 
 ## Hosting a inštalácia
 
