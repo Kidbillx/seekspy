@@ -67,6 +67,8 @@ h1,h2,h3,.baloo{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;line-hei
 .btn{display:inline-flex;align-items:center;gap:8px;font:800 22px/1 'Baloo 2',sans-serif;color:var(--ink);
   background:var(--sun);border:3px solid var(--ink);border-radius:18px;padding:12px 26px 9px;
   box-shadow:0 5px 0 var(--ink);text-decoration:none;transform:rotate(-2deg)}
+a.btn:hover,a.btn:focus-visible{background:#FFD764;transform:rotate(-2deg) translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+a.btn:active{transform:rotate(-2deg) translateY(3px);box-shadow:0 2px 0 var(--ink)}
 .cta small{color:var(--sky);font-weight:700;font-size:15px}
 
 /* sekcie */
@@ -170,8 +172,8 @@ footer .sp{margin-left:auto}
   </div>
 
   <div class="cta">
-    <span class="btn" data-t="soon">Už čoskoro</span>
-    <small data-t="soon_note">Na hre práve pracujeme. Pobeží v prehliadači na PC, mobile aj tablete.</small>
+    <a class="btn" href="hra/" data-t="play">▶ Hrať</a>
+    <small data-t="play_note">Zadarmo a bez reklám. Hrá sa v prehliadači na PC, mobile aj tablete.</small>
   </div>
 
   <section aria-labelledby="h-shots">
@@ -251,7 +253,7 @@ footer .sp{margin-left:auto}
 var T={
 sk:{title:"UltraSeek – hľadačka a slovíčka v 5 jazykoch",tagline:"Nájdi všetky veci skôr, než vyprší čas!",genre:"Náučná hľadačka pre celú rodinu",
 s_themes:"tém",s_levels:"levelov",s_words:"slovíčok",s_langs:"jazykov",s_ads:"reklám",
-soon:"Už čoskoro",soon_note:"Na hre práve pracujeme. Pobeží v prehliadači na PC, mobile aj tablete.",
+play:"▶ Hrať",play_note:"Zadarmo a bez reklám. Hrá sa v prehliadači na PC, mobile aj tablete.",
 h_shots:"Témy",h_about:"O hre",
 about1:"UltraSeek je hľadačka pre celú rodinu. Na každom obrázku sa skrýva zoznam vecí a ty ich musíš nájsť do 60 sekúnd.",
 about2:"Keď vec nájdeš, zaznie jej výslovnosť a ukáže sa jej názov v ďalších jazykoch. Hráš sa a popri tom sa učíš slovíčka po slovensky, anglicky, nemecky, španielsky a francúzsky.",
@@ -268,7 +270,7 @@ th:["Vianoce","Halloween","Dovolenka pri mori","Zvieratá a farma","Škola","Dom
 p:["sobík","netopierik","krabík","kuriatko","sovička","mačiatko","chameleón","škrečok","holubík","psík"]},
 en:{title:"UltraSeek – hidden objects and words in 5 languages",tagline:"Find everything before time runs out!",genre:"An educational hidden-object game for the whole family",
 s_themes:"themes",s_levels:"levels",s_words:"words",s_langs:"languages",s_ads:"ads",
-soon:"Coming soon",soon_note:"We are still working on the game. It will run in your browser on PC, phone and tablet.",
+play:"▶ Play",play_note:"Free and ad-free. Play it in your browser on PC, phone and tablet.",
 h_shots:"Themes",h_about:"About the game",
 about1:"UltraSeek is a hidden-object game for the whole family. Every picture hides a list of things, and you have 60 seconds to find them all.",
 about2:"When you find something, you hear how it is pronounced and see its name in the other languages. You play and learn words in Slovak, English, German, Spanish and French along the way.",
@@ -285,7 +287,7 @@ th:["Christmas","Halloween","Seaside holiday","Animals and farm","School","Home"
 p:["reindeer","bat","crab","chick","owl","kitten","chameleon","hamster","pigeon","puppy"]},
 de:{title:"UltraSeek – Suchbilder und Vokabeln in 5 Sprachen",tagline:"Finde alles, bevor die Zeit abläuft!",genre:"Ein lehrreiches Suchspiel für die ganze Familie",
 s_themes:"Themen",s_levels:"Level",s_words:"Wörter",s_langs:"Sprachen",s_ads:"Werbung",
-soon:"Bald verfügbar",soon_note:"Wir arbeiten gerade am Spiel. Es läuft im Browser auf PC, Handy und Tablet.",
+play:"▶ Spielen",play_note:"Kostenlos und ohne Werbung. Gespielt wird im Browser auf PC, Handy und Tablet.",
 h_shots:"Themen",h_about:"Über das Spiel",
 about1:"UltraSeek ist ein Suchspiel für die ganze Familie. In jedem Bild versteckt sich eine Liste von Dingen, und du hast 60 Sekunden, um alle zu finden.",
 about2:"Hast du etwas gefunden, hörst du die Aussprache und siehst den Namen in den anderen Sprachen. So lernst du beim Spielen Wörter auf Slowakisch, Englisch, Deutsch, Spanisch und Französisch.",
@@ -302,7 +304,7 @@ th:["Weihnachten","Halloween","Urlaub am Meer","Tiere und Bauernhof","Schule","Z
 p:["Rentier","Fledermaus","Krabbe","Küken","Eule","Kätzchen","Chamäleon","Hamster","Taube","Hündchen"]},
 es:{title:"UltraSeek – objetos ocultos y palabras en 5 idiomas",tagline:"¡Encuentra todo antes de que se acabe el tiempo!",genre:"Un juego educativo de objetos ocultos para toda la familia",
 s_themes:"temas",s_levels:"niveles",s_words:"palabras",s_langs:"idiomas",s_ads:"anuncios",
-soon:"Próximamente",soon_note:"Todavía estamos trabajando en el juego. Funcionará en el navegador del PC, el móvil y la tableta.",
+play:"▶ Jugar",play_note:"Gratis y sin anuncios. Se juega en el navegador del PC, el móvil y la tableta.",
 h_shots:"Temas",h_about:"Sobre el juego",
 about1:"UltraSeek es un juego de objetos ocultos para toda la familia. Cada imagen esconde una lista de cosas y tienes 60 segundos para encontrarlas todas.",
 about2:"Cuando encuentras algo, oyes cómo se pronuncia y ves su nombre en los otros idiomas. Juegas y, al mismo tiempo, aprendes palabras en eslovaco, inglés, alemán, español y francés.",
@@ -319,7 +321,7 @@ th:["Navidad","Halloween","Vacaciones en la playa","Animales y granja","Escuela"
 p:["reno","murciélago","cangrejo","pollito","búho","gatito","camaleón","hámster","paloma","perrito"]},
 fr:{title:"UltraSeek – objets cachés et mots en 5 langues",tagline:"Trouve tout avant la fin du temps !",genre:"Un jeu éducatif d'objets cachés pour toute la famille",
 s_themes:"thèmes",s_levels:"niveaux",s_words:"mots",s_langs:"langues",s_ads:"publicité",
-soon:"Bientôt disponible",soon_note:"Nous travaillons encore sur le jeu. Il fonctionnera dans le navigateur sur PC, mobile et tablette.",
+play:"▶ Jouer",play_note:"Gratuit et sans publicité. Se joue dans le navigateur sur PC, mobile et tablette.",
 h_shots:"Thèmes",h_about:"À propos du jeu",
 about1:"UltraSeek est un jeu d'objets cachés pour toute la famille. Chaque image cache une liste d'objets, et tu as 60 secondes pour tous les trouver.",
 about2:"Quand tu trouves un objet, tu entends sa prononciation et tu vois son nom dans les autres langues. Tu joues et tu apprends en même temps des mots en slovaque, anglais, allemand, espagnol et français.",
