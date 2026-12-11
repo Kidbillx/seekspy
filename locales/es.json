@@ -134,5 +134,15 @@
  "it_sn_harp": "Arpa",
  "it_cf_hearts": "Corazones",
  "it_cf_stars": "Estrellas",
- "it_cf_rain": "Colores"
+ "it_cf_rain": "Colores",
+ "avN_christmas-girl": "Niña de Navidad",
+ "avN_halloween-boy": "Niño de Halloween",
+ "avN_seaside-girl": "Niña de la playa",
+ "avN_farm-boy": "Niño de la granja",
+ "avN_school-girl": "Niña de la escuela",
+ "avN_home-boy": "Niño de casa",
+ "avN_garden-girl": "Niña del jardín",
+ "avN_food-boy": "Niño cocinero",
+ "avN_city-girl": "Niña de la ciudad",
+ "avN_sports-boy": "Niño deportista"
 }

@@ -488,3 +488,9 @@ body.full .pill{padding-left:32px}
 .paused .board{filter:blur(14px) saturate(.7)}
 .sp .scene #game{display:none}
 .petwin img.jump{animation:jump .6s .3s 3}
+
+/* viditeľný fokus pre klávesnicu */
+:focus{outline:none}
+:focus-visible{outline:4px solid #FFC83D;outline-offset:3px;box-shadow:0 0 0 7px #0B1A3A}
+.avs .av:focus-visible{outline-offset:2px}
+input:focus-visible{outline:4px solid #FFC83D;outline-offset:2px;box-shadow:none}
