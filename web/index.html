@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UltraSeek – hľadačka a slovíčka v 5 jazykoch</title>
+<meta name="description" content="UltraSeek je hľadačka pre celú rodinu. Ťukaj na predmety v obrázku, uč sa slovíčka v 5 jazykoch a zbieraj maznáčikov.">
+<meta name="theme-color" content="#2F5597">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="canonical" href="https://ultraseek.eu/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ultraseek.eu/">
+<meta property="og:title" content="UltraSeek">
+<meta property="og:description" content="Nájdi všetky veci skôr, než vyprší čas! Hľadačka a slovíčka v 5 jazykoch.">
+<meta property="og:image" content="https://ultraseek.eu/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --blue:#2F5597; --sky:#8EC5F0; --sun:#FFC83D; --green:#3DBE7A; --coral:#F2645A;
+  --cream:#FFF8EC; --choc:#3B2F2F; --ink:#0B1A3A; --gold:#FFC21A; --gold-d:#D98A00;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--cream);font:17px/1.55 Nunito,system-ui,sans-serif;background-color:#1E4590;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.6px),linear-gradient(180deg,#2F5597 0,#1E4590 900px,#173A7C 100%);
+  background-size:28px 28px,100% 100%}
+img{max-width:100%;display:block}
+a{color:var(--sun)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.baloo{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;line-height:1.15}
+
+/* horná lišta */
+.top{position:sticky;top:0;z-index:10;background:rgba(23,58,124,.92);backdrop-filter:blur(6px);
+  border-bottom:3px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.top .brand{display:flex;align-items:center;gap:8px;text-decoration:none;margin-right:auto}
+.top .brand img{width:38px;height:38px}
+.word{font:800 26px/1 'Baloo 2',sans-serif;letter-spacing:.5px;color:#fff;
+  -webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+.word b{color:var(--sun)}
+.langs{display:flex;gap:6px}
+.langs button{font:800 14px/1 'Baloo 2',sans-serif;color:#fff;background:#2F6FD6;border:2px solid var(--ink);
+  border-radius:16px;padding:6px 10px 4px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.langs button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.langs button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+
+/* hlavička ako v obchode */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;padding:42px 0 18px}
+.icon{width:150px;height:150px;border-radius:34px;background:linear-gradient(#6DB8FF,#1A5FC6);
+  border:4px solid var(--gold);outline:3px solid var(--ink);box-shadow:0 7px 0 var(--ink);padding:10px}
+.hero h1{margin:0;font-size:58px}
+.hero h1 .word{font-size:inherit;-webkit-text-stroke:9px var(--ink)}
+.tagline{font:800 26px/1.2 'Baloo 2',sans-serif;margin:6px 0 4px;color:#fff}
+.dev{margin:0;color:var(--sky);font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin:26px 0 8px;background:rgba(11,26,58,.35);
+  border:2px solid rgba(255,255,255,.12);border-radius:20px;padding:12px 4px}
+.stat{flex:1 1 120px;text-align:center;padding:2px 10px;border-right:1px solid rgba(255,255,255,.15)}
+.stat:last-child{border-right:0}
+.stat strong{display:block;font:800 26px/1.1 'Baloo 2',sans-serif;color:var(--sun)}
+.stat span{font-size:14px;color:var(--sky);font-weight:700}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:22px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:800 22px/1 'Baloo 2',sans-serif;color:var(--ink);
+  background:var(--sun);border:3px solid var(--ink);border-radius:18px;padding:12px 26px 9px;
+  box-shadow:0 5px 0 var(--ink);text-decoration:none;transform:rotate(-2deg)}
+.cta small{color:var(--sky);font-weight:700;font-size:15px}
+
+/* sekcie */
+section{padding:28px 0}
+h2{font-size:32px;margin:0 0 14px;color:#fff}
+h2::after{content:"";display:block;width:56px;height:6px;border-radius:3px;background:var(--sun);
+  margin-top:4px;border:2px solid var(--ink)}
+
+/* galéria ako snímky obrazovky */
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 22px;
+  margin:0 -20px;scrollbar-color:var(--sun) transparent}
+.shot{flex:0 0 220px;scroll-snap-align:start;margin:0}
+.shot .frame{border:4px solid var(--gold);outline:3px solid var(--ink);border-radius:26px;overflow:hidden;
+  box-shadow:0 7px 0 var(--ink);background:var(--ink);aspect-ratio:9/13}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot figcaption{font:800 18px/1.2 'Baloo 2',sans-serif;text-align:center;margin-top:12px;color:#fff}
+
+/* popis + vlastnosti */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.about p{margin:0 0 12px;font-size:18px}
+.feats{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.feats li{display:flex;gap:12px;align-items:flex-start;background:var(--cream);color:var(--choc);
+  border:3px solid var(--ink);border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 var(--ink)}
+.feats .ico{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;
+  border:2px solid var(--ink)}
+.feats b{display:block;font:800 18px/1.2 'Baloo 2',sans-serif;color:var(--blue)}
+.feats span{font-size:15px}
+
+/* maznáčikovia */
+.pets{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.pet{background:linear-gradient(#8EC5F0,#5A9BE0);border:3px solid var(--ink);border-radius:22px;
+  box-shadow:0 5px 0 var(--ink);padding:12px 8px 10px;text-align:center}
+.pet img{height:110px;width:auto;margin:0 auto;object-fit:contain;filter:drop-shadow(0 4px 2px rgba(11,26,58,.35))}
+.pet b{display:block;font:800 20px/1.1 'Baloo 2',sans-serif;color:#fff;margin-top:8px;
+  -webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+.pet span{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-top:2px}
+
+/* informácie */
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info div{background:rgba(11,26,58,.35);border:2px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 16px}
+.info dt{font-size:14px;color:var(--sky);font-weight:700}
+.info dd{margin:2px 0 0;font-weight:700}
+
+footer{border-top:3px solid var(--ink);background:rgba(11,26,58,.45);margin-top:30px;padding:24px 0 34px;
+  font-size:15px;color:var(--sky)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer a{color:#fff;font-weight:700}
+footer .sp{margin-left:auto}
+
+@media (max-width:820px){
+  .about{grid-template-columns:1fr}
+  .pets{grid-template-columns:repeat(3,1fr)}
+  .info{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .top .word{display:none}
+  .hero{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px;padding-top:28px}
+  .icon{width:116px;height:116px;border-radius:28px}
+  .hero h1{font-size:44px}
+  .tagline{font-size:22px}
+  .cta{justify-content:center;text-align:center}
+  .stat{flex-basis:50%;border-right:0;padding:6px}
+  .shot{flex-basis:62vw}
+  .pets{grid-template-columns:repeat(2,1fr)}
+  .info{grid-template-columns:1fr}
+  h2{font-size:28px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo.webp" alt="" width="38" height="38"><span class="word">ULTRA<b>SEEK</b></span></a>
+    <nav class="langs" aria-label="Jazyk / Language">
+      <button type="button" data-l="sk" aria-pressed="true">SK</button>
+      <button type="button" data-l="en" aria-pressed="false">EN</button>
+      <button type="button" data-l="de" aria-pressed="false">DE</button>
+      <button type="button" data-l="es" aria-pressed="false">ES</button>
+      <button type="button" data-l="fr" aria-pressed="false">FR</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <img class="icon" src="img/logo.webp" alt="UltraSeek" width="150" height="150">
+    <div>
+      <h1><span class="word">ULTRA<b>SEEK</b></span></h1>
+      <p class="tagline" data-t="tagline">Nájdi všetky veci skôr, než vyprší čas!</p>
+      <p class="dev" data-t="genre">Náučná hľadačka pre celú rodinu</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong>10</strong><span data-t="s_themes">tém</span></div>
+    <div class="stat"><strong>100</strong><span data-t="s_levels">levelov</span></div>
+    <div class="stat"><strong>200</strong><span data-t="s_words">slovíčok</span></div>
+    <div class="stat"><strong>5</strong><span data-t="s_langs">jazykov</span></div>
+    <div class="stat"><strong>0</strong><span data-t="s_ads">reklám</span></div>
+  </div>
+
+  <div class="cta">
+    <span class="btn" data-t="soon">Už čoskoro</span>
+    <small data-t="soon_note">Na hre práve pracujeme. Pobeží v prehliadači na PC, mobile aj tablete.</small>
+  </div>
+
+  <section aria-labelledby="h-shots">
+    <h2 id="h-shots" data-t="h_shots">Témy</h2>
+    <div class="shots">
+      <figure class="shot"><div class="frame"><img src="img/scenes/vianoce.webp" alt="" loading="lazy" width="540" height="880"></div><figcaption data-th="0">Vianoce</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/halloween.webp" alt="" loading="lazy" width="540" height="720"></div><figcaption data-th="1">Halloween</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/dovolenka-pri-mori.webp" alt="" loading="lazy" width="540" height="764"></div><figcaption data-th="2">Dovolenka pri mori</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/zvierata-a-farma.webp" alt="" loading="lazy" width="540" height="600"></div><figcaption data-th="3">Zvieratá a farma</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/skola.webp" alt="" loading="lazy" width="540" height="767"></div><figcaption data-th="4">Škola</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/domov.webp" alt="" loading="lazy" width="540" height="765"></div><figcaption data-th="5">Domov</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/zahrada-a-park.webp" alt="" loading="lazy" width="540" height="764"></div><figcaption data-th="6">Záhrada a park</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/jedlo-a-napoje.webp" alt="" loading="lazy" width="540" height="769"></div><figcaption data-th="7">Jedlo a nápoje</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/mesto-a-doprava.webp" alt="" loading="lazy" width="540" height="769"></div><figcaption data-th="8">Mesto a doprava</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/sport-a-pohyb.webp" alt="" loading="lazy" width="540" height="880"></div><figcaption data-th="9">Šport a pohyb</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-about">
+    <h2 id="h-about" data-t="h_about">O hre</h2>
+    <div class="about">
+      <div>
+        <p data-t="about1">UltraSeek je hľadačka pre celú rodinu. Na každom obrázku sa skrýva zoznam vecí a ty ich musíš nájsť do 60 sekúnd.</p>
+        <p data-t="about2">Keď vec nájdeš, zaznie jej výslovnosť a ukáže sa jej názov v ďalších jazykoch. Hráš sa a popri tom sa učíš slovíčka po slovensky, anglicky, nemecky, španielsky a francúzsky.</p>
+        <p data-t="about3">Za splnený level získaš hviezdy a mince. Za dokončenú tému ťa čaká nový maznáčik.</p>
+      </div>
+      <ul class="feats">
+        <li><span class="ico" style="background:var(--sun)">⏱️</span><div><b data-t="f1t">60 sekúnd na level</b><span data-t="f1">Hľadaj rýchlo, ale neklikaj naslepo. Za veľa chýb sa hľadanie na chvíľu zastaví.</span></div></li>
+        <li><span class="ico" style="background:var(--sky)">🔊</span><div><b data-t="f2t">Slovíčka v 5 jazykoch</b><span data-t="f2">Každá nájdená vec je nové slovíčko aj s výslovnosťou.</span></div></li>
+        <li><span class="ico" style="background:var(--green)">⭐</span><div><b data-t="f3t">Hviezdy, mince a lupy</b><span data-t="f3">Až 3 hviezdy za level. Lupa ti ukáže, kde sa vec skrýva.</span></div></li>
+        <li><span class="ico" style="background:var(--coral)">🛡️</span><div><b data-t="f4t">Bezpečná pre deti</b><span data-t="f4">Žiadne reklamy, účty ani chat. Postup sa ukladá iba v tvojom zariadení.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-pets">
+    <h2 id="h-pets" data-t="h_pets">Maznáčikovia</h2>
+    <p data-t="pets_intro" style="margin:0 0 16px">Každá téma má svojho maznáčika. Dokonči ju a pridá sa k tebe.</p>
+    <div class="pets">
+      <div class="pet"><img src="img/pets/tinko-reindeer.webp" alt="" loading="lazy" width="289" height="320"><b>Tinko</b><span data-p="0">sobík</span></div>
+      <div class="pet"><img src="img/pets/flip-bat.webp" alt="" loading="lazy" width="320" height="209"><b>Flip</b><span data-p="1">netopierik</span></div>
+      <div class="pet"><img src="img/pets/kiko-crab.webp" alt="" loading="lazy" width="320" height="210"><b>Kiko</b><span data-p="2">krabík</span></div>
+      <div class="pet"><img src="img/pets/pipi-chick.webp" alt="" loading="lazy" width="287" height="320"><b>Pipi</b><span data-p="3">kuriatko</span></div>
+      <div class="pet"><img src="img/pets/lia-owl.webp" alt="" loading="lazy" width="299" height="320"><b>Lia</b><span data-p="4">sovička</span></div>
+      <div class="pet"><img src="img/pets/mimi-kitten.webp" alt="" loading="lazy" width="291" height="320"><b>Mimi</b><span data-p="5">mačiatko</span></div>
+      <div class="pet"><img src="img/pets/seeky-chameleon.webp" alt="" loading="lazy" width="320" height="295"><b>Seeky</b><span data-p="6">chameleón</span></div>
+      <div class="pet"><img src="img/pets/nibs-hamster.webp" alt="" loading="lazy" width="289" height="320"><b>Nibs</b><span data-p="7">škrečok</span></div>
+      <div class="pet"><img src="img/pets/rolo-pigeon.webp" alt="" loading="lazy" width="302" height="320"><b>Rolo</b><span data-p="8">holubík</span></div>
+      <div class="pet"><img src="img/pets/dash-dog.webp" alt="" loading="lazy" width="320" height="293"><b>Dash</b><span data-p="9">psík</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-info">
+    <h2 id="h-info" data-t="h_info">Informácie</h2>
+    <dl class="info">
+      <div><dt data-t="i_plat">Zariadenia</dt><dd data-t="i_plat_v">PC, mobil, tablet (v prehliadači)</dd></div>
+      <div><dt data-t="i_lang">Jazyky</dt><dd>Slovenčina, English, Deutsch, Español, Français</dd></div>
+      <div><dt data-t="i_age">Vek</dt><dd data-t="i_age_v">Pre celú rodinu</dd></div>
+      <div><dt data-t="i_ads">Reklamy a nákupy</dt><dd data-t="i_ads_v">Žiadne</dd></div>
+      <div><dt data-t="i_data">Údaje</dt><dd data-t="i_data_v">Zostávajú iba v tvojom zariadení</dd></div>
+      <div><dt data-t="i_contact">Kontakt</dt><dd><a href="mailto:ultraseek@kidbill.eu">ultraseek@kidbill.eu</a></dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 UltraSeek</span>
+    <a href="privacy.html#sk" id="privacy" data-t="privacy">Zásady ochrany súkromia</a>
+    <a href="mailto:ultraseek@kidbill.eu">ultraseek@kidbill.eu</a>
+    <span class="sp" data-t="made">Všetka grafika a hudba sú pôvodné.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+var T={
+sk:{title:"UltraSeek – hľadačka a slovíčka v 5 jazykoch",tagline:"Nájdi všetky veci skôr, než vyprší čas!",genre:"Náučná hľadačka pre celú rodinu",
+s_themes:"tém",s_levels:"levelov",s_words:"slovíčok",s_langs:"jazykov",s_ads:"reklám",
+soon:"Už čoskoro",soon_note:"Na hre práve pracujeme. Pobeží v prehliadači na PC, mobile aj tablete.",
+h_shots:"Témy",h_about:"O hre",
+about1:"UltraSeek je hľadačka pre celú rodinu. Na každom obrázku sa skrýva zoznam vecí a ty ich musíš nájsť do 60 sekúnd.",
+about2:"Keď vec nájdeš, zaznie jej výslovnosť a ukáže sa jej názov v ďalších jazykoch. Hráš sa a popri tom sa učíš slovíčka po slovensky, anglicky, nemecky, španielsky a francúzsky.",
+about3:"Za splnený level získaš hviezdy a mince. Za dokončenú tému ťa čaká nový maznáčik.",
+f1t:"60 sekúnd na level",f1:"Hľadaj rýchlo, ale neklikaj naslepo. Za veľa chýb sa hľadanie na chvíľu zastaví.",
+f2t:"Slovíčka v 5 jazykoch",f2:"Každá nájdená vec je nové slovíčko aj s výslovnosťou.",
+f3t:"Hviezdy, mince a lupy",f3:"Až 3 hviezdy za level. Lupa ti ukáže, kde sa vec skrýva.",
+f4t:"Bezpečná pre deti",f4:"Žiadne reklamy, účty ani chat. Postup sa ukladá iba v tvojom zariadení.",
+h_pets:"Maznáčikovia",pets_intro:"Každá téma má svojho maznáčika. Dokonči ju a pridá sa k tebe.",
+h_info:"Informácie",i_plat:"Zariadenia",i_plat_v:"PC, mobil, tablet (v prehliadači)",i_lang:"Jazyky",i_age:"Vek",i_age_v:"Pre celú rodinu",
+i_ads:"Reklamy a nákupy",i_ads_v:"Žiadne",i_data:"Údaje",i_data_v:"Zostávajú iba v tvojom zariadení",i_contact:"Kontakt",
+privacy:"Zásady ochrany súkromia",made:"Všetka grafika a hudba sú pôvodné.",
+th:["Vianoce","Halloween","Dovolenka pri mori","Zvieratá a farma","Škola","Domov","Záhrada a park","Jedlo a nápoje","Mesto a doprava","Šport a pohyb"],
+p:["sobík","netopierik","krabík","kuriatko","sovička","mačiatko","chameleón","škrečok","holubík","psík"]},
+en:{title:"UltraSeek – hidden objects and words in 5 languages",tagline:"Find everything before time runs out!",genre:"An educational hidden-object game for the whole family",
+s_themes:"themes",s_levels:"levels",s_words:"words",s_langs:"languages",s_ads:"ads",
+soon:"Coming soon",soon_note:"We are still working on the game. It will run in your browser on PC, phone and tablet.",
+h_shots:"Themes",h_about:"About the game",
+about1:"UltraSeek is a hidden-object game for the whole family. Every picture hides a list of things, and you have 60 seconds to find them all.",
+about2:"When you find something, you hear how it is pronounced and see its name in the other languages. You play and learn words in Slovak, English, German, Spanish and French along the way.",
+about3:"Finish a level to earn stars and coins. Complete a theme and a new pet joins you.",
+f1t:"60 seconds per level",f1:"Search fast, but don't tap at random. Too many misses pause the search for a moment.",
+f2t:"Words in 5 languages",f2:"Every item you find is a new word, with its pronunciation.",
+f3t:"Stars, coins and magnifiers",f3:"Up to 3 stars per level. The magnifier shows you where an item is hiding.",
+f4t:"Safe for kids",f4:"No ads, no accounts, no chat. Your progress is saved only on your device.",
+h_pets:"Pets",pets_intro:"Every theme has its own pet. Complete the theme and it joins you.",
+h_info:"Information",i_plat:"Devices",i_plat_v:"PC, phone, tablet (in the browser)",i_lang:"Languages",i_age:"Age",i_age_v:"For the whole family",
+i_ads:"Ads and purchases",i_ads_v:"None",i_data:"Data",i_data_v:"Stays on your device only",i_contact:"Contact",
+privacy:"Privacy policy",made:"All artwork and music are original.",
+th:["Christmas","Halloween","Seaside holiday","Animals and farm","School","Home","Garden and park","Food and drinks","City and transport","Sport and exercise"],
+p:["reindeer","bat","crab","chick","owl","kitten","chameleon","hamster","pigeon","puppy"]},
+de:{title:"UltraSeek – Suchbilder und Vokabeln in 5 Sprachen",tagline:"Finde alles, bevor die Zeit abläuft!",genre:"Ein lehrreiches Suchspiel für die ganze Familie",
+s_themes:"Themen",s_levels:"Level",s_words:"Wörter",s_langs:"Sprachen",s_ads:"Werbung",
+soon:"Bald verfügbar",soon_note:"Wir arbeiten gerade am Spiel. Es läuft im Browser auf PC, Handy und Tablet.",
+h_shots:"Themen",h_about:"Über das Spiel",
+about1:"UltraSeek ist ein Suchspiel für die ganze Familie. In jedem Bild versteckt sich eine Liste von Dingen, und du hast 60 Sekunden, um alle zu finden.",
+about2:"Hast du etwas gefunden, hörst du die Aussprache und siehst den Namen in den anderen Sprachen. So lernst du beim Spielen Wörter auf Slowakisch, Englisch, Deutsch, Spanisch und Französisch.",
+about3:"Für jedes geschaffte Level bekommst du Sterne und Münzen. Für ein fertiges Thema wartet ein neues Haustier auf dich.",
+f1t:"60 Sekunden pro Level",f1:"Such schnell, aber tippe nicht wahllos. Bei zu vielen Fehlern pausiert die Suche kurz.",
+f2t:"Wörter in 5 Sprachen",f2:"Jedes gefundene Ding ist ein neues Wort, mit Aussprache.",
+f3t:"Sterne, Münzen und Lupen",f3:"Bis zu 3 Sterne pro Level. Die Lupe zeigt dir, wo sich etwas versteckt.",
+f4t:"Sicher für Kinder",f4:"Keine Werbung, keine Konten, kein Chat. Dein Fortschritt bleibt nur auf deinem Gerät.",
+h_pets:"Haustiere",pets_intro:"Jedes Thema hat sein eigenes Haustier. Schließe das Thema ab, und es kommt zu dir.",
+h_info:"Informationen",i_plat:"Geräte",i_plat_v:"PC, Handy, Tablet (im Browser)",i_lang:"Sprachen",i_age:"Alter",i_age_v:"Für die ganze Familie",
+i_ads:"Werbung und Käufe",i_ads_v:"Keine",i_data:"Daten",i_data_v:"Bleiben nur auf deinem Gerät",i_contact:"Kontakt",
+privacy:"Datenschutzerklärung",made:"Alle Grafiken und die Musik sind eigene Werke.",
+th:["Weihnachten","Halloween","Urlaub am Meer","Tiere und Bauernhof","Schule","Zuhause","Garten und Park","Essen und Trinken","Stadt und Verkehr","Sport und Bewegung"],
+p:["Rentier","Fledermaus","Krabbe","Küken","Eule","Kätzchen","Chamäleon","Hamster","Taube","Hündchen"]},
+es:{title:"UltraSeek – objetos ocultos y palabras en 5 idiomas",tagline:"¡Encuentra todo antes de que se acabe el tiempo!",genre:"Un juego educativo de objetos ocultos para toda la familia",
+s_themes:"temas",s_levels:"niveles",s_words:"palabras",s_langs:"idiomas",s_ads:"anuncios",
+soon:"Próximamente",soon_note:"Todavía estamos trabajando en el juego. Funcionará en el navegador del PC, el móvil y la tableta.",
+h_shots:"Temas",h_about:"Sobre el juego",
+about1:"UltraSeek es un juego de objetos ocultos para toda la familia. Cada imagen esconde una lista de cosas y tienes 60 segundos para encontrarlas todas.",
+about2:"Cuando encuentras algo, oyes cómo se pronuncia y ves su nombre en los otros idiomas. Juegas y, al mismo tiempo, aprendes palabras en eslovaco, inglés, alemán, español y francés.",
+about3:"Por cada nivel superado ganas estrellas y monedas. Al completar un tema te espera una nueva mascota.",
+f1t:"60 segundos por nivel",f1:"Busca rápido, pero no toques al azar. Si fallas mucho, la búsqueda se pausa un momento.",
+f2t:"Palabras en 5 idiomas",f2:"Cada objeto que encuentras es una palabra nueva, con su pronunciación.",
+f3t:"Estrellas, monedas y lupas",f3:"Hasta 3 estrellas por nivel. La lupa te muestra dónde se esconde un objeto.",
+f4t:"Seguro para niños",f4:"Sin anuncios, sin cuentas y sin chat. Tu progreso se guarda solo en tu dispositivo.",
+h_pets:"Mascotas",pets_intro:"Cada tema tiene su propia mascota. Completa el tema y se unirá a ti.",
+h_info:"Información",i_plat:"Dispositivos",i_plat_v:"PC, móvil, tableta (en el navegador)",i_lang:"Idiomas",i_age:"Edad",i_age_v:"Para toda la familia",
+i_ads:"Anuncios y compras",i_ads_v:"Ninguno",i_data:"Datos",i_data_v:"Se quedan solo en tu dispositivo",i_contact:"Contacto",
+privacy:"Política de privacidad",made:"Todas las ilustraciones y la música son originales.",
+th:["Navidad","Halloween","Vacaciones en la playa","Animales y granja","Escuela","Hogar","Jardín y parque","Comida y bebidas","Ciudad y transporte","Deporte y movimiento"],
+p:["reno","murciélago","cangrejo","pollito","búho","gatito","camaleón","hámster","paloma","perrito"]},
+fr:{title:"UltraSeek – objets cachés et mots en 5 langues",tagline:"Trouve tout avant la fin du temps !",genre:"Un jeu éducatif d'objets cachés pour toute la famille",
+s_themes:"thèmes",s_levels:"niveaux",s_words:"mots",s_langs:"langues",s_ads:"publicité",
+soon:"Bientôt disponible",soon_note:"Nous travaillons encore sur le jeu. Il fonctionnera dans le navigateur sur PC, mobile et tablette.",
+h_shots:"Thèmes",h_about:"À propos du jeu",
+about1:"UltraSeek est un jeu d'objets cachés pour toute la famille. Chaque image cache une liste d'objets, et tu as 60 secondes pour tous les trouver.",
+about2:"Quand tu trouves un objet, tu entends sa prononciation et tu vois son nom dans les autres langues. Tu joues et tu apprends en même temps des mots en slovaque, anglais, allemand, espagnol et français.",
+about3:"Chaque niveau réussi te rapporte des étoiles et des pièces. Termine un thème et un nouvel animal te rejoint.",
+f1t:"60 secondes par niveau",f1:"Cherche vite, mais ne touche pas au hasard. Trop d'erreurs mettent la recherche en pause un instant.",
+f2t:"Des mots en 5 langues",f2:"Chaque objet trouvé est un nouveau mot, avec sa prononciation.",
+f3t:"Étoiles, pièces et loupes",f3:"Jusqu'à 3 étoiles par niveau. La loupe te montre où se cache un objet.",
+f4t:"Sûr pour les enfants",f4:"Pas de publicité, pas de compte, pas de chat. Ta progression reste uniquement sur ton appareil.",
+h_pets:"Animaux",pets_intro:"Chaque thème a son propre animal. Termine le thème et il te rejoint.",
+h_info:"Informations",i_plat:"Appareils",i_plat_v:"PC, mobile, tablette (dans le navigateur)",i_lang:"Langues",i_age:"Âge",i_age_v:"Pour toute la famille",
+i_ads:"Publicité et achats",i_ads_v:"Aucun",i_data:"Données",i_data_v:"Restent uniquement sur ton appareil",i_contact:"Contact",
+privacy:"Politique de confidentialité",made:"Toutes les illustrations et la musique sont originales.",
+th:["Noël","Halloween","Vacances à la mer","Animaux et ferme","École","Maison","Jardin et parc","Nourriture et boissons","Ville et transports","Sport et mouvement"],
+p:["renne","chauve-souris","crabe","poussin","chouette","chaton","caméléon","hamster","pigeon","chiot"]}
+};
+var L=["sk","en","de","es","fr"];
+function set(l){
+  var t=T[l];document.documentElement.lang=l;document.title=t.title;
+  document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(t[k])e.textContent=t[k]});
+  document.querySelectorAll("[data-th]").forEach(function(e){e.textContent=t.th[+e.getAttribute("data-th")]});
+  document.querySelectorAll("[data-p]").forEach(function(e){e.textContent=t.p[+e.getAttribute("data-p")]});
+  document.querySelectorAll(".langs button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===l)});
+  document.getElementById("privacy").href="privacy.html#"+l;
+  try{localStorage.setItem("ultraseek-web-lang",l)}catch(e){}
+}
+document.querySelectorAll(".langs button").forEach(function(b){b.addEventListener("click",function(){
+  var l=b.getAttribute("data-l");set(l);history.replaceState(null,"","#"+l)})});
+var h=location.hash.slice(1),s=null;try{s=localStorage.getItem("ultraseek-web-lang")}catch(e){}
+var n=(navigator.language||"sk").slice(0,2).toLowerCase();
+var l=L.indexOf(h)>=0?h:L.indexOf(s)>=0?s:n==="cs"?"sk":L.indexOf(n)>=0?n:"en";
+if(l!=="sk")set(l);
+})();
+</script>
+</body>
+</html>
