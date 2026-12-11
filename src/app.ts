@@ -5,6 +5,7 @@ import { sfx, buzz, playMusic, sayWord, refreshVolumes, vol } from './audio';
 import { SceneView } from './game/SceneView';
 import { LevelRun } from './logic/level';
 import { hitTest } from './logic/hit';
+import { runTutorial } from './tutorial';
 import { shuffleAvoiding } from './logic/random';
 import { pickForLevel } from './logic/difficulty';
 import { itemCount, timeLimit, bubbleCount, LEVELS, MAGNIFIER_SECONDS, SPECIAL_ID } from './logic/rules';
@@ -63,6 +64,7 @@ export class App {
   private label(it: ThemeItem) { const l = this.p.wordLang, w = it.name[l]; return l === 'sk' || l === 'en' ? w[0].toUpperCase() + w.slice(1) : w; }
   private themeLabel(e: ThemeEntry) { return e.name?.[this.p.uiLang] ?? this.themeNames[e.id]?.[this.p.uiLang] ?? e.id; }
   private themeNames: Record<string, Record<Lang, string>> = {};
+  private forceTut = false;
 
   private guessLang(): Lang {
     const l = (navigator.language || 'sk').slice(0, 2) as Lang;
@@ -206,10 +208,40 @@ export class App {
     await new Promise(r => setTimeout(r, 1300));
     this.ph.classList.remove('introing');
     if (this.play !== play) return;
+    if (!this.p.tutorialDone || this.forceTut) {
+      this.forceTut = false;
+      await this.tutorial();
+      if (this.play !== play) return;
+    }
     run.start(performance.now());
     if (this.ph.classList.contains('paused') || this.screen) run.pause(performance.now());
     play.timer = window.setInterval(() => this.tick(), 200);
     this.save();
+  }
+
+  /** Návod v 5 krokoch. Čas pritom stojí. Po dokončení sa uloží, že hráč návod videl. */
+  private async tutorial() {
+    const pet = this.petOf(this.p.pet);
+    const steps = [['pills', 'tut1'], ['scene', 'tut2'], ['timer', 'tut3'], ['mag', 'tut4'], ['prog', 'tut5']]
+      .map(([id, key]) => ({ el: $(id), text: t(key, { p: pet?.name ?? '' }) }));
+    const all = await runTutorial(this.ph, this.petImg(this.p.pet), steps, { next: t('tutNext'), go: t('tutGo'), skip: t('tutSkip') });
+    if (all) { this.p.tutorialDone = true; this.save(); } else if (!this.p.tutorialDone) this.toast(t('tutLater'));
+  }
+
+  /** „Ako hrať?“ z nastavení: v rozohranom leveli návod ukáže a hra pokračuje, inak sa spustí prvý level. */
+  private async replayTutorial() {
+    const pl = this.play;
+    if (pl && !this.screen && !pl.ended) {
+      $('menu').classList.remove('on'); this.saveSet();
+      this.ph.classList.remove('paused'); // len vzhľad, čas ostáva zastavený
+      await this.tutorial();
+      if (this.play === pl) this.pause(false, true);
+      return;
+    }
+    if (!this.profile) return;
+    this.closeMenu();
+    this.forceTut = true;
+    this.startLevel(this.regularThemes()[0], 1);
   }
 
   private layoutScene(th: Theme) {
@@ -464,7 +496,7 @@ export class App {
     };
     $('resume').onclick = () => { sfx.tap(); this.closeMenu(); };
     $('restart').onclick = () => { this.closeMenu(); if (this.play) this.startLevel(this.play.entry.id, this.play.level); };
-    $('howto').onclick = () => { sfx.tap(); this.toast(t('soon')); };
+    $('howto').onclick = () => { sfx.tap(); this.replayTutorial(); };
     $('privacy').onclick = () => {
       sfx.tap();
       const o = document.createElement('div'); o.className = 'polwrap';
