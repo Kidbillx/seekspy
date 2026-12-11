@@ -1,0 +1,16 @@
+# ultraseek.eu: vždy HTTPS a bez www
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://ultraseek.eu%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://ultraseek.eu%{REQUEST_URI} [L,R=301]
+
+# cache pre obrázky a písma (1 týždeň)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 7 days"
+  ExpiresByType image/png "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 30 days"
+</IfModule>
