@@ -11,7 +11,7 @@ import { pickForLevel } from './logic/difficulty';
 import { itemCount, timeLimit, bubbleCount, LEVELS, MAGNIFIER_SECONDS, SPECIAL_ID } from './logic/rules';
 const LOCK_SVG = '<svg class="lk" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#0B1A3A" stroke-width="6" stroke-linecap="round"/><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="20" height="15" rx="4" fill="#fff" stroke="#0B1A3A" stroke-width="2.5"/><circle cx="12" cy="17.5" r="2.4" fill="#0B1A3A"/><path d="M12 18v4" stroke="#0B1A3A" stroke-width="2.4" stroke-linecap="round"/></svg>';
 import { applyResult, unlockedLevel, themeStars, totalStars, completedThemes, specialOpen, dailyBonus, localDay } from './logic/progress';
-import { HELP_ITEMS, buyHelp } from './logic/shop';
+import { HELP_ITEMS, buyHelp, COS_ITEMS, buyCos, toggleEquip, equippedKey, ownedDecos, owns, ROOM_GROUPS, STYLE_GROUPS, type Group } from './logic/shop';
 import { LANGS, newProfile, saveProfile, saveSettings, wipe, type Lang, type Profile, type Settings } from './save/profile';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -99,6 +99,7 @@ export class App {
   private show(id: string | null) {
     this.save();
     this.screen = id;
+    this.applyStyle();
     this.ph.querySelectorAll('.scr').forEach(n => n.classList.toggle('on', n.id === id));
     if (id) { this.pause(true, true); this.render(id); playMusic(this.entry(this.themeId || this.cat.themes[0].id).music); }
   }
@@ -110,7 +111,7 @@ export class App {
     $('shopCoins').textContent = String(p.progress.coins);
     $('stabs').querySelectorAll<HTMLElement>('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === this.shopTab)));
     const g = $('sgrid');
-    if (this.shopTab !== 'help') { g.innerHTML = `<h4 style="grid-column:1/-1;text-align:center">${t('soon')}</h4>`; return; }
+    if (this.shopTab !== 'help') { this.renderCos(g); return; }
     g.innerHTML = HELP_ITEMS.map(it => {
       const have = it.inv ? (p.inventory[it.inv] ?? 0) : 0;
       const poor = p.progress.coins < it.price;
@@ -121,6 +122,66 @@ export class App {
       if (r === 'ok') { sfx.ok(); this.save(); this.renderShop(); this.toast(t('bought', { n: t('it_' + b.dataset.b!) })); }
       else { sfx.tap(); this.toast(t('noCoins')); }
     });
+  }
+
+  private shopGroupName: Record<Group, string> = { deco: 'gDeco', acc: 'gAcc', frame: 'gFrame', bub: 'gBub', snd: 'gSnd', conf: 'gConf' };
+
+  private renderCos(g: HTMLElement) {
+    const p = this.p;
+    const groups = this.shopTab === 'room' ? ROOM_GROUPS : STYLE_GROUPS;
+    g.innerHTML = groups.map(gr => `<h4>${t(this.shopGroupName[gr])}</h4>` + COS_ITEMS.filter(i => i.group === gr).map(it => {
+      const has = owns(p, it.id), on = p.equipped[gr] === it.id && gr !== 'deco';
+      const btn = !has ? `<button class="btn buy" data-c="${it.id}"><svg class="s3"><use href="#coin3"/></svg>${it.price}</button>`
+        : gr === 'deco' ? `<button class="btn buy on" disabled>✓ ${t('owned')}</button>`
+        : `<button class="btn buy ${on ? 'on' : 'use'}" data-u="${it.id}">${on ? t('using') : t('use')}</button>`;
+      return `<div class="sitem${!has && p.progress.coins < it.price ? ' poor' : ''}">${has ? '<span class="own">✓</span>' : ''}<span class="ic">${it.icon}</span><b>${t('it_' + it.id)}</b>${btn}</div>`;
+    }).join('')).join('');
+    g.querySelectorAll<HTMLElement>('[data-c]').forEach(b => b.onclick = () => {
+      const r = buyCos(this.p, b.dataset.c!);
+      if (r === 'ok') { sfx.ok(); this.save(); this.applyStyle(); this.renderShop(); this.toast(t('bought', { n: t('it_' + b.dataset.c!) })); }
+      else { sfx.tap(); this.toast(t('noCoins')); }
+    });
+    g.querySelectorAll<HTMLElement>('[data-u]').forEach(b => b.onclick = () => { if (toggleEquip(this.p, b.dataset.u!)) { sfx.tap(); this.save(); this.applyStyle(); this.renderShop(); } });
+  }
+
+  private applyStyle() {
+    if (!this.profile) return;
+    const p = this.p;
+    this.ph.classList.remove('bub-green', 'bub-purple', 'bub-pink');
+    const bub = equippedKey(p, 'bub'); if (bub) this.ph.classList.add('bub-' + bub);
+    const av = document.getElementById('meAv');
+    if (av) { av.classList.remove('fr-gold', 'fr-rainbow', 'fr-chalk'); const f = equippedKey(p, 'frame'); if (f) av.classList.add('fr-' + f); }
+  }
+
+  private confetti() {
+    const kind = equippedKey(this.p, 'conf');
+    const cols = ['#FF6B8B', '#FFC21A', '#4CC764', '#3A95F0', '#B07CFF'];
+    const sym = kind === 'hearts' ? ['💖', '💗', '💕'] : kind === 'stars' ? ['⭐', '✨', '🌟'] : null;
+    const box = document.createElement('div'); box.className = 'confetti';
+    const n = kind ? 40 : 0;
+    box.innerHTML = Array.from({ length: n }, () => {
+      const st = `left:${Math.random() * 100}%;animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random() * 0.8}s`;
+      return sym ? `<i style="${st};width:auto;height:auto;background:none;font-size:${16 + Math.random() * 14}px">${sym[Math.floor(Math.random() * sym.length)]}</i>`
+        : `<i style="${st};background:${cols[Math.floor(Math.random() * cols.length)]}"></i>`;
+    }).join('');
+    this.ph.appendChild(box); setTimeout(() => box.remove(), 5000);
+  }
+
+  private renderRoom() {
+    const p = this.p;
+    const slots = ['left:6%;top:6%', 'right:6%;top:6%', 'left:3%;top:46%', 'right:3%;top:46%', 'left:18%;top:72%', 'right:18%;top:72%', 'left:12%;top:26%', 'right:12%;top:26%'];
+    $('deco').innerHTML = ownedDecos(p).map((d, i) => `<span style="${slots[i % slots.length]}">${d.icon}</span>`).join('');
+    const pet = this.petOf(p.pet);
+    $('roomPet').innerHTML = this.petImg(p.pet);
+    $('roomName').textContent = pet?.name ?? '';
+    $('say2').textContent = t('hi', { n: p.nick });
+    const acc = COS_ITEMS.find(i => i.id === p.equipped.acc && owns(p, i.id));
+    const ra = $('roomAcc'); ra.className = 'acc' + (acc ? ' ac-' + acc.key : ''); ra.textContent = acc ? acc.icon : '';
+    $('pgrid').innerHTML = this.cat.pets.map(pt => {
+      const got = p.progress.pets.includes(pt.id) || pt.id === p.pet;
+      return `<div class="pc${got ? '' : ' locked'}"><button class="av" data-pet="${pt.id}" ${got ? '' : 'disabled'} style="background:${pt.id === p.pet ? '#FFE27A' : '#9CC4F5'}">${this.petImg(pt.id)}</button></div>`;
+    }).join('');
+    $('pgrid').querySelectorAll<HTMLElement>('[data-pet]').forEach(b => b.onclick = () => { sfx.ok(); this.p.pet = b.dataset.pet!; this.save(); this.renderRoom(); });
   }
 
   private render(id: string) {
@@ -144,6 +205,7 @@ export class App {
       this.fitNick();
     }
     if (id === 's-shop') this.renderShop();
+    if (id === 's-room') this.renderRoom();
     if (id === 's-themes') this.renderThemes();
     if (id === 's-levels') this.renderLevels();
   }
@@ -358,7 +420,7 @@ export class App {
 
   private found(it: ThemeItem, won: boolean) {
     const pl = this.play!;
-    sfx.ok();
+    sfx.found(equippedKey(this.p, 'snd'));
     sayWord(it.sound[this.p.wordLang], it.name[this.p.wordLang], this.p.wordLang, this.settings.voiceType);
     this.view.clearHint();
     this.view.found(it);
@@ -380,7 +442,7 @@ export class App {
     const reward = applyResult(this.p.progress, pl.entry.id, pl.level, res.stars, pl.entry.pet ?? null, regular);
     this.save();
     $('coins').textContent = String(this.p.progress.coins);
-    if (res.won) sfx.win(); else sfx.lose();
+    if (res.won) { sfx.win(); this.confetti(); } else sfx.lose();
     const card = $('card');
     card.innerHTML = res.won
       ? `<h2>${t('great')}</h2><div class="stars">${[1, 2, 3].map(i => (i <= res.stars ? `<em style="animation-delay:${i * 0.18}s"><svg class="s3"><use href="#st3"/></svg></em>` : `<s>${STAR_E}</s>`)).join('')}</div>
@@ -484,7 +546,9 @@ export class App {
     $('meBtn').onclick = () => { sfx.tap(); this.draftNick = this.p.nick; this.draftAvatar = this.p.avatar; this.show('s-profile'); };
     $('hGear').onclick = () => this.openMenu();
     $('playBtn').onclick = () => { sfx.tap(); this.show('s-themes'); };
-    $('roomBtn').onclick = () => { sfx.tap(); this.toast(t('soon')); };
+    $('roomBtn').onclick = () => { sfx.tap(); this.show('s-room'); };
+    $('roomPet').onclick = e => { const b = e.currentTarget as HTMLElement; b.classList.remove('jump'); void b.offsetWidth; b.classList.add('jump'); sfx.ok(); };
+    $('roomShop').onclick = () => { sfx.tap(); this.shopTab = 'room'; this.show('s-shop'); };
     $('shopBtn').onclick = () => { sfx.tap(); this.shopTab = 'help'; this.show('s-shop'); };
     $('lupaInfo').onclick = () => { sfx.tap(); this.shopTab = 'help'; this.show('s-shop'); };
     $('stabs').querySelectorAll<HTMLElement>('[data-tab]').forEach(b => b.onclick = () => { sfx.tap(); this.shopTab = b.dataset.tab!; this.renderShop(); });

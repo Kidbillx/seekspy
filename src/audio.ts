@@ -42,6 +42,12 @@ function tone(f: number, d: number, type: OscillatorType = 'sine', v = 0.15, at 
 }
 
 export const sfx = {
+  found: (k = '') => {
+    if (k === 'bell') { tone(1175, 0.4, 'sine', 0.14); tone(1760, 0.5, 'sine', 0.1, 0.08); }
+    else if (k === 'pop') { tone(300, 0.08, 'sine', 0.16); tone(700, 0.1, 'sine', 0.14, 0.06); }
+    else if (k === 'harp') [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.3, 'sine', 0.1, i * 0.06));
+    else { tone(880, 0.15); tone(1320, 0.25, 'sine', 0.15, 0.1); }
+  },
   ok: () => { tone(880, 0.15); tone(1320, 0.25, 'sine', 0.15, 0.1); },
   bad: () => tone(140, 0.3, 'square', 0.08),
   tap: () => tone(600, 0.05, 'triangle', 0.08),

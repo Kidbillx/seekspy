@@ -25,3 +25,26 @@ describe('obchod', () => {
     expect(buyHelp(p, 'zzz')).toBe('unknown');
   });
 });
+
+import { buyCos, toggleEquip, COS_ITEMS, equippedKey, ownedDecos } from '../src/logic/shop';
+describe('kozmetika', () => {
+  it('ceny a súčet obchodu sú pevné (pomer 1,8–2,0)', () => {
+    const sum = COS_ITEMS.reduce((a, i) => a + i.price, 0);
+    expect(sum).toBe(795);
+    expect(1500 / sum).toBeGreaterThanOrEqual(1.8); expect(1500 / sum).toBeLessThanOrEqual(2.0);
+    expect(1650 / (sum + 75)).toBeGreaterThanOrEqual(1.8); expect(1650 / (sum + 75)).toBeLessThanOrEqual(2.0);
+  });
+  it('kúpa je jednorazová, doplnok sa nasadí', () => {
+    const p = prof(100);
+    expect(buyCos(p, 'a_crown')).toBe('ok'); expect(p.progress.coins).toBe(40);
+    expect(equippedKey(p, 'acc')).toBe('korunka');
+    expect(buyCos(p, 'a_crown')).toBe('owned'); expect(p.progress.coins).toBe(40);
+  });
+  it('nedostatok mincí', () => { const p = prof(10); expect(buyCos(p, 'd_bear')).toBe('poor'); expect(ownedDecos(p)).toHaveLength(0); });
+  it('používať a zložiť', () => {
+    const p = prof(100); buyCos(p, 'fr_gold'); buyCos(p, 'fr_rain');
+    expect(equippedKey(p, 'frame')).toBe('rainbow');
+    toggleEquip(p, 'fr_gold'); expect(equippedKey(p, 'frame')).toBe('gold');
+    toggleEquip(p, 'fr_gold'); expect(equippedKey(p, 'frame')).toBe('');
+  });
+});
