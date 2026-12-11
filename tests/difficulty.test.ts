@@ -33,3 +33,13 @@ describe('náročnosť predmetov', () => {
     expect(pickForLevel(items.slice(0, 4), diff, 3, 7)).toHaveLength(4);
   });
 });
+
+import { hitTest } from '../src/logic/hit';
+describe('ďalšie rovnaké veci (alts)', () => {
+  it('ťuk na rovnakú vec inde v obrázku platí', () => {
+    expect(hitTest(50, 50, [{ id: 'darcek', box: [0, 0, 10, 10] }, { id: 'darcek', box: [40, 40, 60, 60], alt: true }])).toBe('darcek');
+  });
+  it('pri prekryve vyhrá hlavná oblasť inej veci', () => {
+    expect(hitTest(50, 50, [{ id: 'darcek', box: [40, 40, 60, 60], alt: true }, { id: 'krabica', box: [40, 40, 60, 60] }])).toBe('krabica');
+  });
+});

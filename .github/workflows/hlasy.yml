@@ -1,0 +1,40 @@
+# Nahrá nové hlasy slov cez Google Cloud Text-to-Speech a uloží ich do repozitára.
+# Spúšťa sa ručne: Actions → „Nové hlasy slov“ → Run workflow.
+# Potrebuje tajomstvo GOOGLE_TTS_API_KEY (Settings → Secrets and variables → Actions).
+name: Nové hlasy slov
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Id slov oddelené medzerou (napr. vianoce-cukrovinka)"
+        required: true
+        default: "vianoce-cukrovinka"
+
+permissions:
+  contents: write
+
+jobs:
+  hlasy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: Nahrať hlasy (dievča aj chlapec, 5 jazykov)
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          args=""
+          for i in $IDS; do args="$args --id $i"; done
+          python3 tools/generate_audio.py --force --hlas dievca $args
+          python3 tools/generate_audio.py --force --hlas chlapec $args
+      - name: Uložiť do repozitára
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add audio
+          git diff --cached --quiet && echo "Nič nové." && exit 0
+          git commit -m "Nové hlasy: ${{ inputs.ids }}"
+          git push

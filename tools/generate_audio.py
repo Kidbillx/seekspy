@@ -6,6 +6,7 @@ Použitie:
   python3 tools/generate_audio.py --dry-run     # len spočíta slová a znaky
   python3 tools/generate_audio.py               # vyrobí chýbajúce MP3
   python3 tools/generate_audio.py --force --only vianoce
+  python3 tools/generate_audio.py --force --hlas chlapec --id vianoce-cukrovinka
 
 Súbory sa uložia presne tam, kam ukazuje pole "zvuk" v theme.json (audio/<jazyk>/<id>.mp3).
 Hlas sa vyberie automaticky: Chirp 3 HD, potom Neural2, potom WaveNet, potom Standard.
@@ -22,9 +23,10 @@ HLASY = {"dievca": ("FEMALE", 3), "chlapec": ("MALE", 6)}
 
 
 def call(path, key, body=None):
-    req = urllib.request.Request(f"{API}/{path}{'&' if '?' in path else '?'}key={key}",
+    # kľúč ide v hlavičke, nie v adrese, aby sa nedostal do záznamov
+    req = urllib.request.Request(f"{API}/{path}",
                                  data=json.dumps(body).encode() if body else None,
-                                 headers={"Content-Type": "application/json"})
+                                 headers={"Content-Type": "application/json", "X-Goog-Api-Key": key})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.load(r)
@@ -58,6 +60,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true", help="prepísať existujúce MP3")
     ap.add_argument("--only", help="len témy, ktorých priečinok obsahuje tento text")
+    ap.add_argument("--id", action="append", help="len tieto predmety (id, napr. vianoce-cukrovinka); dá sa zopakovať")
     ap.add_argument("--hlas", choices=list(HLASY), default="dievca", help="detský hlas")
     ap.add_argument("--rate", type=float, default=0.9, help="rýchlosť reči, 0.9 = o niečo pomalšie pre deti")
     for l in LOCALE:
@@ -69,6 +72,8 @@ def main():
         if a.only and a.only not in f:
             continue
         for p in json.load(open(f, encoding="utf-8"))["predmety"]:
+            if a.id and p["id"] not in a.id:
+                continue
             for l in LOCALE:
                 out = os.path.join(ROOT, p["zvuk"][l].replace("{hlas}", a.hlas))
                 if a.force or not os.path.exists(out):

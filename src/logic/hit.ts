@@ -1,7 +1,8 @@
 /** Zásah kliknutím: bod v oblasti predmetu, pri prekryve vyhrá predmet s bližším stredom. */
 export type Box = readonly [number, number, number, number];
 
-export interface Target { id: string; box: Box }
+/** alt = ďalšia rovnaká vec v obrázku; pri prekryve má hlavná oblasť inej veci prednosť */
+export interface Target { id: string; box: Box; alt?: boolean }
 
 /**
  * @param minSize najmenšia veľkosť oblasti v jednotkách obrázka (napr. 44 bodov prepočítaných na obrázok),
@@ -16,7 +17,7 @@ export function hitTest(x: number, y: number, targets: readonly Target[], minSiz
     if (x1 - x0 < minSize) { x0 = cx - minSize / 2; x1 = cx + minSize / 2; }
     if (y1 - y0 < minSize) { y0 = cy - minSize / 2; y1 = cy + minSize / 2; }
     if (x < x0 || x > x1 || y < y0 || y > y1) continue;
-    const d = (x - cx) ** 2 + (y - cy) ** 2;
+    const d = ((x - cx) ** 2 + (y - cy) ** 2) * (t.alt ? 4 : 1) + (t.alt ? 1 : 0);
     if (d < bestD) { bestD = d; best = t.id; }
   }
   return best;
