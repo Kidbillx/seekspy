@@ -3,6 +3,8 @@ import { loadTheme, type Catalog, type Theme, type ThemeEntry, type ThemeItem } 
 import { t, setLang, applyI18n, LANG_NAMES } from './i18n';
 import { sfx, buzz, playMusic, sayWord, refreshVolumes, vol } from './audio';
 import { SceneView } from './game/SceneView';
+import { BoardView, PAGE_W, PAGE_H } from './game/BoardView';
+import { planBoard, mainPage } from './logic/board';
 import { LevelRun } from './logic/level';
 import { hitTest } from './logic/hit';
 import { runTutorial } from './tutorial';
@@ -26,6 +28,7 @@ interface Play {
 export class App {
   private ph = $('ph');
   private view = new SceneView($('game'));
+  private board = new BoardView($('board'), $('scene'));
   private play: Play | null = null;
   private screen: string | null = null;
   private themeId = '';
@@ -153,12 +156,12 @@ export class App {
     if (av) { av.classList.remove('fr-gold', 'fr-rainbow', 'fr-chalk'); const f = equippedKey(p, 'frame'); if (f) av.classList.add('fr-' + f); }
   }
 
-  private confetti() {
+  private confetti(force = false) {
     const kind = equippedKey(this.p, 'conf');
     const cols = ['#FF6B8B', '#FFC21A', '#4CC764', '#3A95F0', '#B07CFF'];
     const sym = kind === 'hearts' ? ['💖', '💗', '💕'] : kind === 'stars' ? ['⭐', '✨', '🌟'] : null;
     const box = document.createElement('div'); box.className = 'confetti';
-    const n = kind ? 40 : 0;
+    const n = kind || force ? 40 : 0;
     box.innerHTML = Array.from({ length: n }, () => {
       const st = `left:${Math.random() * 100}%;animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random() * 0.8}s`;
       return sym ? `<i style="${st};width:auto;height:auto;background:none;font-size:${16 + Math.random() * 14}px">${sym[Math.floor(Math.random() * sym.length)]}</i>`
@@ -238,13 +241,13 @@ export class App {
     $('lvStars').innerHTML = `${STAR} ${stars.reduce((a, b) => a + b, 0)}/${LEVELS * 3}`;
     const pts = Array.from({ length: LEVELS }, (_, i) => [W / 2 + Math.sin(i * 1.25) * 120, H - 80 - i * (H - 150) / (LEVELS - 1)]);
     const d = 'M' + pts.map(p => p.map(v => v.toFixed(0)).join(' ')).join(' L');
-    const petId = e.special ? null : e.pet;
+    const petId = e.special ? (this.p.progress.specialWins < (e.pets?.length ?? 0) ? e.pets![this.p.progress.specialWins] : null) : e.pet;
     el.innerHTML = `<svg class="rd" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="#0B1A3A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#FFF3D6" stroke-width="14" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/></svg>` +
       pts.map(([x, y], i) => {
         const n = i + 1, lock = n > cur;
         const q10 = n === LEVELS && stars[LEVELS - 1] < 3;
         return `<button class="btn node${lock ? ' locked' : ''}${n === cur ? ' cur' : ''}" data-n="${n}" style="left:${x}px;top:${y}px" title="${t('items', { n: itemCount(n, !!e.special) })}">${q10 ? '<span class="q10">?</span>' : lock ? LOCK_SVG : n}${n === cur ? `<span class="pp">${this.petImg(this.p.pet)}</span>` : ''}${lock ? '' : `<span class="ns">${[1, 2, 3].map(k => (k <= stars[i] ? STAR : STAR_E)).join('')}</span>`}</button>`;
-      }).join('') + (petId ? this.rewardPop(petId, stars[LEVELS - 1] >= 3, cur >= LEVELS, pts[LEVELS - 1]) : '');
+      }).join('') + (petId ? this.rewardPop(petId, e.special ? false : stars[LEVELS - 1] >= 3, cur >= LEVELS, pts[LEVELS - 1]) : '');
   }
 
   private rewardPop(petId: string, got: boolean, canPlay: boolean, [x, y]: number[]) {
@@ -257,23 +260,29 @@ export class App {
   /* ---------- level ---------- */
   private async startLevel(themeId: string, level: number) {
     const entry = this.entry(themeId);
-    if (entry.special) { this.toast(t('soon')); return; }
+    const special = !!entry.special;
+    if (special && !specialOpen(this.p.progress, this.regularThemes())) { this.toast(t('soon')); return; }
     let theme: Theme;
-    try { theme = await loadTheme(entry); } catch { this.toast(t('soon')); return; }
+    try { theme = special ? await this.specialTheme(entry) : await loadTheme(entry); } catch { this.toast(t('soon')); return; }
     this.themeNames[entry.id] = theme.name;
     this.stopLevel();
-    const n = Math.min(theme.items.length, itemCount(level));
+    const n = Math.min(theme.items.length, itemCount(level, special));
     const key = `${themeId}:${level}`;
-    const chosen = pickForLevel(theme.items, theme.items.map(i => i.level ?? 0.5), level, n);
-    const order = shuffleAvoiding(chosen, i => i.id, this.p.lastFirst[key], bubbleCount(level));
-    this.p.lastFirst[key] = order.slice(0, bubbleCount(level)).map(i => i.id);
+    let chosen = pickForLevel(theme.items, theme.items.map(i => i.level ?? 0.5), level, n);
+    let plan: ReturnType<typeof planBoard<ThemeItem>> | null = null;
+    if (special) { plan = planBoard(chosen, theme.items); chosen = plan.items; }
+    const bub = bubbleCount(level, special);
+    const order = special ? chosen : shuffleAvoiding(chosen, i => i.id, this.p.lastFirst[key], bub);
+    if (!special) this.p.lastFirst[key] = order.slice(0, bub).map(i => i.id);
     const inv = this.p.inventory;
-    const run = new LevelRun({ items: order.map(i => i.id), bubbles: bubbleCount(level), timeLimit: timeLimit(level),
+    const run = new LevelRun({ items: order.map(i => i.id), bubbles: bub, timeLimit: timeLimit(level, special), special,
+      pageOf: plan?.pageOf, startPage: plan ? mainPage(plan.pages) : undefined,
       shield: (inv.shield ?? 0) > 0, extraTime: (inv.time ?? 0) > 0, magnifier: this.p.progress.magnifiers > 0 });
     const play: Play = { entry, theme, level, run, items: new Map(order.map(i => [i.id, i])), timer: 0, ended: false };
     this.play = play;
     this.show(null);
     playMusic(entry.music);
+    this.ph.classList.toggle('sp', special);
     this.layoutScene(theme);
     $('over').classList.remove('on');
     $('prog').innerHTML = order.map(() => '<i></i>').join('');
@@ -283,18 +292,24 @@ export class App {
     this.paintMag();
     $('coins').textContent = String(this.p.progress.coins);
     const idx = this.cat.themes.findIndex(e => e.id === themeId) + 1;
-    $('ttl').textContent = `${this.themeLabel(entry)} ${idx}-${level}`;
+    $('ttl').textContent = special ? `${this.themeLabel(entry)} ${level}` : `${this.themeLabel(entry)} ${idx}-${level}`;
     { const tt = $('ttl'); let f = 23; tt.style.fontSize = f + 'px'; while (tt.scrollWidth > tt.clientWidth && f > 15) { f--; tt.style.fontSize = f + 'px'; } }
     this.drawPills();
     this.paintTime();
     this.paintCount();
     $('wcard').classList.remove('on');
     this.ph.classList.add('paused');
-    await this.view.show(theme, order, (x, y) => this.tapAt(x, y));
+    if (plan) {
+      await this.board.show(order, plan.pageOf, plan.pages, mainPage(plan.pages), {
+        onTap: (id, x, y) => this.boardTap(id, x, y),
+        onPage: p => { play.run.setPage(p); this.drawPills(); },
+      });
+      this.board.fit();
+    } else await this.view.show(theme, order, (x, y) => this.tapAt(x, y));
     if (this.play !== play) return;
     this.ph.classList.remove('paused');
     const intro = $('intro');
-    intro.innerHTML = `<span>${t('findN', { n: order.length })}<small>⏱ ${timeLimit(level)} s</small></span>`;
+    intro.innerHTML = `<span>${t('findN', { n: order.length })}<small>⏱ ${timeLimit(level, special)} s</small></span>`;
     intro.classList.remove('on'); void intro.offsetWidth; intro.classList.add('on');
     this.ph.classList.add('introing');
     await new Promise(r => setTimeout(r, 1300));
@@ -347,11 +362,26 @@ export class App {
     const k = Math.min(availW / th.w, availH / th.h), sw = Math.round(th.w * k), sh = Math.round(th.h * k);
     sc.style.width = sw + 8 + 'px'; sc.style.height = sh + 8 + 'px';
     sc.dataset.k = String(k);
+    if (th.id === SPECIAL_ID) this.board.fit();
+  }
+
+  /** Veľká výzva: všetky veci z dokončených tém sú jedna veľká téma. */
+  private async specialTheme(entry: ThemeEntry): Promise<Theme> {
+    const done = new Set(completedThemes(this.p.progress, this.regularThemes()));
+    const themes = await Promise.all(this.cat.themes.filter(e => !e.special && done.has(e.id)).map(e => loadTheme(e)));
+    return { id: entry.id, name: entry.name ?? { sk: 'Veľká výzva', en: 'Grand challenge', de: 'Große Herausforderung', es: 'Gran desafío', fr: 'Grand défi' }, image: '', w: PAGE_W, h: PAGE_H, items: themes.flatMap(th => th.items) };
+  }
+
+  /** Ťuknutie na tabuľu Veľkej výzvy. */
+  private boardTap(id: string | null, x: number, y: number) {
+    const pl = this.play; if (!pl || pl.ended || this.ph.classList.contains('paused') || this.ph.classList.contains('introing') || this.screen) return;
+    this.processTap(id, x, y);
   }
 
   private stopLevel() {
     if (this.play) { clearInterval(this.play.timer); this.play = null; }
     this.view.destroy();
+    this.board.destroy();
   }
 
   private tick() {
@@ -394,14 +424,21 @@ export class App {
     const k = Number($('scene').dataset.k) || 1, pad = 6 / k;
     const target = (ids: string[]) => ids.flatMap(id => { const it = pl.items.get(id)!; return [it.box, ...(it.alts ?? [])].map((b, i) => ({ id, alt: i > 0, box: [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad] as const })); });
     const id = hitTest(x, y, target(pl.run.shown), 36 / k) ?? hitTest(x, y, target(pl.run.found));
+    this.processTap(id, x, y);
+  }
+
+  private processTap(id: string | null, x: number, y: number) {
+    const pl = this.play!;
     const r = pl.run.tap(id, performance.now());
     if (r.kind === 'hit') return this.found(pl.items.get(r.id)!, r.won);
     if (r.kind === 'shield') {
       this.p.inventory.shield = Math.max(0, (this.p.inventory.shield ?? 0) - 1);
       $('shb').classList.add('used'); sfx.tap(); this.toast(t('shGuard')); this.save(); return;
     }
-    if (r.kind === 'miss') { sfx.bad(); buzz(120); this.view.miss(x, y); this.paintTime(); }
+    if (r.kind === 'miss') { sfx.bad(); buzz(120); this.fx().miss(x, y); this.paintTime(); }
   }
+
+  private fx() { return this.play?.entry.special ? this.board : this.view; }
 
   private paintCount() {
     const pl = this.play; if (!pl) return;
@@ -422,14 +459,22 @@ export class App {
     const pl = this.play!;
     sfx.found(equippedKey(this.p, 'snd'));
     sayWord(it.sound[this.p.wordLang], it.name[this.p.wordLang], this.p.wordLang, this.settings.voiceType);
-    this.view.clearHint();
-    this.view.found(it);
+    this.fx().clearHint();
+    this.fx().found(it);
     $('prog').children[pl.run.found.length - 1]?.classList.add('on');
     this.paintCount();
     this.wordCard(it);
     const pill = $('pills').querySelector(`[data-id="${CSS.escape(it.id)}"]`);
     pill?.classList.add('done');
-    setTimeout(() => { if (this.play === pl && !pl.ended) this.drawPills(); }, 650);
+    setTimeout(() => {
+      if (this.play !== pl || pl.ended) return;
+      if (pl.entry.special && !won && pl.run.shown.length === 0) {
+        // strana je hotová: tabuľa sa sama posunie na najbližšiu stranu, kde ešte niečo ostalo
+        const next = [...pl.run.pagesLeft].sort((x, y) => Math.abs(x - pl.run.page) - Math.abs(y - pl.run.page))[0];
+        if (next !== undefined) { pl.run.setPage(next); this.board.goto(next); }
+      }
+      this.drawPills();
+    }, 650);
     if (won) setTimeout(() => this.end(), 700);
   }
 
@@ -451,6 +496,7 @@ export class App {
            : `<button class="btn pill" id="again" style="width:200px;margin:0 auto;padding:0">${t('again')}</button>`}`
       : `<h2>${t('timeUp')}</h2><p>${t('foundOf', { f: res.found, n: res.total })}</p><button class="btn pill" id="again" style="width:200px;margin:0 auto;padding:0">${t('retry')}</button>`;
     card.insertAdjacentHTML('beforeend', `<button class="lnk" id="toMap">${t('levelsMap')}</button>`);
+    if (reward.specialOpened) { card.insertAdjacentHTML('afterbegin', `<div class="petwin"><b>${t('spOpenT')}</b><small>${t('spOpenM')}</small></div>`); this.confetti(true); sfx.fanfare(); }
     if (reward.pet) card.insertAdjacentHTML('afterbegin', `<div class="petwin">${this.petImg(reward.pet)}<b>${t('petNew')}</b><small>${t('petLupy')}</small></div>`);
     $('over').classList.add('on');
     $('again').onclick = () => { sfx.tap(); this.startLevel(pl.entry.id, pl.level); };
@@ -466,7 +512,11 @@ export class App {
     const id = pl.run.useMagnifier(); if (!id) return;
     this.p.progress.magnifiers--; this.save();
     sfx.tap(); this.paintMag();
-    this.view.hint(pl.items.get(id)!, MAGNIFIER_SECONDS);
+    if (pl.entry.special) {
+      const pg = pl.run.pageOfItem(id);
+      if (pg !== pl.run.page) { pl.run.setPage(pg); this.board.goto(pg); this.drawPills(); }
+    }
+    this.fx().hint(pl.items.get(id)!, MAGNIFIER_SECONDS);
   }
 
   private pause(on: boolean, silent = false) {
@@ -557,7 +607,6 @@ export class App {
     $('tgrid').onclick = e => {
       const b = (e.target as HTMLElement).closest<HTMLElement>('[data-t]'); if (!b) return;
       if (b.classList.contains('locked')) { sfx.bad(); this.toast(t('spInfo', { n: completedThemes(this.p.progress, this.regularThemes()).length })); return; }
-      if (b.dataset.t === SPECIAL_ID) { sfx.bad(); this.toast(t('soon')); return; }
       this.themeId = b.dataset.t!; sfx.tap(); this.show('s-levels');
     };
     $('path').onclick = e => {

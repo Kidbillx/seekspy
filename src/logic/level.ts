@@ -16,6 +16,10 @@ export interface LevelOptions {
   extraTime?: boolean;
   /** Hráč má aspoň 1 lupu. */
   magnifier?: boolean;
+  /** Veľká výzva: strana tabule, na ktorej je predmet (inak všetko na strane 0). */
+  pageOf?: Readonly<Record<string, number>>;
+  /** Strana tabule, na ktorej hra začína. */
+  startPage?: number;
 }
 
 export type TapResult =
@@ -32,9 +36,12 @@ export class LevelRun {
   state: LevelState = 'ready';
   errors = 0;
   found: string[] = [];
-  /** Predmety, ktoré sú práve v bublinách. Iba tie sa dajú nájsť. */
+  /** Predmety, ktoré sú práve v bublinách (na zobrazenej strane). Iba tie sa dajú nájsť. */
   shown: string[];
   private queue: string[];
+  /** Zobrazená strana tabule (Veľká výzva); inde vždy 0. */
+  page = 0;
+  private pages = new Map<number, { shown: string[]; queue: string[] }>();
   private elapsed = 0;
   private last = 0;
   private lockUntil = 0;
@@ -45,8 +52,12 @@ export class LevelRun {
 
   constructor(private o: LevelOptions) {
     this.total = o.items.length;
-    this.shown = o.items.slice(0, o.bubbles);
-    this.queue = o.items.slice(o.bubbles);
+    const byPage = new Map<number, string[]>();
+    for (const id of o.items) { const pg = o.pageOf?.[id] ?? 0; byPage.set(pg, [...(byPage.get(pg) ?? []), id]); }
+    for (const [pg, ids] of byPage) this.pages.set(pg, { shown: ids.slice(0, o.bubbles), queue: ids.slice(o.bubbles) });
+    this.page = o.startPage ?? (byPage.keys().next().value ?? 0);
+    const st = this.pages.get(this.page) ?? { shown: [], queue: [] };
+    this.shown = st.shown; this.queue = st.queue;
     this.limit = o.timeLimit * 1000;
   }
 
@@ -70,7 +81,21 @@ export class LevelRun {
   get lockLeft(): number { return Math.max(0, Math.ceil((this.lockUntil - this.elapsed) / 1000)); }
   get locked(): boolean { return this.elapsed < this.lockUntil; }
   get canExtraTime(): boolean { return !!this.o.extraTime && !this.extraTimeUsed && this.state === 'running' && this.timeLeft <= EXTRA_TIME_AT; }
-  get canMagnifier(): boolean { return !!this.o.magnifier && !this.magnifierUsed && this.state === 'running' && this.shown.length > 0; }
+  get canMagnifier(): boolean { return !!this.o.magnifier && !this.magnifierUsed && this.state === 'running' && this.allShown.length > 0; }
+
+  /** Predmety v bublinách na všetkých stranách. */
+  get allShown(): string[] { return [...this.pages.values()].flatMap(p => p.shown); }
+  /** Strana, na ktorej je predmet. */
+  pageOfItem(id: string): number { return this.o.pageOf?.[id] ?? 0; }
+  /** Počet ešte nenájdených vecí na strane (v bublinách aj vo fronte). */
+  leftOnPage(page: number): number { const p = this.pages.get(page); return p ? p.shown.length + p.queue.length : 0; }
+  /** Strany, na ktorých ešte niečo ostalo. */
+  get pagesLeft(): number[] { return [...this.pages.keys()].filter(k => this.leftOnPage(k) > 0).sort((a, b) => a - b); }
+  /** Prepne zobrazenú stranu: bubliny sa vymenia za bubliny tej strany. */
+  setPage(page: number) {
+    const st = this.pages.get(page) ?? { shown: [], queue: [] };
+    this.page = page; this.shown = st.shown; this.queue = st.queue;
+  }
 
   /** Ťuknutie: id predmetu pod prstom (alebo null mimo predmetov). */
   tap(id: string | null, now: number): TapResult {
@@ -106,7 +131,8 @@ export class LevelRun {
   useMagnifier(rng: Rng = Math.random): string | null {
     if (!this.canMagnifier) return null;
     this.magnifierUsed = true;
-    return this.shown[Math.floor(rng() * this.shown.length)];
+    const all = this.allShown;
+    return all[Math.floor(rng() * all.length)];
   }
 
   useExtraTime(now: number): boolean {
