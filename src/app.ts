@@ -77,13 +77,21 @@ export class App {
     el.textContent = msg; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
   }
 
-  /** Telefón 390 × 844 sa zmestí do okna; na mobile vyplní celú obrazovku. */
+  /** Na tablete a počítači sa telefón 390 × 844 zmestí do okna. Na mobile vyplní celú obrazovku a jeho veľkosť sa prispôsobí displeju. */
   private fit() {
     const vv = window.visualViewport, w = vv?.width ?? innerWidth, h = vv?.height ?? innerHeight;
     const full = w < 600, m = full ? 0 : 24; // rámik telefónu (8 px) + okraj
-    const s = Math.min((w - m) / 390, (h - m) / 844);
+    let s = Math.min((w - m) / 390, (h - m) / 844), pw = 390, phh = 844;
+    if (full) {
+      // Mierka podľa užšieho rozmeru, druhý rozmer sa natiahne po okraje displeja.
+      s = Math.min(w / 390, h / 700);
+      pw = w / s; phh = h / s;
+    }
     this.ph.style.setProperty('--s', String(s));
+    this.ph.style.setProperty('--pw', pw + 'px');
+    this.ph.style.setProperty('--phh', phh + 'px');
     document.body.classList.toggle('full', full);
+    if (this.play) this.layoutScene(this.play.theme);
   }
 
   /* ---------- obrazovky ---------- */
@@ -141,7 +149,7 @@ export class App {
 
   private renderLevels() {
     const e = this.entry(this.themeId), stars = themeStars(this.p.progress, e.id), cur = unlockedLevel(this.p.progress, e.id);
-    const el = $('path'), W = 390, H = el.clientHeight || 700;
+    const el = $('path'), W = el.clientWidth || 390, H = el.clientHeight || 700;
     $('lvTitle').textContent = this.themeLabel(e);
     $('lvStars').innerHTML = `${STAR} ${stars.reduce((a, b) => a + b, 0)}/${LEVELS * 3}`;
     const pts = Array.from({ length: LEVELS }, (_, i) => [W / 2 + Math.sin(i * 1.25) * 120, H - 80 - i * (H - 150) / (LEVELS - 1)]);
@@ -244,9 +252,15 @@ export class App {
     this.startLevel(this.regularThemes()[0], 1);
   }
 
+  /** Obrázok levelu zaberie všetko voľné miesto medzi hornou lištou a časťou s ukazovateľom a slovami. */
   private layoutScene(th: Theme) {
-    const k = Math.min(342 / th.w, 541 / th.h), sw = Math.round(th.w * k), sh = Math.round(th.h * k);
-    const sc = $('scene');
+    const sc = $('scene'), ph = this.ph;
+    const k0 = ph.getBoundingClientRect().width / ph.offsetWidth || 1;
+    sc.style.height = '0px';
+    const top = (sc.getBoundingClientRect().top - ph.getBoundingClientRect().top) / k0;
+    const below = ($('pills').getBoundingClientRect().bottom - sc.getBoundingClientRect().bottom) / k0; // ukazovateľ + slová pod obrázkom
+    const availW = ph.offsetWidth - 16 - 8, availH = ph.offsetHeight - top - 8 - below - 10;
+    const k = Math.min(availW / th.w, availH / th.h), sw = Math.round(th.w * k), sh = Math.round(th.h * k);
     sc.style.width = sw + 8 + 'px'; sc.style.height = sh + 8 + 'px';
     sc.dataset.k = String(k);
   }
