@@ -1,3 +1,4 @@
+import { itemDifficulty } from './logic/difficulty';
 /** Načítanie obsahu z content/: katalógy pri štarte, témy až pri hraní. */
 import type { Lang } from './save/profile';
 
@@ -15,6 +16,10 @@ export interface AvatarEntry { id: string; name: string; theme: string; voice: '
 export interface ThemeItem {
   id: string; name: L10n; sound: L10n;
   box: Rect; big: boolean;
+  /** ručne zadaná náročnosť 1–3 (inak sa odvodí z veľkosti) */
+  diff?: number;
+  /** vypočítaná náročnosť 0–1 */
+  level?: number;
   cut: { src: string; rect: Rect; alphaBox?: number[] };
   patch?: { src: string; rect: Rect };
 }
@@ -48,8 +53,9 @@ export function loadTheme(entry: ThemeEntry): Promise<Theme> {
       const byId = new Map<string, any>(th.predmety.map((x: any) => [x.id, x]));
       const items: ThemeItem[] = sc.items.filter((it: any) => byId.has(it.id)).map((it: any) => {
         const t = byId.get(it.id);
-        return { id: it.id, name: t.nazov, sound: t.zvuk, box: it.box, big: it.big, cut: it.cut, patch: it.patch };
+        return { id: it.id, name: t.nazov, sound: t.zvuk, box: it.box, big: it.big, diff: it.diff, cut: it.cut, patch: it.patch };
       });
+      itemDifficulty(items, sc.w, sc.h).forEach((d, i) => { items[i].level = d; });
       return { id: th.id, name: th.nazov, image: sc.image, w: sc.w, h: sc.h, items };
     });
     cache.set(entry.id, p);

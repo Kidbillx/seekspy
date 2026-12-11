@@ -58,7 +58,7 @@
  "spNeed": "🔒 Termine 3 thèmes ({n}/3)",
  "spInfo": "Le Grand défi s’ouvre quand tu termines 3 thèmes (3 étoiles au niveau 10). Tu en as {n}/3.",
  "spOpenT": "Le Grand défi est ouvert !",
- "spOpenM": "Tu as fini 3 thèmes. Cherche maintenant des choses de tous tes thèmes finis, jusqu’à 60 choses en 60 secondes ! Le niveau 10 donne un animal secret.",
+ "spOpenM": "Tu as fini 3 thèmes. Cherche maintenant des choses de tous tes thèmes finis, jusqu’à 60 choses en 3 minutes ! Le niveau 10 donne un animal secret.",
  "spGo": "Voir",
  "spOnly": "Après l’ouverture du Grand défi",
  "spPets": "Animaux secrets",
@@ -93,5 +93,7 @@
  "tip3": "Touche un mot pour l’écouter.",
  "need3": "Le niveau suivant s’ouvre avec 3 étoiles au précédent.",
  "demoOnly": "Dans cette démo : Noël et Sport.",
- "player": "Joueur"
+ "player": "Joueur",
+ "off": "coupé",
+ "findN": "Trouve {n} choses !"
 }

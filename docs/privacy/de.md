@@ -1,6 +1,6 @@
 # Datenschutzerklärung – UltraSeek
 
-*Gültig ab 9. Dezember 2026*
+*Gültig ab 11. Dezember 2026*
 
 ## Kurz gesagt, für Kinder
 UltraSeek merkt sich nur, was es zum Spielen braucht: deinen Spitznamen, deinen Avatar, deine Sterne und deine Einstellungen. Alles bleibt **nur auf deinem Gerät**. Wir schicken nichts weg und niemand sonst kann es sehen. Nimm nie deinen echten Namen als Spitznamen.
@@ -21,7 +21,7 @@ Diese Daten verlassen dein Gerät nie. Wir haben keinen Zugriff darauf und wisse
 Keinen echten Namen, keine E-Mail, Telefonnummer, Fotos, keinen Standort und keine Kontakte. Das Spiel hat keine Konten, keinen Chat, keine Werbung, keine Analyse, keine Tracking-Cookies und keine Käufe mit echtem Geld. Münzen kann man nur im Spiel gewinnen.
 
 ## Laden des Spiels
-Das Spiel liegt auf GitHub Pages (GitHub, Inc.). Wie bei jeder Website kann der Server beim Herunterladen des Spiels kurz deine IP-Adresse protokollieren, um die Seite auszuliefern und vor Angriffen zu schützen. Wir sehen und nutzen diese Protokolle nicht. Details findest du in der [Datenschutzerklärung von GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Schriften, Bilder und Töne gehören zum Spiel, daher kontaktiert es beim Spielen keine anderen Dienste.
+Das Spiel liegt beim Webhoster Websupport (Websupport s.r.o., Slowakei) unter ultraseek.eu. Eine Kopie liegt auch auf GitHub Pages (GitHub, Inc.). Wie bei jeder Website kann der Server beim Herunterladen des Spiels kurz deine IP-Adresse protokollieren, um die Seite auszuliefern und vor Angriffen zu schützen. Wir sehen und nutzen diese Protokolle nicht. Details findest du in der [Datenschutzerklärung von GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Schriften, Bilder und Töne gehören zum Spiel, daher kontaktiert es beim Spielen keine anderen Dienste.
 
 ## Daten löschen
 Öffne im Spiel **Einstellungen → Mein Profil löschen** und tippe zweimal. Die Daten verschwinden auch, wenn du die Websitedaten im Browser löschst oder das Spiel deinstallierst.

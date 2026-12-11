@@ -58,7 +58,7 @@
  "spNeed": "🔒 Schließe 3 Themen ab ({n}/3)",
  "spInfo": "Die Große Herausforderung öffnet sich nach 3 fertigen Themen (3 Sterne in Level 10). Du hast {n}/3.",
  "spOpenT": "Die Große Herausforderung ist offen!",
- "spOpenM": "Du hast 3 Themen geschafft. Jetzt suchst du Dinge aus allen fertigen Themen, bis zu 60 Dinge in 60 Sekunden! Level 10 bringt ein geheimes Haustier.",
+ "spOpenM": "Du hast 3 Themen geschafft. Jetzt suchst du Dinge aus allen fertigen Themen, bis zu 60 Dinge in 3 Minuten! Level 10 bringt ein geheimes Haustier.",
  "spGo": "Ansehen",
  "spOnly": "Nach Öffnen der Großen Herausforderung",
  "spPets": "Geheime Haustiere",
@@ -93,5 +93,7 @@
  "tip3": "Tippe auf ein Wort und hör es dir an.",
  "need3": "Das nächste Level öffnet sich nach 3 Sternen im vorherigen.",
  "demoOnly": "In dieser Demo spielbar: Weihnachten und Sport.",
- "player": "Spieler"
+ "player": "Spieler",
+ "off": "aus",
+ "findN": "Finde {n} Dinge!"
 }

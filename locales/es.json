@@ -58,7 +58,7 @@
  "spNeed": "🔒 Termina 3 temas ({n}/3)",
  "spInfo": "El Gran desafío se abre al terminar 3 temas (3 estrellas en el nivel 10). Tienes {n}/3.",
  "spOpenT": "¡El Gran desafío está abierto!",
- "spOpenM": "Has terminado 3 temas. ¡Ahora buscas cosas de todos tus temas terminados, hasta 60 cosas en 60 segundos! El nivel 10 da una mascota secreta.",
+ "spOpenM": "Has terminado 3 temas. ¡Ahora buscas cosas de todos tus temas terminados, hasta 60 cosas en 3 minutos! El nivel 10 da una mascota secreta.",
  "spGo": "Ver",
  "spOnly": "Al abrir el Gran desafío",
  "spPets": "Mascotas secretas",
@@ -93,5 +93,7 @@
  "tip3": "Toca una palabra para oírla.",
  "need3": "El siguiente nivel se abre con 3 estrellas en el anterior.",
  "demoOnly": "En esta demo se puede jugar Navidad y Deporte.",
- "player": "Jugador"
+ "player": "Jugador",
+ "off": "no",
+ "findN": "¡Encuentra {n} cosas!"
 }

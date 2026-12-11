@@ -1,6 +1,6 @@
 # Zásady ochrany súkromia – UltraSeek
 
-*Platné od 9. decembra 2026*
+*Platné od 11. decembra 2026*
 
 ## Najprv krátko, pre deti
 UltraSeek si pamätá iba to, čo potrebuje na hranie: tvoju prezývku, avatara, hviezdy a nastavenia. Všetko zostáva **iba v tvojom zariadení**. Nikam to neposielame a nikto iný to nevidí. Ako prezývku nikdy nepoužívaj svoje skutočné meno.
@@ -21,7 +21,7 @@ Tieto údaje nikdy neopustia tvoje zariadenie. Nemáme k nim prístup a nevieme,
 Žiadne skutočné meno, e-mail, telefón, fotky, polohu ani kontakty. Hra nemá účty, chat, reklamy, analytiku, sledovacie cookies ani nákupy za skutočné peniaze. Mince sa dajú iba vyhrať v hre.
 
 ## Načítanie hry
-Hra je uložená na serveri služby GitHub Pages (GitHub, Inc.). Ako pri každej webovej stránke môže server pri stiahnutí hry dočasne zaznamenať IP adresu, aby stránku doručil a chránil pred útokmi. Tieto záznamy nevidíme a nepoužívame. Podrobnosti sú v [zásadách GitHubu](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Písma, obrázky a zvuky sú súčasťou hry, takže hra počas hrania nekontaktuje žiadne iné služby.
+Hra je uložená na webhostingu Websupport (Websupport s.r.o., Slovensko) na adrese ultraseek.eu. Jej kópia je aj na GitHub Pages (GitHub, Inc.). Ako pri každej webovej stránke môže server pri stiahnutí hry dočasne zaznamenať IP adresu, aby stránku doručil a chránil pred útokmi. Tieto záznamy nevidíme a nepoužívame. Podrobnosti o kópii na GitHube sú v [zásadách GitHubu](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Písma, obrázky a zvuky sú súčasťou hry, takže hra počas hrania nekontaktuje žiadne iné služby.
 
 ## Ako údaje vymazať
 V hre otvor **Nastavenia → Vymazať môj profil** a ťukni dvakrát. Údaje zmiznú aj po vymazaní údajov stránky v prehliadači alebo po odinštalovaní hry.

@@ -1,6 +1,6 @@
 # Política de privacidad – UltraSeek
 
-*Vigente desde el 9 de diciembre de 2026*
+*Vigente desde el 11 de diciembre de 2026*
 
 ## En pocas palabras, para niños
 UltraSeek solo recuerda lo que necesita para jugar: tu apodo, tu avatar, tus estrellas y tus ajustes. Todo se queda **solo en tu dispositivo**. No lo enviamos a ningún sitio y nadie más puede verlo. Nunca uses tu nombre real como apodo.
@@ -21,7 +21,7 @@ Estos datos nunca salen de tu dispositivo. No podemos acceder a ellos y no sabem
 Ni nombre real, ni correo, ni teléfono, ni fotos, ni ubicación, ni contactos. El juego no tiene cuentas, chat, anuncios, analítica, cookies de seguimiento ni compras con dinero real. Las monedas solo se ganan jugando.
 
 ## Carga del juego
-El juego está alojado en GitHub Pages (GitHub, Inc.). Como cualquier sitio web, el servidor puede registrar brevemente tu dirección IP al descargar el juego, para entregar la página y protegerla de ataques. Nosotros no vemos ni usamos esos registros. Consulta la [declaración de privacidad de GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) para más detalles. Las fuentes, imágenes y sonidos forman parte del juego, así que mientras juegas no contacta con ningún otro servicio.
+El juego está alojado en Websupport (Websupport s.r.o., Eslovaquia) en ultraseek.eu. También hay una copia en GitHub Pages (GitHub, Inc.). Como cualquier sitio web, el servidor puede registrar brevemente tu dirección IP al descargar el juego, para entregar la página y protegerla de ataques. Nosotros no vemos ni usamos esos registros. Consulta la [declaración de privacidad de GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) para más detalles. Las fuentes, imágenes y sonidos forman parte del juego, así que mientras juegas no contacta con ningún otro servicio.
 
 ## Cómo borrar tus datos
 En el juego, abre **Ajustes → Borrar mi perfil** y toca dos veces. Los datos también desaparecen si borras los datos del sitio en el navegador o desinstalas el juego.

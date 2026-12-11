@@ -58,7 +58,7 @@
  "spNeed": "🔒 Dokonči 3 témy ({n}/3)",
  "spInfo": "Veľká výzva sa otvorí, keď dokončíš 3 témy (3 hviezdy v leveli 10). Máš {n}/3.",
  "spOpenT": "Veľká výzva je otvorená!",
- "spOpenM": "Dokončil si 3 témy. Teraz hľadáš veci zo všetkých dokončených tém naraz, až 60 vecí za 60 sekúnd! Za level 10 získaš tajného maznáčika.",
+ "spOpenM": "Dokončil si 3 témy. Teraz hľadáš veci zo všetkých dokončených tém naraz, až 60 vecí za 3 minúty! Za level 10 získaš tajného maznáčika.",
  "spGo": "Pozrieť",
  "spOnly": "Po otvorení Veľkej výzvy",
  "spPets": "Tajní maznáčikovia",
@@ -93,5 +93,7 @@
  "tip3": "Ťukni na slovo a vypočuj si ho.",
  "need3": "Ďalší level sa otvorí po 3 hviezdach v predchádzajúcom.",
  "demoOnly": "V ukážke sa dajú hrať Vianoce a Šport.",
- "player": "Hráč"
+ "player": "Hráč",
+ "off": "vyp.",
+ "findN": "Nájdi {n} vecí!"
 }

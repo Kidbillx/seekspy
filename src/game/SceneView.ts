@@ -34,10 +34,6 @@ class PictureScene extends Phaser.Scene {
   create() {
     const { w, h } = this.theme;
     this.add.image(0, 0, 'bg:' + this.theme.id).setOrigin(0).setDisplaySize(w, h);
-    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
-      if (p.button > 0) return;
-      this.onTap(p.worldX, p.worldY);
-    });
     this.ready = true;
   }
 
@@ -120,11 +116,26 @@ export class SceneView {
   private game: Phaser.Game | null = null;
   private scene: PictureScene | null = null;
 
-  constructor(private parent: HTMLElement) {}
+  private tapCb: ((x: number, y: number) => void) | null = null;
+
+  /**
+   * Ťuknutia čítame priamo z DOM: Phaser si polohu plátna pamätá a pri zmene
+   * rozloženia (zmenšenie cez transform) by súradnice posunul.
+   */
+  constructor(private parent: HTMLElement) {
+    parent.addEventListener('pointerdown', e => {
+      if (e.button > 0 || !this.tapCb || !this.scene) return;
+      const canvas = parent.querySelector('canvas'); if (!canvas) return;
+      const r = canvas.getBoundingClientRect(), th = this.scene.theme;
+      if (!th || !r.width || !r.height) return;
+      this.tapCb((e.clientX - r.left) * th.w / r.width, (e.clientY - r.top) * th.h / r.height);
+    });
+  }
 
   /** Zobrazí tému. Vráti sa, keď je obrázok načítaný. */
   show(theme: Theme, items: ThemeItem[], onTap: (x: number, y: number) => void): Promise<void> {
     this.destroy();
+    this.tapCb = onTap;
     return new Promise(resolve => {
       const scene = new PictureScene();
       this.scene = scene;

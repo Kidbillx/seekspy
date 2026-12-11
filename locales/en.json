@@ -58,7 +58,7 @@
  "spNeed": "🔒 Finish 3 themes ({n}/3)",
  "spInfo": "The Grand challenge opens when you finish 3 themes (3 stars in level 10). You have {n}/3.",
  "spOpenT": "The Grand challenge is open!",
- "spOpenM": "You finished 3 themes. Now find things from all your finished themes at once, up to 60 things in 60 seconds! Level 10 wins a secret pet.",
+ "spOpenM": "You finished 3 themes. Now find things from all your finished themes at once, up to 60 things in 3 minutes! Level 10 wins a secret pet.",
  "spGo": "Take a look",
  "spOnly": "After the Grand challenge opens",
  "spPets": "Secret pets",
@@ -93,5 +93,7 @@
  "tip3": "Tap a word to hear it.",
  "need3": "The next level opens after 3 stars on the one before.",
  "demoOnly": "In this demo you can play Christmas and Sport.",
- "player": "Player"
+ "player": "Player",
+ "off": "off",
+ "findN": "Find {n} things!"
 }
