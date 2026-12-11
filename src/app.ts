@@ -41,6 +41,7 @@ export class App {
     this.fit();
     addEventListener('resize', () => this.fit());
     window.visualViewport?.addEventListener('resize', () => this.fit());
+    this.watchInert();
     document.addEventListener('visibilitychange', () => { if (document.hidden) { this.pause(true); this.save(); } });
     addEventListener('pagehide', () => this.save());
     if (profile) {
@@ -83,7 +84,9 @@ export class App {
 
   /** Na tablete a počítači sa telefón 390 × 844 zmestí do okna. Na mobile vyplní celú obrazovku a jeho veľkosť sa prispôsobí displeju. */
   private fit() {
-    const vv = window.visualViewport, w = vv?.width ?? innerWidth, h = vv?.height ?? innerHeight;
+    // Pri približení (pinch zoom) sa mierka nemení, aby sa dalo priblížiť; vizuálny viewport sa používa len pre klávesnicu.
+    const vv = window.visualViewport, zoomed = !!vv && vv.scale > 1.01;
+    const w = zoomed ? innerWidth : vv?.width ?? innerWidth, h = zoomed ? innerHeight : vv?.height ?? innerHeight;
     const full = w < 600, m = full ? 0 : 24; // rámik telefónu (8 px) + okraj
     let s = Math.min((w - m) / 390, (h - m) / 844), pw = 390, phh = 844;
     if (full) {
@@ -193,7 +196,7 @@ export class App {
       const nick = $<HTMLInputElement>('nick');
       nick.value = this.draftNick;
       const avs = [...this.cat.avatars].sort((a, b) => (a.voice === b.voice ? 0 : a.voice === 'dievca' ? -1 : 1));
-      $('avs').innerHTML = avs.map(a => `<button class="av" data-a="${a.id}" style="background:${a.color}" aria-pressed="${a.id === this.draftAvatar}">${this.avImg(a.id)}</button>`).join('');
+      $('avs').innerHTML = avs.map(a => `<button class="av" data-a="${a.id}" style="background:${a.color}" aria-label="${t('avN_' + a.name)}" aria-pressed="${a.id === this.draftAvatar}">${this.avImg(a.id)}</button>`).join('');
       $<HTMLButtonElement>('profOk').disabled = this.draftNick.trim().length < 3;
     }
     if (id === 's-home') {
@@ -572,6 +575,19 @@ export class App {
   }
 
   /* ---------- udalosti ---------- */
+  /** Čo je pod otvorenou obrazovkou alebo oknom, nie je pre klávesnicu ani čítačku obrazovky dostupné (inert). */
+  private watchInert() {
+    const sync = () => {
+      const kids = [...this.ph.children] as HTMLElement[];
+      const overlays = kids.filter(k => k.classList.contains('over') && k.classList.contains('on'));
+      const screens = kids.filter(k => k.classList.contains('scr') && k.classList.contains('on'));
+      const top = overlays.length ? overlays : screens;
+      kids.forEach(k => { k.inert = top.length > 0 && !top.includes(k); });
+    };
+    new MutationObserver(sync).observe(this.ph, { attributes: true, attributeFilter: ['class'], subtree: true, childList: true });
+    sync();
+  }
+
   private bind() {
     $('ulangs').innerHTML = LANGS.map(k => `<button class="chip2" data-u="${k}">${k.toUpperCase()}</button>`).join('');
     $('mlangs').innerHTML = LANGS.map(k => `<button class="chip2" data-l="${k}">${k.toUpperCase()}</button>`).join('');

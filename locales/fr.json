@@ -134,5 +134,15 @@
  "it_sn_harp": "Harpe",
  "it_cf_hearts": "Cœurs",
  "it_cf_stars": "Étoiles",
- "it_cf_rain": "Multicolore"
+ "it_cf_rain": "Multicolore",
+ "avN_christmas-girl": "Fille de Noël",
+ "avN_halloween-boy": "Garçon d'Halloween",
+ "avN_seaside-girl": "Fille de la mer",
+ "avN_farm-boy": "Garçon de la ferme",
+ "avN_school-girl": "Écolière",
+ "avN_home-boy": "Garçon de la maison",
+ "avN_garden-girl": "Fille du jardin",
+ "avN_food-boy": "Garçon cuisinier",
+ "avN_city-girl": "Fille de la ville",
+ "avN_sports-boy": "Garçon sportif"
 }
