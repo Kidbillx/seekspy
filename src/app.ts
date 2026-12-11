@@ -503,7 +503,14 @@ export class App {
     const next = document.getElementById('nextLv');
     if (next) next.onclick = () => { sfx.ok(); this.startLevel(pl.entry.id, pl.level + 1); };
     $('toMap').onclick = () => { sfx.tap(); $('over').classList.remove('on'); this.stopLevel(); this.show('s-levels'); };
-    if (reward.pet) sfx.fanfare();
+    if (reward.pet) {
+      sfx.fanfare(); this.confetti(true);
+      card.querySelector('.petwin img')?.classList.add('jump');
+      const room = document.createElement('button');
+      room.className = 'btn pill'; room.style.cssText = 'width:220px;margin:0 auto 10px;padding:0'; room.textContent = t('toRoom');
+      room.onclick = () => { sfx.tap(); $('over').classList.remove('on'); this.stopLevel(); this.show('s-room'); };
+      card.querySelector('.petwin')!.after(room);
+    }
   }
 
   private useMagnifier() {
