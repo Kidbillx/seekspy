@@ -1,186 +1,708 @@
 {
  "id": "sport-a-pohyb",
  "image": "img/scenes/sport-a-pohyb.webp",
- "w": 811,
- "h": 1322,
+ "w": 941,
+ "h": 1672,
  "items": [
   {
    "id": "sport-a-pohyb-lopta",
    "box": [
-    70,
-    1055,
-    235,
-    1215
+    43,
+    1333,
+    224,
+    1507
    ],
    "big": false,
    "cut": {
     "src": "img/items/sport-a-pohyb/lopta.webp",
     "rect": [
-     50,
-     1035,
-     255,
-     1235
+     23,
+     1313,
+     244,
+     1527
     ],
     "alphaBox": [
-     21,
-     24,
-     184,
-     178,
-     205,
-     200
+     22,
+     20,
+     200,
+     196,
+     221,
+     214
     ]
    },
    "patch": {
     "src": "img/patches/sport-a-pohyb/lopta.webp",
     "rect": [
-     50,
-     1035,
-     255,
-     1235
+     13,
+     1303,
+     254,
+     1537
     ]
    }
   },
   {
    "id": "sport-a-pohyb-teniska",
    "box": [
-    245,
-    850,
-    410,
-    948
+    63,
+    1178,
+    250,
+    1307
    ],
    "big": false,
    "cut": {
     "src": "img/items/sport-a-pohyb/teniska.webp",
     "rect": [
-     225,
-     830,
-     430,
-     968
+     43,
+     1158,
+     270,
+     1327
     ],
     "alphaBox": [
      22,
-     23,
-     184,
-     120,
-     205,
-     138
+     21,
+     208,
+     149,
+     227,
+     169
     ]
    },
    "patch": {
     "src": "img/patches/sport-a-pohyb/teniska.webp",
     "rect": [
-     225,
-     830,
-     430,
-     968
+     33,
+     1148,
+     280,
+     1337
     ]
    }
   },
   {
-   "id": "sport-a-pohyb-flasa",
+   "id": "sport-a-pohyb-dres",
    "box": [
-    622,
-    785,
-    712,
-    975
+    468,
+    780,
+    744,
+    1014
    ],
    "big": false,
    "cut": {
-    "src": "img/items/sport-a-pohyb/flasa.webp",
+    "src": "img/items/sport-a-pohyb/dres.webp",
     "rect": [
-     602,
-     765,
-     732,
-     995
+     448,
+     760,
+     764,
+     1034
     ],
     "alphaBox": [
-     24,
-     28,
-     112,
-     215,
-     138,
-     242
+     19,
+     19,
+     301,
+     258,
+     316,
+     274
     ]
    },
    "patch": {
-    "src": "img/patches/sport-a-pohyb/flasa.webp",
+    "src": "img/patches/sport-a-pohyb/dres.webp",
     "rect": [
-     602,
-     765,
-     732,
-     995
+     438,
+     750,
+     774,
+     1044
     ]
    }
   },
   {
-   "id": "sport-a-pohyb-medaila",
+   "id": "sport-a-pohyb-ponozka",
    "box": [
-    390,
-    720,
-    480,
-    850
+    260,
+    1201,
+    427,
+    1337
    ],
    "big": false,
    "cut": {
-    "src": "img/items/sport-a-pohyb/medaila.webp",
+    "src": "img/items/sport-a-pohyb/ponozka.webp",
     "rect": [
-     370,
-     700,
-     500,
-     870
+     240,
+     1181,
+     447,
+     1357
     ],
     "alphaBox": [
-     23,
-     27,
-     111,
+     20,
+     22,
+     186,
      155,
-     136,
-     180
+     207,
+     176
     ]
    },
    "patch": {
-    "src": "img/patches/sport-a-pohyb/medaila.webp",
+    "src": "img/patches/sport-a-pohyb/ponozka.webp",
     "rect": [
-     370,
-     700,
-     500,
-     870
+     230,
+     1171,
+     457,
+     1367
     ]
    }
   },
   {
    "id": "sport-a-pohyb-pistalka",
    "box": [
-    145,
-    905,
-    238,
-    960
+    128,
+    993,
+    257,
+    1057
    ],
    "big": false,
    "cut": {
     "src": "img/items/sport-a-pohyb/pistalka.webp",
     "rect": [
-     125,
-     885,
-     258,
-     980
+     108,
+     973,
+     277,
+     1077
     ],
     "alphaBox": [
      21,
-     19,
-     111,
-     75,
-     133,
-     95
+     21,
+     148,
+     83,
+     169,
+     104
     ]
    },
    "patch": {
     "src": "img/patches/sport-a-pohyb/pistalka.webp",
     "rect": [
-     125,
-     885,
-     258,
+     98,
+     963,
+     287,
+     1087
+    ]
+   }
+  },
+  {
+   "id": "sport-a-pohyb-medaila",
+   "box": [
+    388,
+    783,
+    472,
+    950
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/sport-a-pohyb/medaila.webp",
+    "rect": [
+     368,
+     763,
+     492,
+     970
+    ],
+    "alphaBox": [
+     18,
+     24,
+     103,
+     186,
+     124,
+     207
+    ]
+   },
+   "patch": {
+    "src": "img/patches/sport-a-pohyb/medaila.webp",
+    "rect": [
+     358,
+     753,
+     502,
      980
+    ]
+   }
+  },
+  {
+   "id": "sport-a-pohyb-pohar",
+   "box": [
+    208,
+    843,
+    352,
+    1022
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/sport-a-pohyb/pohar.webp",
+    "rect": [
+     188,
+     823,
+     372,
+     1042
+    ],
+    "alphaBox": [
+     22,
+     14,
+     163,
+     200,
+     184,
+     219
+    ]
+   },
+   "patch": {
+    "src": "img/patches/sport-a-pohyb/pohar.webp",
+    "rect": [
+     178,
+     813,
+     382,
+     1052
+    ]
+   }
+  },
+  {
+   "id": "sport-a-pohyb-prilba",
+   "box": [
+    43,
+    698,
+    160,
+    792
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/sport-a-pohyb/prilba.webp",
+    "rect": [
+     23,
+     678,
+     180,
+     812
+    ],
+    "alphaBox": [
+     23,
+     19,
+     137,
+     116,
+     157,
+     134
+    ]
+   },
+   "patch": {
+    "src": "img/patches/sport-a-pohyb/prilba.webp",
+    "rect": [
+     13,
+     668,
+     190,
+     822
+    ]
+   }
+  },
+  {
+   "id": "sport-a-pohyb-bicykel",
+   "box": [
+    68,
+    490,
+    402,
+    742
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/sport-a-pohyb/bicykel.webp",
+    "rect": [
+     48,
+     470,
+     422,
+     762
+    ],
+    "alphaBox": [
+     22,
+     22,
+     355,
+     275,
+     374,
+     292
+    ]
+   },
+   "patch": {
+    "src": "img/patches/sport-a-pohyb/bicykel.webp",
+    "rect": [
+     38,
+     460,
+     432,
+     772
+    ]
+   }
+  },
+  {
+   "id": "sport-a-pohyb-kolobezka",
+   "box": [
+    423,
+    538,
+    602,
+    760
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/sport-a-pohyb/kolobezka.webp",
+    "rect": [
+     403,
+     518,
+     622,
+     780
+    ],
+    "alphaBox": [
+     21,
+     21,
+     197,
+     243,
+     219,
+     262
+    ]
+   },
+   "patch": {
+    "src": "img/patches/sport-a-pohyb/kolobezka.webp",
+    "rect": [
+     393,
+     508,
+     632,
+     790
+    ]
+   }
+  },
+  {
+   "id": "sport-a-pohyb-raketa",
+   "box": [
+    706,
+    533,
+    807,
+    714
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/sport-a-pohyb/raketa.webp",
+    "rect": [
+     686,
+     513,
+     827,
+     734
+    ],
+    "alphaBox": [
+     23,
+     24,
+     121,
+     202,
+     141,
+     221
+    ]
+   },
+   "patch": {
+    "src": "img/patches/sport-a-pohyb/raketa.webp",
+    "rect": [
+     676,
+     503,
+     837,
+     744
+    ]
+   }
+  },
+  {
+   "id": "sport-a-pohyb-palka",
+   "box": [
+    718,
+    863,
+    882,
+    1280
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/sport-a-pohyb/palka.webp",
+    "rect": [
+     698,
+     843,
+     902,
+     1300
+    ],
+    "alphaBox": [
+     14,
+     21,
+     190,
+     443,
+     204,
+     457
+    ]
+   },
+   "patch": {
+    "src": "img/patches/sport-a-pohyb/palka.webp",
+    "rect": [
+     688,
+     833,
+     912,
+     1310
+    ]
+   }
+  },
+  {
+   "id": "sport-a-pohyb-branka",
+   "box": [
+    156,
+    326,
+    434,
+    457
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/sport-a-pohyb/branka.webp",
+    "rect": [
+     136,
+     306,
+     454,
+     477
+    ],
+    "alphaBox": [
+     14,
+     19,
+     297,
+     157,
+     318,
+     171
+    ]
+   }
+  },
+  {
+   "id": "sport-a-pohyb-siet",
+   "box": [
+    673,
+    468,
+    941,
+    692
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/sport-a-pohyb/siet.webp",
+    "rect": [
+     653,
+     448,
+     941,
+     712
+    ],
+    "alphaBox": [
+     21,
+     33,
+     154,
+     250,
+     288,
+     264
+    ]
+   }
+  },
+  {
+   "id": "sport-a-pohyb-kuzel",
+   "box": [
+    503,
+    456,
+    552,
+    512
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/sport-a-pohyb/kuzel.webp",
+    "rect": [
+     483,
+     436,
+     572,
+     532
+    ],
+    "alphaBox": [
+     18,
+     22,
+     69,
+     76,
+     89,
+     96
+    ]
+   },
+   "patch": {
+    "src": "img/patches/sport-a-pohyb/kuzel.webp",
+    "rect": [
+     473,
+     426,
+     582,
+     542
+    ]
+   }
+  },
+  {
+   "id": "sport-a-pohyb-stopky",
+   "box": [
+    333,
+    958,
+    422,
+    1050
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/sport-a-pohyb/stopky.webp",
+    "rect": [
+     313,
+     938,
+     442,
+     1070
+    ],
+    "alphaBox": [
+     22,
+     20,
+     108,
+     114,
+     129,
+     132
+    ]
+   },
+   "patch": {
+    "src": "img/patches/sport-a-pohyb/stopky.webp",
+    "rect": [
+     303,
+     928,
+     452,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "sport-a-pohyb-flasa",
+   "box": [
+    698,
+    896,
+    787,
+    1094
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/sport-a-pohyb/flasa.webp",
+    "rect": [
+     678,
+     876,
+     807,
+     1114
+    ],
+    "alphaBox": [
+     20,
+     21,
+     108,
+     216,
+     129,
+     238
+    ]
+   },
+   "patch": {
+    "src": "img/patches/sport-a-pohyb/flasa.webp",
+    "rect": [
+     668,
+     866,
+     817,
+     1124
+    ]
+   }
+  },
+  {
+   "id": "sport-a-pohyb-uterak",
+   "box": [
+    426,
+    996,
+    657,
+    1097
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/sport-a-pohyb/uterak.webp",
+    "rect": [
+     406,
+     976,
+     677,
+     1117
+    ],
+    "alphaBox": [
+     21,
+     21,
+     251,
+     120,
+     271,
+     141
+    ]
+   },
+   "patch": {
+    "src": "img/patches/sport-a-pohyb/uterak.webp",
+    "rect": [
+     396,
+     966,
+     687,
+     1127
+    ]
+   }
+  },
+  {
+   "id": "sport-a-pohyb-batoh",
+   "box": [
+    488,
+    1153,
+    757,
+    1432
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/sport-a-pohyb/batoh.webp",
+    "rect": [
+     468,
+     1133,
+     777,
+     1452
+    ],
+    "alphaBox": [
+     20,
+     21,
+     288,
+     299,
+     309,
+     319
+    ]
+   },
+   "patch": {
+    "src": "img/patches/sport-a-pohyb/batoh.webp",
+    "rect": [
+     458,
+     1123,
+     787,
+     1462
+    ]
+   }
+  },
+  {
+   "id": "sport-a-pohyb-chranic",
+   "box": [
+    316,
+    1373,
+    472,
+    1537
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/sport-a-pohyb/chranic.webp",
+    "rect": [
+     296,
+     1353,
+     492,
+     1557
+    ],
+    "alphaBox": [
+     19,
+     20,
+     176,
+     189,
+     196,
+     204
+    ]
+   },
+   "patch": {
+    "src": "img/patches/sport-a-pohyb/chranic.webp",
+    "rect": [
+     286,
+     1343,
+     502,
+     1567
     ]
    }
   }

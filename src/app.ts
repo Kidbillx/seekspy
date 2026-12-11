@@ -262,7 +262,7 @@ export class App {
   private tapAt(x: number, y: number) {
     const pl = this.play; if (!pl || pl.ended || this.ph.classList.contains('paused') || this.ph.classList.contains('introing') || this.screen) return;
     const k = Number($('scene').dataset.k) || 1, pad = 6 / k;
-    const target = (ids: string[]) => ids.map(id => { const b = pl.items.get(id)!.box; return { id, box: [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad] as const }; });
+    const target = (ids: string[]) => ids.flatMap(id => { const it = pl.items.get(id)!; return [it.box, ...(it.alts ?? [])].map(b => ({ id, box: [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad] as const })); });
     const id = hitTest(x, y, target(pl.run.shown), 36 / k) ?? hitTest(x, y, target(pl.run.found));
     const r = pl.run.tap(id, performance.now());
     if (r.kind === 'hit') return this.found(pl.items.get(r.id)!, r.won);
