@@ -486,3 +486,4 @@ body.full .pill{padding-left:32px}
 .board .bok.miss{color:#F2645A}
 .paused .board{filter:blur(14px) saturate(.7)}
 .sp .scene #game{display:none}
+.petwin img.jump{animation:jump .6s .3s 3}
