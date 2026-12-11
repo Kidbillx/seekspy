@@ -242,7 +242,7 @@ h1{font:800 clamp(32px,4vw,46px)/1.05 'Baloo 2',sans-serif;letter-spacing:-.02em
 .lab{font-weight:800;font-size:19px;margin:8px 0 6px;text-shadow:0 2px 0 #0B1A3A}
 #nick{font:700 20px Nunito;padding:10px 16px;border-radius:18px;border:3px solid #0B1A3A;background:rgba(255,255,255,.9);color:#0B1A3A;box-shadow:inset 0 3px 0 rgba(0,0,0,.08)}
 .nhint{margin:6px 0 10px;font:600 14px Nunito;color:#EAF4FF}
-.avs{display:grid;grid-template-columns:repeat(2,111px);grid-template-rows:repeat(5,104px);grid-auto-flow:column;gap:4px 40px;justify-content:center}.avs .av{width:104px;justify-self:center}
+.avs{display:grid;grid-template-columns:repeat(2,111px);grid-template-rows:repeat(5,104px);grid-auto-flow:column;gap:4px 40px;justify-content:center;flex:1 1 0!important;min-height:112px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;align-content:start;padding:8px 0;scrollbar-width:thin}.avs .av{width:104px;justify-self:center}
 .av{display:grid;place-items:center;border-radius:50%;aspect-ratio:1;font-size:32px;border:3px solid #0B1A3A;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75),0 4px 0 rgba(11,26,58,.5)}
 .avs .av{cursor:pointer;transition:transform .15s}
 .av{overflow:hidden;padding:0}
@@ -250,6 +250,7 @@ h1{font:800 clamp(32px,4vw,46px)/1.05 'Baloo 2',sans-serif;letter-spacing:-.02em
 .avs .av:hover{transform:scale(1.07)}
 .avs .av[aria-pressed=true]{outline:4px solid #FFC83D;outline-offset:2px;transform:scale(1.08)}
 .big{height:58px;margin-top:auto;font-size:24px;padding:0}
+#profOk{margin-top:8px;flex:none}
 .btn:disabled{filter:grayscale(.8);opacity:.6;cursor:default}
 .htop{padding:12px 10px 0}
 .hbar{display:flex;align-items:center;gap:6px;height:56px;padding:0 6px 0 5px;border-radius:30px;border:3px solid #0B1A3A;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.08) 45%),linear-gradient(#2E5CA6,#163471);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 -5px 10px rgba(5,20,60,.35),0 5px 12px rgba(10,40,100,.35)}
