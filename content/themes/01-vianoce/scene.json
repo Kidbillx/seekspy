@@ -1,186 +1,740 @@
 {
  "id": "vianoce",
  "image": "img/scenes/vianoce.webp",
- "w": 811,
- "h": 1322,
+ "w": 941,
+ "h": 1672,
  "items": [
   {
-   "id": "vianoce-zvoncek",
+   "id": "vianoce-stromcek",
    "box": [
-    340,
-    140,
-    420,
-    235
+    665,
+    190,
+    941,
+    900
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/vianoce/stromcek.webp",
+    "rect": [
+     645,
+     170,
+     941,
+     920
+    ],
+    "alphaBox": [
+     12,
+     25,
+     296,
+     732,
+     296,
+     750
+    ]
+   }
+  },
+  {
+   "id": "vianoce-darcek",
+   "box": [
+    615,
+    838,
+    790,
+    1006
    ],
    "big": false,
    "cut": {
-    "src": "img/items/vianoce/zvoncek.webp",
+    "src": "img/items/vianoce/darcek.webp",
     "rect": [
-     320,
-     120,
-     440,
-     255
+     595,
+     818,
+     810,
+     1026
     ],
     "alphaBox": [
-     7,
-     3,
-     99,
-     115,
-     120,
-     135
+     21,
+     16,
+     195,
+     192,
+     215,
+     208
     ]
    },
    "patch": {
-    "src": "img/patches/vianoce/zvoncek.webp",
+    "src": "img/patches/vianoce/darcek.webp",
     "rect": [
-     320,
-     120,
-     440,
-     255
+     585,
+     808,
+     820,
+     1036
+    ]
+   }
+  },
+  {
+   "id": "vianoce-gula",
+   "box": [
+    358,
+    1098,
+    465,
+    1222
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/gula.webp",
+    "rect": [
+     338,
+     1078,
+     485,
+     1242
+    ],
+    "alphaBox": [
+     18,
+     14,
+     127,
+     145,
+     147,
+     164
+    ]
+   },
+   "alts": [
+    [
+     798,
+     368,
+     866,
+     448
+    ],
+    [
+     776,
+     658,
+     848,
+     746
+    ],
+    [
+     758,
+     545,
+     812,
+     602
+    ],
+    [
+     882,
+     345,
+     924,
+     392
+    ],
+    [
+     888,
+     665,
+     930,
+     712
+    ]
+   ],
+   "patch": {
+    "src": "img/patches/vianoce/gula.webp",
+    "rect": [
+     328,
+     1068,
+     495,
+     1252
+    ]
+   }
+  },
+  {
+   "id": "vianoce-hviezda",
+   "box": [
+    805,
+    193,
+    915,
+    298
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/hviezda.webp",
+    "rect": [
+     785,
+     173,
+     935,
+     318
+    ],
+    "alphaBox": [
+     21,
+     19,
+     131,
+     131,
+     150,
+     145
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/hviezda.webp",
+    "rect": [
+     775,
+     163,
+     941,
+     328
+    ]
+   }
+  },
+  {
+   "id": "vianoce-svetielko",
+   "box": [
+    0,
+    440,
+    525,
+    560
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/vianoce/svetielko.webp",
+    "rect": [
+     0,
+     420,
+     545,
+     580
+    ],
+    "alphaBox": [
+     0,
+     5,
+     530,
+     143,
+     545,
+     160
     ]
    }
   },
   {
    "id": "vianoce-sviecka",
    "box": [
-    180,
-    300,
-    240,
-    400
+    186,
+    333,
+    246,
+    452
    ],
    "big": false,
    "cut": {
     "src": "img/items/vianoce/sviecka.webp",
     "rect": [
-     160,
-     280,
-     260,
-     420
+     166,
+     313,
+     266,
+     472
     ],
     "alphaBox": [
-     9,
-     27,
-     87,
-     138,
+     18,
+     21,
+     86,
+     145,
      100,
-     140
+     159
     ]
    },
    "patch": {
     "src": "img/patches/vianoce/sviecka.webp",
     "rect": [
-     160,
-     280,
-     260,
-     420
+     156,
+     303,
+     276,
+     482
+    ]
+   }
+  },
+  {
+   "id": "vianoce-zvoncek",
+   "box": [
+    406,
+    373,
+    487,
+    473
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/zvoncek.webp",
+    "rect": [
+     386,
+     353,
+     507,
+     493
+    ],
+    "alphaBox": [
+     19,
+     18,
+     102,
+     125,
+     121,
+     140
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/zvoncek.webp",
+    "rect": [
+     376,
+     343,
+     517,
+     503
     ]
    }
   },
   {
    "id": "vianoce-ponozka",
    "box": [
-    45,
-    450,
-    160,
-    650
+    50,
+    480,
+    180,
+    724
    ],
    "big": false,
    "cut": {
     "src": "img/items/vianoce/ponozka.webp",
     "rect": [
-     25,
-     430,
-     180,
-     670
+     30,
+     460,
+     200,
+     744
     ],
     "alphaBox": [
+     22,
      19,
-     25,
-     132,
-     219,
-     155,
-     240
+     151,
+     266,
+     170,
+     284
     ]
    },
    "patch": {
     "src": "img/patches/vianoce/ponozka.webp",
     "rect": [
-     25,
-     430,
-     180,
-     670
+     20,
+     450,
+     210,
+     754
     ]
    }
   },
   {
-   "id": "vianoce-sob",
+   "id": "vianoce-snehuliak",
    "box": [
-    95,
-    705,
-    260,
-    905
+    590,
+    460,
+    702,
+    600
    ],
    "big": false,
    "cut": {
-    "src": "img/items/vianoce/sob.webp",
+    "src": "img/items/vianoce/snehuliak.webp",
     "rect": [
-     75,
-     685,
-     280,
-     925
+     570,
+     440,
+     722,
+     620
     ],
     "alphaBox": [
-     27,
-     38,
-     191,
-     234,
-     224,
-     257
+     18,
+     21,
+     122,
+     166,
+     152,
+     180
     ]
    },
    "patch": {
-    "src": "img/patches/vianoce/sob.webp",
+    "src": "img/patches/vianoce/snehuliak.webp",
     "rect": [
-     75,
-     685,
-     280,
-     925
+     560,
+     430,
+     732,
+     630
+    ]
+   }
+  },
+  {
+   "id": "vianoce-sneh",
+   "box": [
+    558,
+    598,
+    700,
+    664
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/sneh.webp",
+    "rect": [
+     538,
+     578,
+     720,
+     684
+    ],
+    "alphaBox": [
+     18,
+     21,
+     163,
+     87,
+     182,
+     106
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/sneh.webp",
+    "rect": [
+     528,
+     568,
+     730,
+     694
+    ]
+   }
+  },
+  {
+   "id": "vianoce-vlocka",
+   "box": [
+    731,
+    80,
+    824,
+    187
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/vlocka.webp",
+    "rect": [
+     711,
+     60,
+     844,
+     207
+    ],
+    "alphaBox": [
+     14,
+     20,
+     119,
+     133,
+     133,
+     147
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/vlocka.webp",
+    "rect": [
+     701,
+     50,
+     854,
+     217
+    ]
+   }
+  },
+  {
+   "id": "vianoce-ciapka",
+   "box": [
+    103,
+    836,
+    252,
+    1002
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/ciapka.webp",
+    "rect": [
+     83,
+     816,
+     272,
+     1022
+    ],
+    "alphaBox": [
+     21,
+     16,
+     170,
+     192,
+     189,
+     206
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/ciapka.webp",
+    "rect": [
+     73,
+     806,
+     282,
+     1032
     ]
    }
   },
   {
    "id": "vianoce-rukavica",
    "box": [
-    668,
-    885,
-    808,
-    975
+    243,
+    916,
+    347,
+    1024
    ],
    "big": false,
    "cut": {
     "src": "img/items/vianoce/rukavica.webp",
     "rect": [
-     648,
-     865,
-     811,
-     995
+     223,
+     896,
+     367,
+     1044
     ],
     "alphaBox": [
-     22,
-     22,
-     163,
-     113,
-     163,
-     130
+     20,
+     19,
+     126,
+     131,
+     144,
+     148
     ]
    },
    "patch": {
     "src": "img/patches/vianoce/rukavica.webp",
     "rect": [
-     648,
-     865,
-     811,
-     995
+     213,
+     886,
+     377,
+     1054
+    ]
+   }
+  },
+  {
+   "id": "vianoce-sal",
+   "box": [
+    10,
+    988,
+    178,
+    1264
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/sal.webp",
+    "rect": [
+     0,
+     968,
+     198,
+     1284
+    ],
+    "alphaBox": [
+     11,
+     19,
+     184,
+     295,
+     198,
+     316
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/sal.webp",
+    "rect": [
+     0,
+     958,
+     208,
+     1294
+    ]
+   }
+  },
+  {
+   "id": "vianoce-sob",
+   "box": [
+    128,
+    1198,
+    388,
+    1552
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/sob.webp",
+    "rect": [
+     108,
+     1178,
+     408,
+     1572
+    ],
+    "alphaBox": [
+     21,
+     22,
+     276,
+     375,
+     300,
+     394
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/sob.webp",
+    "rect": [
+     98,
+     1168,
+     418,
+     1582
+    ]
+   }
+  },
+  {
+   "id": "vianoce-sane",
+   "box": [
+    391,
+    748,
+    672,
+    892
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/sane.webp",
+    "rect": [
+     371,
+     728,
+     692,
+     912
+    ],
+    "alphaBox": [
+     20,
+     19,
+     300,
+     167,
+     321,
+     184
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/sane.webp",
+    "rect": [
+     361,
+     718,
+     702,
+     922
+    ]
+   }
+  },
+  {
+   "id": "vianoce-pernik",
+   "box": [
+    543,
+    1110,
+    692,
+    1240
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/pernik.webp",
+    "rect": [
+     523,
+     1090,
+     712,
+     1260
+    ],
+    "alphaBox": [
+     20,
+     16,
+     168,
+     152,
+     189,
+     170
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/pernik.webp",
+    "rect": [
+     513,
+     1080,
+     722,
+     1270
+    ]
+   }
+  },
+  {
+   "id": "vianoce-cukrovinka",
+   "box": [
+    716,
+    1106,
+    807,
+    1232
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/cukrovinka.webp",
+    "rect": [
+     696,
+     1086,
+     827,
+     1252
+    ],
+    "alphaBox": [
+     21,
+     21,
+     110,
+     147,
+     131,
+     166
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/cukrovinka.webp",
+    "rect": [
+     686,
+     1076,
+     837,
+     1262
+    ]
+   }
+  },
+  {
+   "id": "vianoce-pohladnica",
+   "box": [
+    460,
+    983,
+    574,
+    1150
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/pohladnica.webp",
+    "rect": [
+     440,
+     963,
+     594,
+     1170
+    ],
+    "alphaBox": [
+     19,
+     19,
+     135,
+     187,
+     154,
+     207
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/pohladnica.webp",
+    "rect": [
+     430,
+     953,
+     604,
+     1180
+    ]
+   }
+  },
+  {
+   "id": "vianoce-krabica",
+   "box": [
+    763,
+    898,
+    932,
+    1060
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/krabica.webp",
+    "rect": [
+     743,
+     878,
+     941,
+     1080
+    ],
+    "alphaBox": [
+     21,
+     20,
+     189,
+     183,
+     198,
+     202
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/krabica.webp",
+    "rect": [
+     733,
+     868,
+     941,
+     1090
     ]
    }
   }
