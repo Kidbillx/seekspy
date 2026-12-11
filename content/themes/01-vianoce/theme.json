@@ -318,18 +318,18 @@
     {
       "id": "vianoce-cukrovinka",
       "nazov": {
-        "sk": "cukrovinka",
-        "en": "Christmas cookie",
-        "de": "das Plätzchen",
-        "es": "la galleta navideña",
-        "fr": "le biscuit de Noël"
+        "sk": "cukrová palička",
+        "en": "candy cane",
+        "de": "die Zuckerstange",
+        "es": "el bastón de caramelo",
+        "fr": "le sucre d'orge"
       },
       "zvuk": {
-        "sk": "audio/{hlas}/sk/vianoce-cukrovinka.mp3",
-        "en": "audio/{hlas}/en/vianoce-cukrovinka.mp3",
-        "de": "audio/{hlas}/de/vianoce-cukrovinka.mp3",
-        "es": "audio/{hlas}/es/vianoce-cukrovinka.mp3",
-        "fr": "audio/{hlas}/fr/vianoce-cukrovinka.mp3"
+        "sk": "audio/{hlas}/sk/vianoce-cukrovinka-2.mp3",
+        "en": "audio/{hlas}/en/vianoce-cukrovinka-2.mp3",
+        "de": "audio/{hlas}/de/vianoce-cukrovinka-2.mp3",
+        "es": "audio/{hlas}/es/vianoce-cukrovinka-2.mp3",
+        "fr": "audio/{hlas}/fr/vianoce-cukrovinka-2.mp3"
       },
       "oblast": null
     },
