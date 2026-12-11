@@ -454,3 +454,21 @@ body.full #fit .phone{border-radius:0;box-shadow:none}
 .wcard b{display:block;text-align:center;font:800 22px 'Baloo 2';color:#2F5597;line-height:1.1;margin-bottom:4px}
 .wcard p{margin:0;display:grid;grid-template-columns:auto 1fr;gap:1px 8px;font:700 14px Nunito;color:#0B1A3A}
 .wcard i{font-style:normal;font-weight:800;color:#8A96AA;text-transform:uppercase;font-size:12px;line-height:19px}
+
+/* Mobil: menej "ovládacích" riadkov, aby ostalo viac miesta pre scénu */
+body.full .top{height:48px;padding:6px 10px 0;gap:6px}
+body.full .top .back{width:48px;height:38px;border-radius:14px}
+body.full .top .gear{width:38px;height:38px}
+body.full .top .gear svg{width:22px;height:22px}
+body.full .gcoin{height:34px;font-size:17px}
+body.full .ttl{font-size:21px}
+body.full .mid{height:46px;padding:0 20px 4px}
+body.full .timer{height:36px;font-size:18px}
+body.full .cnt{height:30px;line-height:30px;font-size:16px;min-width:50px}
+body.full .mag{width:50px;height:50px}
+body.full .mag svg{width:28px;height:28px}
+body.full .prog{margin:6px 25px 0;height:16px}
+body.full .pills{height:96px;padding:2px 8px 0;gap:0 7px}
+body.full .pill{height:42px;margin-top:6px;font-size:18px}
+body.full .pill .th{width:34px;height:34px;top:-8px}
+body.full .pill{padding-left:32px}
