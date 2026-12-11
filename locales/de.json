@@ -70,7 +70,7 @@
  "owned": "Deins",
  "useIt": "Benutzen",
  "using": "Aktiv",
- "noCoins": "Nicht genug Münzen. Spiel weiter!",
+ "noCoins": "Nicht genug Münzen. Spiel weiter und sammle Sterne!",
  "bought": "Gekauft: {n}",
  "shGuard": "Dein Schild hat einen Fehler abgewehrt!",
  "secDeco": "Fürs Zimmer",
@@ -95,5 +95,13 @@
  "demoOnly": "In dieser Demo spielbar: Weihnachten und Sport.",
  "player": "Spieler",
  "off": "aus",
- "findN": "Finde {n} Dinge!"
+ "findN": "Finde {n} Dinge!",
+ "it_mag1": "Lupe",
+ "itd_mag1": "+1 Lupe zum Suchen",
+ "it_mag3": "3 Lupen",
+ "itd_mag3": "Paket mit 3 Lupen",
+ "it_time": "+15 Sekunden",
+ "itd_time": "Nutze es bei ≤10 s",
+ "it_shield": "Schild",
+ "itd_shield": "Hebt den ersten Fehler auf"
 }

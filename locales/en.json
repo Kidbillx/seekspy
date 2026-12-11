@@ -70,7 +70,7 @@
  "owned": "Yours",
  "useIt": "Use",
  "using": "In use",
- "noCoins": "Not enough coins. Play to collect more!",
+ "noCoins": "Not enough coins. Keep playing and collect stars!",
  "bought": "Bought: {n}",
  "shGuard": "Your shield blocked a mistake!",
  "secDeco": "For the room",
@@ -95,5 +95,13 @@
  "demoOnly": "In this demo you can play Christmas and Sport.",
  "player": "Player",
  "off": "off",
- "findN": "Find {n} things!"
+ "findN": "Find {n} things!",
+ "it_mag1": "Magnifier",
+ "itd_mag1": "+1 hint magnifier",
+ "it_mag3": "3 magnifiers",
+ "itd_mag3": "Pack of 3 magnifiers",
+ "it_time": "+15 seconds",
+ "itd_time": "Use when ≤10 s are left",
+ "it_shield": "Shield",
+ "itd_shield": "Cancels your first mistake"
 }

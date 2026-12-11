@@ -70,7 +70,7 @@
  "owned": "Tuyo",
  "useIt": "Usar",
  "using": "En uso",
- "noCoins": "No tienes suficientes monedas. ¡Juega y gana más!",
+ "noCoins": "No tienes monedas suficientes. ¡Sigue jugando y reúne estrellas!",
  "bought": "Comprado: {n}",
  "shGuard": "¡Tu escudo te salvó de un error!",
  "secDeco": "Para el cuarto",
@@ -95,5 +95,13 @@
  "demoOnly": "En esta demo se puede jugar Navidad y Deporte.",
  "player": "Jugador",
  "off": "no",
- "findN": "¡Encuentra {n} cosas!"
+ "findN": "¡Encuentra {n} cosas!",
+ "it_mag1": "Lupa",
+ "itd_mag1": "+1 lupa para buscar",
+ "it_mag3": "3 lupas",
+ "itd_mag3": "Paquete de 3 lupas",
+ "it_time": "+15 segundos",
+ "itd_time": "Úsalo con ≤10 s",
+ "it_shield": "Escudo",
+ "itd_shield": "Anula el primer error"
 }

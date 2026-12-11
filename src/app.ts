@@ -11,6 +11,7 @@ import { pickForLevel } from './logic/difficulty';
 import { itemCount, timeLimit, bubbleCount, LEVELS, MAGNIFIER_SECONDS, SPECIAL_ID } from './logic/rules';
 const LOCK_SVG = '<svg class="lk" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#0B1A3A" stroke-width="6" stroke-linecap="round"/><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="20" height="15" rx="4" fill="#fff" stroke="#0B1A3A" stroke-width="2.5"/><circle cx="12" cy="17.5" r="2.4" fill="#0B1A3A"/><path d="M12 18v4" stroke="#0B1A3A" stroke-width="2.4" stroke-linecap="round"/></svg>';
 import { applyResult, unlockedLevel, themeStars, totalStars, completedThemes, specialOpen, dailyBonus, localDay } from './logic/progress';
+import { HELP_ITEMS, buyHelp } from './logic/shop';
 import { LANGS, newProfile, saveProfile, saveSettings, wipe, type Lang, type Profile, type Settings } from './save/profile';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -102,6 +103,26 @@ export class App {
     if (id) { this.pause(true, true); this.render(id); playMusic(this.entry(this.themeId || this.cat.themes[0].id).music); }
   }
 
+  private shopTab = 'help';
+
+  private renderShop() {
+    const p = this.p;
+    $('shopCoins').textContent = String(p.progress.coins);
+    $('stabs').querySelectorAll<HTMLElement>('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === this.shopTab)));
+    const g = $('sgrid');
+    if (this.shopTab !== 'help') { g.innerHTML = `<h4 style="grid-column:1/-1;text-align:center">${t('soon')}</h4>`; return; }
+    g.innerHTML = HELP_ITEMS.map(it => {
+      const have = it.inv ? (p.inventory[it.inv] ?? 0) : 0;
+      const poor = p.progress.coins < it.price;
+      return `<div class="sitem${poor ? ' poor' : ''}">${have > 0 ? `<span class="own">${have}</span>` : ''}<span class="ic">${it.icon}</span><b>${t('it_' + it.id)}</b><small>${t('itd_' + it.id)}</small><button class="btn buy" data-b="${it.id}"><svg class="s3"><use href="#coin3"/></svg>${it.price}</button></div>`;
+    }).join('');
+    g.querySelectorAll<HTMLElement>('[data-b]').forEach(b => b.onclick = () => {
+      const r = buyHelp(this.p, b.dataset.b!);
+      if (r === 'ok') { sfx.ok(); this.save(); this.renderShop(); this.toast(t('bought', { n: t('it_' + b.dataset.b!) })); }
+      else { sfx.tap(); this.toast(t('noCoins')); }
+    });
+  }
+
   private render(id: string) {
     applyI18n(this.ph);
     if (id === 's-profile') {
@@ -122,6 +143,7 @@ export class App {
       $('say').textContent = t('hi', { n: this.p.nick });
       this.fitNick();
     }
+    if (id === 's-shop') this.renderShop();
     if (id === 's-themes') this.renderThemes();
     if (id === 's-levels') this.renderLevels();
   }
@@ -462,8 +484,10 @@ export class App {
     $('meBtn').onclick = () => { sfx.tap(); this.draftNick = this.p.nick; this.draftAvatar = this.p.avatar; this.show('s-profile'); };
     $('hGear').onclick = () => this.openMenu();
     $('playBtn').onclick = () => { sfx.tap(); this.show('s-themes'); };
-    $('roomBtn').onclick = $('shopBtn').onclick = () => { sfx.tap(); this.toast(t('soon')); };
-    $('lupaInfo').onclick = () => { sfx.tap(); this.toast(t('noLupy')); };
+    $('roomBtn').onclick = () => { sfx.tap(); this.toast(t('soon')); };
+    $('shopBtn').onclick = () => { sfx.tap(); this.shopTab = 'help'; this.show('s-shop'); };
+    $('lupaInfo').onclick = () => { sfx.tap(); this.shopTab = 'help'; this.show('s-shop'); };
+    $('stabs').querySelectorAll<HTMLElement>('[data-tab]').forEach(b => b.onclick = () => { sfx.tap(); this.shopTab = b.dataset.tab!; this.renderShop(); });
     $('homePet').onclick = e => { const b = e.currentTarget as HTMLElement; b.classList.remove('jump'); void b.offsetWidth; b.classList.add('jump'); sfx.ok(); };
     this.ph.querySelectorAll<HTMLElement>('[data-go]').forEach(b => b.onclick = () => { sfx.tap(); this.show(b.dataset.go!); });
     $('tgrid').onclick = e => {
