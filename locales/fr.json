@@ -70,7 +70,7 @@
  "owned": "À toi",
  "useIt": "Utiliser",
  "using": "Utilisé",
- "noCoins": "Pas assez de pièces. Joue pour en gagner !",
+ "noCoins": "Pas assez de pièces. Continue à jouer et collecte des étoiles !",
  "bought": "Acheté : {n}",
  "shGuard": "Ton bouclier a bloqué une erreur !",
  "secDeco": "Pour la chambre",
@@ -95,5 +95,13 @@
  "demoOnly": "Dans cette démo : Noël et Sport.",
  "player": "Joueur",
  "off": "coupé",
- "findN": "Trouve {n} choses !"
+ "findN": "Trouve {n} choses !",
+ "it_mag1": "Loupe",
+ "itd_mag1": "+1 loupe pour chercher",
+ "it_mag3": "3 loupes",
+ "itd_mag3": "Lot de 3 loupes",
+ "it_time": "+15 secondes",
+ "itd_time": "À utiliser à ≤10 s",
+ "it_shield": "Bouclier",
+ "itd_shield": "Annule la première erreur"
 }

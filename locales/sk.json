@@ -70,7 +70,7 @@
  "owned": "Tvoje",
  "useIt": "Použiť",
  "using": "Používaš",
- "noCoins": "Na toto ti chýbajú mince. Hraj a zbieraj!",
+ "noCoins": "Nemáš dosť mincí. Hraj ďalej a zbieraj hviezdy!",
  "bought": "Kúpené: {n}",
  "shGuard": "Štít ťa ochránil pred chybou!",
  "secDeco": "Do izby",
@@ -95,5 +95,13 @@
  "demoOnly": "V ukážke sa dajú hrať Vianoce a Šport.",
  "player": "Hráč",
  "off": "vyp.",
- "findN": "Nájdi {n} vecí!"
+ "findN": "Nájdi {n} vecí!",
+ "it_mag1": "Lupa",
+ "itd_mag1": "+1 lupa na hľadanie",
+ "it_mag3": "3 lupy",
+ "itd_mag3": "Balíček 3 lúp",
+ "it_time": "+15 sekúnd",
+ "itd_time": "Použi, keď ostáva ≤10 s",
+ "it_shield": "Štít",
+ "itd_shield": "Zruší prvú chybu"
 }
