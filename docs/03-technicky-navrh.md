@@ -56,6 +56,8 @@ seekspy/
 └─ README.md, LICENSE
 ```
 
+**Ako je to postavené (12-2026):** obrázok levelu (scéna, dokresľovanie pozadia, lupa, efekty) kreslí Phaser 4. Menu, bubliny, časomiera a okná sú HTML a CSS nad ním, lebo text v 5 jazykoch sa tak vykreslí ostro a dá sa ľahko preložiť. Súradnice predmetov sú v pixeloch pôvodného obrázka v `content/themes/<téma>/scene.json`.
+
 Priečinok `logic/` nevie nič o grafike, takže pravidlá sa dajú otestovať samostatne a neskôr použiť aj na serveri pre multiplayer.
 
 ## Obsah: obrázky, preklady a zvuky

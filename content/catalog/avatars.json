@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "avatars": [
+  {
+   "id": "av-1",
+   "name": "christmas-girl",
+   "theme": "vianoce",
+   "voice": "dievca",
+   "image": "img/avatars/christmas-girl.webp",
+   "unlock": "start",
+   "color": "#F28C8C"
+  },
+  {
+   "id": "av-2",
+   "name": "halloween-boy",
+   "theme": "halloween",
+   "voice": "chlapec",
+   "image": "img/avatars/halloween-boy.webp",
+   "unlock": "start",
+   "color": "#B39DDB"
+  },
+  {
+   "id": "av-3",
+   "name": "seaside-girl",
+   "theme": "dovolenka-pri-mori",
+   "voice": "dievca",
+   "image": "img/avatars/seaside-girl.webp",
+   "unlock": "start",
+   "color": "#7FDBDB"
+  },
+  {
+   "id": "av-4",
+   "name": "farm-boy",
+   "theme": "zvierata-a-farma",
+   "voice": "chlapec",
+   "image": "img/avatars/farm-boy.webp",
+   "unlock": "start",
+   "color": "#A5D88A"
+  },
+  {
+   "id": "av-5",
+   "name": "school-girl",
+   "theme": "skola",
+   "voice": "dievca",
+   "image": "img/avatars/school-girl.webp",
+   "unlock": "start",
+   "color": "#8FB8F0"
+  },
+  {
+   "id": "av-6",
+   "name": "home-boy",
+   "theme": "domov",
+   "voice": "chlapec",
+   "image": "img/avatars/home-boy.webp",
+   "unlock": "start",
+   "color": "#F2D2A9"
+  },
+  {
+   "id": "av-7",
+   "name": "garden-girl",
+   "theme": "zahrada-a-park",
+   "voice": "dievca",
+   "image": "img/avatars/garden-girl.webp",
+   "unlock": "start",
+   "color": "#C5F0A4"
+  },
+  {
+   "id": "av-8",
+   "name": "food-boy",
+   "theme": "jedlo-a-napoje",
+   "voice": "chlapec",
+   "image": "img/avatars/food-boy.webp",
+   "unlock": "start",
+   "color": "#FFB38A"
+  },
+  {
+   "id": "av-9",
+   "name": "city-girl",
+   "theme": "mesto-a-doprava",
+   "voice": "dievca",
+   "image": "img/avatars/city-girl.webp",
+   "unlock": "start",
+   "color": "#C9D3DF"
+  },
+  {
+   "id": "av-10",
+   "name": "sports-boy",
+   "theme": "sport-a-pohyb",
+   "voice": "chlapec",
+   "image": "img/avatars/sports-boy.webp",
+   "unlock": "start",
+   "color": "#9CC3F5"
+  }
+ ]
+}

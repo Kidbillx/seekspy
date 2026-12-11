@@ -1,0 +1,188 @@
+{
+ "id": "vianoce",
+ "image": "img/scenes/vianoce.webp",
+ "w": 811,
+ "h": 1322,
+ "items": [
+  {
+   "id": "vianoce-zvoncek",
+   "box": [
+    340,
+    140,
+    420,
+    235
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/zvoncek.webp",
+    "rect": [
+     320,
+     120,
+     440,
+     255
+    ],
+    "alphaBox": [
+     7,
+     3,
+     99,
+     115,
+     120,
+     135
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/zvoncek.webp",
+    "rect": [
+     320,
+     120,
+     440,
+     255
+    ]
+   }
+  },
+  {
+   "id": "vianoce-sviecka",
+   "box": [
+    180,
+    300,
+    240,
+    400
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/sviecka.webp",
+    "rect": [
+     160,
+     280,
+     260,
+     420
+    ],
+    "alphaBox": [
+     9,
+     27,
+     87,
+     138,
+     100,
+     140
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/sviecka.webp",
+    "rect": [
+     160,
+     280,
+     260,
+     420
+    ]
+   }
+  },
+  {
+   "id": "vianoce-ponozka",
+   "box": [
+    45,
+    450,
+    160,
+    650
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/ponozka.webp",
+    "rect": [
+     25,
+     430,
+     180,
+     670
+    ],
+    "alphaBox": [
+     19,
+     25,
+     132,
+     219,
+     155,
+     240
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/ponozka.webp",
+    "rect": [
+     25,
+     430,
+     180,
+     670
+    ]
+   }
+  },
+  {
+   "id": "vianoce-sob",
+   "box": [
+    95,
+    705,
+    260,
+    905
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/sob.webp",
+    "rect": [
+     75,
+     685,
+     280,
+     925
+    ],
+    "alphaBox": [
+     27,
+     38,
+     191,
+     234,
+     224,
+     257
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/sob.webp",
+    "rect": [
+     75,
+     685,
+     280,
+     925
+    ]
+   }
+  },
+  {
+   "id": "vianoce-rukavica",
+   "box": [
+    668,
+    885,
+    808,
+    975
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/vianoce/rukavica.webp",
+    "rect": [
+     648,
+     865,
+     811,
+     995
+    ],
+    "alphaBox": [
+     22,
+     22,
+     163,
+     113,
+     163,
+     130
+    ]
+   },
+   "patch": {
+    "src": "img/patches/vianoce/rukavica.webp",
+    "rect": [
+     648,
+     865,
+     811,
+     995
+    ]
+   }
+  }
+ ]
+}

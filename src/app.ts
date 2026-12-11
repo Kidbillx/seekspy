@@ -1,0 +1,482 @@
+/** Ovládanie obrazoviek a priebehu hry. Pravidlá sú v src/logic, obrázok levelu v src/game. */
+import { loadTheme, type Catalog, type Theme, type ThemeEntry, type ThemeItem } from './content';
+import { t, setLang, applyI18n, LANG_NAMES } from './i18n';
+import { sfx, buzz, playMusic, sayWord, refreshVolumes, vol } from './audio';
+import { SceneView } from './game/SceneView';
+import { LevelRun } from './logic/level';
+import { hitTest } from './logic/hit';
+import { shuffleAvoiding } from './logic/random';
+import { pickForLevel } from './logic/difficulty';
+import { itemCount, timeLimit, bubbleCount, LEVELS, MAGNIFIER_SECONDS, SPECIAL_ID } from './logic/rules';
+const LOCK_SVG = '<svg class="lk" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#0B1A3A" stroke-width="6" stroke-linecap="round"/><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="20" height="15" rx="4" fill="#fff" stroke="#0B1A3A" stroke-width="2.5"/><circle cx="12" cy="17.5" r="2.4" fill="#0B1A3A"/><path d="M12 18v4" stroke="#0B1A3A" stroke-width="2.4" stroke-linecap="round"/></svg>';
+import { applyResult, unlockedLevel, themeStars, totalStars, completedThemes, specialOpen, dailyBonus, localDay } from './logic/progress';
+import { LANGS, newProfile, saveProfile, saveSettings, wipe, type Lang, type Profile, type Settings } from './save/profile';
+
+const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const esc = (s: string) => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const STAR = '<svg class="s3"><use href="#st3"/></svg>', STAR_E = '<svg class="s3"><use href="#st3e"/></svg>';
+
+interface Play {
+  entry: ThemeEntry; theme: Theme; level: number;
+  run: LevelRun; items: Map<string, ThemeItem>; timer: number; ended: boolean;
+}
+
+export class App {
+  private ph = $('ph');
+  private view = new SceneView($('game'));
+  private play: Play | null = null;
+  private screen: string | null = null;
+  private themeId = '';
+  private draftNick = '';
+  private draftAvatar = '';
+  private store = localStorage;
+
+  constructor(private cat: Catalog, private profile: Profile | null, private settings: Settings) {
+    this.bind();
+    this.fit();
+    addEventListener('resize', () => this.fit());
+    window.visualViewport?.addEventListener('resize', () => this.fit());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { this.pause(true); this.save(); } });
+    addEventListener('pagehide', () => this.save());
+    if (profile) {
+      setLang(profile.uiLang);
+      $('hello').classList.remove('on');
+      this.show('s-home');
+      setTimeout(() => this.daily(), 600);
+    } else {
+      setLang(this.guessLang());
+      this.renderHello();
+    }
+    applyI18n(this.ph);
+  }
+
+  /* ---------- pomocné ---------- */
+  private get p(): Profile { return this.profile!; }
+  private save() { if (this.profile) saveProfile(this.store, this.profile); }
+  private saveSet() { saveSettings(this.store, this.settings); }
+  private regularThemes() { return this.cat.themes.filter(e => !e.special).map(e => e.id); }
+  private entry(id: string) { return this.cat.themes.find(e => e.id === id)!; }
+  private petOf(id: string) { return this.cat.pets.find(p => p.id === id); }
+  private avatar(id: string) { return this.cat.avatars.find(a => a.id === id) ?? this.cat.avatars[0]; }
+  private avImg(id: string) { return `<img src="${this.avatar(id).image}" alt="" draggable="false">`; }
+  private petImg(id: string) { const p = this.petOf(id); return p ? `<img src="${p.image}" alt="${esc(p.name)}" draggable="false">` : ''; }
+  private label(it: ThemeItem) { const l = this.p.wordLang, w = it.name[l]; return l === 'sk' || l === 'en' ? w[0].toUpperCase() + w.slice(1) : w; }
+  private themeLabel(e: ThemeEntry) { return e.name?.[this.p.uiLang] ?? this.themeNames[e.id]?.[this.p.uiLang] ?? e.id; }
+  private themeNames: Record<string, Record<Lang, string>> = {};
+
+  private guessLang(): Lang {
+    const l = (navigator.language || 'sk').slice(0, 2) as Lang;
+    return (LANGS as readonly string[]).includes(l) ? l : 'en';
+  }
+
+  private toast(msg: string) {
+    let el = this.ph.querySelector<HTMLElement>('.toast');
+    if (!el) { el = document.createElement('div'); el.className = 'toast'; this.ph.appendChild(el); }
+    el.textContent = msg; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  }
+
+  /** Telefón 390 × 844 sa zmestí do okna; na mobile vyplní celú obrazovku. */
+  private fit() {
+    const vv = window.visualViewport, w = vv?.width ?? innerWidth, h = vv?.height ?? innerHeight;
+    const full = w < 600, m = full ? 0 : 24; // rámik telefónu (8 px) + okraj
+    const s = Math.min((w - m) / 390, (h - m) / 844);
+    this.ph.style.setProperty('--s', String(s));
+    document.body.classList.toggle('full', full);
+  }
+
+  /* ---------- obrazovky ---------- */
+  private show(id: string | null) {
+    this.save();
+    this.screen = id;
+    this.ph.querySelectorAll('.scr').forEach(n => n.classList.toggle('on', n.id === id));
+    if (id) { this.pause(true, true); this.render(id); playMusic(this.entry(this.themeId || this.cat.themes[0].id).music); }
+  }
+
+  private render(id: string) {
+    applyI18n(this.ph);
+    if (id === 's-profile') {
+      const nick = $<HTMLInputElement>('nick');
+      nick.value = this.draftNick;
+      const avs = [...this.cat.avatars].sort((a, b) => (a.voice === b.voice ? 0 : a.voice === 'dievca' ? -1 : 1));
+      $('avs').innerHTML = avs.map(a => `<button class="av" data-a="${a.id}" style="background:${a.color}" aria-pressed="${a.id === this.draftAvatar}">${this.avImg(a.id)}</button>`).join('');
+      $<HTMLButtonElement>('profOk').disabled = this.draftNick.trim().length < 3;
+    }
+    if (id === 's-home') {
+      const a = this.avatar(this.p.avatar);
+      $('meAv').innerHTML = this.avImg(a.id); $('meAv').style.background = a.color;
+      $('meNick').textContent = this.p.nick;
+      $('meStars').lastChild!.textContent = String(totalStars(this.p.progress));
+      $('hCoins').textContent = String(this.p.progress.coins);
+      $('lupyN').textContent = String(this.p.progress.magnifiers);
+      $('homePet').innerHTML = this.petImg(this.p.pet);
+      $('say').textContent = t('hi', { n: this.p.nick });
+      this.fitNick();
+    }
+    if (id === 's-themes') this.renderThemes();
+    if (id === 's-levels') this.renderLevels();
+  }
+
+  private fitNick() {
+    const b = $('meNick'); let f = 19; b.style.fontSize = f + 'px';
+    while (b.scrollWidth > b.clientWidth && f > 12) { f--; b.style.fontSize = f + 'px'; }
+  }
+
+  private renderHello() {
+    $('hlangs').innerHTML = LANGS.map(k => `<button class="btn pill hl" data-u="${k}">${LANG_NAMES[k]}</button>`).join('');
+    $('hello').classList.add('on');
+  }
+
+  private renderThemes() {
+    const regular = this.regularThemes(), done = completedThemes(this.p.progress, regular).length;
+    $('tgrid').innerHTML = this.cat.themes.map(e => {
+      const locked = !!e.special && !specialOpen(this.p.progress, regular);
+      const stars = themeStars(this.p.progress, e.id).reduce((a, b) => a + b, 0);
+      return `<button class="tc img${locked ? ' locked' : ''}" data-t="${e.id}" style="background:url(${e.card}) center 38%/cover,linear-gradient(150deg,${e.colors[0]},${e.colors[1]})">
+        <span class="ti">${e.icon}</span><span class="tn">${esc(this.themeLabel(e))}</span>
+        ${locked ? `<small class="splock">${t('spNeed', { n: done })}</small>` : `<small>${STAR} ${stars}/${LEVELS * 3}</small>`}</button>`;
+    }).join('');
+  }
+
+  private renderLevels() {
+    const e = this.entry(this.themeId), stars = themeStars(this.p.progress, e.id), cur = unlockedLevel(this.p.progress, e.id);
+    const el = $('path'), W = 390, H = el.clientHeight || 700;
+    $('lvTitle').textContent = this.themeLabel(e);
+    $('lvStars').innerHTML = `${STAR} ${stars.reduce((a, b) => a + b, 0)}/${LEVELS * 3}`;
+    const pts = Array.from({ length: LEVELS }, (_, i) => [W / 2 + Math.sin(i * 1.25) * 120, H - 80 - i * (H - 150) / (LEVELS - 1)]);
+    const d = 'M' + pts.map(p => p.map(v => v.toFixed(0)).join(' ')).join(' L');
+    const petId = e.special ? null : e.pet;
+    el.innerHTML = `<svg class="rd" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="#0B1A3A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#FFF3D6" stroke-width="14" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/></svg>` +
+      pts.map(([x, y], i) => {
+        const n = i + 1, lock = n > cur;
+        const q10 = n === LEVELS && stars[LEVELS - 1] < 3;
+        return `<button class="btn node${lock ? ' locked' : ''}${n === cur ? ' cur' : ''}" data-n="${n}" style="left:${x}px;top:${y}px" title="${t('items', { n: itemCount(n, !!e.special) })}">${q10 ? '<span class="q10">?</span>' : lock ? LOCK_SVG : n}${n === cur ? `<span class="pp">${this.petImg(this.p.pet)}</span>` : ''}${lock ? '' : `<span class="ns">${[1, 2, 3].map(k => (k <= stars[i] ? STAR : STAR_E)).join('')}</span>`}</button>`;
+      }).join('') + (petId ? this.rewardPop(petId, stars[LEVELS - 1] >= 3, cur >= LEVELS, pts[LEVELS - 1]) : '');
+  }
+
+  private rewardPop(petId: string, got: boolean, canPlay: boolean, [x, y]: number[]) {
+    const pet = this.petOf(petId)!, left = Math.max(110, Math.min(280, x));
+    return `<div class="rwpop${got ? ' got' : ''}" id="rwpop" style="left:${left}px;top:${y + 48}px"><i style="left:${x - left + 100}px"></i>
+      <div class="rwimg">${this.petImg(petId)}<b>${got ? '✓' : '?'}</b></div><p>${got ? t('rwGot', { p: pet.name }) : t('rwHint', { p: pet.name })}</p>
+      ${!got && canPlay ? `<button class="btn pill" data-n="10" style="height:40px;width:150px;margin:4px auto 0;padding:0">${t('play')} ▶</button>` : ''}</div>`;
+  }
+
+  /* ---------- level ---------- */
+  private async startLevel(themeId: string, level: number) {
+    const entry = this.entry(themeId);
+    if (entry.special) { this.toast(t('soon')); return; }
+    let theme: Theme;
+    try { theme = await loadTheme(entry); } catch { this.toast(t('soon')); return; }
+    this.themeNames[entry.id] = theme.name;
+    this.stopLevel();
+    const n = Math.min(theme.items.length, itemCount(level));
+    const key = `${themeId}:${level}`;
+    const chosen = pickForLevel(theme.items, theme.items.map(i => i.level ?? 0.5), level, n);
+    const order = shuffleAvoiding(chosen, i => i.id, this.p.lastFirst[key], bubbleCount(level));
+    this.p.lastFirst[key] = order.slice(0, bubbleCount(level)).map(i => i.id);
+    const inv = this.p.inventory;
+    const run = new LevelRun({ items: order.map(i => i.id), bubbles: bubbleCount(level), timeLimit: timeLimit(level),
+      shield: (inv.shield ?? 0) > 0, extraTime: (inv.time ?? 0) > 0, magnifier: this.p.progress.magnifiers > 0 });
+    const play: Play = { entry, theme, level, run, items: new Map(order.map(i => [i.id, i])), timer: 0, ended: false };
+    this.play = play;
+    this.show(null);
+    playMusic(entry.music);
+    this.layoutScene(theme);
+    $('over').classList.remove('on');
+    $('prog').innerHTML = order.map(() => '<i></i>').join('');
+    $('timer').classList.remove('low');
+    $('tplus').classList.remove('on');
+    $('shb').classList.toggle('on', (inv.shield ?? 0) > 0); $('shb').classList.remove('used');
+    this.paintMag();
+    $('coins').textContent = String(this.p.progress.coins);
+    const idx = this.cat.themes.findIndex(e => e.id === themeId) + 1;
+    $('ttl').textContent = `${this.themeLabel(entry)} ${idx}-${level}`;
+    { const tt = $('ttl'); let f = 23; tt.style.fontSize = f + 'px'; while (tt.scrollWidth > tt.clientWidth && f > 15) { f--; tt.style.fontSize = f + 'px'; } }
+    this.drawPills();
+    this.paintTime();
+    this.paintCount();
+    $('wcard').classList.remove('on');
+    this.ph.classList.add('paused');
+    await this.view.show(theme, order, (x, y) => this.tapAt(x, y));
+    if (this.play !== play) return;
+    this.ph.classList.remove('paused');
+    const intro = $('intro');
+    intro.innerHTML = `<span>${t('findN', { n: order.length })}<small>⏱ ${timeLimit(level)} s</small></span>`;
+    intro.classList.remove('on'); void intro.offsetWidth; intro.classList.add('on');
+    this.ph.classList.add('introing');
+    await new Promise(r => setTimeout(r, 1300));
+    this.ph.classList.remove('introing');
+    if (this.play !== play) return;
+    run.start(performance.now());
+    if (this.ph.classList.contains('paused') || this.screen) run.pause(performance.now());
+    play.timer = window.setInterval(() => this.tick(), 200);
+    this.save();
+  }
+
+  private layoutScene(th: Theme) {
+    const k = Math.min(342 / th.w, 541 / th.h), sw = Math.round(th.w * k), sh = Math.round(th.h * k);
+    const sc = $('scene');
+    sc.style.width = sw + 8 + 'px'; sc.style.height = sh + 8 + 'px';
+    sc.dataset.k = String(k);
+  }
+
+  private stopLevel() {
+    if (this.play) { clearInterval(this.play.timer); this.play = null; }
+    this.view.destroy();
+  }
+
+  private tick() {
+    const pl = this.play; if (!pl || pl.ended) return;
+    const st = pl.run.update(performance.now());
+    this.paintTime();
+    if (st === 'lost') this.end();
+  }
+
+  private paintTime() {
+    const pl = this.play; if (!pl) return;
+    const r = pl.run, left = r.timeLeft;
+    $('tsec').textContent = left + ' s';
+    $('timer').classList.toggle('low', left <= 10);
+    $('tplus').classList.toggle('on', r.canExtraTime);
+    const lock = $('lock');
+    if (r.locked) { lock.classList.add('on'); $('lockn').textContent = String(r.lockLeft); } else lock.classList.remove('on');
+  }
+
+  private paintMag() {
+    const pl = this.play, m = this.p.progress.magnifiers;
+    $('magn').textContent = String(m);
+    $('magn').style.display = pl?.run.magnifierUsed ? 'none' : '';
+    $('mag').classList.toggle('used', !!pl?.run.magnifierUsed || m <= 0);
+  }
+
+  private drawPills() {
+    const pl = this.play; if (!pl) return;
+    const fsize = (w: string) => (w.length > 16 ? 14 : w.length > 12 ? 15 : 16);
+    $('pills').innerHTML = pl.run.shown.map(id => {
+      const it = pl.items.get(id)!, w = this.label(it);
+      return `<button class="btn pill" data-id="${id}" style="font-size:${fsize(w)}px"><span class="th" style="background-image:url(${it.cut.src}),radial-gradient(circle at 35% 30%,#fff,#CFE6FF)"></span><span class="lbl">${esc(w)}</span></button>`;
+    }).join('');
+    const P = $('pills'); let n = 0;
+    while (P.scrollHeight > P.clientHeight + 2 && n++ < 2) P.querySelectorAll<HTMLElement>('.pill').forEach(b => { b.style.fontSize = parseFloat(b.style.fontSize) - 1 + 'px'; });
+  }
+
+  private tapAt(x: number, y: number) {
+    const pl = this.play; if (!pl || pl.ended || this.ph.classList.contains('paused') || this.ph.classList.contains('introing') || this.screen) return;
+    const k = Number($('scene').dataset.k) || 1, pad = 6 / k;
+    const target = (ids: string[]) => ids.map(id => { const b = pl.items.get(id)!.box; return { id, box: [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad] as const }; });
+    const id = hitTest(x, y, target(pl.run.shown), 36 / k) ?? hitTest(x, y, target(pl.run.found));
+    const r = pl.run.tap(id, performance.now());
+    if (r.kind === 'hit') return this.found(pl.items.get(r.id)!, r.won);
+    if (r.kind === 'shield') {
+      this.p.inventory.shield = Math.max(0, (this.p.inventory.shield ?? 0) - 1);
+      $('shb').classList.add('used'); sfx.tap(); this.toast(t('shGuard')); this.save(); return;
+    }
+    if (r.kind === 'miss') { sfx.bad(); buzz(120); this.view.miss(x, y); this.paintTime(); }
+  }
+
+  private paintCount() {
+    const pl = this.play; if (!pl) return;
+    $('cnt').innerHTML = `<b>${pl.run.found.length}</b>/${pl.items.size}`;
+  }
+
+  /** Po nájdení ukáže slovo vo všetkých 5 jazykoch (jazyk slov navrchu). */
+  private wordCard(it: ThemeItem) {
+    const wl = this.p.wordLang, el = $('wcard');
+    const rows = LANGS.filter(l => l !== wl).map(l => `<i>${l}</i><span>${esc(it.name[l])}</span>`).join('');
+    el.innerHTML = `<b>${esc(this.label(it))}</b><p>${rows}</p>`;
+    el.classList.add('on');
+    clearTimeout(this.wcT); this.wcT = window.setTimeout(() => el.classList.remove('on'), 2200);
+  }
+  private wcT = 0;
+
+  private found(it: ThemeItem, won: boolean) {
+    const pl = this.play!;
+    sfx.ok();
+    sayWord(it.sound[this.p.wordLang], it.name[this.p.wordLang], this.p.wordLang, this.settings.voiceType);
+    this.view.clearHint();
+    this.view.found(it);
+    $('prog').children[pl.run.found.length - 1]?.classList.add('on');
+    this.paintCount();
+    this.wordCard(it);
+    const pill = $('pills').querySelector(`[data-id="${CSS.escape(it.id)}"]`);
+    pill?.classList.add('done');
+    setTimeout(() => { if (this.play === pl && !pl.ended) this.drawPills(); }, 650);
+    if (won) setTimeout(() => this.end(), 700);
+  }
+
+  private end() {
+    const pl = this.play; if (!pl || pl.ended) return;
+    pl.ended = true; clearInterval(pl.timer);
+    const res = pl.run.result();
+    if (res.extraTimeUsed) this.p.inventory.time = Math.max(0, (this.p.inventory.time ?? 0) - 1);
+    const regular = this.regularThemes();
+    const reward = applyResult(this.p.progress, pl.entry.id, pl.level, res.stars, pl.entry.pet ?? null, regular);
+    this.save();
+    $('coins').textContent = String(this.p.progress.coins);
+    if (res.won) sfx.win(); else sfx.lose();
+    const card = $('card');
+    card.innerHTML = res.won
+      ? `<h2>${t('great')}</h2><div class="stars">${[1, 2, 3].map(i => (i <= res.stars ? `<em style="animation-delay:${i * 0.18}s"><svg class="s3"><use href="#st3"/></svg></em>` : `<s>${STAR_E}</s>`)).join('')}</div>
+         <p>${t('result', { s: res.timeLeft, e: res.errors, c: reward.coins })}</p>${res.stars < 3 ? `<p class="need">${t('need3')}</p>` : ''}
+         ${res.stars === 3 && pl.level < LEVELS ? `<button class="btn pill" id="nextLv" style="width:220px;margin:0 auto 14px;padding:0">${t('nextLv')} ▶</button><button class="lnk" id="again">${t('again')}</button>`
+           : `<button class="btn pill" id="again" style="width:200px;margin:0 auto;padding:0">${t('again')}</button>`}`
+      : `<h2>${t('timeUp')}</h2><p>${t('foundOf', { f: res.found, n: res.total })}</p><button class="btn pill" id="again" style="width:200px;margin:0 auto;padding:0">${t('retry')}</button>`;
+    card.insertAdjacentHTML('beforeend', `<button class="lnk" id="toMap">${t('levelsMap')}</button>`);
+    if (reward.pet) card.insertAdjacentHTML('afterbegin', `<div class="petwin">${this.petImg(reward.pet)}<b>${t('petNew')}</b><small>${t('petLupy')}</small></div>`);
+    $('over').classList.add('on');
+    $('again').onclick = () => { sfx.tap(); this.startLevel(pl.entry.id, pl.level); };
+    const next = document.getElementById('nextLv');
+    if (next) next.onclick = () => { sfx.ok(); this.startLevel(pl.entry.id, pl.level + 1); };
+    $('toMap').onclick = () => { sfx.tap(); $('over').classList.remove('on'); this.stopLevel(); this.show('s-levels'); };
+    if (reward.pet) sfx.fanfare();
+  }
+
+  private useMagnifier() {
+    const pl = this.play; if (!pl || pl.ended || this.ph.classList.contains('paused') || this.ph.classList.contains('introing')) return;
+    if (this.p.progress.magnifiers <= 0) { sfx.bad(); this.toast(t('noLupy')); return; }
+    const id = pl.run.useMagnifier(); if (!id) return;
+    this.p.progress.magnifiers--; this.save();
+    sfx.tap(); this.paintMag();
+    this.view.hint(pl.items.get(id)!, MAGNIFIER_SECONDS);
+  }
+
+  private pause(on: boolean, silent = false) {
+    const pl = this.play;
+    if (!pl || pl.ended) { this.ph.classList.toggle('paused', false); return; }
+    const now = performance.now();
+    if (on) pl.run.pause(now); else if (!this.screen && !$('menu').classList.contains('on')) pl.run.resume(now);
+    this.ph.classList.toggle('paused', on);
+    if (!silent) sfx.tap();
+  }
+
+  private daily() {
+    if (!this.profile) return;
+    if (dailyBonus(this.p.progress, localDay())) { this.save(); this.toast(t('dayBonus')); if (this.screen === 's-home') this.render('s-home'); }
+    else this.save();
+  }
+
+  /* ---------- nastavenia ---------- */
+  private paintSettings() {
+    (['music', 'sfx', 'voice'] as const).forEach(ch => {
+      const r = $<HTMLInputElement>('v-' + ch), row = r.closest('.vol')!;
+      r.value = String(this.settings[ch]); r.style.setProperty('--p', this.settings[ch] + '%');
+      row.querySelector('.pc')!.textContent = this.settings.mute[ch] ? t('off') : this.settings[ch] + ' %';
+      row.querySelector('.ico')!.classList.toggle('off', !vol(ch)); row.classList.toggle('mut', !vol(ch));
+    });
+    document.querySelectorAll<HTMLElement>('[data-h]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.h === this.settings.voiceType)));
+    document.querySelectorAll<HTMLElement>('[data-r]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.r! === this.settings.rate)));
+    $('vib').setAttribute('aria-checked', String(this.settings.vibration));
+    if (this.profile) {
+      document.querySelectorAll<HTMLElement>('#mlangs [data-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === this.p.wordLang)));
+      document.querySelectorAll<HTMLElement>('#ulangs [data-u]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.u === this.p.uiLang)));
+    }
+    $('restart').style.display = this.play && !this.screen ? '' : 'none';
+    refreshVolumes();
+    this.saveSet();
+  }
+
+  private openMenu() { this.pause(true, true); sfx.tap(); this.paintSettings(); $('menu').classList.add('on'); }
+  private closeMenu() { $('menu').classList.remove('on'); this.saveSet(); if (this.play && !this.screen && !this.play.ended) this.pause(false, true); }
+
+  private setUiLang(l: Lang) {
+    if (this.profile) this.p.uiLang = l;
+    setLang(l); applyI18n(this.ph); this.paintSettings(); this.save();
+    if (this.screen) this.render(this.screen);
+    if (this.play && this.play.entry) { const idx = this.cat.themes.indexOf(this.play.entry) + 1; $('ttl').textContent = `${this.themeLabel(this.play.entry)} ${idx}-${this.play.level}`; }
+  }
+
+  /* ---------- udalosti ---------- */
+  private bind() {
+    $('ulangs').innerHTML = LANGS.map(k => `<button class="chip2" data-u="${k}">${k.toUpperCase()}</button>`).join('');
+    $('mlangs').innerHTML = LANGS.map(k => `<button class="chip2" data-l="${k}">${k.toUpperCase()}</button>`).join('');
+
+    $('hlangs').onclick = e => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-u]'); if (!b) return;
+      setLang(b.dataset.u as Lang); applyI18n(this.ph);
+      this.draftAvatar = this.cat.avatars[0].id;
+      $('hello').classList.remove('on'); sfx.ok(); this.show('s-profile');
+    };
+    $<HTMLInputElement>('nick').oninput = () => {
+      this.draftNick = $<HTMLInputElement>('nick').value.replace(/[<>]/g, '').slice(0, 12);
+      $<HTMLButtonElement>('profOk').disabled = this.draftNick.trim().length < 3;
+    };
+    $('avs').onclick = e => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-a]'); if (!b) return;
+      this.draftAvatar = b.dataset.a!; this.settings.voiceType = this.avatar(this.draftAvatar).voice; this.saveSet();
+      sfx.tap(); this.render('s-profile');
+    };
+    $('profOk').onclick = () => {
+      const nick = this.draftNick.trim(); if (nick.length < 3) return;
+      if (!this.profile) {
+        const lang = (document.documentElement.lang || 'sk') as Lang;
+        this.profile = newProfile(nick, this.draftAvatar, lang, this.cat.pets[0].id);
+        this.profile.progress.pets = [this.cat.pets[0].id];
+      } else { this.p.nick = nick; this.p.avatar = this.draftAvatar; }
+      sfx.ok(); this.show('s-home'); this.daily();
+    };
+    $('meBtn').onclick = () => { sfx.tap(); this.draftNick = this.p.nick; this.draftAvatar = this.p.avatar; this.show('s-profile'); };
+    $('hGear').onclick = () => this.openMenu();
+    $('playBtn').onclick = () => { sfx.tap(); this.show('s-themes'); };
+    $('roomBtn').onclick = $('shopBtn').onclick = () => { sfx.tap(); this.toast(t('soon')); };
+    $('lupaInfo').onclick = () => { sfx.tap(); this.toast(t('noLupy')); };
+    $('homePet').onclick = e => { const b = e.currentTarget as HTMLElement; b.classList.remove('jump'); void b.offsetWidth; b.classList.add('jump'); sfx.ok(); };
+    this.ph.querySelectorAll<HTMLElement>('[data-go]').forEach(b => b.onclick = () => { sfx.tap(); this.show(b.dataset.go!); });
+    $('tgrid').onclick = e => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-t]'); if (!b) return;
+      if (b.classList.contains('locked')) { sfx.bad(); this.toast(t('spInfo', { n: completedThemes(this.p.progress, this.regularThemes()).length })); return; }
+      if (b.dataset.t === SPECIAL_ID) { sfx.bad(); this.toast(t('soon')); return; }
+      this.themeId = b.dataset.t!; sfx.tap(); this.show('s-levels');
+    };
+    $('path').onclick = e => {
+      const tg = e.target as HTMLElement, pop = $('rwpop');
+      const n10 = tg.closest('.node[data-n="10"]');
+      if (n10 && pop && !pop.classList.contains('on')) { sfx.tap(); pop.classList.add('on'); return; }
+      if (pop && !tg.closest('#rwpop')) pop.classList.remove('on');
+      if (tg.closest('#rwpop') && !tg.closest('[data-n]')) return;
+      const b = tg.closest<HTMLElement>('[data-n]');
+      if (!b || b.classList.contains('locked')) { sfx.bad(); if (b) this.toast(t('need3')); return; }
+      sfx.ok(); this.startLevel(this.themeId, +b.dataset.n!);
+    };
+    $('back').onclick = () => { sfx.tap(); this.stopLevel(); this.show(this.themeId ? 's-levels' : 's-home'); };
+    $('gear').onclick = () => { if (this.play && !this.play.ended) this.openMenu(); };
+    $('timer').onclick = () => { if ($('menu').classList.contains('on') || !this.play || this.play.ended) return; this.pause(!this.ph.classList.contains('paused')); };
+    const plb = $('plb'), arm = (on: boolean) => { plb.classList.toggle('armed', on); $('plt').textContent = t(on ? 'tapAgain' : 'tapButton'); };
+    plb.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') arm(true); });
+    plb.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') arm(false); });
+    plb.onclick = e => { e.stopPropagation(); if (plb.classList.contains('armed')) { arm(false); this.pause(false); } else { arm(true); sfx.tap(); } };
+    $('mag').onclick = () => this.useMagnifier();
+    $('tplus').onclick = e => {
+      e.stopPropagation(); const pl = this.play; if (!pl) return;
+      if (pl.run.useExtraTime(performance.now())) { sfx.ok(); this.paintTime(); }
+    };
+    // nastavenia
+    (['music', 'sfx', 'voice'] as const).forEach(ch => {
+      const r = $<HTMLInputElement>('v-' + ch);
+      r.oninput = () => { this.settings[ch] = +r.value; this.settings.mute[ch] = false; this.paintSettings(); };
+      r.closest('.vol')!.querySelector<HTMLElement>('.ico')!.onclick = () => { this.settings.mute[ch] = !this.settings.mute[ch]; this.paintSettings(); };
+    });
+    $('hlasy').onclick = e => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-h]'); if (!b) return; this.settings.voiceType = b.dataset.h as Settings['voiceType']; sfx.tap(); this.paintSettings(); };
+    $('rates').onclick = e => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-r]'); if (!b) return; this.settings.rate = +b.dataset.r!; sfx.tap(); this.paintSettings(); };
+    $('vib').onclick = () => { this.settings.vibration = !this.settings.vibration; buzz(40); this.paintSettings(); };
+    $('ulangs').onclick = e => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-u]'); if (b) { sfx.tap(); this.setUiLang(b.dataset.u as Lang); } };
+    $('mlangs').onclick = e => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-l]'); if (!b || !this.profile) return;
+      this.p.wordLang = b.dataset.l as Lang; sfx.tap(); this.paintSettings(); this.drawPills(); this.save();
+    };
+    $('resume').onclick = () => { sfx.tap(); this.closeMenu(); };
+    $('restart').onclick = () => { this.closeMenu(); if (this.play) this.startLevel(this.play.entry.id, this.play.level); };
+    $('howto').onclick = () => { sfx.tap(); this.toast(t('soon')); };
+    $('privacy').onclick = () => {
+      sfx.tap();
+      const o = document.createElement('div'); o.className = 'polwrap';
+      o.innerHTML = `<iframe src="privacy.html#${document.documentElement.lang}" title="${t('privacy')}"></iframe><button class="btn ico polx" aria-label="OK">✕</button>`;
+      this.ph.appendChild(o); o.querySelector<HTMLElement>('.polx')!.onclick = () => { sfx.tap(); o.remove(); };
+    };
+    let armT = 0;
+    $('wipe').onclick = () => {
+      const b = $('wipe'); sfx.tap();
+      if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = t('wipeSure'); clearTimeout(armT); armT = window.setTimeout(() => { b.classList.remove('arm'); b.textContent = t('wipe'); }, 4000); return; }
+      this.profile = null; wipe(this.store); location.reload();
+    };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('menu').classList.contains('on')) this.closeMenu(); });
+  }
+}

@@ -1,0 +1,719 @@
+{
+ "id": "zahrada-a-park",
+ "image": "img/scenes/zahrada-a-park.webp",
+ "w": 1054,
+ "h": 1492,
+ "items": [
+  {
+   "id": "zahrada-a-park-strom",
+   "box": [
+    0,
+    0,
+    330,
+    660
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/zahrada-a-park/strom.webp",
+    "rect": [
+     0,
+     0,
+     350,
+     680
+    ],
+    "alphaBox": [
+     0,
+     0,
+     281,
+     553,
+     350,
+     680
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-kvet",
+   "box": [
+    50,
+    975,
+    195,
+    1150
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/kvet.webp",
+    "rect": [
+     30,
+     955,
+     215,
+     1170
+    ],
+    "alphaBox": [
+     22,
+     25,
+     172,
+     198,
+     185,
+     215
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/kvet.webp",
+    "rect": [
+     20,
+     945,
+     225,
+     1186
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-trava",
+   "box": [
+    340,
+    1235,
+    720,
+    1370
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/trava.webp",
+    "rect": [
+     320,
+     1215,
+     740,
+     1390
+    ],
+    "alphaBox": [
+     20,
+     20,
+     400,
+     155,
+     420,
+     175
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/trava.webp",
+    "rect": [
+     310,
+     1205,
+     750,
+     1406
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-list",
+   "box": [
+    780,
+    1155,
+    1022,
+    1280
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/list.webp",
+    "rect": [
+     760,
+     1135,
+     1042,
+     1300
+    ],
+    "alphaBox": [
+     24,
+     25,
+     259,
+     145,
+     282,
+     165
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/list.webp",
+    "rect": [
+     750,
+     1125,
+     1052,
+     1316
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-konar",
+   "box": [
+    672,
+    995,
+    1005,
+    1100
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/konar.webp",
+    "rect": [
+     652,
+     975,
+     1025,
+     1120
+    ],
+    "alphaBox": [
+     20,
+     20,
+     353,
+     125,
+     373,
+     145
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/konar.webp",
+    "rect": [
+     642,
+     965,
+     1035,
+     1136
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-krik",
+   "box": [
+    0,
+    525,
+    230,
+    760
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/krik.webp",
+    "rect": [
+     0,
+     505,
+     250,
+     780
+    ],
+    "alphaBox": [
+     0,
+     23,
+     226,
+     259,
+     250,
+     275
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/krik.webp",
+    "rect": [
+     0,
+     495,
+     260,
+     796
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-lavicka",
+   "box": [
+    312,
+    505,
+    662,
+    710
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/lavicka.webp",
+    "rect": [
+     292,
+     485,
+     682,
+     730
+    ],
+    "alphaBox": [
+     20,
+     18,
+     369,
+     225,
+     390,
+     245
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/lavicka.webp",
+    "rect": [
+     282,
+     475,
+     692,
+     746
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-hojdacka",
+   "box": [
+    440,
+    265,
+    700,
+    465
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/hojdacka.webp",
+    "rect": [
+     420,
+     245,
+     720,
+     485
+    ],
+    "alphaBox": [
+     20,
+     21,
+     277,
+     219,
+     300,
+     240
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/hojdacka.webp",
+    "rect": [
+     410,
+     235,
+     730,
+     501
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-smyklavka",
+   "box": [
+    740,
+    200,
+    1015,
+    465
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/smyklavka.webp",
+    "rect": [
+     720,
+     180,
+     1035,
+     485
+    ],
+    "alphaBox": [
+     20,
+     19,
+     294,
+     282,
+     315,
+     305
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/smyklavka.webp",
+    "rect": [
+     710,
+     170,
+     1045,
+     501
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-lopta",
+   "box": [
+    700,
+    715,
+    800,
+    815
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/lopta.webp",
+    "rect": [
+     680,
+     695,
+     820,
+     835
+    ],
+    "alphaBox": [
+     19,
+     21,
+     120,
+     119,
+     140,
+     140
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/lopta.webp",
+    "rect": [
+     670,
+     685,
+     830,
+     851
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-bicykel",
+   "box": [
+    685,
+    458,
+    972,
+    665
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/bicykel.webp",
+    "rect": [
+     665,
+     438,
+     992,
+     685
+    ],
+    "alphaBox": [
+     20,
+     21,
+     306,
+     226,
+     327,
+     247
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/bicykel.webp",
+    "rect": [
+     655,
+     428,
+     1002,
+     701
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-vtak",
+   "box": [
+    312,
+    125,
+    415,
+    210
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/vtak.webp",
+    "rect": [
+     292,
+     105,
+     435,
+     230
+    ],
+    "alphaBox": [
+     23,
+     21,
+     119,
+     101,
+     143,
+     125
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/vtak.webp",
+    "rect": [
+     282,
+     95,
+     445,
+     246
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-motyl",
+   "box": [
+    805,
+    48,
+    912,
+    145
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/motyl.webp",
+    "rect": [
+     785,
+     28,
+     932,
+     165
+    ],
+    "alphaBox": [
+     22,
+     21,
+     127,
+     117,
+     147,
+     137
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/motyl.webp",
+    "rect": [
+     775,
+     18,
+     942,
+     181
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-vcela",
+   "box": [
+    298,
+    305,
+    375,
+    380
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/vcela.webp",
+    "rect": [
+     278,
+     285,
+     395,
+     400
+    ],
+    "alphaBox": [
+     22,
+     26,
+     93,
+     87,
+     117,
+     115
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/vcela.webp",
+    "rect": [
+     268,
+     275,
+     405,
+     416
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-mravec",
+   "box": [
+    545,
+    1122,
+    648,
+    1200
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/mravec.webp",
+    "rect": [
+     525,
+     1102,
+     668,
+     1220
+    ],
+    "alphaBox": [
+     28,
+     22,
+     122,
+     101,
+     143,
+     118
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/mravec.webp",
+    "rect": [
+     515,
+     1092,
+     678,
+     1236
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-slimak",
+   "box": [
+    155,
+    1230,
+    290,
+    1330
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/slimak.webp",
+    "rect": [
+     135,
+     1210,
+     310,
+     1350
+    ],
+    "alphaBox": [
+     22,
+     22,
+     154,
+     120,
+     175,
+     140
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/slimak.webp",
+    "rect": [
+     125,
+     1200,
+     320,
+     1366
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-kanva",
+   "box": [
+    212,
+    895,
+    420,
+    1060
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/kanva.webp",
+    "rect": [
+     192,
+     875,
+     440,
+     1080
+    ],
+    "alphaBox": [
+     23,
+     21,
+     227,
+     185,
+     248,
+     205
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/kanva.webp",
+    "rect": [
+     182,
+     865,
+     450,
+     1096
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-lopatka",
+   "box": [
+    328,
+    1000,
+    500,
+    1120
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/lopatka.webp",
+    "rect": [
+     308,
+     980,
+     520,
+     1140
+    ],
+    "alphaBox": [
+     20,
+     24,
+     189,
+     138,
+     212,
+     160
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/lopatka.webp",
+    "rect": [
+     298,
+     970,
+     530,
+     1156
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-jablko",
+   "box": [
+    628,
+    840,
+    716,
+    945
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/jablko.webp",
+    "rect": [
+     608,
+     820,
+     736,
+     965
+    ],
+    "alphaBox": [
+     20,
+     24,
+     107,
+     127,
+     128,
+     145
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/jablko.webp",
+    "rect": [
+     598,
+     810,
+     746,
+     981
+    ]
+   }
+  },
+  {
+   "id": "zahrada-a-park-kosik",
+   "box": [
+    785,
+    760,
+    1020,
+    960
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zahrada-a-park/kosik.webp",
+    "rect": [
+     765,
+     740,
+     1040,
+     980
+    ],
+    "alphaBox": [
+     21,
+     22,
+     254,
+     222,
+     275,
+     240
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zahrada-a-park/kosik.webp",
+    "rect": [
+     755,
+     730,
+     1050,
+     996
+    ]
+   }
+  }
+ ]
+}

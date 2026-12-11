@@ -1,0 +1,25 @@
+import './styles.css';
+import { loadCatalog } from './content';
+import { loadProfile, loadSettings, type MigrationCatalog } from './save/profile';
+import { initAudio } from './audio';
+import { App } from './app';
+
+async function boot() {
+  const cat = await loadCatalog();
+  const regular = cat.themes.filter(t => !t.special);
+  const mig: MigrationCatalog = {
+    themes: regular.map(t => t.id),
+    pets: regular.map(t => t.pet!).filter(Boolean),
+    specialPets: cat.themes.find(t => t.special)?.pets ?? [],
+    avatars: cat.avatars.map(a => a.id),
+  };
+  const settings = loadSettings(localStorage);
+  const profile = loadProfile(localStorage, mig);
+  initAudio(settings);
+  new App(cat, profile, settings);
+}
+
+boot().catch(err => {
+  console.error(err);
+  document.body.insertAdjacentHTML('beforeend', '<p style="position:fixed;inset:auto 0 20px;text-align:center;color:#fff;font:600 16px system-ui">UltraSeek sa nepodarilo načítať. Skús obnoviť stránku.</p>');
+});

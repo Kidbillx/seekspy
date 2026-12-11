@@ -52,6 +52,8 @@ Hráč má 60 s na nájdenie všetkých predmetov zo zoznamu; každé kliknutie 
 **Poradie bubliniek**
 
 - Na začiatku každej hry sa predmety levelu náhodne zamiešajú. Každá hra tak začína inými bublinkami a predmety idú v inom poradí.
+- Výber predmetov podľa náročnosti (12-11): každý predmet má náročnosť podľa veľkosti v obrázku (menší = ťažší); scéna ju môže zadať aj ručne (`diff` 1–3). Nízke levely vyberajú hlavne veľké, ľahké veci, vysoké levely hlavne malé a schované. Výber je vážený náhodný, takže každá hra je iná.
+- Pred štartom levelu sa na chvíľu ukáže „Nájdi N vecí!“ a čas; počas hry počítadlo nájdené/všetky. Po nájdení veci sa ukáže kartička so slovom vo všetkých 5 jazykoch.
 - Prvé štyri bublinky sa nezhodujú s prvými štyrmi z predchádzajúcej hry, ak to počet predmetov dovolí.
 
 **Čas**

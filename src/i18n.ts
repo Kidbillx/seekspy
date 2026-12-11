@@ -1,0 +1,25 @@
+/** Texty rozhrania v 5 jazykoch (locales/*.json). */
+import sk from '../locales/sk.json';
+import en from '../locales/en.json';
+import de from '../locales/de.json';
+import es from '../locales/es.json';
+import fr from '../locales/fr.json';
+import type { Lang } from './save/profile';
+
+const DICT: Record<Lang, Record<string, string>> = { sk, en, de, es, fr };
+let cur: Lang = 'sk';
+
+export const LANG_NAMES: Record<Lang, string> = { sk: 'Slovenčina', en: 'English', de: 'Deutsch', es: 'Español', fr: 'Français' };
+
+export function setLang(l: Lang) { cur = l; document.documentElement.lang = l; }
+export const getLang = () => cur;
+
+export function t(key: string, vars: Record<string, string | number> = {}): string {
+  const s = DICT[cur][key] ?? DICT.sk[key] ?? key;
+  return s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
+}
+
+/** Prepíše všetky prvky s atribútom data-i. */
+export function applyI18n(root: ParentNode = document) {
+  root.querySelectorAll<HTMLElement>('[data-i]').forEach(n => { n.textContent = t(n.dataset.i!); });
+}

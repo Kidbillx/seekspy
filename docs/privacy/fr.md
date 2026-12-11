@@ -1,6 +1,6 @@
 # Politique de confidentialité – UltraSeek
 
-*En vigueur depuis le 9 décembre 2026*
+*En vigueur depuis le 11 décembre 2026*
 
 ## En bref, pour les enfants
 UltraSeek ne retient que ce dont il a besoin pour jouer : ton pseudo, ton avatar, tes étoiles et tes réglages. Tout reste **uniquement sur ton appareil**. Nous ne l’envoyons nulle part et personne d’autre ne peut le voir. N’utilise jamais ton vrai nom comme pseudo.
@@ -21,7 +21,7 @@ Ces données ne quittent jamais ton appareil. Nous n’y avons pas accès et nou
 Ni vrai nom, ni e-mail, ni téléphone, ni photos, ni position, ni contacts. Le jeu n’a ni comptes, ni chat, ni publicité, ni outils d’analyse, ni cookies de suivi, ni achats avec de l’argent réel. Les pièces se gagnent uniquement en jouant.
 
 ## Chargement du jeu
-Le jeu est hébergé sur GitHub Pages (GitHub, Inc.). Comme pour tout site web, le serveur peut enregistrer brièvement ton adresse IP lors du téléchargement du jeu, pour livrer la page et la protéger contre les attaques. Nous ne voyons pas et n’utilisons pas ces journaux. Voir la [déclaration de confidentialité de GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Les polices, images et sons font partie du jeu : pendant que tu joues, il ne contacte aucun autre service.
+Le jeu est hébergé par Websupport (Websupport s.r.o., Slovaquie) sur ultraseek.eu. Une copie se trouve aussi sur GitHub Pages (GitHub, Inc.). Comme pour tout site web, le serveur peut enregistrer brièvement ton adresse IP lors du téléchargement du jeu, pour livrer la page et la protéger contre les attaques. Nous ne voyons pas et n’utilisons pas ces journaux. Voir la [déclaration de confidentialité de GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Les polices, images et sons font partie du jeu : pendant que tu joues, il ne contacte aucun autre service.
 
 ## Supprimer tes données
 Dans le jeu, ouvre **Réglages → Supprimer mon profil** et touche deux fois. Les données disparaissent aussi si tu effaces les données du site dans ton navigateur ou si tu désinstalles le jeu.

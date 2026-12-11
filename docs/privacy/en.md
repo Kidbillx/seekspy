@@ -1,6 +1,6 @@
 # Privacy Policy – UltraSeek
 
-*Effective 9 December 2026*
+*Effective 11 December 2026*
 
 ## The short version, for kids
 UltraSeek only remembers what it needs for playing: your nickname, your avatar, your stars and your settings. Everything stays **only on your device**. We don't send it anywhere and nobody else can see it. Never use your real name as your nickname.
@@ -21,7 +21,7 @@ This data never leaves your device. We cannot access it and we don't know who is
 No real name, e-mail, phone number, photos, location or contacts. The game has no accounts, chat, ads, analytics, tracking cookies or real-money purchases. Coins can only be won in the game.
 
 ## Loading the game
-The game is hosted on GitHub Pages (GitHub, Inc.). Like any website, the server may briefly log your IP address when the game is downloaded, to deliver the page and protect it from attacks. We don't see or use these logs. See [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) for details. Fonts, pictures and sounds are part of the game, so it contacts no other services while you play.
+The game is hosted by Websupport (Websupport s.r.o., Slovakia) at ultraseek.eu. A copy is also on GitHub Pages (GitHub, Inc.). Like any website, the server may briefly log your IP address when the game is downloaded, to deliver the page and protect it from attacks. We don't see or use these logs. For the GitHub copy, see [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) for details. Fonts, pictures and sounds are part of the game, so it contacts no other services while you play.
 
 ## How to delete your data
 In the game, open **Settings → Delete my profile** and tap twice. Your data is also removed when you clear the site data in your browser or uninstall the game.
