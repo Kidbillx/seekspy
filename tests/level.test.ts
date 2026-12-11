@@ -71,3 +71,31 @@ describe('priebeh levelu', () => {
     expect(r.errors).toBe(0);
   });
 });
+
+describe('Veľká výzva: strany tabule', () => {
+  const mk = () => new LevelRun({ items: ['a', 'b', 'c', 'd', 'e', 'f'], bubbles: 2, timeLimit: 60, special: true,
+    pageOf: { a: 0, b: 1, c: 1, d: 1, e: 2, f: 2 }, startPage: 1, magnifier: true });
+  it('bubliny sú len zo zobrazenej strany', () => {
+    const r = mk(); expect(r.shown).toEqual(['b', 'c']);
+    r.setPage(2); expect(r.shown).toEqual(['e', 'f']);
+    r.setPage(1); expect(r.shown).toEqual(['b', 'c']);
+  });
+  it('nájdenie dopĺňa bubliny z tej istej strany', () => {
+    const r = mk(); r.tap('b', 1);
+    expect(r.shown).toEqual(['d', 'c']); expect(r.leftOnPage(1)).toBe(2);
+  });
+  it('predmet z inej strany je chyba', () => {
+    const r = mk(); expect(r.tap('e', 1).kind).toBe('miss');
+  });
+  it('strany, kde niečo ostalo; lupa vidí všetky strany', () => {
+    const r = mk(); r.setPage(0); r.tap('a', 1);
+    expect(r.pagesLeft).toEqual([1, 2]); expect(r.shown).toEqual([]);
+    expect(r.allShown.sort()).toEqual(['b', 'c', 'e', 'f']);
+    expect(r.useMagnifier(() => 0.99)).toBeTruthy();
+  });
+  it('vyhrá sa nájdením všetkého cez strany', () => {
+    const r = mk(); let last: any;
+    for (const [pg, ids] of [[1, ['b', 'c', 'd']], [2, ['e', 'f']], [0, ['a']]] as const) { r.setPage(pg); for (const id of ids) last = r.tap(id, 1); }
+    expect(last.won).toBe(true);
+  });
+});
