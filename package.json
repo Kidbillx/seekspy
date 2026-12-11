@@ -1,0 +1,24 @@
+{
+  "name": "ultraseek",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "UltraSeek – hľadačka a slovíčka v 5 jazykoch",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "content": "node tools/check-content.mjs"
+  },
+  "dependencies": {
+    "phaser": "^4.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

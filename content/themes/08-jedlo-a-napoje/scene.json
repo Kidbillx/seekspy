@@ -1,0 +1,728 @@
+{
+ "id": "jedlo-a-napoje",
+ "image": "img/scenes/jedlo-a-napoje.webp",
+ "w": 1051,
+ "h": 1496,
+ "items": [
+  {
+   "id": "jedlo-a-napoje-chlieb",
+   "box": [
+    135,
+    898,
+    535,
+    1062
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/chlieb.webp",
+    "rect": [
+     115,
+     878,
+     555,
+     1082
+    ],
+    "alphaBox": [
+     20,
+     20,
+     420,
+     183,
+     440,
+     204
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/chlieb.webp",
+    "rect": [
+     105,
+     868,
+     565,
+     1098
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-rozok",
+   "box": [
+    612,
+    925,
+    805,
+    1062
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/rozok.webp",
+    "rect": [
+     592,
+     905,
+     825,
+     1082
+    ],
+    "alphaBox": [
+     21,
+     23,
+     213,
+     158,
+     233,
+     177
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/rozok.webp",
+    "rect": [
+     582,
+     895,
+     835,
+     1098
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-maslo",
+   "box": [
+    332,
+    732,
+    572,
+    893
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/maslo.webp",
+    "rect": [
+     312,
+     712,
+     592,
+     913
+    ],
+    "alphaBox": [
+     20,
+     18,
+     267,
+     182,
+     280,
+     201
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/maslo.webp",
+    "rect": [
+     302,
+     702,
+     602,
+     929
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-syr",
+   "box": [
+    830,
+    758,
+    1012,
+    890
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/syr.webp",
+    "rect": [
+     810,
+     738,
+     1032,
+     910
+    ],
+    "alphaBox": [
+     21,
+     21,
+     199,
+     153,
+     222,
+     172
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/syr.webp",
+    "rect": [
+     800,
+     728,
+     1042,
+     926
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-vajce",
+   "box": [
+    665,
+    725,
+    770,
+    912
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/vajce.webp",
+    "rect": [
+     645,
+     705,
+     790,
+     932
+    ],
+    "alphaBox": [
+     20,
+     20,
+     129,
+     208,
+     145,
+     227
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/vajce.webp",
+    "rect": [
+     635,
+     695,
+     800,
+     948
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-mlieko",
+   "box": [
+    88,
+    320,
+    215,
+    590
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/mlieko.webp",
+    "rect": [
+     68,
+     300,
+     235,
+     610
+    ],
+    "alphaBox": [
+     21,
+     20,
+     147,
+     291,
+     167,
+     310
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/mlieko.webp",
+    "rect": [
+     58,
+     290,
+     245,
+     626
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-jogurt",
+   "box": [
+    52,
+    590,
+    185,
+    728
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/jogurt.webp",
+    "rect": [
+     32,
+     570,
+     205,
+     748
+    ],
+    "alphaBox": [
+     13,
+     20,
+     153,
+     160,
+     173,
+     178
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/jogurt.webp",
+    "rect": [
+     22,
+     560,
+     215,
+     764
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-jablko",
+   "box": [
+    52,
+    1048,
+    235,
+    1232
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/jablko.webp",
+    "rect": [
+     32,
+     1028,
+     255,
+     1252
+    ],
+    "alphaBox": [
+     20,
+     21,
+     203,
+     204,
+     223,
+     224
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/jablko.webp",
+    "rect": [
+     22,
+     1018,
+     265,
+     1268
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-banan",
+   "box": [
+    345,
+    1065,
+    645,
+    1215
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/banan.webp",
+    "rect": [
+     325,
+     1045,
+     665,
+     1235
+    ],
+    "alphaBox": [
+     23,
+     22,
+     320,
+     170,
+     340,
+     190
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/banan.webp",
+    "rect": [
+     315,
+     1035,
+     675,
+     1251
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-hruska",
+   "box": [
+    795,
+    955,
+    975,
+    1222
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/hruska.webp",
+    "rect": [
+     775,
+     935,
+     995,
+     1242
+    ],
+    "alphaBox": [
+     23,
+     40,
+     194,
+     287,
+     220,
+     307
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/hruska.webp",
+    "rect": [
+     765,
+     925,
+     1005,
+     1258
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-mrkva",
+   "box": [
+    10,
+    1255,
+    400,
+    1405
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/mrkva.webp",
+    "rect": [
+     0,
+     1235,
+     420,
+     1425
+    ],
+    "alphaBox": [
+     11,
+     22,
+     401,
+     167,
+     420,
+     190
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/mrkva.webp",
+    "rect": [
+     0,
+     1225,
+     430,
+     1441
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-paradajka",
+   "box": [
+    450,
+    1222,
+    635,
+    1405
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/paradajka.webp",
+    "rect": [
+     430,
+     1202,
+     655,
+     1425
+    ],
+    "alphaBox": [
+     22,
+     21,
+     205,
+     203,
+     225,
+     223
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/paradajka.webp",
+    "rect": [
+     420,
+     1192,
+     665,
+     1441
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-zemiak",
+   "box": [
+    740,
+    1270,
+    965,
+    1400
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/zemiak.webp",
+    "rect": [
+     720,
+     1250,
+     985,
+     1420
+    ],
+    "alphaBox": [
+     22,
+     13,
+     247,
+     149,
+     265,
+     170
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/zemiak.webp",
+    "rect": [
+     710,
+     1240,
+     995,
+     1436
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-ryza",
+   "box": [
+    535,
+    560,
+    738,
+    732
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/ryza.webp",
+    "rect": [
+     515,
+     540,
+     758,
+     752
+    ],
+    "alphaBox": [
+     19,
+     30,
+     221,
+     195,
+     243,
+     212
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/ryza.webp",
+    "rect": [
+     505,
+     530,
+     768,
+     768
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-cestoviny",
+   "box": [
+    760,
+    592,
+    1035,
+    732
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/cestoviny.webp",
+    "rect": [
+     740,
+     572,
+     1051,
+     752
+    ],
+    "alphaBox": [
+     21,
+     21,
+     297,
+     161,
+     311,
+     180
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/cestoviny.webp",
+    "rect": [
+     730,
+     562,
+     1051,
+     768
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-polievka",
+   "box": [
+    228,
+    568,
+    492,
+    740
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/polievka.webp",
+    "rect": [
+     208,
+     548,
+     512,
+     760
+    ],
+    "alphaBox": [
+     21,
+     35,
+     279,
+     192,
+     304,
+     212
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/polievka.webp",
+    "rect": [
+     198,
+     538,
+     522,
+     776
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-kolac",
+   "box": [
+    22,
+    730,
+    277,
+    898
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/kolac.webp",
+    "rect": [
+     2,
+     710,
+     297,
+     918
+    ],
+    "alphaBox": [
+     54,
+     22,
+     274,
+     195,
+     295,
+     208
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/kolac.webp",
+    "rect": [
+     0,
+     700,
+     307,
+     934
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-voda",
+   "box": [
+    302,
+    385,
+    435,
+    558
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/voda.webp",
+    "rect": [
+     282,
+     365,
+     455,
+     578
+    ],
+    "alphaBox": [
+     22,
+     23,
+     152,
+     193,
+     173,
+     213
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/voda.webp",
+    "rect": [
+     272,
+     355,
+     465,
+     594
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-dzus",
+   "box": [
+    498,
+    385,
+    625,
+    558
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/dzus.webp",
+    "rect": [
+     478,
+     365,
+     645,
+     578
+    ],
+    "alphaBox": [
+     21,
+     23,
+     148,
+     200,
+     167,
+     213
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/dzus.webp",
+    "rect": [
+     468,
+     355,
+     655,
+     594
+    ]
+   }
+  },
+  {
+   "id": "jedlo-a-napoje-caj",
+   "box": [
+    692,
+    415,
+    938,
+    575
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/jedlo-a-napoje/caj.webp",
+    "rect": [
+     672,
+     395,
+     958,
+     595
+    ],
+    "alphaBox": [
+     20,
+     22,
+     262,
+     181,
+     286,
+     200
+    ]
+   },
+   "patch": {
+    "src": "img/patches/jedlo-a-napoje/caj.webp",
+    "rect": [
+     662,
+     385,
+     968,
+     611
+    ]
+   }
+  }
+ ]
+}

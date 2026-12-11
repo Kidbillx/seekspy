@@ -19,6 +19,19 @@ Projekt je vo fáze **konceptu a návrhu**. Kód hry ešte nie je napísaný.
 | Zásady ochrany súkromia (SK, EN, DE, ES, FR) | [docs/privacy/](docs/privacy/sk.md) · [web/privacy.html](web/privacy.html) |
 | 10 tém, 200 predmetov v 5 jazykoch | [content/themes](content/themes), [tabuľka CSV](content/temy-a-predmety.csv) |
 
+## Spustenie hry
+
+Potrebuješ [Node.js](https://nodejs.org/) 20 alebo novší.
+
+```
+npm install
+npm run dev        # hra na http://localhost:5173
+npm test           # testy pravidiel
+npm run build      # zostavená hra v priečinku dist/ (stačí nahrať na web)
+```
+
+Stav: 1. etapa. Hrá sa 10 tém (Vianoce a Šport majú zatiaľ len 5 predmetov), profil, mapa levelov, lupa, hviezdy, mince, maznáčik za tému a nastavenia. Obchod, Moja izba, návod a Veľká výzva prídu v ďalšej etape.
+
 ## Ako sa hrá
 
 - Hra má témy (Vianoce, Halloween, Dovolenka pri mori, ...) a každá téma má 10 levelov.
@@ -36,7 +49,8 @@ TypeScript, [Phaser 4](https://phaser.io), Vite, PWA. Hra pobeží v prehliadač
 ```
 docs/        návrhové dokumenty
 content/     témy a predmety (theme.json pre každú tému)
-src/         kód hry (logic, scenes, ui, i18n, save)
+src/         kód hry: logic (pravidlá), save (profil), game (obrázok v Phaseri), app.ts (obrazovky)
+public/      grafika pre hru (WebP), písma, zásady súkromia
 locales/     texty rozhrania v 5 jazykoch
 audio/       výslovnosť predmetov
 music/       hudba tém (MP3, plynulá slučka)

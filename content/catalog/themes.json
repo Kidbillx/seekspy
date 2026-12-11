@@ -1,0 +1,254 @@
+{
+ "version": 1,
+ "themes": [
+  {
+   "id": "vianoce",
+   "name": {
+    "sk": "Vianoce",
+    "en": "Christmas",
+    "de": "Weihnachten",
+    "es": "Navidad",
+    "fr": "Noël"
+   },
+   "order": 1,
+   "folder": "01-vianoce",
+   "status": "published",
+   "music": "music/vianoce.mp3",
+   "pet": "pet-tinko",
+   "avatar": "av-1",
+   "colors": [
+    "#E2483C",
+    "#2E8B57"
+   ],
+   "icon": "🎄",
+   "card": "img/scenes/vianoce.webp"
+  },
+  {
+   "id": "halloween",
+   "name": {
+    "sk": "Halloween",
+    "en": "Halloween",
+    "de": "Halloween",
+    "es": "Halloween",
+    "fr": "Halloween"
+   },
+   "order": 2,
+   "folder": "02-halloween",
+   "status": "published",
+   "music": "music/halloween.mp3",
+   "pet": "pet-flip",
+   "avatar": "av-2",
+   "colors": [
+    "#F28C38",
+    "#6B3FA0"
+   ],
+   "icon": "🎃",
+   "card": "img/scenes/halloween.webp"
+  },
+  {
+   "id": "dovolenka-pri-mori",
+   "name": {
+    "sk": "Dovolenka pri mori",
+    "en": "Seaside holiday",
+    "de": "Urlaub am Meer",
+    "es": "Vacaciones en la playa",
+    "fr": "Vacances à la mer"
+   },
+   "order": 3,
+   "folder": "03-dovolenka-pri-mori",
+   "status": "published",
+   "music": "music/more.mp3",
+   "pet": "pet-kiko",
+   "avatar": "av-3",
+   "colors": [
+    "#2EC4C4",
+    "#F2C46D"
+   ],
+   "icon": "🏖️",
+   "card": "img/scenes/dovolenka-pri-mori.webp"
+  },
+  {
+   "id": "zvierata-a-farma",
+   "name": {
+    "sk": "Zvieratá a farma",
+    "en": "Animals and farm",
+    "de": "Tiere und Bauernhof",
+    "es": "Animales y granja",
+    "fr": "Animaux et ferme"
+   },
+   "order": 4,
+   "folder": "04-zvierata-a-farma",
+   "status": "published",
+   "music": "music/farma.mp3",
+   "pet": "pet-pipi",
+   "avatar": "av-4",
+   "colors": [
+    "#6CBF4A",
+    "#A0522D"
+   ],
+   "icon": "🐄",
+   "card": "img/scenes/zvierata-a-farma.webp"
+  },
+  {
+   "id": "skola",
+   "name": {
+    "sk": "Škola",
+    "en": "School",
+    "de": "Schule",
+    "es": "Escuela",
+    "fr": "École"
+   },
+   "order": 5,
+   "folder": "05-skola",
+   "status": "published",
+   "music": "music/skola.mp3",
+   "pet": "pet-lia",
+   "avatar": "av-5",
+   "colors": [
+    "#3F72BE",
+    "#FFC83D"
+   ],
+   "icon": "🎒",
+   "card": "img/scenes/skola.webp"
+  },
+  {
+   "id": "domov",
+   "name": {
+    "sk": "Domov",
+    "en": "Home",
+    "de": "Zuhause",
+    "es": "Hogar",
+    "fr": "Maison"
+   },
+   "order": 6,
+   "folder": "06-domov",
+   "status": "published",
+   "music": "music/domov.mp3",
+   "pet": "pet-mimi",
+   "avatar": "av-6",
+   "colors": [
+    "#E8C9A0",
+    "#F2A7A0"
+   ],
+   "icon": "🛋️",
+   "card": "img/scenes/domov.webp"
+  },
+  {
+   "id": "zahrada-a-park",
+   "name": {
+    "sk": "Záhrada a park",
+    "en": "Garden and park",
+    "de": "Garten und Park",
+    "es": "Jardín y parque",
+    "fr": "Jardin et parc"
+   },
+   "order": 7,
+   "folder": "07-zahrada-a-park",
+   "status": "published",
+   "music": "music/zahrada.mp3",
+   "pet": "pet-seeky",
+   "avatar": "av-7",
+   "colors": [
+    "#8EE36B",
+    "#F48FB1"
+   ],
+   "icon": "🌷",
+   "card": "img/scenes/zahrada-a-park.webp"
+  },
+  {
+   "id": "jedlo-a-napoje",
+   "name": {
+    "sk": "Jedlo a nápoje",
+    "en": "Food and drinks",
+    "de": "Essen und Trinken",
+    "es": "Comida y bebidas",
+    "fr": "Nourriture et boissons"
+   },
+   "order": 8,
+   "folder": "08-jedlo-a-napoje",
+   "status": "published",
+   "music": "music/jedlo.mp3",
+   "pet": "pet-nibs",
+   "avatar": "av-8",
+   "colors": [
+    "#F28C38",
+    "#E2483C"
+   ],
+   "icon": "🍎",
+   "card": "img/scenes/jedlo-a-napoje.webp"
+  },
+  {
+   "id": "mesto-a-doprava",
+   "name": {
+    "sk": "Mesto a doprava",
+    "en": "City and transport",
+    "de": "Stadt und Verkehr",
+    "es": "Ciudad y transporte",
+    "fr": "Ville et transports"
+   },
+   "order": 9,
+   "folder": "09-mesto-a-doprava",
+   "status": "published",
+   "music": "music/mesto.mp3",
+   "pet": "pet-rolo",
+   "avatar": "av-9",
+   "colors": [
+    "#8A97A8",
+    "#FFC83D"
+   ],
+   "icon": "🚕",
+   "card": "img/scenes/mesto-a-doprava.webp"
+  },
+  {
+   "id": "sport-a-pohyb",
+   "name": {
+    "sk": "Šport a pohyb",
+    "en": "Sport and exercise",
+    "de": "Sport und Bewegung",
+    "es": "Deporte y movimiento",
+    "fr": "Sport et mouvement"
+   },
+   "order": 10,
+   "folder": "10-sport-a-pohyb",
+   "status": "published",
+   "music": "music/sport.mp3",
+   "pet": "pet-dash",
+   "avatar": "av-10",
+   "colors": [
+    "#3F72BE",
+    "#F28C38"
+   ],
+   "icon": "⚽",
+   "card": "img/scenes/sport-a-pohyb.webp"
+  },
+  {
+   "id": "special",
+   "name": {
+    "sk": "Veľká výzva",
+    "en": "Grand challenge",
+    "de": "Große Herausforderung",
+    "es": "Gran desafío",
+    "fr": "Grand défi"
+   },
+   "order": 99,
+   "folder": null,
+   "status": "published",
+   "music": "music/special.mp3",
+   "special": true,
+   "unlock": {
+    "completedThemes": 3
+   },
+   "pets": [
+    "pet-rexo",
+    "pet-lumi",
+    "pet-zip"
+   ],
+   "colors": [
+    "#6B3BC9",
+    "#1B2B6B"
+   ],
+   "icon": "🕵️",
+   "card": "img/board/tab-card.webp"
+  }
+ ]
+}
