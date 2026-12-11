@@ -1,0 +1,154 @@
+{
+ "version": 1,
+ "pets": [
+  {
+   "id": "pet-tinko",
+   "name": "Tinko",
+   "theme": "vianoce",
+   "image": "img/pets/tinko.webp",
+   "unlock": {
+    "theme": "vianoce",
+    "level": 10,
+    "stars": 3
+   }
+  },
+  {
+   "id": "pet-flip",
+   "name": "Flip",
+   "theme": "halloween",
+   "image": "img/pets/flip.webp",
+   "unlock": {
+    "theme": "halloween",
+    "level": 10,
+    "stars": 3
+   }
+  },
+  {
+   "id": "pet-kiko",
+   "name": "Kiko",
+   "theme": "dovolenka-pri-mori",
+   "image": "img/pets/kiko.webp",
+   "unlock": {
+    "theme": "dovolenka-pri-mori",
+    "level": 10,
+    "stars": 3
+   }
+  },
+  {
+   "id": "pet-pipi",
+   "name": "Pipi",
+   "theme": "zvierata-a-farma",
+   "image": "img/pets/pipi.webp",
+   "unlock": {
+    "theme": "zvierata-a-farma",
+    "level": 10,
+    "stars": 3
+   }
+  },
+  {
+   "id": "pet-lia",
+   "name": "Lia",
+   "theme": "skola",
+   "image": "img/pets/lia.webp",
+   "unlock": {
+    "theme": "skola",
+    "level": 10,
+    "stars": 3
+   }
+  },
+  {
+   "id": "pet-mimi",
+   "name": "Mimi",
+   "theme": "domov",
+   "image": "img/pets/mimi.webp",
+   "unlock": {
+    "theme": "domov",
+    "level": 10,
+    "stars": 3
+   }
+  },
+  {
+   "id": "pet-seeky",
+   "name": "Seeky",
+   "theme": "zahrada-a-park",
+   "image": "img/pets/seeky.webp",
+   "unlock": {
+    "theme": "zahrada-a-park",
+    "level": 10,
+    "stars": 3
+   }
+  },
+  {
+   "id": "pet-nibs",
+   "name": "Nibs",
+   "theme": "jedlo-a-napoje",
+   "image": "img/pets/nibs.webp",
+   "unlock": {
+    "theme": "jedlo-a-napoje",
+    "level": 10,
+    "stars": 3
+   }
+  },
+  {
+   "id": "pet-rolo",
+   "name": "Rolo",
+   "theme": "mesto-a-doprava",
+   "image": "img/pets/rolo.webp",
+   "unlock": {
+    "theme": "mesto-a-doprava",
+    "level": 10,
+    "stars": 3
+   }
+  },
+  {
+   "id": "pet-dash",
+   "name": "Dash",
+   "theme": "sport-a-pohyb",
+   "image": "img/pets/dash.webp",
+   "unlock": {
+    "theme": "sport-a-pohyb",
+    "level": 10,
+    "stars": 3
+   }
+  },
+  {
+   "id": "pet-rexo",
+   "name": "Rexo",
+   "theme": "special",
+   "image": "img/pets/rexo.webp",
+   "secret": true,
+   "unlock": {
+    "theme": "special",
+    "level": 10,
+    "stars": 3,
+    "wins": 1
+   }
+  },
+  {
+   "id": "pet-lumi",
+   "name": "Lumi",
+   "theme": "special",
+   "image": "img/pets/lumi.webp",
+   "secret": true,
+   "unlock": {
+    "theme": "special",
+    "level": 10,
+    "stars": 3,
+    "wins": 2
+   }
+  },
+  {
+   "id": "pet-zip",
+   "name": "Zip",
+   "theme": "special",
+   "image": "img/pets/zip.webp",
+   "secret": true,
+   "unlock": {
+    "theme": "special",
+    "level": 10,
+    "stars": 3,
+    "wins": 3
+   }
+  }
+ ]
+}

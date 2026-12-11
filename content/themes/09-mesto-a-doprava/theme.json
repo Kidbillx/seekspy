@@ -1,0 +1,445 @@
+{
+  "id": "mesto-a-doprava",
+  "poradie": 9,
+  "nazov": {
+    "sk": "Mesto a doprava",
+    "en": "City and transport",
+    "de": "Stadt und Verkehr",
+    "es": "Ciudad y transporte",
+    "fr": "Ville et transports"
+  },
+  "predmety": [
+    {
+      "id": "mesto-a-doprava-ulica",
+      "nazov": {
+        "sk": "ulica",
+        "en": "street",
+        "de": "die Straße",
+        "es": "la calle",
+        "fr": "la rue"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-ulica.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-ulica.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-ulica.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-ulica.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-ulica.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-cesta",
+      "nazov": {
+        "sk": "cesta",
+        "en": "road",
+        "de": "die Fahrbahn",
+        "es": "la carretera",
+        "fr": "la route"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-cesta.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-cesta.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-cesta.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-cesta.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-cesta.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-chodnik",
+      "nazov": {
+        "sk": "chodník",
+        "en": "pavement",
+        "de": "der Gehweg",
+        "es": "la acera",
+        "fr": "le trottoir"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-chodnik.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-chodnik.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-chodnik.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-chodnik.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-chodnik.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-dom",
+      "nazov": {
+        "sk": "dom",
+        "en": "house",
+        "de": "das Haus",
+        "es": "la casa",
+        "fr": "la maison"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-dom.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-dom.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-dom.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-dom.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-dom.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-obchod",
+      "nazov": {
+        "sk": "obchod",
+        "en": "shop",
+        "de": "das Geschäft",
+        "es": "la tienda",
+        "fr": "le magasin"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-obchod.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-obchod.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-obchod.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-obchod.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-obchod.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-skola",
+      "nazov": {
+        "sk": "škola",
+        "en": "school",
+        "de": "die Schule",
+        "es": "la escuela",
+        "fr": "l'école"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-skola.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-skola.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-skola.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-skola.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-skola.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-park",
+      "nazov": {
+        "sk": "park",
+        "en": "park",
+        "de": "der Park",
+        "es": "el parque",
+        "fr": "le parc"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-park.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-park.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-park.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-park.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-park.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-autobus",
+      "nazov": {
+        "sk": "autobus",
+        "en": "bus",
+        "de": "der Bus",
+        "es": "el autobús",
+        "fr": "le bus"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-autobus.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-autobus.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-autobus.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-autobus.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-autobus.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-auto",
+      "nazov": {
+        "sk": "auto",
+        "en": "car",
+        "de": "das Auto",
+        "es": "el coche",
+        "fr": "la voiture"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-auto.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-auto.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-auto.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-auto.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-auto.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-bicykel",
+      "nazov": {
+        "sk": "bicykel",
+        "en": "bicycle",
+        "de": "das Fahrrad",
+        "es": "la bicicleta",
+        "fr": "le vélo"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-bicykel.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-bicykel.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-bicykel.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-bicykel.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-bicykel.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-vlak",
+      "nazov": {
+        "sk": "vlak",
+        "en": "train",
+        "de": "der Zug",
+        "es": "el tren",
+        "fr": "le train"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-vlak.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-vlak.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-vlak.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-vlak.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-vlak.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-elektricka",
+      "nazov": {
+        "sk": "električka",
+        "en": "tram",
+        "de": "die Straßenbahn",
+        "es": "el tranvía",
+        "fr": "le tramway"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-elektricka.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-elektricka.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-elektricka.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-elektricka.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-elektricka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-semafor",
+      "nazov": {
+        "sk": "semafor",
+        "en": "traffic light",
+        "de": "die Ampel",
+        "es": "el semáforo",
+        "fr": "le feu de signalisation"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-semafor.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-semafor.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-semafor.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-semafor.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-semafor.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-znacka",
+      "nazov": {
+        "sk": "značka",
+        "en": "road sign",
+        "de": "das Verkehrsschild",
+        "es": "la señal de tráfico",
+        "fr": "le panneau"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-znacka.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-znacka.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-znacka.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-znacka.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-znacka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-zastavka",
+      "nazov": {
+        "sk": "zastávka",
+        "en": "stop",
+        "de": "die Haltestelle",
+        "es": "la parada",
+        "fr": "l'arrêt"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-zastavka.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-zastavka.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-zastavka.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-zastavka.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-zastavka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-stanica",
+      "nazov": {
+        "sk": "stanica",
+        "en": "station",
+        "de": "der Bahnhof",
+        "es": "la estación",
+        "fr": "la gare"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-stanica.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-stanica.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-stanica.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-stanica.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-stanica.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-most",
+      "nazov": {
+        "sk": "most",
+        "en": "bridge",
+        "de": "die Brücke",
+        "es": "el puente",
+        "fr": "le pont"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-most.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-most.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-most.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-most.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-most.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-kluc",
+      "nazov": {
+        "sk": "kľúč",
+        "en": "key",
+        "de": "der Schlüssel",
+        "es": "la llave",
+        "fr": "la clé"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-kluc.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-kluc.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-kluc.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-kluc.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-kluc.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-taska",
+      "nazov": {
+        "sk": "taška",
+        "en": "bag",
+        "de": "die Tasche",
+        "es": "la bolsa",
+        "fr": "le sac"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-taska.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-taska.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-taska.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-taska.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-taska.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "mesto-a-doprava-telefon",
+      "nazov": {
+        "sk": "telefón",
+        "en": "phone",
+        "de": "das Telefon",
+        "es": "el teléfono",
+        "fr": "le téléphone"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/mesto-a-doprava-telefon.mp3",
+        "en": "audio/{hlas}/en/mesto-a-doprava-telefon.mp3",
+        "de": "audio/{hlas}/de/mesto-a-doprava-telefon.mp3",
+        "es": "audio/{hlas}/es/mesto-a-doprava-telefon.mp3",
+        "fr": "audio/{hlas}/fr/mesto-a-doprava-telefon.mp3"
+      },
+      "oblast": null
+    }
+  ],
+  "levely": [
+    {
+      "cislo": 1,
+      "obrazok": "images/level-01.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 5,
+      "predmety": []
+    },
+    {
+      "cislo": 2,
+      "obrazok": "images/level-02.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 6,
+      "predmety": []
+    },
+    {
+      "cislo": 3,
+      "obrazok": "images/level-03.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 7,
+      "predmety": []
+    },
+    {
+      "cislo": 4,
+      "obrazok": "images/level-04.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 8,
+      "predmety": []
+    },
+    {
+      "cislo": 5,
+      "obrazok": "images/level-05.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 9,
+      "predmety": []
+    },
+    {
+      "cislo": 6,
+      "obrazok": "images/level-06.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 10,
+      "predmety": []
+    },
+    {
+      "cislo": 7,
+      "obrazok": "images/level-07.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 11,
+      "predmety": []
+    },
+    {
+      "cislo": 8,
+      "obrazok": "images/level-08.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 12,
+      "predmety": []
+    },
+    {
+      "cislo": 9,
+      "obrazok": "images/level-09.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 13,
+      "predmety": []
+    },
+    {
+      "cislo": 10,
+      "obrazok": "images/level-10.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 15,
+      "predmety": []
+    }
+  ]
+}

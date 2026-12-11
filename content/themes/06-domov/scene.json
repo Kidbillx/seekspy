@@ -1,0 +1,701 @@
+{
+ "id": "domov",
+ "image": "img/scenes/domov.webp",
+ "w": 1054,
+ "h": 1493,
+ "items": [
+  {
+   "id": "domov-dom",
+   "box": [
+    25,
+    205,
+    140,
+    315
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/dom.webp",
+    "rect": [
+     5,
+     185,
+     160,
+     335
+    ],
+    "alphaBox": [
+     21,
+     22,
+     133,
+     129,
+     155,
+     150
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/dom.webp",
+    "rect": [
+     0,
+     175,
+     170,
+     351
+    ]
+   }
+  },
+  {
+   "id": "domov-izba",
+   "box": [
+    388,
+    175,
+    518,
+    568
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/izba.webp",
+    "rect": [
+     368,
+     155,
+     538,
+     588
+    ],
+    "alphaBox": [
+     45,
+     77,
+     119,
+     409,
+     170,
+     433
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/izba.webp",
+    "rect": [
+     358,
+     145,
+     548,
+     604
+    ]
+   }
+  },
+  {
+   "id": "domov-kuchyna",
+   "box": [
+    880,
+    120,
+    1054,
+    565
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/kuchyna.webp",
+    "rect": [
+     860,
+     100,
+     1054,
+     585
+    ],
+    "alphaBox": [
+     20,
+     20,
+     194,
+     465,
+     194,
+     485
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/kuchyna.webp",
+    "rect": [
+     850,
+     90,
+     1054,
+     601
+    ]
+   }
+  },
+  {
+   "id": "domov-kupelna",
+   "box": [
+    538,
+    168,
+    672,
+    575
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/kupelna.webp",
+    "rect": [
+     518,
+     148,
+     692,
+     595
+    ],
+    "alphaBox": [
+     20,
+     20,
+     154,
+     427,
+     174,
+     447
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/kupelna.webp",
+    "rect": [
+     508,
+     138,
+     702,
+     611
+    ]
+   }
+  },
+  {
+   "id": "domov-dvere",
+   "box": [
+    698,
+    175,
+    866,
+    598
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/dvere.webp",
+    "rect": [
+     678,
+     155,
+     886,
+     618
+    ],
+    "alphaBox": [
+     17,
+     19,
+     187,
+     444,
+     208,
+     463
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/dvere.webp",
+    "rect": [
+     668,
+     145,
+     896,
+     634
+    ]
+   }
+  },
+  {
+   "id": "domov-okno",
+   "box": [
+    190,
+    95,
+    330,
+    470
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/okno.webp",
+    "rect": [
+     170,
+     75,
+     350,
+     490
+    ],
+    "alphaBox": [
+     13,
+     225,
+     143,
+     364,
+     180,
+     415
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/okno.webp",
+    "rect": [
+     160,
+     65,
+     360,
+     506
+    ]
+   }
+  },
+  {
+   "id": "domov-stol",
+   "box": [
+    240,
+    910,
+    1040,
+    1475
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/domov/stol.webp",
+    "rect": [
+     220,
+     890,
+     1054,
+     1493
+    ],
+    "alphaBox": [
+     13,
+     21,
+     819,
+     592,
+     834,
+     603
+    ]
+   }
+  },
+  {
+   "id": "domov-stolicka",
+   "box": [
+    52,
+    885,
+    400,
+    1470
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/domov/stolicka.webp",
+    "rect": [
+     32,
+     865,
+     420,
+     1490
+    ],
+    "alphaBox": [
+     21,
+     22,
+     375,
+     611,
+     388,
+     625
+    ]
+   }
+  },
+  {
+   "id": "domov-postel",
+   "box": [
+    0,
+    490,
+    725,
+    975
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/domov/postel.webp",
+    "rect": [
+     0,
+     470,
+     745,
+     995
+    ],
+    "alphaBox": [
+     107,
+     24,
+     727,
+     507,
+     745,
+     525
+    ]
+   }
+  },
+  {
+   "id": "domov-vankus",
+   "box": [
+    105,
+    560,
+    320,
+    700
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/vankus.webp",
+    "rect": [
+     85,
+     540,
+     340,
+     720
+    ],
+    "alphaBox": [
+     22,
+     21,
+     233,
+     162,
+     255,
+     180
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/vankus.webp",
+    "rect": [
+     75,
+     530,
+     350,
+     736
+    ]
+   }
+  },
+  {
+   "id": "domov-deka",
+   "box": [
+    372,
+    655,
+    628,
+    780
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/deka.webp",
+    "rect": [
+     352,
+     635,
+     648,
+     800
+    ],
+    "alphaBox": [
+     22,
+     22,
+     274,
+     146,
+     296,
+     165
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/deka.webp",
+    "rect": [
+     342,
+     625,
+     658,
+     816
+    ]
+   }
+  },
+  {
+   "id": "domov-lampa",
+   "box": [
+    178,
+    325,
+    315,
+    515
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/lampa.webp",
+    "rect": [
+     158,
+     305,
+     335,
+     535
+    ],
+    "alphaBox": [
+     23,
+     30,
+     154,
+     135,
+     177,
+     230
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/lampa.webp",
+    "rect": [
+     148,
+     295,
+     345,
+     551
+    ]
+   }
+  },
+  {
+   "id": "domov-hodiny",
+   "box": [
+    432,
+    15,
+    558,
+    140
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/hodiny.webp",
+    "rect": [
+     412,
+     0,
+     578,
+     160
+    ],
+    "alphaBox": [
+     21,
+     8,
+     145,
+     143,
+     166,
+     160
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/hodiny.webp",
+    "rect": [
+     402,
+     0,
+     588,
+     176
+    ]
+   }
+  },
+  {
+   "id": "domov-zrkadlo",
+   "box": [
+    605,
+    15,
+    752,
+    152
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/zrkadlo.webp",
+    "rect": [
+     585,
+     0,
+     772,
+     172
+    ],
+    "alphaBox": [
+     21,
+     14,
+     168,
+     153,
+     187,
+     172
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/zrkadlo.webp",
+    "rect": [
+     575,
+     0,
+     782,
+     188
+    ]
+   }
+  },
+  {
+   "id": "domov-kluc",
+   "box": [
+    868,
+    688,
+    950,
+    722
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/kluc.webp",
+    "rect": [
+     848,
+     668,
+     970,
+     742
+    ],
+    "alphaBox": [
+     23,
+     20,
+     100,
+     54,
+     122,
+     74
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/kluc.webp",
+    "rect": [
+     838,
+     658,
+     980,
+     758
+    ]
+   }
+  },
+  {
+   "id": "domov-pohar",
+   "box": [
+    616,
+    950,
+    690,
+    1060
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/pohar.webp",
+    "rect": [
+     596,
+     930,
+     710,
+     1080
+    ],
+    "alphaBox": [
+     22,
+     22,
+     93,
+     131,
+     114,
+     150
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/pohar.webp",
+    "rect": [
+     586,
+     920,
+     720,
+     1096
+    ]
+   }
+  },
+  {
+   "id": "domov-tanier",
+   "box": [
+    420,
+    1025,
+    612,
+    1135
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/tanier.webp",
+    "rect": [
+     400,
+     1005,
+     632,
+     1155
+    ],
+    "alphaBox": [
+     22,
+     22,
+     211,
+     129,
+     232,
+     150
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/tanier.webp",
+    "rect": [
+     390,
+     995,
+     642,
+     1171
+    ]
+   }
+  },
+  {
+   "id": "domov-lyzica",
+   "box": [
+    610,
+    1070,
+    700,
+    1180
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/lyzica.webp",
+    "rect": [
+     590,
+     1050,
+     720,
+     1200
+    ],
+    "alphaBox": [
+     21,
+     21,
+     110,
+     129,
+     130,
+     150
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/lyzica.webp",
+    "rect": [
+     580,
+     1040,
+     730,
+     1216
+    ]
+   }
+  },
+  {
+   "id": "domov-uterak",
+   "box": [
+    848,
+    808,
+    968,
+    890
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/uterak.webp",
+    "rect": [
+     828,
+     788,
+     988,
+     910
+    ],
+    "alphaBox": [
+     21,
+     25,
+     139,
+     101,
+     160,
+     122
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/uterak.webp",
+    "rect": [
+     818,
+     778,
+     998,
+     926
+    ]
+   }
+  },
+  {
+   "id": "domov-telefon",
+   "box": [
+    800,
+    1000,
+    900,
+    1088
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/domov/telefon.webp",
+    "rect": [
+     780,
+     980,
+     920,
+     1108
+    ],
+    "alphaBox": [
+     22,
+     22,
+     118,
+     107,
+     140,
+     128
+    ]
+   },
+   "patch": {
+    "src": "img/patches/domov/telefon.webp",
+    "rect": [
+     770,
+     970,
+     930,
+     1124
+    ]
+   }
+  }
+ ]
+}
