@@ -87,17 +87,24 @@ export class App {
     // Pri približení (pinch zoom) sa mierka nemení, aby sa dalo priblížiť; vizuálny viewport sa používa len pre klávesnicu.
     const vv = window.visualViewport, zoomed = !!vv && vv.scale > 1.01;
     const w = zoomed ? innerWidth : vv?.width ?? innerWidth, h = zoomed ? innerHeight : vv?.height ?? innerHeight;
-    const full = w < 600, m = full ? 0 : 24; // rámik telefónu (8 px) + okraj
-    let s = Math.min((w - m) / 390, (h - m) / 844), pw = 390, phh = 844;
-    if (full) {
-      // Mierka podľa užšieho rozmeru, druhý rozmer sa natiahne po okraje displeja.
-      s = Math.min(w / 390, h / 700);
+    // Široké okno (počítač, tablet na šírku): scéna vľavo, slová a ukazovateľ vpravo.
+    const wide = w >= 900 && h >= 500 && w / h >= 1.2;
+    // Mobil a tablet na výšku: hra vyplní celý displej.
+    const full = !wide && (w < 600 || h > w * 1.1), m = full || wide ? 0 : 24;
+    let s: number, pw = 390, phh = 844;
+    if (wide) {
+      s = Math.min((h - 24) / 700, (w - 24) / 900); pw = 900; phh = 700;
+    } else if (full) {
+      // Mierka podľa užšieho rozmeru, druhý rozmer sa natiahne po okraje displeja. Na tablete je mierka menšia, aby sa zmestilo viac obsahu.
+      s = Math.min(w / 390, h / 700, w < 600 ? 9 : 1.2);
       pw = w / s; phh = h / s;
-    }
+    } else s = Math.min((w - m) / 390, (h - 24) / 844);
+    this.ph.classList.toggle('wide', wide);
     this.ph.style.setProperty('--s', String(s));
     this.ph.style.setProperty('--pw', pw + 'px');
     this.ph.style.setProperty('--phh', phh + 'px');
     document.body.classList.toggle('full', full);
+    document.body.classList.toggle('wide', wide);
     if (this.play) this.layoutScene(this.play.theme);
   }
 
@@ -358,11 +365,21 @@ export class App {
   private layoutScene(th: Theme) {
     const sc = $('scene'), ph = this.ph;
     const k0 = ph.getBoundingClientRect().width / ph.offsetWidth || 1;
-    sc.style.height = '0px';
-    const top = (sc.getBoundingClientRect().top - ph.getBoundingClientRect().top) / k0;
-    const below = ($('pills').getBoundingClientRect().bottom - sc.getBoundingClientRect().bottom) / k0; // ukazovateľ + slová pod obrázkom
-    const availW = ph.offsetWidth - 16 - 8, availH = ph.offsetHeight - top - 8 - below - 10;
-    const k = Math.min(availW / th.w, availH / th.h), sw = Math.round(th.w * k), sh = Math.round(th.h * k);
+    let sw: number, sh: number, k: number;
+    if (ph.classList.contains('wide')) {
+      const topB = (document.querySelector('.top')!.getBoundingClientRect().bottom - ph.getBoundingClientRect().top) / k0;
+      const colW = ph.offsetWidth - 360, availW = colW - 32, availH = ph.offsetHeight - topB - 16;
+      k = Math.min(availW / th.w, availH / th.h); sw = Math.round(th.w * k); sh = Math.round(th.h * k);
+      sc.style.left = Math.round((colW - sw - 8) / 2) + 'px';
+      sc.style.top = Math.round(topB + (availH - sh - 8) / 2 + 2) + 'px';
+    } else {
+      sc.style.left = sc.style.top = '';
+      sc.style.height = '0px';
+      const top = (sc.getBoundingClientRect().top - ph.getBoundingClientRect().top) / k0;
+      const below = ($('pills').getBoundingClientRect().bottom - sc.getBoundingClientRect().bottom) / k0; // ukazovateľ + slová pod obrázkom
+      const availW = ph.offsetWidth - 16 - 8, availH = ph.offsetHeight - top - 8 - below - 10;
+      k = Math.min(availW / th.w, availH / th.h); sw = Math.round(th.w * k); sh = Math.round(th.h * k);
+    }
     sc.style.width = sw + 8 + 'px'; sc.style.height = sh + 8 + 'px';
     sc.dataset.k = String(k);
     if (th.id === SPECIAL_ID) this.board.fit();

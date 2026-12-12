@@ -494,3 +494,18 @@ body.full .pill{padding-left:32px}
 :focus-visible{outline:4px solid #FFC83D;outline-offset:3px;box-shadow:0 0 0 7px #0B1A3A}
 .avs .av:focus-visible{outline-offset:2px}
 input:focus-visible{outline:4px solid #FFC83D;outline-offset:2px;box-shadow:none}
+
+/* ---- široké okno: scéna vľavo, slová vpravo ---- */
+.phone.wide{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-auto-rows:min-content;align-content:start}
+.wide .top{grid-column:1/-1}
+.wide .mid,.wide .subs,.wide .prog,.wide .pills{grid-column:2}
+.wide .scene{position:absolute;margin:0}
+.wide .mid{padding-top:8px}
+.wide .pills{height:auto;min-height:240px;align-content:flex-start;padding-top:18px;gap:6px 10px}
+.wide .wcard{left:calc((100% - 360px)/2)}
+.wide .scr{left:calc((100% - 480px)/2);right:calc((100% - 480px)/2)}
+.wide .pills .pill{height:64px;font-size:24px;padding:0 18px 0 48px}
+.wide .pills .pill .th{width:52px;height:52px;left:-8px;top:-12px}
+.wide .scr{background:none}
+.wide:has(.scr.on)>:is(.top,.mid,.scene,.subs,.prog,.pills){visibility:hidden}
+.wide .toast{left:auto;right:12px;width:336px;bottom:24px}
