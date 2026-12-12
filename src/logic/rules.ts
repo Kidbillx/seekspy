@@ -7,6 +7,8 @@ export const ITEM_COUNTS = [5, 6, 7, 8, 9, 10, 11, 12, 13, 15] as const;
 /** Mince za 1 novú hviezdu podľa levelu 1–10. Nikdy sa nemenia. */
 export const COINS_PER_STAR = [3, 3, 4, 4, 5, 5, 6, 6, 7, 7] as const;
 export const BUBBLES = 4;
+/** Koľko hviezd v leveli odomkne ďalší level (3 hviezdy sú bonus: v leveli 10 dajú maznáčika a lupy). */
+export const UNLOCK_STARS = 1;
 export const LOCK_EVERY = 3;
 export const LOCK_SECONDS = 3;
 export const MAGNIFIER_SECONDS = 3;

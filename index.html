@@ -26,18 +26,22 @@
 </div>
 <div class="mid">
 <button class="btn timer" id="timer" aria-label="Pauza" data-ia="ariaPause"><span class="c"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="#fff"/><path d="M11 11V6M11 11l4 2" stroke="#E2362A" stroke-width="2.4" stroke-linecap="round"/></svg></span><span id="tsec">60 s</span></button>
-<span class="boosts"><span class="cnt" id="cnt">0/5</span><button class="btn tplus" id="tplus" aria-label="+15 s">+15 s</button><span class="shb" id="shb" title="Štít" data-it="shieldTitle">🛡️</span></span><button class="btn mag" id="mag" aria-label="Lupa" data-ia="ariaLupa"><svg viewBox="0 0 34 34"><circle cx="14" cy="14" r="9" fill="#D8EEFF" stroke="#5E6B7E" stroke-width="4"/><ellipse cx="11" cy="10.5" rx="3.5" ry="2.4" fill="#fff"/><path d="M21 21l9 9" stroke="#8E5A35" stroke-width="6" stroke-linecap="round"/></svg><span class="n" id="magn">1</span></button>
+<span class="boosts"><span class="cnt" id="cnt">0/5</span><button class="btn tplus" id="tplus" aria-label="+15 s">+15 s</button><span class="shb" id="shb" role="button" tabindex="0" title="Štít" data-it="shieldTitle">🛡️</span></span><button class="btn mag" id="mag" aria-label="Lupa" data-ia="ariaLupa"><svg viewBox="0 0 34 34"><circle cx="14" cy="14" r="9" fill="#D8EEFF" stroke="#5E6B7E" stroke-width="4"/><ellipse cx="11" cy="10.5" rx="3.5" ry="2.4" fill="#fff"/><path d="M21 21l9 9" stroke="#8E5A35" stroke-width="6" stroke-linecap="round"/></svg><span class="n" id="magn">1</span></button>
 </div>
 <div class="scene" id="scene"><div id="game" role="img" aria-label="Scéna levelu" data-ia="ariaScene"></div><div class="board" id="board"></div><div class="tray"></div><button class="barr l" id="bL" aria-label="Doľava" data-ia="ariaLeft">‹</button><button class="barr r" id="bR" aria-label="Doprava" data-ia="ariaRight">›</button><div class="bdots" id="bdots"></div><div class="pause" id="pause"><button class="pl" id="plb" aria-label="Pokračovať" data-ia="ariaResume"><svg class="iy" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button><span data-i="pause">Pauza</span><small id="plt" data-i="tapResume">Ťukni a pokračuj</small></div><div class="lvintro" id="intro"></div><div class="wcard" id="wcard"></div><div class="lock" id="lock"><div><span data-i="tooMany">Pozor, veľa chýb!</span><big id="lockn">3</big><span data-i="wait">Počkaj chvíľku</span></div></div></div>
 <div class="subs" id="subs"></div><div class="prog" id="prog"></div>
 <div class="pills" id="pills"></div>
 <div class="over" id="over"><div class="card" id="card"></div></div>
+<div class="over" id="confirm"><div class="card"><h2 id="cfT"></h2><p id="cfP"></p><button class="btn pill" id="cfYes" style="width:200px;margin:0 auto 10px;padding:0" data-i="buyYes">Kúpiť</button><button class="lnk" id="cfNo" data-i="cancel">Zrušiť</button></div></div>
+<div class="over" id="leave"><div class="card"><h2 data-i="leaveQ">Naozaj odísť?</h2><p data-i="leaveP">Postup v tomto leveli sa stratí.</p><button class="btn pill" id="leaveStay" style="width:200px;margin:0 auto 10px;padding:0" data-i="stay">Zostať</button><button class="lnk" id="leaveGo" data-i="leaveGo">Odísť</button></div></div>
+<div class="over" id="bonus"><div class="card"><img class="bigicon" src="img/ui/lupy.webp" alt="" style="width:96px;height:96px;margin:0 auto"><h2 data-i="bonusT">+1 lupa!</h2><p data-i="dayBonus">Denný bonus!</p><button class="btn pill" id="bonusOk" style="width:200px;margin:0 auto;padding:0" data-i="ok">Super</button></div></div>
 <div class="scr" id="s-profile">
 <div class="shead"><button class="btn back sb" id="profBack" data-ia="ariaBack" aria-label="Späť" hidden><svg viewBox="0 0 30 26"><path d="M13 1 L1 13 L13 25 V18 H27 Q29 18 29 16 V10 Q29 8 27 8 H13 Z" fill="#fff"/></svg></button><h3 data-i="profile">Tvoj profil</h3><span></span></div>
 <div class="sbody">
 <label class="lab" for="nick" data-i="nick">Prezývka</label>
 <input id="nick" maxlength="12" autocomplete="off" spellcheck="false">
 <p class="nhint" data-i="nickHint">3 až 12 znakov, nikdy nie skutočné meno</p>
+<p class="nwarn" id="nwarn" role="alert" hidden></p>
 <p class="lab" data-i="pickAvatar">Vyber si avatara</p>
 <div class="avs" id="avs"></div>
 <button class="btn pill big" id="profOk" data-i="done">Hotovo</button>
