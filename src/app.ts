@@ -8,9 +8,10 @@ import { planBoard, mainPage } from './logic/board';
 import { LevelRun } from './logic/level';
 import { hitTest } from './logic/hit';
 import { runTutorial } from './tutorial';
+import { checkNick } from './logic/nick';
 import { shuffleAvoiding } from './logic/random';
 import { pickForLevel } from './logic/difficulty';
-import { itemCount, timeLimit, bubbleCount, LEVELS, MAGNIFIER_SECONDS, SPECIAL_ID } from './logic/rules';
+import { UNLOCK_STARS, itemCount, timeLimit, bubbleCount, LEVELS, MAGNIFIER_SECONDS, SPECIAL_ID } from './logic/rules';
 const LOCK_SVG = '<svg class="lk" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#0B1A3A" stroke-width="6" stroke-linecap="round"/><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="20" height="15" rx="4" fill="#fff" stroke="#0B1A3A" stroke-width="2.5"/><circle cx="12" cy="17.5" r="2.4" fill="#0B1A3A"/><path d="M12 18v4" stroke="#0B1A3A" stroke-width="2.4" stroke-linecap="round"/></svg>';
 import { applyResult, petsOf, unlockedLevel, themeStars, totalStars, completedThemes, specialOpen, dailyBonus, localDay } from './logic/progress';
 import { HELP_ITEMS, buyHelp, COS_ITEMS, buyCos, toggleEquip, equippedKey, ownedDecos, owns, ROOM_GROUPS, STYLE_GROUPS, type Group } from './logic/shop';
@@ -138,10 +139,33 @@ export class App {
       return `<div class="sitem${poor ? ' poor' : ''}">${have > 0 ? `<span class="own">${have}</span>` : ''}<span class="ic">${it.icon}</span><b>${t('it_' + it.id)}</b><small>${t('itd_' + it.id)}</small><button class="btn buy" data-b="${it.id}"><svg class="s3"><use href="#coin3"/></svg>${it.price}</button></div>`;
     }).join('');
     g.querySelectorAll<HTMLElement>('[data-b]').forEach(b => b.onclick = () => {
-      const r = buyHelp(this.p, b.dataset.b!);
-      if (r === 'ok') { sfx.ok(); this.save(); this.renderShop(); this.toast(t('bought', { n: t('it_' + b.dataset.b!) })); }
-      else { sfx.tap(); this.toast(t('noCoins')); }
+      const id = b.dataset.b!, it = HELP_ITEMS.find(i => i.id === id)!;
+      if (this.p.progress.coins < it.price) { sfx.tap(); this.toast(t('noCoins')); return; }
+      this.askBuy(t('it_' + id), it.price, () => {
+        if (buyHelp(this.p, id) === 'ok') { sfx.ok(); this.save(); this.renderShop(); this.toast(t('bought', { n: t('it_' + id) })); }
+      });
     });
+  }
+
+  /** Zapne alebo vypne Hotovo a ukáže upozornenie pri nevhodnej prezývke alebo tvare „Meno Priezvisko“. */
+  private nickCheck() {
+    const r = checkNick(this.draftNick), w = $('nwarn');
+    $<HTMLButtonElement>('profOk').disabled = r === 'short' || r === 'bad';
+    w.hidden = r !== 'bad' && r !== 'realname';
+    w.textContent = r === 'bad' ? t('nickBad') : r === 'realname' ? t('nickReal') : '';
+  }
+
+  private buyBusy = false;
+  /** Potvrdenie nákupu. Ochrana proti dvojkliku: kým je okno otvorené a ešte chvíľu po ňom sa ďalšie ťuknutia ignorujú. */
+  private askBuy(name: string, price: number, onYes: () => void) {
+    if (this.buyBusy) return;
+    this.buyBusy = true; sfx.tap();
+    $('cfT').textContent = t('buyAsk', { n: name, c: price });
+    $('cfP').textContent = t('balance', { a: this.p.progress.coins, b: this.p.progress.coins - price });
+    const dlg = $('confirm'); dlg.classList.add('on');
+    const close = () => { dlg.classList.remove('on'); setTimeout(() => { this.buyBusy = false; }, 500); };
+    $('cfYes').onclick = () => { $('cfYes').onclick = null; $('cfNo').onclick = null; close(); onYes(); };
+    $('cfNo').onclick = () => { $('cfYes').onclick = null; $('cfNo').onclick = null; sfx.tap(); close(); };
   }
 
   private shopGroupName: Record<Group, string> = { deco: 'gDeco', acc: 'gAcc', frame: 'gFrame', bub: 'gBub', snd: 'gSnd', conf: 'gConf' };
@@ -157,9 +181,11 @@ export class App {
       return `<div class="sitem${!has && p.progress.coins < it.price ? ' poor' : ''}">${has ? '<span class="own">✓</span>' : ''}<span class="ic">${it.icon}</span><b>${t('it_' + it.id)}</b>${btn}</div>`;
     }).join('')).join('');
     g.querySelectorAll<HTMLElement>('[data-c]').forEach(b => b.onclick = () => {
-      const r = buyCos(this.p, b.dataset.c!);
-      if (r === 'ok') { sfx.ok(); this.save(); this.applyStyle(); this.renderShop(); this.toast(t('bought', { n: t('it_' + b.dataset.c!) })); }
-      else { sfx.tap(); this.toast(t('noCoins')); }
+      const id = b.dataset.c!, it = COS_ITEMS.find(i => i.id === id)!;
+      if (this.p.progress.coins < it.price) { sfx.tap(); this.toast(t('noCoins')); return; }
+      this.askBuy(t('it_' + id), it.price, () => {
+        if (buyCos(this.p, id) === 'ok') { sfx.ok(); this.save(); this.applyStyle(); this.renderShop(); this.toast(t('bought', { n: t('it_' + id) })); }
+      });
     });
     g.querySelectorAll<HTMLElement>('[data-u]').forEach(b => b.onclick = () => { if (toggleEquip(this.p, b.dataset.u!)) { sfx.tap(); this.save(); this.applyStyle(); this.renderShop(); } });
   }
@@ -211,7 +237,7 @@ export class App {
       nick.value = this.draftNick;
       const avs = [...this.cat.avatars].sort((a, b) => (a.voice === b.voice ? 0 : a.voice === 'dievca' ? -1 : 1));
       $('avs').innerHTML = avs.map(a => `<button class="av" data-a="${a.id}" style="background:${a.color}" aria-label="${t('avN_' + a.name)}" aria-pressed="${a.id === this.draftAvatar}">${this.avImg(a.id)}</button>`).join('');
-      $<HTMLButtonElement>('profOk').disabled = this.draftNick.trim().length < 3;
+      this.nickCheck();
       $('profBack').hidden = !this.profile;
     }
     if (id === 's-home') {
@@ -330,7 +356,7 @@ export class App {
     intro.innerHTML = `<span>${t('findN', { n: order.length })}<small>⏱ ${training ? '∞' : timeLimit(level, special) + ' s'}</small></span>`;
     intro.classList.remove('on'); void intro.offsetWidth; intro.classList.add('on');
     this.ph.classList.add('introing');
-    await new Promise(r => setTimeout(r, 1300));
+    await new Promise(r => setTimeout(r, 1550)); // aby sa čas spustil až po zmiznutí hlášky (animácia trvá 1,5 s)
     this.ph.classList.remove('introing');
     if (this.play !== play) return;
     if (!this.p.tutorialDone || this.forceTut) {
@@ -424,7 +450,9 @@ export class App {
     const r = pl.run, left = r.timeLeft;
     $('tsec').textContent = r.untimed ? '∞' : left + ' s';
     $('timer').classList.toggle('low', !r.untimed && left <= 10);
-    $('tplus').classList.toggle('on', r.canExtraTime);
+    const inv = this.p.inventory, haveTime = !pl.training && !r.extraTimeUsed && (inv.time ?? 0) > 0;
+    $('tplus').classList.toggle('on', haveTime || r.canExtraTime);
+    $('tplus').classList.toggle('wait', haveTime && !r.canExtraTime);
     const lock = $('lock');
     if (r.locked) { lock.classList.add('on'); $('lockn').textContent = String(r.lockLeft); } else lock.classList.remove('on');
   }
@@ -438,13 +466,19 @@ export class App {
     $('mag').title = pl?.run.magnifierUsed ? lupaTip : ''; $('mag').setAttribute('aria-label', lupaTip);
   }
 
+  /** Dlaždica „ešte N“: v zozname je menej vecí ako cieľ levelu, ostatné pribudnú po nájdení. */
+  private moreTile(pl: Play) {
+    const left = pl.run.total - pl.run.found.length - pl.run.shown.length;
+    return left > 0 ? `<span class="btn pill more" style="font-size:16px" aria-label="${esc(t('moreLeft', { n: left }))}">+${left}</span>` : '';
+  }
+
   private drawPills() {
     const pl = this.play; if (!pl) return;
     const fsize = (w: string) => (w.length > 16 ? 14 : w.length > 12 ? 15 : 16);
     $('pills').innerHTML = pl.run.shown.map(id => {
       const it = pl.items.get(id)!, w = this.label(it);
       return `<button class="btn pill" data-id="${id}" style="font-size:${fsize(w)}px"><span class="th" style="background-image:url(${it.cut.src}),radial-gradient(circle at 35% 30%,#fff,#CFE6FF)"></span><span class="lbl">${esc(w)}</span></button>`;
-    }).join('');
+    }).join('') + this.moreTile(pl);
     const P = $('pills'); let n = 0;
     while (P.scrollHeight > P.clientHeight + 2 && n++ < 2) P.querySelectorAll<HTMLElement>('.pill').forEach(b => { b.style.fontSize = parseFloat(b.style.fontSize) - 1 + 'px'; });
   }
@@ -543,8 +577,8 @@ export class App {
     const card = $('card');
     card.innerHTML = res.won
       ? `<h2>${t('great')}</h2><div class="stars">${[1, 2, 3].map(i => (i <= res.stars ? `<em style="animation-delay:${i * 0.18}s"><svg class="s3"><use href="#st3"/></svg></em>` : `<s>${STAR_E}</s>`)).join('')}</div>
-         <p>${t('result', { s: res.timeLeft, e: res.errors, c: reward.coins })}</p>${res.stars < 3 ? `<p class="need">${t('need3')}</p>` : ''}
-         ${res.stars === 3 && pl.level < LEVELS ? `<button class="btn pill" id="nextLv" style="width:220px;margin:0 auto 14px;padding:0">${t('nextLv')} ▶</button><button class="lnk" id="again">${t('again')}</button>`
+         <p>${t('result', { s: res.timeLeft, e: res.errors, c: reward.coins })}</p>${res.stars < 3 && pl.level === LEVELS ? `<p class="need">${t('need3pet')}</p>` : ''}
+         ${res.stars >= UNLOCK_STARS && pl.level < LEVELS ? `<button class="btn pill" id="nextLv" style="width:220px;margin:0 auto 14px;padding:0">${t('nextLv')} ▶</button><button class="lnk" id="again">${t('again')}</button>`
            : `<button class="btn pill" id="again" style="width:200px;margin:0 auto;padding:0">${t('again')}</button>`}`
       : `<h2>${t('timeUp')}</h2><p>${t('foundOf', { f: res.found, n: res.total })}</p><button class="btn pill" id="again" style="width:200px;margin:0 auto;padding:0">${t('retry')}</button>`;
     card.insertAdjacentHTML('beforeend', `<button class="lnk" id="train">${t('trainBtn')}</button><button class="lnk" id="toMap">${t('levelsMap')}</button>`);
@@ -612,7 +646,7 @@ export class App {
 
   private daily() {
     if (!this.profile) return;
-    if (dailyBonus(this.p.progress, localDay())) { this.save(); this.toast(t('dayBonus')); if (this.screen === 's-home') this.render('s-home'); }
+    if (dailyBonus(this.p.progress, localDay())) { this.save(); sfx.ok(); this.confetti(); $('bonus').classList.add('on'); if (this.screen === 's-home') this.render('s-home'); }
     else this.save();
   }
 
@@ -673,7 +707,7 @@ export class App {
     };
     $<HTMLInputElement>('nick').oninput = () => {
       this.draftNick = $<HTMLInputElement>('nick').value.replace(/[<>]/g, '').slice(0, 12);
-      $<HTMLButtonElement>('profOk').disabled = this.draftNick.trim().length < 3;
+      this.nickCheck();
     };
     $('avs').onclick = e => {
       const b = (e.target as HTMLElement).closest<HTMLElement>('[data-a]'); if (!b) return;
@@ -681,7 +715,7 @@ export class App {
       sfx.tap(); this.render('s-profile');
     };
     $('profOk').onclick = () => {
-      const nick = this.draftNick.trim(); if (nick.length < 3) return;
+      const nick = this.draftNick.trim(); const nc = checkNick(nick); if (nc === 'short' || nc === 'bad') return;
       if (!this.profile) {
         const lang = (document.documentElement.lang || 'sk') as Lang;
         this.profile = newProfile(nick, this.draftAvatar, lang, this.cat.pets[0].id);
@@ -715,14 +749,25 @@ export class App {
       if (!b || b.classList.contains('locked')) { sfx.bad(); if (b) this.toast(t('need3')); return; }
       sfx.ok(); this.startLevel(this.themeId, +b.dataset.n!);
     };
-    $('back').onclick = () => { sfx.tap(); this.stopLevel(); this.show(this.themeId ? 's-levels' : 's-home'); };
+    $('back').onclick = () => {
+      sfx.tap();
+      const pl = this.play;
+      if (pl && !pl.ended) { this.pause(true, true); $('leave').classList.add('on'); return; } // najprv sa spýta, či hráč naozaj odíde
+      this.stopLevel(); this.show(this.themeId ? 's-levels' : 's-home');
+    };
+    $('bonusOk').onclick = () => { sfx.tap(); $('bonus').classList.remove('on'); };
+    $('leaveStay').onclick = () => { sfx.tap(); $('leave').classList.remove('on'); this.pause(false, true); };
+    $('leaveGo').onclick = () => { sfx.tap(); $('leave').classList.remove('on'); this.stopLevel(); this.show(this.themeId ? 's-levels' : 's-home'); };
     $('gear').onclick = () => { if (this.play && !this.play.ended) this.openMenu(); };
     $('timer').onclick = () => { if ($('menu').classList.contains('on') || !this.play || this.play.ended) return; this.pause(!this.ph.classList.contains('paused')); };
     $('plb').onclick = e => { e.stopPropagation(); sfx.tap(); this.pause(false); };
     $('profBack').onclick = () => { sfx.tap(); this.show('s-home'); };
     $('mag').onclick = () => this.useMagnifier();
+    const shb = $('shb'); shb.onclick = () => { sfx.tap(); this.toast(t('shieldInfo')); };
+    shb.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); shb.click(); } };
     $('tplus').onclick = e => {
       e.stopPropagation(); const pl = this.play; if (!pl) return;
+      if (!pl.run.canExtraTime) { sfx.tap(); this.toast(t('plus15Info')); return; }
       if (pl.run.useExtraTime(performance.now())) { sfx.ok(); this.paintTime(); }
     };
     // nastavenia
