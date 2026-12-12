@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { emptyProgress, applyResult, unlockedLevel, dailyBonus, specialOpen } from '../src/logic/progress';
+import { emptyProgress, applyResult, petsOf, unlockedLevel, dailyBonus, specialOpen } from '../src/logic/progress';
 
 const T = ['vianoce', 'halloween', 'skola', 'domov'];
 const finish = (p: ReturnType<typeof emptyProgress>, t: string) => { for (let l = 1; l <= 10; l++) applyResult(p, t, l, 3, 'pet-' + t, T); };
@@ -45,5 +45,51 @@ describe('postup', () => {
     expect(dailyBonus(p, '2026-12-11')).toBe(false);
     expect(dailyBonus(p, '2026-12-12')).toBe(true);
     expect(p.magnifiers).toBe(4);
+  });
+});
+
+describe('Veľká výzva: maznáčikovia za level 10 (spracovanie výsledku ako v hre)', () => {
+  const special = { id: 'special', special: true, pets: ['pet-rexo', 'pet-lumi', 'pet-zip'] };
+  const regular = { id: 'vianoce', pet: 'pet-vianoce' };
+  const win = (p: ReturnType<typeof emptyProgress>, e: typeof special | typeof regular, level = 10) => applyResult(p, e.id, level, 3, petsOf(e), T);
+
+  it('petsOf: zoznam pri Veľkej výzve, jeden maznáčik pri bežnej téme', () => {
+    expect(petsOf(special)).toEqual(['pet-rexo', 'pet-lumi', 'pet-zip']);
+    expect(petsOf(regular)).toBe('pet-vianoce');
+    expect(petsOf({ special: true })).toEqual([]);
+    expect(petsOf({})).toBeNull();
+  });
+  it('tri výhry na leveli 10 dajú Rexo, Lumi, Zip, zakaždým +3 lupy', () => {
+    const p = emptyProgress();
+    const m0 = p.magnifiers;
+    const r = [win(p, special), win(p, special), win(p, special)];
+    expect(r.map(x => x.pet)).toEqual(['pet-rexo', 'pet-lumi', 'pet-zip']);
+    expect(r.map(x => x.magnifiers)).toEqual([3, 3, 3]);
+    expect(p.pets).toEqual(['pet-rexo', 'pet-lumi', 'pet-zip']);
+    expect(p.magnifiers).toBe(m0 + 9);
+    expect(p.specialWins).toBe(3);
+  });
+  it('mince sa za level 10 pripíšu len raz, ďalšie výhry už nie', () => {
+    const p = emptyProgress();
+    const first = win(p, special);
+    expect(first.coins).toBeGreaterThan(0);
+    const afterFirst = p.coins;
+    expect(win(p, special).coins).toBe(0);
+    expect(win(p, special).coins).toBe(0);
+    expect(p.coins).toBe(afterFirst);
+  });
+  it('štvrtá výhra už nič nepridelí', () => {
+    const p = emptyProgress();
+    for (let i = 0; i < 3; i++) win(p, special);
+    const m = p.magnifiers;
+    expect(win(p, special)).toMatchObject({ pet: null, magnifiers: 0, coins: 0 });
+    expect(p.magnifiers).toBe(m);
+    expect(p.pets).toHaveLength(3);
+  });
+  it('bežná téma sa nezmenila: maznáčik a +3 lupy len raz', () => {
+    const p = emptyProgress();
+    for (let l = 1; l < 10; l++) win(p, regular, l);
+    expect(win(p, regular)).toMatchObject({ pet: 'pet-vianoce', magnifiers: 3 });
+    expect(win(p, regular)).toMatchObject({ pet: null, magnifiers: 0 });
   });
 });

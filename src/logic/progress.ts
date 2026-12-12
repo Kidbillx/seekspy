@@ -33,6 +33,11 @@ export function completedThemes(p: Progress, themes: readonly string[]) {
 }
 export const specialOpen = (p: Progress, themes: readonly string[]) => completedThemes(p, themes).length >= SPECIAL_UNLOCK_THEMES;
 
+/** Maznáčik(ci) za level 10 podľa položky katalógu: Veľká výzva má zoznam tajných maznáčikov, bežná téma jedného. */
+export function petsOf(entry: { special?: boolean; pet?: string; pets?: readonly string[] }): string | readonly string[] | null {
+  return entry.special ? entry.pets ?? [] : entry.pet ?? null;
+}
+
 export interface Reward { coins: number; newStars: number; magnifiers: number; pet: string | null; unlockedNext: boolean; specialOpened: boolean }
 
 /**
