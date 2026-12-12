@@ -135,7 +135,7 @@
  "tip1": "Steckst du fest? Nimm die Lupe.",
  "tip2": "3 Sterne bringen eine Extra-Lupe!",
  "tip3": "Tippe auf ein Wort und hör es dir an.",
- "need3": "Das nächste Level öffnet sich nach mindestens 1 Stern im vorherigen.",
+ "need3": "Level {n} öffnet sich ab mindestens {s} ★ in Level {m}.",
  "need3pet": "Hol 3 Sterne und das Haustier dieses Themas gehört dir.",
  "demoOnly": "In dieser Demo spielbar: Weihnachten und Sport.",
  "player": "Spieler",
@@ -189,5 +189,12 @@
  "avN_garden-girl": "Gartenmädchen",
  "avN_food-boy": "Koch-Junge",
  "avN_city-girl": "Stadtmädchen",
- "avN_sports-boy": "Sportler"
+ "avN_sports-boy": "Sportler",
+ "themesHint": "Nach unten scrollen: {n} Themen",
+ "themesMore": "Weitere Themen",
+ "themesList": "Themenliste",
+ "coinsWhy": "Münzen: {s} neue ★ × {p} Münzen (Level {n})",
+ "coinsNone": "Münzen gibt es nur für neue Sterne. Dieses Level hast du schon mit {b} ★.",
+ "coinsLose": "Für ein verlorenes Level gibt es weder Sterne noch Münzen.",
+ "ariaLockedNeed": "gesperrt, braucht mindestens {s} ★ in Level {m}"
 }

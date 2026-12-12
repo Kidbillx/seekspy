@@ -135,7 +135,7 @@
  "tip1": "Stuck? Use the magnifier.",
  "tip2": "Get 3 stars for a bonus magnifier!",
  "tip3": "Tap a word to hear it.",
- "need3": "The next level opens after at least 1 star on the one before.",
+ "need3": "Level {n} opens after at least {s} ★ on level {m}.",
  "need3pet": "Get 3 stars and this theme's pet is yours.",
  "demoOnly": "In this demo you can play Christmas and Sport.",
  "player": "Player",
@@ -189,5 +189,12 @@
  "avN_garden-girl": "Garden girl",
  "avN_food-boy": "Chef boy",
  "avN_city-girl": "City girl",
- "avN_sports-boy": "Sports boy"
+ "avN_sports-boy": "Sports boy",
+ "themesHint": "Scroll down: {n} themes",
+ "themesMore": "More themes",
+ "themesList": "Theme list",
+ "coinsWhy": "Coins: {s} new ★ × {p} coins (level {n})",
+ "coinsNone": "Coins are only for new stars. You already have {b} ★ on this level.",
+ "coinsLose": "A lost level gives no stars or coins.",
+ "ariaLockedNeed": "locked, needs at least {s} ★ on level {m}"
 }

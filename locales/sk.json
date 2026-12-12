@@ -135,7 +135,7 @@
  "tip1": "Keď sa zasekneš, použi lupu.",
  "tip2": "Za 3 hviezdy dostaneš lupu navyše!",
  "tip3": "Ťukni na slovo a vypočuj si ho.",
- "need3": "Ďalší level sa otvorí po aspoň 1 hviezde v predchádzajúcom.",
+ "need3": "Level {n} sa otvorí po aspoň {s} ★ v leveli {m}.",
  "need3pet": "Získaj 3 hviezdy a maznáčik tejto témy je tvoj.",
  "demoOnly": "V ukážke sa dajú hrať Vianoce a Šport.",
  "player": "Hráč",
@@ -189,5 +189,12 @@
  "avN_garden-girl": "Záhradníčka",
  "avN_food-boy": "Chlapec kuchár",
  "avN_city-girl": "Mestské dievča",
- "avN_sports-boy": "Športovec"
+ "avN_sports-boy": "Športovec",
+ "themesHint": "Posúvaj nadol: {n} tém",
+ "themesMore": "Ďalšie témy",
+ "themesList": "Zoznam tém",
+ "coinsWhy": "Mince: {s} nových ★ × {p} mincí (level {n})",
+ "coinsNone": "Mince sú len za nové hviezdy. Tento level už máš na {b} ★.",
+ "coinsLose": "Za prehraný level nie sú hviezdy ani mince.",
+ "ariaLockedNeed": "zamknutý, treba aspoň {s} ★ v leveli {m}"
 }
