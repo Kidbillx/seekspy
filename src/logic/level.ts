@@ -9,6 +9,8 @@ export interface LevelOptions {
   items: readonly string[];
   bubbles: number;
   timeLimit: number;
+  /** Tréning: bez časovača, level sa nedá prehrať časom. */
+  untimed?: boolean;
   special?: boolean;
   /** Hráč má štít: prvá chyba v leveli sa nepočíta. */
   shield?: boolean;
@@ -58,7 +60,7 @@ export class LevelRun {
     this.page = o.startPage ?? (byPage.keys().next().value ?? 0);
     const st = this.pages.get(this.page) ?? { shown: [], queue: [] };
     this.shown = st.shown; this.queue = st.queue;
-    this.limit = o.timeLimit * 1000;
+    this.limit = o.untimed ? Infinity : o.timeLimit * 1000;
   }
 
   start(now: number) { if (this.state === 'ready') { this.state = 'running'; this.last = now; } }
@@ -76,6 +78,7 @@ export class LevelRun {
   private advance(now: number) { this.elapsed += Math.max(0, now - this.last); this.last = now; }
   private checkTime() { if (this.state === 'running' && this.elapsed >= this.limit) { this.elapsed = this.limit; this.state = 'lost'; } }
 
+  get untimed(): boolean { return !!this.o.untimed; }
   /** Zostávajúci čas v celých sekundách (zaokrúhlené nahor, ako na časomiere). */
   get timeLeft(): number { return Math.max(0, Math.ceil((this.limit - this.elapsed) / 1000)); }
   get lockLeft(): number { return Math.max(0, Math.ceil((this.lockUntil - this.elapsed) / 1000)); }
