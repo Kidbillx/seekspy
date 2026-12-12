@@ -12,7 +12,7 @@ import { shuffleAvoiding } from './logic/random';
 import { pickForLevel } from './logic/difficulty';
 import { itemCount, timeLimit, bubbleCount, LEVELS, MAGNIFIER_SECONDS, SPECIAL_ID } from './logic/rules';
 const LOCK_SVG = '<svg class="lk" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#0B1A3A" stroke-width="6" stroke-linecap="round"/><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="20" height="15" rx="4" fill="#fff" stroke="#0B1A3A" stroke-width="2.5"/><circle cx="12" cy="17.5" r="2.4" fill="#0B1A3A"/><path d="M12 18v4" stroke="#0B1A3A" stroke-width="2.4" stroke-linecap="round"/></svg>';
-import { applyResult, unlockedLevel, themeStars, totalStars, completedThemes, specialOpen, dailyBonus, localDay } from './logic/progress';
+import { applyResult, petsOf, unlockedLevel, themeStars, totalStars, completedThemes, specialOpen, dailyBonus, localDay } from './logic/progress';
 import { HELP_ITEMS, buyHelp, COS_ITEMS, buyCos, toggleEquip, equippedKey, ownedDecos, owns, ROOM_GROUPS, STYLE_GROUPS, type Group } from './logic/shop';
 import { LANGS, newProfile, saveProfile, saveSettings, wipe, type Lang, type Profile, type Settings } from './save/profile';
 
@@ -509,7 +509,7 @@ export class App {
     const res = pl.run.result();
     if (res.extraTimeUsed) this.p.inventory.time = Math.max(0, (this.p.inventory.time ?? 0) - 1);
     const regular = this.regularThemes();
-    const reward = applyResult(this.p.progress, pl.entry.id, pl.level, res.stars, pl.entry.pet ?? null, regular);
+    const reward = applyResult(this.p.progress, pl.entry.id, pl.level, res.stars, petsOf(pl.entry), regular);
     this.save();
     $('coins').textContent = String(this.p.progress.coins);
     if (res.won) { sfx.win(); this.confetti(); } else sfx.lose();
