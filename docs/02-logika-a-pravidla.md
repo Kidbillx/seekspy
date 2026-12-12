@@ -43,7 +43,7 @@ stateDiagram-v2
     Vyhra --> VyberLevelu: ďalší level
 ```
 
-Po prehre hráč skúsi ten istý level znova; po výhre sa vráti do výberu levelov; ak získal 3 hviezdy, je tam odomknutý ďalší level.
+Po prehre hráč skúsi ten istý level znova; po výhre sa vráti do výberu levelov; ak získal aspoň 1 hviezdu, je tam odomknutý ďalší level.
 
 ## Pravidlá počas levelu
 
@@ -116,7 +116,7 @@ odmena       = nove_hviezdy × minceZaHviezdu[cisloLevelu]
 | Level 5, predtým 1 hviezda, teraz 3 | 2 × 5 | 10 |
 | Level 10, opakovanie, znova 3 hviezdy | 0 × 7 | 0 |
 
-Keďže ďalší level sa odomkne až pri 3 hviezdach, hráč, ktorý prejde všetky témy, má vždy presne 1 500 mincí (s Veľkou výzvou 1 650). Po každej téme je to o 150 viac, čo stačí asi na 1/5 obchodu.
+Ďalší level sa odomkne už pri 1 hviezde, takže hráč, ktorý prejde témy bez 3 hviezd, má menej mincí. Kto získa v každom leveli 3 hviezdy, má presne 1 500 mincí (s Veľkou výzvou 1 650). Po každej téme je to o 150 viac, čo stačí asi na 1/5 obchodu.
 
 **Rovnováha pri novom obsahu**
 
@@ -148,7 +148,7 @@ Témy sú otvorené všetky naraz, levely v téme idú za sebou: ďalší level 
 **Odomykanie**
 
 - Na začiatku je v každej téme odomknutý level 1.
-- 3 hviezdy v leveli N (všetky predmety nájdené, aspoň 20 s zostáva, najviac 2 chyby) odomknú level N + 1 tej istej témy. Výhra s 1 alebo 2 hviezdami dá mince, ale ďalší level neotvorí.
+- Aspoň 1 hviezda v leveli N (všetky predmety nájdené) odomkne level N + 1 tej istej témy. 3 hviezdy (aspoň 20 s zostáva, najviac 2 chyby) sú bonus: dajú viac mincí a v leveli 10 maznáčika.
 - 3 hviezdy v leveli 10 dokončia tému a ako bonus dajú +3 lupy a maznáčika tejto témy (len prvýkrát).
 - Každý už odomknutý level sa dá kedykoľvek hrať znova.
 

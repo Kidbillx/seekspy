@@ -5,14 +5,26 @@ const T = ['vianoce', 'halloween', 'skola', 'domov'];
 const finish = (p: ReturnType<typeof emptyProgress>, t: string) => { for (let l = 1; l <= 10; l++) applyResult(p, t, l, 3, 'pet-' + t, T); };
 
 describe('postup', () => {
-  it('ďalší level až po 3 hviezdach', () => {
+  it('ďalší level sa odomkne už po 1 hviezde, 3 hviezdy sú bonus', () => {
     const p = emptyProgress();
     expect(unlockedLevel(p, 'vianoce')).toBe(1);
-    expect(applyResult(p, 'vianoce', 1, 2, null).unlockedNext).toBe(false);
+    expect(applyResult(p, 'vianoce', 1, 0, null).unlockedNext).toBe(false);
     expect(unlockedLevel(p, 'vianoce')).toBe(1);
-    expect(applyResult(p, 'vianoce', 1, 3, null)).toMatchObject({ coins: 3, unlockedNext: true });
+    expect(applyResult(p, 'vianoce', 1, 1, null)).toMatchObject({ unlockedNext: true });
     expect(unlockedLevel(p, 'vianoce')).toBe(2);
-    expect(p.coins).toBe(9);
+    // opakovanie na 3 hviezdy: ďalší level už je otvorený, mince za zvyšné hviezdy sa pripíšu
+    const before = p.coins;
+    const r = applyResult(p, 'vianoce', 1, 3, null);
+    expect(r.unlockedNext).toBe(false);
+    expect(p.coins).toBe(before + r.coins);
+    expect(unlockedLevel(p, 'vianoce')).toBe(2);
+  });
+  it('level 10 na 1 hviezdu neodovzdá maznáčika, až 3 hviezdy', () => {
+    const p = emptyProgress();
+    for (let l = 1; l < 10; l++) applyResult(p, 'vianoce', l, 1, null, T);
+    expect(unlockedLevel(p, 'vianoce')).toBe(10);
+    expect(applyResult(p, 'vianoce', 10, 2, 'pet-vianoce', T)).toMatchObject({ pet: null, magnifiers: 0 });
+    expect(applyResult(p, 'vianoce', 10, 3, 'pet-vianoce', T)).toMatchObject({ pet: 'pet-vianoce', magnifiers: 3 });
   });
   it('téma dokončená: 150 mincí, maznáčik a +3 lupy len prvýkrát', () => {
     const p = emptyProgress();

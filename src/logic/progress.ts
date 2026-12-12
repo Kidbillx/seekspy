@@ -1,5 +1,5 @@
 /** Postup hráča: odomykanie levelov, mince, maznáčikovia, lupy, Veľká výzva a denný bonus. */
-import { LEVELS, coinsFor, START_MAGNIFIERS, THEME_DONE_MAGNIFIERS, SPECIAL_ID, SPECIAL_UNLOCK_THEMES, SPECIAL_PETS } from './rules';
+import { LEVELS, UNLOCK_STARS, coinsFor, START_MAGNIFIERS, THEME_DONE_MAGNIFIERS, SPECIAL_ID, SPECIAL_UNLOCK_THEMES, SPECIAL_PETS } from './rules';
 
 export interface Progress {
   coins: number;
@@ -16,11 +16,11 @@ export const emptyProgress = (): Progress => ({ coins: 0, magnifiers: START_MAGN
 
 export const themeStars = (p: Progress, theme: string) => p.stars[theme] ?? Array(LEVELS).fill(0);
 
-/** Najvyšší odomknutý level: level 1 je otvorený vždy, ďalší až po 3 hviezdach v predchádzajúcom. */
+/** Najvyšší odomknutý level: level 1 je otvorený vždy, ďalší po aspoň 1 hviezde v predchádzajúcom. */
 export function unlockedLevel(p: Progress, theme: string): number {
   const s = themeStars(p, theme);
   let lv = 1;
-  while (lv < LEVELS && s[lv - 1] >= 3) lv++;
+  while (lv < LEVELS && s[lv - 1] >= UNLOCK_STARS) lv++;
   return lv;
 }
 
@@ -54,7 +54,7 @@ export function applyResult(p: Progress, theme: string, level: number, stars: nu
   reward.newStars = Math.max(0, stars - prev);
   s[level - 1] = Math.max(prev, stars);
   p.coins += reward.coins;
-  if (stars === 3 && level < LEVELS && prev < 3) reward.unlockedNext = true;
+  if (stars >= UNLOCK_STARS && level < LEVELS && prev < UNLOCK_STARS) reward.unlockedNext = true;
   if (stars === 3 && level === LEVELS) {
     if (theme === SPECIAL_ID) {
       const list = Array.isArray(themePet) ? themePet : [];

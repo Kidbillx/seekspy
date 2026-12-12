@@ -521,3 +521,10 @@ input:focus-visible{outline:4px solid #FFC83D;outline-offset:2px;box-shadow:none
 #s-profile .sbody{padding-bottom:24px}
 #profBack{margin:0}
 .mag.used[title]{cursor:help}
+
+.nwarn{margin:-4px 0 10px;padding:6px 10px;border-radius:12px;background:#FFF1C9;color:#7A4A00;font:700 13px Nunito}
+.nwarn[hidden]{display:none}
+.tplus.wait{animation:none;opacity:.6}
+.shb{cursor:pointer}
+.pill.more{opacity:.85;filter:saturate(.7);pointer-events:none;justify-content:center;padding:0 16px}
+#confirm,#leave,#bonus{z-index:30}
