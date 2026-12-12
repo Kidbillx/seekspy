@@ -11,7 +11,7 @@ import { runTutorial } from './tutorial';
 import { checkNick } from './logic/nick';
 import { shuffleAvoiding } from './logic/random';
 import { pickForLevel } from './logic/difficulty';
-import { UNLOCK_STARS, itemCount, timeLimit, bubbleCount, LEVELS, MAGNIFIER_SECONDS, SPECIAL_ID } from './logic/rules';
+import { UNLOCK_STARS, COINS_PER_STAR, itemCount, timeLimit, bubbleCount, LEVELS, MAGNIFIER_SECONDS, SPECIAL_ID } from './logic/rules';
 const LOCK_SVG = '<svg class="lk" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#0B1A3A" stroke-width="6" stroke-linecap="round"/><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="20" height="15" rx="4" fill="#fff" stroke="#0B1A3A" stroke-width="2.5"/><circle cx="12" cy="17.5" r="2.4" fill="#0B1A3A"/><path d="M12 18v4" stroke="#0B1A3A" stroke-width="2.4" stroke-linecap="round"/></svg>';
 import { applyResult, petsOf, unlockedLevel, themeStars, totalStars, completedThemes, specialOpen, dailyBonus, localDay } from './logic/progress';
 import { HELP_ITEMS, buyHelp, COS_ITEMS, buyCos, toggleEquip, equippedKey, ownedDecos, owns, ROOM_GROUPS, STYLE_GROUPS, type Group } from './logic/shop';
@@ -276,12 +276,21 @@ export class App {
         <span class="ti">${e.icon}</span><span class="tn">${esc(this.themeLabel(e))}</span>
         ${locked ? `<small class="splock">${t('spNeed', { n: done })}</small>` : `<small>${STAR} ${stars}/${LEVELS * 3}</small>`}</button>`;
     }).join('');
+    $('thint').textContent = t('themesHint', { n: this.cat.themes.length });
+    requestAnimationFrame(() => this.moreThemes());
+  }
+
+  /** Šípka „Ďalšie témy“ sa ukazuje, kým je pod zoznamom ešte niečo, čo sa dá posunúť. */
+  private moreThemes() {
+    const sc = $('tscroll');
+    $('tmore').hidden = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 8;
   }
 
   private renderLevels() {
     const e = this.entry(this.themeId), stars = themeStars(this.p.progress, e.id), cur = unlockedLevel(this.p.progress, e.id);
     const el = $('path'), W = el.clientWidth || 390, H = el.clientHeight || 700;
     $('lvTitle').textContent = this.themeLabel(e);
+    $('lvHint').textContent = cur < LEVELS ? t('need3', { n: cur + 1, s: UNLOCK_STARS, m: cur }) : '';
     $('lvStars').innerHTML = `${STAR} ${stars.reduce((a, b) => a + b, 0)}/${LEVELS * 3}`;
     const pts = Array.from({ length: LEVELS }, (_, i) => [W / 2 + Math.sin(i * 1.25) * 120, H - 80 - i * (H - 150) / (LEVELS - 1)]);
     const d = 'M' + pts.map(p => p.map(v => v.toFixed(0)).join(' ')).join(' L');
@@ -290,7 +299,7 @@ export class App {
       pts.map(([x, y], i) => {
         const n = i + 1, lock = n > cur;
         const q10 = n === LEVELS && stars[LEVELS - 1] < 3;
-        return `<button class="btn node${lock ? ' locked' : ''}${n === cur ? ' cur' : ''}" data-n="${n}" style="left:${x}px;top:${y}px" title="${t('items', { n: itemCount(n, !!e.special) })}" aria-label="${t('ariaLevel', { n })}${lock ? ', ' + t('ariaLocked') : stars[i] ? ', ' + t('ariaStars', { n: stars[i] }) : ''}"${lock ? ' aria-disabled="true"' : ''}>${q10 ? '<span class="q10">?</span>' : lock ? LOCK_SVG : n}${n === cur ? `<span class="pp">${this.petImg(this.p.pet)}</span>` : ''}${lock ? '' : `<span class="ns">${[1, 2, 3].map(k => (k <= stars[i] ? STAR : STAR_E)).join('')}</span>`}</button>`;
+        return `<button class="btn node${lock ? ' locked' : ''}${n === cur ? ' cur' : ''}" data-n="${n}" style="left:${x}px;top:${y}px" title="${t('items', { n: itemCount(n, !!e.special) })}" aria-label="${t('ariaLevel', { n })}${lock ? ', ' + t('ariaLockedNeed', { s: UNLOCK_STARS, m: n - 1 }) : stars[i] ? ', ' + t('ariaStars', { n: stars[i] }) : ''}"${lock ? ' aria-disabled="true"' : ''}>${q10 ? '<span class="q10">?</span>' : lock ? LOCK_SVG : n}${n === cur ? `<span class="pp">${this.petImg(this.p.pet)}</span>` : ''}${lock ? '' : `<span class="ns">${[1, 2, 3].map(k => (k <= stars[i] ? STAR : STAR_E)).join('')}</span>`}</button>`;
       }).join('') + (petId ? this.rewardPop(petId, e.special ? false : stars[LEVELS - 1] >= 3, cur >= LEVELS, pts[LEVELS - 1]) : '');
   }
 
@@ -433,6 +442,7 @@ export class App {
   }
 
   private stopLevel() {
+    this.clearWordCard();
     if (this.play) { clearInterval(this.play.timer); this.play = null; }
     this.view.destroy();
     this.board.destroy();
@@ -519,11 +529,18 @@ export class App {
     el.setAttribute('role', 'button'); el.setAttribute('aria-label', `${t('repeatWord')}: ${this.label(it)}`);
     el.onclick = e => { e.stopPropagation(); this.say(it); };
     this.placeWordCard(el, it);
+    el.inert = false; el.removeAttribute('aria-hidden');
     el.classList.add('on');
-    clearTimeout(this.wcT); this.wcT = window.setTimeout(() => el.classList.remove('on'), 2200);
+    clearTimeout(this.wcT); this.wcT = window.setTimeout(() => this.hideWordCard(), 2200);
   }
   private wcT = 0;
-  private clearWordCard() { clearTimeout(this.wcT); $('wcard').classList.remove('on'); }
+  /** Skrytá karta nie je pre čítačku ani klávesnicu (opacity 0 ju zo stromu prístupnosti neodstráni). */
+  private hideWordCard() { const el = $('wcard'); el.classList.remove('on'); el.inert = true; el.setAttribute('aria-hidden', 'true'); }
+  /** Pri reštarte, ďalšom leveli aj odchode zmizne aj obsah karty a jej výslovnosť, takže nezostane preklad z predošlého pokusu. */
+  private clearWordCard() {
+    clearTimeout(this.wcT); this.hideWordCard();
+    const el = $('wcard'); el.textContent = ''; el.onclick = null; el.removeAttribute('role'); el.removeAttribute('aria-label');
+  }
   /** Karta slova leží vždy celá vo vnútri scény: na tej polovici, kde nie je nájdený predmet (nezakrýva ho a neorezáva sa o okraj). */
   private placeWordCard(el: HTMLElement, it: ThemeItem) {
     // karta je potomok scény (orezáva ju jej okraj), preto sa rozmery berú z vnútra scény, bez mierky okna
@@ -570,6 +587,7 @@ export class App {
     const res = pl.run.result();
     if (res.extraTimeUsed) this.p.inventory.time = Math.max(0, (this.p.inventory.time ?? 0) - 1);
     const regular = this.regularThemes();
+    const before = themeStars(this.p.progress, pl.entry.id)[pl.level - 1] ?? 0;
     const reward = applyResult(this.p.progress, pl.entry.id, pl.level, res.stars, petsOf(pl.entry), regular);
     this.save();
     $('coins').textContent = String(this.p.progress.coins);
@@ -577,10 +595,11 @@ export class App {
     const card = $('card');
     card.innerHTML = res.won
       ? `<h2>${t('great')}</h2><div class="stars">${[1, 2, 3].map(i => (i <= res.stars ? `<em style="animation-delay:${i * 0.18}s"><svg class="s3"><use href="#st3"/></svg></em>` : `<s>${STAR_E}</s>`)).join('')}</div>
-         <p>${t('result', { s: res.timeLeft, e: res.errors, c: reward.coins })}</p>${res.stars < 3 && pl.level === LEVELS ? `<p class="need">${t('need3pet')}</p>` : ''}
+         <p>${t('result', { s: res.timeLeft, e: res.errors, c: reward.coins })}</p>
+         <p class="why">${reward.newStars > 0 ? t('coinsWhy', { c: reward.coins, s: reward.newStars, p: COINS_PER_STAR[pl.level - 1], n: pl.level }) : t('coinsNone', { b: before })}</p>${res.stars < 3 && pl.level === LEVELS ? `<p class="need">${t('need3pet')}</p>` : ''}
          ${res.stars >= UNLOCK_STARS && pl.level < LEVELS ? `<button class="btn pill" id="nextLv" style="width:220px;margin:0 auto 14px;padding:0">${t('nextLv')} ▶</button><button class="lnk" id="again">${t('again')}</button>`
            : `<button class="btn pill" id="again" style="width:200px;margin:0 auto;padding:0">${t('again')}</button>`}`
-      : `<h2>${t('timeUp')}</h2><p>${t('foundOf', { f: res.found, n: res.total })}</p><button class="btn pill" id="again" style="width:200px;margin:0 auto;padding:0">${t('retry')}</button>`;
+      : `<h2>${t('timeUp')}</h2><p>${t('foundOf', { f: res.found, n: res.total })}</p><p class="why">${t('coinsLose')}</p><button class="btn pill" id="again" style="width:200px;margin:0 auto;padding:0">${t('retry')}</button>`;
     card.insertAdjacentHTML('beforeend', `<button class="lnk" id="train">${t('trainBtn')}</button><button class="lnk" id="toMap">${t('levelsMap')}</button>`);
     if (reward.specialOpened) { card.insertAdjacentHTML('afterbegin', `<div class="petwin"><b>${t('spOpenT')}</b><small>${t('spOpenM')}</small></div>`); this.confetti(true); sfx.fanfare(); }
     if (reward.pet) card.insertAdjacentHTML('afterbegin', `<div class="petwin">${this.petImg(reward.pet)}<b>${t('petNew')}</b><small>${t('petLupy')}</small></div>`);
@@ -657,6 +676,9 @@ export class App {
       r.value = String(this.settings[ch]); r.style.setProperty('--p', this.settings[ch] + '%');
       row.querySelector('.pc')!.textContent = this.settings.mute[ch] ? t('off') : this.settings[ch] + ' %';
       row.querySelector('.ico')!.classList.toggle('off', !vol(ch)); row.classList.toggle('mut', !vol(ch));
+      // názov tlačidla ostáva rovnaký, aktuálny stav (vypnuté/zapnuté) nesie aria-pressed a text hlasitosti
+      row.querySelector('.ico')!.setAttribute('aria-pressed', String(!!this.settings.mute[ch]));
+      r.setAttribute('aria-valuetext', this.settings.mute[ch] ? t('off') : this.settings[ch] + ' %');
     });
     document.querySelectorAll<HTMLElement>('[data-h]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.h === this.settings.voiceType)));
     document.querySelectorAll<HTMLElement>('[data-r]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.r! === this.settings.rate)));
@@ -689,7 +711,12 @@ export class App {
       const overlays = kids.filter(k => k.classList.contains('over') && k.classList.contains('on'));
       const screens = kids.filter(k => k.classList.contains('scr') && k.classList.contains('on'));
       const top = overlays.length ? overlays : screens;
-      kids.forEach(k => { k.inert = top.length > 0 && !top.includes(k); });
+      kids.forEach(k => {
+        const off = top.length > 0 && !top.includes(k);
+        k.inert = off;
+        // aria-hidden doplňuje inert pre čítačky a nástroje, ktoré inert do stromu prístupnosti nepremietajú
+        if (off) k.setAttribute('aria-hidden', 'true'); else k.removeAttribute('aria-hidden');
+      });
     };
     new MutationObserver(sync).observe(this.ph, { attributes: true, attributeFilter: ['class'], subtree: true, childList: true });
     sync();
@@ -734,6 +761,8 @@ export class App {
     $('stabs').querySelectorAll<HTMLElement>('[data-tab]').forEach(b => b.onclick = () => { sfx.tap(); this.shopTab = b.dataset.tab!; this.renderShop(); });
     $('homePet').onclick = e => { const b = e.currentTarget as HTMLElement; b.classList.remove('jump'); void b.offsetWidth; b.classList.add('jump'); sfx.ok(); };
     this.ph.querySelectorAll<HTMLElement>('[data-go]').forEach(b => b.onclick = () => { sfx.tap(); this.show(b.dataset.go!); });
+    $('tscroll').addEventListener('scroll', () => this.moreThemes(), { passive: true });
+    $('tmore').onclick = () => { sfx.tap(); const sc = $('tscroll'); sc.scrollBy({ top: Math.round(sc.clientHeight * 0.8), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
     $('tgrid').onclick = e => {
       const b = (e.target as HTMLElement).closest<HTMLElement>('[data-t]'); if (!b) return;
       if (b.classList.contains('locked')) { sfx.bad(); this.toast(t('spInfo', { n: completedThemes(this.p.progress, this.regularThemes()).length })); return; }
@@ -746,7 +775,7 @@ export class App {
       if (pop && !tg.closest('#rwpop')) pop.classList.remove('on');
       if (tg.closest('#rwpop') && !tg.closest('[data-n]')) return;
       const b = tg.closest<HTMLElement>('[data-n]');
-      if (!b || b.classList.contains('locked')) { sfx.bad(); if (b) this.toast(t('need3')); return; }
+      if (!b || b.classList.contains('locked')) { sfx.bad(); if (b) { const n = +b.dataset.n!; this.toast(t('need3', { n, s: UNLOCK_STARS, m: n - 1 })); } return; }
       sfx.ok(); this.startLevel(this.themeId, +b.dataset.n!);
     };
     $('back').onclick = () => {

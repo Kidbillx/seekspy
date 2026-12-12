@@ -135,7 +135,7 @@
  "tip1": "Bloqué ? Utilise la loupe.",
  "tip2": "3 étoiles = une loupe en plus !",
  "tip3": "Touche un mot pour l’écouter.",
- "need3": "Le niveau suivant s’ouvre avec au moins 1 étoile au précédent.",
+ "need3": "Le niveau {n} s'ouvre avec au moins {s} ★ au niveau {m}.",
  "need3pet": "Obtiens 3 étoiles et l’animal de ce thème est à toi.",
  "demoOnly": "Dans cette démo : Noël et Sport.",
  "player": "Joueur",
@@ -189,5 +189,12 @@
  "avN_garden-girl": "Fille du jardin",
  "avN_food-boy": "Garçon cuisinier",
  "avN_city-girl": "Fille de la ville",
- "avN_sports-boy": "Garçon sportif"
+ "avN_sports-boy": "Garçon sportif",
+ "themesHint": "Fais défiler vers le bas : {n} thèmes",
+ "themesMore": "Plus de thèmes",
+ "themesList": "Liste des thèmes",
+ "coinsWhy": "+{c} pièces = {s} ★ nouvelles × {p} pièces (niveau {n})",
+ "coinsNone": "Les pièces sont données uniquement pour les nouvelles étoiles. Tu as déjà {b} ★ à ce niveau.",
+ "coinsLose": "Un niveau perdu ne donne ni étoiles ni pièces.",
+ "ariaLockedNeed": "verrouillé, nécessite au moins {s} ★ au niveau {m}"
 }

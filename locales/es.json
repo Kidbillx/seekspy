@@ -135,7 +135,7 @@
  "tip1": "¿Atascado? Usa la lupa.",
  "tip2": "¡3 estrellas te dan una lupa extra!",
  "tip3": "Toca una palabra para oírla.",
- "need3": "El siguiente nivel se abre con al menos 1 estrella en el anterior.",
+ "need3": "El nivel {n} se abre con al menos {s} ★ en el nivel {m}.",
  "need3pet": "Consigue 3 estrellas y la mascota de este tema es tuya.",
  "demoOnly": "En esta demo se puede jugar Navidad y Deporte.",
  "player": "Jugador",
@@ -189,5 +189,12 @@
  "avN_garden-girl": "Niña del jardín",
  "avN_food-boy": "Niño cocinero",
  "avN_city-girl": "Niña de la ciudad",
- "avN_sports-boy": "Niño deportista"
+ "avN_sports-boy": "Niño deportista",
+ "themesHint": "Desliza hacia abajo: {n} temas",
+ "themesMore": "Más temas",
+ "themesList": "Lista de temas",
+ "coinsWhy": "+{c} monedas = {s} ★ nuevas × {p} monedas (nivel {n})",
+ "coinsNone": "Las monedas son solo por estrellas nuevas. Ya tienes {b} ★ en este nivel.",
+ "coinsLose": "Un nivel perdido no da estrellas ni monedas.",
+ "ariaLockedNeed": "bloqueado, necesita al menos {s} ★ en el nivel {m}"
 }
