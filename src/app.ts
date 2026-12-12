@@ -72,15 +72,21 @@ export class App {
   private forceTut = false;
 
   private guessLang(): Lang {
+    // jazyk zvolený na webe ultraseek.eu sa prenesie do hry
+    try { const w = localStorage.getItem('ultraseek-web-lang'); if (w && (LANGS as readonly string[]).includes(w)) return w as Lang; } catch { /* bez úložiska */ }
     const l = (navigator.language || 'sk').slice(0, 2) as Lang;
     return (LANGS as readonly string[]).includes(l) ? l : 'en';
   }
 
+  private toastT = 0;
+  /** Hláška zmizne po 3 s a pri zmene obrazovky (nezostáva cez zoznam vecí v leveli). */
   private toast(msg: string) {
     let el = this.ph.querySelector<HTMLElement>('.toast');
-    if (!el) { el = document.createElement('div'); el.className = 'toast'; this.ph.appendChild(el); }
-    el.textContent = msg; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+    if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); this.ph.appendChild(el); }
+    el.textContent = msg; el.classList.add('on');
+    clearTimeout(this.toastT); this.toastT = window.setTimeout(() => this.hideToast(), 3000);
   }
+  private hideToast() { clearTimeout(this.toastT); this.ph.querySelector('.toast')?.classList.remove('on'); }
 
   /** Na tablete a počítači sa telefón 390 × 844 zmestí do okna. Na mobile vyplní celú obrazovku a jeho veľkosť sa prispôsobí displeju. */
   private fit() {
@@ -112,6 +118,7 @@ export class App {
   private show(id: string | null) {
     this.save();
     this.screen = id;
+    this.hideToast();
     this.applyStyle();
     this.ph.querySelectorAll('.scr').forEach(n => n.classList.toggle('on', n.id === id));
     if (id) { this.pause(true, true); this.render(id); playMusic(this.entry(this.themeId || this.cat.themes[0].id).music); }
@@ -205,6 +212,7 @@ export class App {
       const avs = [...this.cat.avatars].sort((a, b) => (a.voice === b.voice ? 0 : a.voice === 'dievca' ? -1 : 1));
       $('avs').innerHTML = avs.map(a => `<button class="av" data-a="${a.id}" style="background:${a.color}" aria-label="${t('avN_' + a.name)}" aria-pressed="${a.id === this.draftAvatar}">${this.avImg(a.id)}</button>`).join('');
       $<HTMLButtonElement>('profOk').disabled = this.draftNick.trim().length < 3;
+      $('profBack').hidden = !this.profile;
     }
     if (id === 's-home') {
       const a = this.avatar(this.p.avatar);
@@ -256,7 +264,7 @@ export class App {
       pts.map(([x, y], i) => {
         const n = i + 1, lock = n > cur;
         const q10 = n === LEVELS && stars[LEVELS - 1] < 3;
-        return `<button class="btn node${lock ? ' locked' : ''}${n === cur ? ' cur' : ''}" data-n="${n}" style="left:${x}px;top:${y}px" title="${t('items', { n: itemCount(n, !!e.special) })}">${q10 ? '<span class="q10">?</span>' : lock ? LOCK_SVG : n}${n === cur ? `<span class="pp">${this.petImg(this.p.pet)}</span>` : ''}${lock ? '' : `<span class="ns">${[1, 2, 3].map(k => (k <= stars[i] ? STAR : STAR_E)).join('')}</span>`}</button>`;
+        return `<button class="btn node${lock ? ' locked' : ''}${n === cur ? ' cur' : ''}" data-n="${n}" style="left:${x}px;top:${y}px" title="${t('items', { n: itemCount(n, !!e.special) })}" aria-label="${t('ariaLevel', { n })}${lock ? ', ' + t('ariaLocked') : stars[i] ? ', ' + t('ariaStars', { n: stars[i] }) : ''}"${lock ? ' aria-disabled="true"' : ''}>${q10 ? '<span class="q10">?</span>' : lock ? LOCK_SVG : n}${n === cur ? `<span class="pp">${this.petImg(this.p.pet)}</span>` : ''}${lock ? '' : `<span class="ns">${[1, 2, 3].map(k => (k <= stars[i] ? STAR : STAR_E)).join('')}</span>`}</button>`;
       }).join('') + (petId ? this.rewardPop(petId, e.special ? false : stars[LEVELS - 1] >= 3, cur >= LEVELS, pts[LEVELS - 1]) : '');
   }
 
@@ -269,6 +277,7 @@ export class App {
 
   /* ---------- level ---------- */
   private async startLevel(themeId: string, level: number, training = this.settings.training) {
+    this.clearWordCard();
     const entry = this.entry(themeId);
     const special = !!entry.special;
     if (special && !specialOpen(this.p.progress, this.regularThemes())) { this.toast(t('soon')); return; }
@@ -301,13 +310,12 @@ export class App {
     $('shb').classList.toggle('on', (inv.shield ?? 0) > 0); $('shb').classList.remove('used');
     this.paintMag();
     $('coins').textContent = String(this.p.progress.coins);
-    const idx = this.cat.themes.findIndex(e => e.id === themeId) + 1;
-    $('ttl').textContent = special ? `${this.themeLabel(entry)} ${level}` : `${this.themeLabel(entry)} ${idx}-${level}`;
+    $('ttl').textContent = `${this.themeLabel(entry)} · ${t('levelN', { n: level })}`;
     { const tt = $('ttl'); let f = 23; tt.style.fontSize = f + 'px'; while (tt.scrollWidth > tt.clientWidth && f > 15) { f--; tt.style.fontSize = f + 'px'; } }
     this.drawPills();
     this.paintTime();
     this.paintCount();
-    $('wcard').classList.remove('on');
+    this.clearWordCard();
     this.ph.classList.add('paused');
     if (plan) {
       await this.board.show(order, plan.pageOf, plan.pages, mainPage(plan.pages), {
@@ -426,6 +434,8 @@ export class App {
     $('magn').textContent = String(m);
     $('magn').style.display = pl?.run.magnifierUsed || pl?.training ? 'none' : '';
     $('mag').classList.toggle('used', !!pl?.run.magnifierUsed || (m <= 0 && !pl?.training));
+    const lupaTip = pl?.run.magnifierUsed ? t('oneLupa') : t('ariaLupa');
+    $('mag').title = pl?.run.magnifierUsed ? lupaTip : ''; $('mag').setAttribute('aria-label', lupaTip);
   }
 
   private drawPills() {
@@ -441,6 +451,7 @@ export class App {
 
   private tapAt(x: number, y: number) {
     const pl = this.play; if (!pl || pl.ended || this.ph.classList.contains('paused') || this.ph.classList.contains('introing') || this.screen) return;
+    if (pl.run.locked) return; // trest za chyby: počas odpočtu sa kliky na scénu ignorujú
     const k = Number($('scene').dataset.k) || 1, pad = 6 / k;
     const target = (ids: string[]) => ids.flatMap(id => { const it = pl.items.get(id)!; return [it.box, ...(it.alts ?? [])].map((b, i) => ({ id, alt: i > 0, box: [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad] as const })); });
     const id = hitTest(x, y, target(pl.run.shown), 36 / k) ?? hitTest(x, y, target(pl.run.found));
@@ -449,6 +460,7 @@ export class App {
 
   private processTap(id: string | null, x: number, y: number) {
     const pl = this.play!;
+    if (pl.run.locked) return;
     const r = pl.run.tap(id, performance.now());
     if (r.kind === 'hit') return this.found(pl.items.get(r.id)!, r.won);
     if (r.kind === 'shield') {
@@ -472,10 +484,25 @@ export class App {
     el.innerHTML = `<b>${esc(this.label(it))}</b><p>${rows}</p>`;
     el.setAttribute('role', 'button'); el.setAttribute('aria-label', `${t('repeatWord')}: ${this.label(it)}`);
     el.onclick = e => { e.stopPropagation(); this.say(it); };
+    this.placeWordCard(el, it);
     el.classList.add('on');
     clearTimeout(this.wcT); this.wcT = window.setTimeout(() => el.classList.remove('on'), 2200);
   }
   private wcT = 0;
+  private clearWordCard() { clearTimeout(this.wcT); $('wcard').classList.remove('on'); }
+  /** Karta slova leží vždy celá vo vnútri scény: na tej polovici, kde nie je nájdený predmet (nezakrýva ho a neorezáva sa o okraj). */
+  private placeWordCard(el: HTMLElement, it: ThemeItem) {
+    // karta je potomok scény (orezáva ju jej okraj), preto sa rozmery berú z vnútra scény, bez mierky okna
+    const sc = $('scene'), pl = this.play, w = sc.clientWidth, h = sc.clientHeight, gap = 8;
+    el.style.maxWidth = Math.max(120, w - 2 * gap - 4) + 'px';
+    el.style.left = w / 2 + 'px';
+    const th = pl?.theme, lower = !!th && !pl.entry.special && (it.box[1] + it.box[3]) / 2 > th.h * 0.5;
+    const ch = el.offsetHeight || 120;
+    const y = lower ? gap : h - ch - gap;
+    el.style.bottom = 'auto';
+    el.style.top = Math.min(Math.max(gap, y), Math.max(gap, h - ch - gap)) + 'px';
+  }
+
   /** Povie slovo v jazyku slovíčok (výslovnosť sa dá opakovať ťuknutím na kartu, na slovo v zozname aj po leveli). */
   private say(it: ThemeItem) { sayWord(it.sound[this.p.wordLang], it.name[this.p.wordLang], this.p.wordLang, this.settings.voiceType); }
 
@@ -561,6 +588,7 @@ export class App {
   private useMagnifier() {
     const pl = this.play; if (!pl || pl.ended || this.ph.classList.contains('paused') || this.ph.classList.contains('introing')) return;
     if (!pl.training && this.p.progress.magnifiers <= 0) { sfx.bad(); this.toast(t('noLupy')); return; }
+    if (pl.run.magnifierUsed) { sfx.tap(); this.toast(t('oneLupa')); return; }
     const id = pl.run.useMagnifier(); if (!id) return;
     if (!pl.training) { this.p.progress.magnifiers--; this.save(); }
     sfx.tap(); this.paintMag();
@@ -569,6 +597,8 @@ export class App {
       if (pg !== pl.run.page) { pl.run.setPage(pg); this.board.goto(pg); this.drawPills(); }
     }
     this.fx().hint(pl.items.get(id)!, MAGNIFIER_SECONDS);
+    const pill = $('pills').querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`);
+    pill?.classList.add('lupa'); setTimeout(() => pill?.classList.remove('lupa'), MAGNIFIER_SECONDS * 1000);
   }
 
   private pause(on: boolean, silent = false) {
@@ -614,7 +644,7 @@ export class App {
     if (this.profile) this.p.uiLang = l;
     setLang(l); applyI18n(this.ph); this.paintSettings(); this.save();
     if (this.screen) this.render(this.screen);
-    if (this.play && this.play.entry) { const idx = this.cat.themes.indexOf(this.play.entry) + 1; $('ttl').textContent = `${this.themeLabel(this.play.entry)} ${idx}-${this.play.level}`; }
+    if (this.play && this.play.entry) $('ttl').textContent = `${this.themeLabel(this.play.entry)} · ${t('levelN', { n: this.play.level })}`;
   }
 
   /* ---------- udalosti ---------- */
@@ -688,10 +718,8 @@ export class App {
     $('back').onclick = () => { sfx.tap(); this.stopLevel(); this.show(this.themeId ? 's-levels' : 's-home'); };
     $('gear').onclick = () => { if (this.play && !this.play.ended) this.openMenu(); };
     $('timer').onclick = () => { if ($('menu').classList.contains('on') || !this.play || this.play.ended) return; this.pause(!this.ph.classList.contains('paused')); };
-    const plb = $('plb'), arm = (on: boolean) => { plb.classList.toggle('armed', on); $('plt').textContent = t(on ? 'tapAgain' : 'tapButton'); };
-    plb.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') arm(true); });
-    plb.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') arm(false); });
-    plb.onclick = e => { e.stopPropagation(); if (plb.classList.contains('armed')) { arm(false); this.pause(false); } else { arm(true); sfx.tap(); } };
+    $('plb').onclick = e => { e.stopPropagation(); sfx.tap(); this.pause(false); };
+    $('profBack').onclick = () => { sfx.tap(); this.show('s-home'); };
     $('mag').onclick = () => this.useMagnifier();
     $('tplus').onclick = e => {
       e.stopPropagation(); const pl = this.play; if (!pl) return;

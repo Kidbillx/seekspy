@@ -22,4 +22,6 @@ export function t(key: string, vars: Record<string, string | number> = {}): stri
 /** Prepíše všetky prvky s atribútom data-i. */
 export function applyI18n(root: ParentNode = document) {
   root.querySelectorAll<HTMLElement>('[data-i]').forEach(n => { n.textContent = t(n.dataset.i!); });
+  root.querySelectorAll<HTMLElement>('[data-ia]').forEach(n => { n.setAttribute('aria-label', t(n.dataset.ia!)); });
+  root.querySelectorAll<HTMLElement>('[data-it]').forEach(n => { n.setAttribute('title', t(n.dataset.it!)); });
 }

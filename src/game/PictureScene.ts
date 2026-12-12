@@ -86,7 +86,8 @@ export class PictureScene extends Phaser.Scene {
   hint(it: ThemeItem, seconds: number) {
     this.clearHint();
     const cx = (it.box[0] + it.box[2]) / 2, cy = (it.box[1] + it.box[3]) / 2;
-    const r = Math.max(it.box[2] - it.box[0], it.box[3] - it.box[1]) * 0.75 + 20;
+    // kruh tesne obopína hľadaný predmet, aby nezachytil aj okolité veci
+    const r = Math.max(it.box[2] - it.box[0], it.box[3] - it.box[1]) * 0.55 + 10;
     const W = Math.hypot(this.theme.w, this.theme.h) * 2;
     const shade = this.add.graphics();
     shade.lineStyle(W, 0x0a1432, 0.35).strokeCircle(0, 0, r + W / 2);
