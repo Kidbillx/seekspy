@@ -17,6 +17,11 @@ async function boot() {
   const profile = loadProfile(localStorage, mig);
   initAudio(settings);
   new App(cat, profile, settings);
+  // Meranie štartu: čas od začiatku načítania stránky po prvú obrazovku (DevTools > Performance, tools/meraj-start.mjs)
+  performance.mark('ultraseek-ready');
+  // Phaser sa sťahuje až po prvej obrazovke, v pokoji, aby prvý level nečakal na sieť
+  const idle = (window as any).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 2000));
+  idle(() => { import('./game/PictureScene').catch(() => { /* načíta sa pri prvom leveli */ }); });
 }
 
 // PWA: offline hra a pridanie na plochu (len na https alebo localhost)
