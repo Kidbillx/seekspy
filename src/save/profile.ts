@@ -23,7 +23,7 @@ export interface Profile {
   lastFirst: Record<string, string[]>;
 }
 
-export interface Settings { music: number; sfx: number; voice: number; mute: Record<string, boolean>; voiceType: Voice; rate: number; vibration: boolean }
+export interface Settings { music: number; sfx: number; voice: number; mute: Record<string, boolean>; voiceType: Voice; rate: number; vibration: boolean; training: boolean }
 
 export const PROFILE_KEY = 'ultraseek:profile';
 export const SETTINGS_KEY = 'ultraseek:settings';
@@ -31,7 +31,7 @@ export const SETTINGS_KEY = 'ultraseek:settings';
 export const LEGACY_PROFILE_KEY = 'seekspy-profil';
 export const LEGACY_SETTINGS_KEY = 'seekspy-set';
 
-export const defaultSettings = (): Settings => ({ music: 40, sfx: 80, voice: 90, mute: {}, voiceType: 'dievca', rate: 1, vibration: true });
+export const defaultSettings = (): Settings => ({ music: 40, sfx: 80, voice: 90, mute: {}, voiceType: 'dievca', rate: 1, vibration: true, training: false });
 
 export function newProfile(nick: string, avatar: string, lang: Lang, firstPet: string): Profile {
   return { v: 2, nick, avatar, pet: firstPet, uiLang: lang, wordLang: lang, progress: emptyProgress(), inventory: {}, equipped: {}, tutorialDone: false, lastFirst: {} };

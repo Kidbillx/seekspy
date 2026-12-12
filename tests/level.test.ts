@@ -13,6 +13,14 @@ describe('priebeh levelu', () => {
     expect(h).toEqual({ kind: 'hit', id: 'b', won: false, replacedBy: 'e' });
     expect(r.shown).toEqual(['a', 'e', 'c', 'd']);
   });
+  it('tréning: čas nevyprší a level sa nedá prehrať časom', () => {
+    const r = run({ untimed: true, extraTime: true });
+    expect(r.untimed).toBe(true);
+    expect(r.update(10 * 60 * 60 * 1000)).toBe('running');
+    expect(r.canExtraTime).toBe(false);
+    for (const id of ['a', 'b', 'c', 'd', 'e', 'f']) r.tap(id, 1e9);
+    expect(r.state).toBe('won');
+  });
   it('výhra po nájdení všetkého', () => {
     const r = run();
     for (const id of ['a', 'b', 'c', 'd', 'e', 'f']) r.tap(id, 1000);

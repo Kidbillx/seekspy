@@ -22,7 +22,7 @@ const STAR = '<svg class="s3"><use href="#st3"/></svg>', STAR_E = '<svg class="s
 
 interface Play {
   entry: ThemeEntry; theme: Theme; level: number;
-  run: LevelRun; items: Map<string, ThemeItem>; timer: number; ended: boolean;
+  run: LevelRun; items: Map<string, ThemeItem>; timer: number; ended: boolean; training: boolean;
 }
 
 export class App {
@@ -268,7 +268,7 @@ export class App {
   }
 
   /* ---------- level ---------- */
-  private async startLevel(themeId: string, level: number) {
+  private async startLevel(themeId: string, level: number, training = this.settings.training) {
     const entry = this.entry(themeId);
     const special = !!entry.special;
     if (special && !specialOpen(this.p.progress, this.regularThemes())) { this.toast(t('soon')); return; }
@@ -285,10 +285,10 @@ export class App {
     const order = special ? chosen : shuffleAvoiding(chosen, i => i.id, this.p.lastFirst[key], bub);
     if (!special) this.p.lastFirst[key] = order.slice(0, bub).map(i => i.id);
     const inv = this.p.inventory;
-    const run = new LevelRun({ items: order.map(i => i.id), bubbles: bub, timeLimit: timeLimit(level, special), special,
+    const run = new LevelRun({ items: order.map(i => i.id), bubbles: bub, timeLimit: timeLimit(level, special), untimed: training, special,
       pageOf: plan?.pageOf, startPage: plan ? mainPage(plan.pages) : undefined,
-      shield: (inv.shield ?? 0) > 0, extraTime: (inv.time ?? 0) > 0, magnifier: this.p.progress.magnifiers > 0 });
-    const play: Play = { entry, theme, level, run, items: new Map(order.map(i => [i.id, i])), timer: 0, ended: false };
+      shield: !training && (inv.shield ?? 0) > 0, extraTime: !training && (inv.time ?? 0) > 0, magnifier: training || this.p.progress.magnifiers > 0 });
+    const play: Play = { entry, theme, level, run, items: new Map(order.map(i => [i.id, i])), timer: 0, ended: false, training };
     this.play = play;
     this.show(null);
     playMusic(entry.music);
@@ -319,7 +319,7 @@ export class App {
     if (this.play !== play) return;
     this.ph.classList.remove('paused');
     const intro = $('intro');
-    intro.innerHTML = `<span>${t('findN', { n: order.length })}<small>⏱ ${timeLimit(level, special)} s</small></span>`;
+    intro.innerHTML = `<span>${t('findN', { n: order.length })}<small>⏱ ${training ? '∞' : timeLimit(level, special) + ' s'}</small></span>`;
     intro.classList.remove('on'); void intro.offsetWidth; intro.classList.add('on');
     this.ph.classList.add('introing');
     await new Promise(r => setTimeout(r, 1300));
@@ -414,8 +414,8 @@ export class App {
   private paintTime() {
     const pl = this.play; if (!pl) return;
     const r = pl.run, left = r.timeLeft;
-    $('tsec').textContent = left + ' s';
-    $('timer').classList.toggle('low', left <= 10);
+    $('tsec').textContent = r.untimed ? '∞' : left + ' s';
+    $('timer').classList.toggle('low', !r.untimed && left <= 10);
     $('tplus').classList.toggle('on', r.canExtraTime);
     const lock = $('lock');
     if (r.locked) { lock.classList.add('on'); $('lockn').textContent = String(r.lockLeft); } else lock.classList.remove('on');
@@ -424,8 +424,8 @@ export class App {
   private paintMag() {
     const pl = this.play, m = this.p.progress.magnifiers;
     $('magn').textContent = String(m);
-    $('magn').style.display = pl?.run.magnifierUsed ? 'none' : '';
-    $('mag').classList.toggle('used', !!pl?.run.magnifierUsed || m <= 0);
+    $('magn').style.display = pl?.run.magnifierUsed || pl?.training ? 'none' : '';
+    $('mag').classList.toggle('used', !!pl?.run.magnifierUsed || (m <= 0 && !pl?.training));
   }
 
   private drawPills() {
@@ -470,15 +470,19 @@ export class App {
     const wl = this.p.wordLang, el = $('wcard');
     const rows = LANGS.filter(l => l !== wl).map(l => `<i>${l}</i><span>${esc(it.name[l])}</span>`).join('');
     el.innerHTML = `<b>${esc(this.label(it))}</b><p>${rows}</p>`;
+    el.setAttribute('role', 'button'); el.setAttribute('aria-label', `${t('repeatWord')}: ${this.label(it)}`);
+    el.onclick = e => { e.stopPropagation(); this.say(it); };
     el.classList.add('on');
     clearTimeout(this.wcT); this.wcT = window.setTimeout(() => el.classList.remove('on'), 2200);
   }
   private wcT = 0;
+  /** Povie slovo v jazyku slovíčok (výslovnosť sa dá opakovať ťuknutím na kartu, na slovo v zozname aj po leveli). */
+  private say(it: ThemeItem) { sayWord(it.sound[this.p.wordLang], it.name[this.p.wordLang], this.p.wordLang, this.settings.voiceType); }
 
   private found(it: ThemeItem, won: boolean) {
     const pl = this.play!;
     sfx.found(equippedKey(this.p, 'snd'));
-    sayWord(it.sound[this.p.wordLang], it.name[this.p.wordLang], this.p.wordLang, this.settings.voiceType);
+    this.say(it);
     this.fx().clearHint();
     this.fx().found(it);
     $('prog').children[pl.run.found.length - 1]?.classList.add('on');
@@ -501,6 +505,7 @@ export class App {
   private end() {
     const pl = this.play; if (!pl || pl.ended) return;
     pl.ended = true; clearInterval(pl.timer);
+    if (pl.training) return this.endTraining(pl);
     const res = pl.run.result();
     if (res.extraTimeUsed) this.p.inventory.time = Math.max(0, (this.p.inventory.time ?? 0) - 1);
     const regular = this.regularThemes();
@@ -515,13 +520,14 @@ export class App {
          ${res.stars === 3 && pl.level < LEVELS ? `<button class="btn pill" id="nextLv" style="width:220px;margin:0 auto 14px;padding:0">${t('nextLv')} ▶</button><button class="lnk" id="again">${t('again')}</button>`
            : `<button class="btn pill" id="again" style="width:200px;margin:0 auto;padding:0">${t('again')}</button>`}`
       : `<h2>${t('timeUp')}</h2><p>${t('foundOf', { f: res.found, n: res.total })}</p><button class="btn pill" id="again" style="width:200px;margin:0 auto;padding:0">${t('retry')}</button>`;
-    card.insertAdjacentHTML('beforeend', `<button class="lnk" id="toMap">${t('levelsMap')}</button>`);
+    card.insertAdjacentHTML('beforeend', `<button class="lnk" id="train">${t('trainBtn')}</button><button class="lnk" id="toMap">${t('levelsMap')}</button>`);
     if (reward.specialOpened) { card.insertAdjacentHTML('afterbegin', `<div class="petwin"><b>${t('spOpenT')}</b><small>${t('spOpenM')}</small></div>`); this.confetti(true); sfx.fanfare(); }
     if (reward.pet) card.insertAdjacentHTML('afterbegin', `<div class="petwin">${this.petImg(reward.pet)}<b>${t('petNew')}</b><small>${t('petLupy')}</small></div>`);
     $('over').classList.add('on');
     $('again').onclick = () => { sfx.tap(); this.startLevel(pl.entry.id, pl.level); };
     const next = document.getElementById('nextLv');
     if (next) next.onclick = () => { sfx.ok(); this.startLevel(pl.entry.id, pl.level + 1); };
+    $('train').onclick = () => { sfx.tap(); this.startLevel(pl.entry.id, pl.level, true); };
     $('toMap').onclick = () => { sfx.tap(); $('over').classList.remove('on'); this.stopLevel(); this.show('s-levels'); };
     if (reward.pet) {
       sfx.fanfare(); this.confetti(true);
@@ -533,11 +539,30 @@ export class App {
     }
   }
 
+  /** Koniec tréningu: bez hviezd, mincí a postupu. Dá sa slová si zopakovať, trénovať znova alebo hrať naozaj. */
+  private endTraining(pl: Play) {
+    sfx.win();
+    const words = pl.run.found.map(id => pl.items.get(id)!).map(it => `<button data-w="${esc(it.id)}" aria-label="${esc(t('repeatWord'))}: ${esc(this.label(it))}">${esc(this.label(it))}</button>`).join('');
+    const card = $('card');
+    card.innerHTML = `<h2>${t('great')}</h2><p class="train">${t('trainDone')}</p>
+      <p class="train"><b>${t('levelWords')}</b></p><div class="words">${words}</div>
+      <button class="btn pill" id="real" style="width:220px;margin:0 auto 10px;padding:0">${t('playReal')} ▶</button>
+      <button class="lnk" id="again">${t('trainBtn')}</button><button class="lnk" id="toMap">${t('levelsMap')}</button>`;
+    $('over').classList.add('on');
+    card.querySelector('.words')!.addEventListener('click', e => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-w]'); if (!b) return;
+      const it = pl.items.get(b.dataset.w!); if (it) this.say(it);
+    });
+    $('real').onclick = () => { sfx.ok(); this.startLevel(pl.entry.id, pl.level, false); };
+    $('again').onclick = () => { sfx.tap(); this.startLevel(pl.entry.id, pl.level, true); };
+    $('toMap').onclick = () => { sfx.tap(); $('over').classList.remove('on'); this.stopLevel(); this.show('s-levels'); };
+  }
+
   private useMagnifier() {
     const pl = this.play; if (!pl || pl.ended || this.ph.classList.contains('paused') || this.ph.classList.contains('introing')) return;
-    if (this.p.progress.magnifiers <= 0) { sfx.bad(); this.toast(t('noLupy')); return; }
+    if (!pl.training && this.p.progress.magnifiers <= 0) { sfx.bad(); this.toast(t('noLupy')); return; }
     const id = pl.run.useMagnifier(); if (!id) return;
-    this.p.progress.magnifiers--; this.save();
+    if (!pl.training) { this.p.progress.magnifiers--; this.save(); }
     sfx.tap(); this.paintMag();
     if (pl.entry.special) {
       const pg = pl.run.pageOfItem(id);
@@ -572,6 +597,7 @@ export class App {
     document.querySelectorAll<HTMLElement>('[data-h]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.h === this.settings.voiceType)));
     document.querySelectorAll<HTMLElement>('[data-r]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.r! === this.settings.rate)));
     $('vib').setAttribute('aria-checked', String(this.settings.vibration));
+    $('tr').setAttribute('aria-checked', String(this.settings.training));
     if (this.profile) {
       document.querySelectorAll<HTMLElement>('#mlangs [data-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === this.p.wordLang)));
       document.querySelectorAll<HTMLElement>('#ulangs [data-u]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.u === this.p.uiLang)));
@@ -680,6 +706,12 @@ export class App {
     $('hlasy').onclick = e => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-h]'); if (!b) return; this.settings.voiceType = b.dataset.h as Settings['voiceType']; sfx.tap(); this.paintSettings(); };
     $('rates').onclick = e => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-r]'); if (!b) return; this.settings.rate = +b.dataset.r!; sfx.tap(); this.paintSettings(); };
     $('vib').onclick = () => { this.settings.vibration = !this.settings.vibration; buzz(40); this.paintSettings(); };
+    $('tr').onclick = () => { this.settings.training = !this.settings.training; sfx.tap(); this.paintSettings(); this.saveSet(); };
+    $('pills').addEventListener('click', e => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-id]'), pl = this.play;
+      if (!b || !pl || pl.ended || this.ph.classList.contains('paused') || this.ph.classList.contains('introing')) return;
+      const it = pl.items.get(b.dataset.id!); if (it) this.say(it);
+    });
     $('ulangs').onclick = e => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-u]'); if (b) { sfx.tap(); this.setUiLang(b.dataset.u as Lang); } };
     $('mlangs').onclick = e => {
       const b = (e.target as HTMLElement).closest<HTMLElement>('[data-l]'); if (!b || !this.profile) return;

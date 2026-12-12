@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { migrate, loadProfile, saveProfile, loadSettings, PROFILE_KEY, LEGACY_PROFILE_KEY, LEGACY_SETTINGS_KEY } from '../src/save/profile';
+import { migrate, loadProfile, saveProfile, loadSettings, defaultSettings, PROFILE_KEY, LEGACY_PROFILE_KEY, LEGACY_SETTINGS_KEY } from '../src/save/profile';
 import { hitTest } from '../src/logic/hit';
 import { shuffleAvoiding, mulberry32 } from '../src/logic/random';
 
@@ -53,5 +53,13 @@ describe('zásah a miešanie', () => {
       if (prev) expect([...first].sort().join()).not.toBe([...prev].sort().join());
       prev = first;
     }
+  });
+});
+
+describe('nastavenia: tréning', () => {
+  it('predvolene vypnutý a starý uložený stav ho dostane doplnený', () => {
+    expect(defaultSettings().training).toBe(false);
+    const store = { getItem: () => JSON.stringify({ music: 10 }), setItem() {}, removeItem() {} };
+    expect(loadSettings(store as any).training).toBe(false);
   });
 });
