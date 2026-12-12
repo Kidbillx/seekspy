@@ -193,7 +193,7 @@
  "themesHint": "Scroll down: {n} themes",
  "themesMore": "More themes",
  "themesList": "Theme list",
- "coinsWhy": "+{c} coins = {s} new ★ × {p} coins (level {n})",
+ "coinsWhy": "Coins: {s} new ★ × {p} coins (level {n})",
  "coinsNone": "Coins are only for new stars. You already have {b} ★ on this level.",
  "coinsLose": "A lost level gives no stars or coins.",
  "ariaLockedNeed": "locked, needs at least {s} ★ on level {m}"

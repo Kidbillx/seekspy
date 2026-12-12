@@ -193,7 +193,7 @@
  "themesHint": "Nach unten scrollen: {n} Themen",
  "themesMore": "Weitere Themen",
  "themesList": "Themenliste",
- "coinsWhy": "+{c} Münzen = {s} neue ★ × {p} Münzen (Level {n})",
+ "coinsWhy": "Münzen: {s} neue ★ × {p} Münzen (Level {n})",
  "coinsNone": "Münzen gibt es nur für neue Sterne. Dieses Level hast du schon mit {b} ★.",
  "coinsLose": "Für ein verlorenes Level gibt es weder Sterne noch Münzen.",
  "ariaLockedNeed": "gesperrt, braucht mindestens {s} ★ in Level {m}"

@@ -193,7 +193,7 @@
  "themesHint": "Fais défiler vers le bas : {n} thèmes",
  "themesMore": "Plus de thèmes",
  "themesList": "Liste des thèmes",
- "coinsWhy": "+{c} pièces = {s} ★ nouvelles × {p} pièces (niveau {n})",
+ "coinsWhy": "Pièces : {s} ★ nouvelles × {p} pièces (niveau {n})",
  "coinsNone": "Les pièces sont données uniquement pour les nouvelles étoiles. Tu as déjà {b} ★ à ce niveau.",
  "coinsLose": "Un niveau perdu ne donne ni étoiles ni pièces.",
  "ariaLockedNeed": "verrouillé, nécessite au moins {s} ★ au niveau {m}"

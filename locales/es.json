@@ -193,7 +193,7 @@
  "themesHint": "Desliza hacia abajo: {n} temas",
  "themesMore": "Más temas",
  "themesList": "Lista de temas",
- "coinsWhy": "+{c} monedas = {s} ★ nuevas × {p} monedas (nivel {n})",
+ "coinsWhy": "Monedas: {s} ★ nuevas × {p} monedas (nivel {n})",
  "coinsNone": "Las monedas son solo por estrellas nuevas. Ya tienes {b} ★ en este nivel.",
  "coinsLose": "Un nivel perdido no da estrellas ni monedas.",
  "ariaLockedNeed": "bloqueado, necesita al menos {s} ★ en el nivel {m}"

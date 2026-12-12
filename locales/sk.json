@@ -193,7 +193,7 @@
  "themesHint": "Posúvaj nadol: {n} tém",
  "themesMore": "Ďalšie témy",
  "themesList": "Zoznam tém",
- "coinsWhy": "+{c} mincí = {s} nových ★ × {p} mincí (level {n})",
+ "coinsWhy": "Mince: {s} nových ★ × {p} mincí (level {n})",
  "coinsNone": "Mince sú len za nové hviezdy. Tento level už máš na {b} ★.",
  "coinsLose": "Za prehraný level nie sú hviezdy ani mince.",
  "ariaLockedNeed": "zamknutý, treba aspoň {s} ★ v leveli {m}"
