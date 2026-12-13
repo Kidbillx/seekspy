@@ -124,7 +124,7 @@ h1{font:800 clamp(32px,4vw,46px)/1.05 'Baloo 2',sans-serif;letter-spacing:-.02em
 .chalk{position:absolute;color:rgba(255,255,255,.28);font:700 24px/1 'Baloo 2',sans-serif;pointer-events:none;white-space:nowrap;text-shadow:0 0 1px rgba(255,255,255,.4)}
 .bok{position:absolute;pointer-events:none;color:rgba(255,255,255,.55);font:800 30px/1 'Baloo 2',sans-serif;animation:bok .5s ease-out}
 @keyframes bok{from{transform:scale(.3);opacity:0}}
-.tray{position:absolute;left:0;right:0;bottom:0;height:25px;background:url(img/tab-tray.webp) center bottom/100% auto no-repeat;pointer-events:none;z-index:2}
+.tray{position:absolute;left:0;right:0;bottom:0;height:25px;background:url(/img/board/tab-tray.webp) center bottom/100% auto no-repeat;pointer-events:none;z-index:2}
 .tray-old:before{content:'';position:absolute;left:30px;top:-6px;width:34px;height:7px;border-radius:4px;background:#F4F1E6}
 .tray-old:after{content:'';position:absolute;right:46px;top:-7px;width:30px;height:9px;border-radius:3px;background:#F1D36A;box-shadow:12px 0 0 #6E8FD8}
 .barr{position:absolute;top:50%;margin-top:-26px;width:26px;height:52px;border:0;background:rgba(255,255,255,.14);color:#fff;font:800 26px/48px 'Baloo 2',sans-serif;border-radius:14px;z-index:3;display:none;cursor:pointer;padding:0}
@@ -479,7 +479,7 @@ body.full .pill .th{width:34px;height:34px;top:-8px}
 body.full .pill{padding-left:32px}
 
 /* Veľká výzva: tabuľa */
-.tray{background-image:url(img/board/tab-tray.webp)}
+.tray{background-image:url(/img/board/tab-tray.webp)}
 .board{height:auto;width:auto;display:none}
 .sp .board{display:block}
 .board .pg{height:100%;background-size:100% 100%}
