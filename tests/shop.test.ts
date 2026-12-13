@@ -6,7 +6,7 @@ const prof = (coins: number) => { const p = newProfile('Test', 'a', 'sk' as any,
 
 describe('obchod', () => {
   it('ceny sú pevné', () => {
-    expect(HELP_ITEMS.map(i => [i.id, i.price])).toEqual([['mag1', 10], ['mag3', 30], ['time', 15], ['shield', 20]]);
+    expect(HELP_ITEMS.map(i => [i.id, i.price])).toEqual([['mag1', 10], ['mag3', 25], ['time', 15], ['shield', 20]]);
   });
   it('kúpa lupy', () => {
     const p = prof(25); const m = p.progress.magnifiers;
@@ -17,7 +17,7 @@ describe('obchod', () => {
     const p = prof(100); const m = p.progress.magnifiers;
     buyHelp(p, 'mag3'); buyHelp(p, 'time'); buyHelp(p, 'shield');
     expect(p.progress.magnifiers).toBe(m + 3); expect(p.inventory.time).toBe(1); expect(p.inventory.shield).toBe(1);
-    expect(p.progress.coins).toBe(35);
+    expect(p.progress.coins).toBe(40);
   });
   it('nedostatok mincí nič nezmení', () => {
     const p = prof(9);

@@ -24,6 +24,8 @@ const STAR = '<svg class="s3"><use href="#st3"/></svg>', STAR_E = '<svg class="s
 interface Play {
   entry: ThemeEntry; theme: Theme; level: number;
   run: LevelRun; items: Map<string, ThemeItem>; timer: number; ended: boolean; training: boolean;
+  /** Vec, ktorú ukázala lupa; v zozname ostane zvýraznená, kým sa nenájde. */
+  lupaId?: string;
 }
 
 export class App {
@@ -52,7 +54,8 @@ export class App {
       setTimeout(() => this.daily(), 600);
     } else {
       setLang(this.guessLang());
-      this.renderHello();
+      // Jazyk zvolený na webe sa použije rovno: výber jazyka sa preskočí (dá sa zmeniť tlačidlom Späť alebo v Nastaveniach).
+      if (this.webLang()) this.startSetup(); else this.renderHello();
     }
     applyI18n(this.ph);
   }
@@ -72,9 +75,14 @@ export class App {
   private themeNames: Record<string, Record<Lang, string>> = {};
   private forceTut = false;
 
+  private webLang(): Lang | null {
+    try { const w = localStorage.getItem('ultraseek-web-lang'); if (w && (LANGS as readonly string[]).includes(w)) return w as Lang; } catch { /* bez úložiska */ }
+    return null;
+  }
+
   private guessLang(): Lang {
     // jazyk zvolený na webe ultraseek.eu sa prenesie do hry
-    try { const w = localStorage.getItem('ultraseek-web-lang'); if (w && (LANGS as readonly string[]).includes(w)) return w as Lang; } catch { /* bez úložiska */ }
+    const w = this.webLang(); if (w) return w;
     const l = (navigator.language || 'sk').slice(0, 2) as Lang;
     return (LANGS as readonly string[]).includes(l) ? l : 'en';
   }
@@ -238,7 +246,6 @@ export class App {
       const avs = [...this.cat.avatars].sort((a, b) => (a.voice === b.voice ? 0 : a.voice === 'dievca' ? -1 : 1));
       $('avs').innerHTML = avs.map(a => `<button class="av" data-a="${a.id}" style="background:${a.color}" aria-label="${t('avN_' + a.name)}" aria-pressed="${a.id === this.draftAvatar}">${this.avImg(a.id)}</button>`).join('');
       this.nickCheck();
-      $('profBack').hidden = !this.profile;
     }
     if (id === 's-home') {
       const a = this.avatar(this.p.avatar);
@@ -260,6 +267,12 @@ export class App {
   private fitNick() {
     const b = $('meNick'); let f = 19; b.style.fontSize = f + 'px';
     while (b.scrollWidth > b.clientWidth && f > 12) { f--; b.style.fontSize = f + 'px'; }
+  }
+
+  /** Prvé spustenie: obrazovka profilu (prezývka a avatar). */
+  private startSetup() {
+    if (!this.draftAvatar) this.draftAvatar = this.cat.avatars[0].id;
+    $('hello').classList.remove('on'); this.show('s-profile');
   }
 
   private renderHello() {
@@ -487,7 +500,7 @@ export class App {
     const fsize = (w: string) => (w.length > 16 ? 14 : w.length > 12 ? 15 : 16);
     $('pills').innerHTML = pl.run.shown.map(id => {
       const it = pl.items.get(id)!, w = this.label(it);
-      return `<button class="btn pill" data-id="${id}" style="font-size:${fsize(w)}px"><span class="th" style="background-image:url(${it.cut.src}),radial-gradient(circle at 35% 30%,#fff,#CFE6FF)"></span><span class="lbl">${esc(w)}</span></button>`;
+      return `<button class="btn pill${id === pl.lupaId ? ' lupa' : ''}" data-id="${id}" style="font-size:${fsize(w)}px"><span class="th" style="background-image:url(${it.cut.src}),radial-gradient(circle at 35% 30%,#fff,#CFE6FF)"></span><span class="lbl">${esc(w)}</span></button>`;
     }).join('') + this.moreTile(pl);
     const P = $('pills'); let n = 0;
     while (P.scrollHeight > P.clientHeight + 2 && n++ < 2) P.querySelectorAll<HTMLElement>('.pill').forEach(b => { b.style.fontSize = parseFloat(b.style.fontSize) - 1 + 'px'; });
@@ -650,8 +663,9 @@ export class App {
       if (pg !== pl.run.page) { pl.run.setPage(pg); this.board.goto(pg); this.drawPills(); }
     }
     this.fx().hint(pl.items.get(id)!, MAGNIFIER_SECONDS);
-    const pill = $('pills').querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`);
-    pill?.classList.add('lupa'); setTimeout(() => pill?.classList.remove('lupa'), MAGNIFIER_SECONDS * 1000);
+    // Hľadaná vec ostane v zozname zvýraznená, kým ju hráč nenájde (kruh na obrázku zmizne po MAGNIFIER_SECONDS).
+    pl.lupaId = id;
+    $('pills').querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`)?.classList.add('lupa');
   }
 
   private pause(on: boolean, silent = false) {
@@ -729,8 +743,7 @@ export class App {
     $('hlangs').onclick = e => {
       const b = (e.target as HTMLElement).closest<HTMLElement>('[data-u]'); if (!b) return;
       setLang(b.dataset.u as Lang); applyI18n(this.ph);
-      this.draftAvatar = this.cat.avatars[0].id;
-      $('hello').classList.remove('on'); sfx.ok(); this.show('s-profile');
+      sfx.ok(); this.startSetup();
     };
     $<HTMLInputElement>('nick').oninput = () => {
       this.draftNick = $<HTMLInputElement>('nick').value.replace(/[<>]/g, '').slice(0, 12);
@@ -790,7 +803,12 @@ export class App {
     $('gear').onclick = () => { if (this.play && !this.play.ended) this.openMenu(); };
     $('timer').onclick = () => { if ($('menu').classList.contains('on') || !this.play || this.play.ended) return; this.pause(!this.ph.classList.contains('paused')); };
     $('plb').onclick = e => { e.stopPropagation(); sfx.tap(); this.pause(false); };
-    $('profBack').onclick = () => { sfx.tap(); this.show('s-home'); };
+    $('profBack').onclick = () => {
+      sfx.tap();
+      // Pri prvom spustení ešte nie je profil: Späť vráti na výber jazyka, nie na prázdnu domovskú obrazovku.
+      if (!this.profile) { this.show(null); this.renderHello(); return; }
+      this.show('s-home');
+    };
     $('mag').onclick = () => this.useMagnifier();
     const shb = $('shb'); shb.onclick = () => { sfx.tap(); this.toast(t('shieldInfo')); };
     shb.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); shb.click(); } };

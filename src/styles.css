@@ -539,3 +539,8 @@ input:focus-visible{outline:4px solid #FFC83D;outline-offset:2px;box-shadow:none
 .card p.why{margin-top:-4px;font-size:13px;color:#5E6B7E}
 #tscroll{scroll-padding-block:12px 72px}
 #tgrid{padding-bottom:72px}
+
+/* Atribút hidden má prednosť pred display z tried (.btn má display:flex). */
+[hidden]{display:none!important}
+/* Pri výbere jazyka (prvé spustenie) za oknom nepresvitá prázdny level. */
+.phone:has(#hello.on) :is(.top,.mid,.scene,.subs,.prog){visibility:hidden}

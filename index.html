@@ -20,8 +20,8 @@
 <div class="phone sC" id="ph">
 <div class="top">
 <button class="btn back" aria-label="Späť" data-ia="ariaBack" id="back"><svg viewBox="0 0 30 26"><path d="M13 1 L1 13 L13 25 V18 H27 Q29 18 29 16 V10 Q29 8 27 8 H13 Z" fill="#fff"/></svg></button>
-<div class="ttl" id="ttl">Vianoce 1-1</div>
-<span class="hst gcoin"><svg class="s3"><use href="#coin3"/></svg><i id="coins">120</i></span>
+<div class="ttl" id="ttl"></div>
+<span class="hst gcoin"><svg class="s3"><use href="#coin3"/></svg><i id="coins"></i></span>
 <button class="btn gear" id="gear" aria-label="Nastavenia" data-ia="ariaSettings"><svg viewBox="0 0 28 28"><path fill="#fff" d="M12 1h4l.7 3.4 2.4 1 2.9-1.9 2.8 2.8-1.9 2.9 1 2.4L27 12v4l-3.4.7-1 2.4 1.9 2.9-2.8 2.8-2.9-1.9-2.4 1L16 27h-4l-.7-3.4-2.4-1-2.9 1.9-2.8-2.8 1.9-2.9-1-2.4L1 16v-4l3.4-.7 1-2.4-1.9-2.9 2.8-2.8 2.9 1.9 2.4-1z"/><circle cx="14" cy="14" r="4.5" fill="var(--dk)"/></svg></button>
 </div>
 <div class="mid">
@@ -36,7 +36,7 @@
 <div class="over" id="leave"><div class="card"><h2 data-i="leaveQ">Naozaj odísť?</h2><p data-i="leaveP">Postup v tomto leveli sa stratí.</p><button class="btn pill" id="leaveStay" style="width:200px;margin:0 auto 10px;padding:0" data-i="stay">Zostať</button><button class="lnk" id="leaveGo" data-i="leaveGo">Odísť</button></div></div>
 <div class="over" id="bonus"><div class="card"><img class="bigicon" src="img/ui/lupy.webp" alt="" style="width:96px;height:96px;margin:0 auto"><h2 data-i="bonusT">+1 lupa!</h2><p data-i="dayBonus">Denný bonus!</p><button class="btn pill" id="bonusOk" style="width:200px;margin:0 auto;padding:0" data-i="ok">Super</button></div></div>
 <div class="scr" id="s-profile">
-<div class="shead"><button class="btn back sb" id="profBack" data-ia="ariaBack" aria-label="Späť" hidden><svg viewBox="0 0 30 26"><path d="M13 1 L1 13 L13 25 V18 H27 Q29 18 29 16 V10 Q29 8 27 8 H13 Z" fill="#fff"/></svg></button><h3 data-i="profile">Tvoj profil</h3><span></span></div>
+<div class="shead"><button class="btn back sb" id="profBack" data-ia="ariaBack" aria-label="Späť"><svg viewBox="0 0 30 26"><path d="M13 1 L1 13 L13 25 V18 H27 Q29 18 29 16 V10 Q29 8 27 8 H13 Z" fill="#fff"/></svg></button><h3 data-i="profile">Tvoj profil</h3><span></span></div>
 <div class="sbody">
 <label class="lab" for="nick" data-i="nick">Prezývka</label>
 <input id="nick" maxlength="12" autocomplete="off" spellcheck="false">
@@ -47,9 +47,9 @@
 <button class="btn pill big" id="profOk" data-i="done">Hotovo</button>
 </div></div>
 <div class="scr" id="s-home">
-<div class="htop"><div class="hbar"><button class="me" id="meBtn" aria-label="Profil" data-ia="ariaProfile"><span class="av" id="meAv"></span><b id="meNick">Hráč</b></button><span class="hst" id="meStars"><svg class="s3"><use href="#st3"/></svg><i>8</i></span><span class="hst"><svg class="s3"><use href="#coin3"/></svg><i id="hCoins">120</i></span><button class="hgear" id="hGear" aria-label="Nastavenia" data-ia="ariaSettings"><svg viewBox="0 0 28 28"><path fill="#fff" d="M12 1h4l.7 3.4 2.4 1 2.9-1.9 2.8 2.8-1.9 2.9 1 2.4L27 12v4l-3.4.7-1 2.4 1.9 2.9-2.8 2.8-2.9-1.9-2.4 1L16 27h-4l-.7-3.4-2.4-1-2.9 1.9-2.8-2.8 1.9-2.9-1-2.4L1 16v-4l3.4-.7 1-2.4-1.9-2.9 2.8-2.8 2.9 1.9 2.4-1z"/><circle cx="14" cy="14" r="4.5" fill="#1E3F7A"/></svg></button></div></div>
+<div class="htop"><div class="hbar"><button class="me" id="meBtn" aria-label="Profil" data-ia="ariaProfile"><span class="av" id="meAv"></span><b id="meNick"></b></button><span class="hst" id="meStars"><svg class="s3"><use href="#st3"/></svg><i></i></span><span class="hst"><svg class="s3"><use href="#coin3"/></svg><i id="hCoins"></i></span><button class="hgear" id="hGear" aria-label="Nastavenia" data-ia="ariaSettings"><svg viewBox="0 0 28 28"><path fill="#fff" d="M12 1h4l.7 3.4 2.4 1 2.9-1.9 2.8 2.8-1.9 2.9 1 2.4L27 12v4l-3.4.7-1 2.4 1.9 2.9-2.8 2.8-2.9-1.9-2.4 1L16 27h-4l-.7-3.4-2.4-1-2.9 1.9-2.8-2.8 1.9-2.9-1-2.4L1 16v-4l3.4-.7 1-2.4-1.9-2.9 2.8-2.8 2.9 1.9 2.4-1z"/><circle cx="14" cy="14" r="4.5" fill="#1E3F7A"/></svg></button></div></div>
 <div class="logo hlogo">ULTRA<span>SEEK</span></div>
-<div class="stage2"><div class="say" id="say">Ahoj!</div><button class="petbig" id="homePet" aria-label="Maznáčik" data-ia="ariaPet"></button><div class="podium"></div></div>
+<div class="stage2"><div class="say" id="say"></div><button class="petbig" id="homePet" aria-label="Maznáčik" data-ia="ariaPet"></button><div class="podium"></div></div>
 <button class="btn pill play" id="playBtn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg><span data-i="play">Hrať</span></button>
 <div class="hrow">
 <button class="btn round" id="roomBtn"><img class="ri" src="img/ui/izba.webp" alt=""><span data-i="room">Moja izba</span></button>

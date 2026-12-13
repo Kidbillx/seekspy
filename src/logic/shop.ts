@@ -4,7 +4,7 @@ import type { Profile } from '../save/profile';
 export interface HelpItem { id: string; icon: string; price: number; mags?: number; inv?: 'time' | 'shield' }
 export const HELP_ITEMS: HelpItem[] = [
   { id: 'mag1', icon: '🔍', price: 10, mags: 1 },
-  { id: 'mag3', icon: '🔎', price: 30, mags: 3 },
+  { id: 'mag3', icon: '🔎', price: 25, mags: 3 },
   { id: 'time', icon: '⏱️', price: 15, inv: 'time' },
   { id: 'shield', icon: '🛡️', price: 20, inv: 'shield' },
 ];
@@ -37,9 +37,9 @@ export const COS_ITEMS: CosItem[] = [
   { id: 'a_glasses', group: 'acc', icon: '🕶️', price: 40, key: 'okuliare' },
   { id: 'a_scarf', group: 'acc', icon: '🧣', price: 35, key: 'sal' },
   { id: 'a_crown', group: 'acc', icon: '👑', price: 60, key: 'korunka' },
-  { id: 'fr_gold', group: 'frame', icon: '🟡', price: 25, key: 'gold' },
+  { id: 'fr_gold', group: 'frame', icon: '🟡', price: 50, key: 'gold' },
   { id: 'fr_rain', group: 'frame', icon: '🌈', price: 35, key: 'rainbow' },
-  { id: 'fr_chalk', group: 'frame', icon: '🟢', price: 50, key: 'chalk' },
+  { id: 'fr_chalk', group: 'frame', icon: '🟢', price: 25, key: 'chalk' },
   { id: 'bub_green', group: 'bub', icon: '🟩', price: 20, key: 'green' },
   { id: 'bub_purple', group: 'bub', icon: '🟪', price: 25, key: 'purple' },
   { id: 'bub_pink', group: 'bub', icon: '🩷', price: 30, key: 'pink' },
