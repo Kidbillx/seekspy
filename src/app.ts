@@ -121,6 +121,7 @@ export class App {
     document.body.classList.toggle('full', full);
     document.body.classList.toggle('wide', wide);
     if (this.play) this.layoutScene(this.play.theme);
+    else if (this.screen === 's-levels' && this.themeId === 'halloween') this.renderLevels(true);
   }
 
   /* ---------- obrazovky ---------- */
@@ -301,6 +302,8 @@ export class App {
   private renderLevels(final = false) {
     const e = this.entry(this.themeId), stars = themeStars(this.p.progress, e.id), cur = unlockedLevel(this.p.progress, e.id);
     const el = $('path'), W = el.clientWidth || 390, H = mapHeight(LEVELS, el.clientHeight || 700), m = e.map;
+    const halloween = e.id === 'halloween';
+    $('s-levels').classList.toggle('halloween-map', halloween);
     const tok = ++this.mapTok, keep = final ? el.scrollTop : -1;
     const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const shown = final || calm ? cur : Math.min(cur, this.mapCur[e.id] ?? cur); // levely odomknuté na obrazovke
@@ -312,12 +315,15 @@ export class App {
     const d = smoothPath(pts), pc = m?.path ?? '#B98A4E';
     const petId = e.special ? (this.p.progress.specialWins < (e.pets?.length ?? 0) ? e.pets![this.p.progress.specialWins] : null) : e.pet;
     const got = !e.special && stars[LEVELS - 1] >= 3;
-    const land = `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="150" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${sand}" stroke-width="124" stroke-linecap="round" stroke-linejoin="round"/>` +
+    const land = halloween
+      // Obraz je za celou mapou; cesta zostáva vektorová a sleduje skutočné body levelov.
+      ? `<path class="hw-route" d="${d}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="150" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${sand}" stroke-width="124" stroke-linecap="round" stroke-linejoin="round"/>` +
       pts.map(([x, y]) => `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="104" ry="82" fill="#fff" fill-opacity=".45"/><ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="92" ry="70" fill="${sand}"/>`).join('');
-    const trail = `<path d="${d}" fill="none" stroke="${pc}" stroke-width="9" stroke-dasharray="2 17" stroke-linecap="round" stroke-linejoin="round"/>` +
+    const trail = `<path d="${d}" fill="none" stroke="${pc}" ${halloween ? 'stroke-width="7" stroke-dasharray="7 12"' : 'stroke-width="9" stroke-dasharray="2 17"'} stroke-linecap="round" stroke-linejoin="round"/>` +
       `<mask id="trm" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><path id="trmp" d="${d}" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-dasharray="0 99999"/></mask>` +
-      `<path id="trdone" d="${d}" fill="none" stroke="#FFD21F" stroke-width="13" stroke-dasharray="2 17" stroke-linecap="round" stroke-linejoin="round" mask="url(#trm)" style="filter:drop-shadow(0 0 3px #fff) drop-shadow(0 1px 1px rgba(120,70,0,.6))"/>`;
-    const deco = decoPoints(m?.deco ?? [], pts, W, H).map(([em, x, y, sz]) => `<span class="dc" aria-hidden="true" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;font-size:${sz}px">${em}</span>`).join('');
+      `<path id="trdone" d="${d}" fill="none" stroke="#FFD21F" ${halloween ? 'stroke-width="10" stroke-dasharray="8 11"' : 'stroke-width="13" stroke-dasharray="2 17"'} stroke-linecap="round" stroke-linejoin="round" mask="url(#trm)" style="filter:drop-shadow(0 0 3px #fff) drop-shadow(0 1px 1px rgba(120,70,0,.6))"/>`;
+    const deco = halloween ? '' : decoPoints(m?.deco ?? [], pts, W, H).map(([em, x, y, sz]) => `<span class="dc" aria-hidden="true" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;font-size:${sz}px">${em}</span>`).join('');
     const [tx, ty] = pts[LEVELS - 1], side = tx > W / 2 ? -1 : 1;
     const pet = petId ? this.petOf(petId) : null;
     const reward = pet ? `<div class="rwsil${got ? ' got' : ''}" aria-hidden="true" style="left:${Math.max(56, Math.min(W - 56, tx + side * 100))}px;top:${ty - 14}px">${this.petImg(petId!)}${got ? '' : '<b>?</b>'}</div>` +
@@ -328,7 +334,7 @@ export class App {
     }).join('');
     const rest = (i: number) => [pts[i][0] + (pts[i][0] > W / 2 ? -56 : 56), pts[i][1] + 30];
     const [px, py] = rest(shown - 1);
-    el.innerHTML = `<div class="mapw" style="height:${H}px;background:linear-gradient(${water[0]},${water[1]})"><svg class="rd" viewBox="0 0 ${W} ${H}">${land}${trail}</svg>${deco}${reward}${nodes}<div class="mpetw" id="mpetw" style="left:${px}px;top:${py}px"><span class="pp">${this.petImg(this.p.pet)}</span></div></div>`;
+    el.innerHTML = `<div class="mapw" style="height:${H}px${halloween ? '' : `;background:linear-gradient(${water[0]},${water[1]})`}"><svg class="rd" viewBox="0 0 ${W} ${H}">${land}${trail}</svg>${deco}${reward}${nodes}<div class="mpetw" id="mpetw" style="left:${px}px;top:${py}px"><span class="pp">${this.petImg(this.p.pet)}</span></div></div>`;
     const lv = $('lvPlay'); lv.textContent = t('playLevel', { n: shown }); lv.dataset.n = String(shown);
     el.scrollTop = keep >= 0 ? keep : Math.max(0, pts[shown - 1][1] - el.clientHeight * 0.55);
 
@@ -400,6 +406,7 @@ export class App {
     this.show(null);
     playMusic(entry.music);
     this.ph.classList.toggle('sp', special);
+    this.ph.classList.toggle('halloween-play', entry.id === 'halloween');
     this.layoutScene(theme);
     $('over').classList.remove('on');
     $('prog').innerHTML = order.map(() => '<i></i>').join('');
@@ -506,6 +513,8 @@ export class App {
   }
 
   private stopLevel() {
+    this.ph.classList.remove('halloween-play');
+    $('card').classList.remove('halloween-win');
     this.clearWordCard();
     if (this.play) { clearInterval(this.play.timer); this.play = null; }
     // Mimo hry nesmú v strome prístupnosti zostať staré hodnoty z posledného levelu.
@@ -659,6 +668,8 @@ export class App {
     $('coins').textContent = String(this.p.progress.coins);
     if (res.won) { sfx.win(); this.confetti(); } else sfx.lose();
     const card = $('card');
+    const halloweenWin = pl.entry.id === 'halloween' && reward.pet === pl.entry.pet && !!reward.pet;
+    card.classList.toggle('halloween-win', halloweenWin);
     card.innerHTML = res.won
       ? `<h2>${t('great')}</h2><div class="stars">${[1, 2, 3].map(i => (i <= res.stars ? `<em style="animation-delay:${i * 0.18}s"><svg class="s3"><use href="#st3"/></svg></em>` : `<s>${STAR_E}</s>`)).join('')}</div>
          <p>${t('result', { s: res.timeLeft, e: res.errors, c: reward.coins })}</p>
@@ -669,7 +680,16 @@ export class App {
     card.insertAdjacentHTML('beforeend', `<button class="lnk" id="train">${t('trainBtn')}</button><button class="lnk" id="toMap">${t('levelsMap')}</button>`);
     if (reward.specialOpened) { card.insertAdjacentHTML('afterbegin', `<div class="petwin"><b>${t('spOpenT')}</b><small>${t('spOpenM')}</small></div>`); this.confetti(true); sfx.fanfare(); }
     if (reward.pet) card.insertAdjacentHTML('afterbegin', `<div class="petwin">${this.petImg(reward.pet)}<b>${t('petNew')}</b><small>${t('petLupy')}</small></div>`);
+    if (halloweenWin && reward.pet) {
+      const petWin = card.querySelector('.petwin')!;
+      card.querySelector('h2')?.remove();
+      card.querySelector('.stars')?.after(petWin);
+      petWin.querySelector('b')?.remove();
+      petWin.insertAdjacentHTML('beforebegin', `<h2>${esc(t('petUnlockedTitle', { p: this.petOf(reward.pet)?.name ?? reward.pet }))}</h2>`);
+      card.insertAdjacentHTML('afterbegin', `<div class="hw-win-title">${esc(this.themeLabel(pl.entry))}</div>`);
+    }
     $('over').classList.add('on');
+    if (halloweenWin) $('over').scrollTop = 0;
     $('again').onclick = () => { sfx.tap(); this.startLevel(pl.entry.id, pl.level, pl.training); };
     const next = document.getElementById('nextLv');
     if (next) next.onclick = () => { sfx.ok(); this.startLevel(pl.entry.id, pl.level + 1, pl.training); };
@@ -682,6 +702,7 @@ export class App {
       room.className = 'btn pill'; room.style.cssText = 'width:220px;margin:0 auto 10px;padding:0'; room.textContent = t('toRoom');
       room.onclick = () => { sfx.tap(); $('over').classList.remove('on'); this.stopLevel(); this.show('s-room'); };
       card.querySelector('.petwin')!.after(room);
+      if (halloweenWin) room.classList.add('hw-room');
     }
   }
 

@@ -60,18 +60,11 @@
    "icon": "🎃",
    "card": "img/scenes/halloween.webp",
    "map": {
-    "layout": "zigzag",
-    "path": "#FFF3D6",
+    "layout": "beach",
+    "path": "#F8B477",
     "water": [
-     "#5B3A8E",
-     "#2E1B57"
-    ],
-    "sand": "#C98A4B",
-    "deco": [
-     "🎃",
-     "🦇",
-     "👻",
-     "🕸️"
+     "#35205B",
+     "#211639"
     ]
    }
   },

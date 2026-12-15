@@ -11,6 +11,7 @@ Každá téma má mapu 10 levelov (level 1 dole, level 10 hore s darom). Vzhľad
 | `zigzag` | striedavo vľavo a vpravo | dynamické témy (šport, Halloween) |
 | `wave` | jemná vlna cez stred | pokojné témy (more, domov, mesto) |
 | `serpentine` | vľavo, stred, vpravo, stred | témy s dlhším dejom (Vianoce, farma, záhrada) |
+| `beach` | mierne kľukatá cestička bližšie k stredu | Halloween (cesta po kamennom chodníku na obrázku) |
 
 - `path`: farba bodkovanej cesty (voliteľné, predvolene krémová).
 - `pts`: voliteľne vlastných 10 bodov `[x, y]` v pomeroch 0–1 (x zľava, y zhora, level 1 prvý). Použije sa namiesto šablóny.
