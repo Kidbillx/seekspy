@@ -136,6 +136,8 @@
  "tip1": "Stuck? Use the magnifier.",
  "tip2": "Get 3 stars for a bonus magnifier!",
  "tip3": "Tap a word to hear it.",
+ "playLevel": "Play level {n}",
+ "rwSign": "Reward for 3 ★ on level 10",
  "need3": "Level {n} opens after at least {s} ★ on level {m}.",
  "need3pet": "Get 3 stars and this theme's pet is yours.",
  "demoOnly": "In this demo you can play Christmas and Sport.",

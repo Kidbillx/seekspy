@@ -136,6 +136,8 @@
  "tip1": "Steckst du fest? Nimm die Lupe.",
  "tip2": "3 Sterne bringen eine Extra-Lupe!",
  "tip3": "Tippe auf ein Wort und hör es dir an.",
+ "playLevel": "Level {n} spielen",
+ "rwSign": "Belohnung für 3 ★ in Level 10",
  "need3": "Level {n} öffnet sich ab mindestens {s} ★ in Level {m}.",
  "need3pet": "Hol 3 Sterne und das Haustier dieses Themas gehört dir.",
  "demoOnly": "In dieser Demo spielbar: Weihnachten und Sport.",
