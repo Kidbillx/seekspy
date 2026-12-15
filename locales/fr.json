@@ -136,6 +136,8 @@
  "tip1": "Bloqué ? Utilise la loupe.",
  "tip2": "3 étoiles = une loupe en plus !",
  "tip3": "Touche un mot pour l’écouter.",
+ "playLevel": "Jouer niveau {n}",
+ "rwSign": "Récompense pour 3 ★ au niveau 10",
  "need3": "Le niveau {n} s'ouvre avec au moins {s} ★ au niveau {m}.",
  "need3pet": "Obtiens 3 étoiles et l’animal de ce thème est à toi.",
  "demoOnly": "Dans cette démo : Noël et Sport.",

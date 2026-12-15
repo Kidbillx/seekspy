@@ -11,7 +11,7 @@ import { runTutorial } from './tutorial';
 import { checkNick } from './logic/nick';
 import { shuffleAvoiding } from './logic/random';
 import { pickForLevel } from './logic/difficulty';
-import { mapPoints, smoothPath } from './logic/levelmap';
+import { mapPoints, smoothPath, decoPoints, mapHeight } from './logic/levelmap';
 import { UNLOCK_STARS, COINS_PER_STAR, itemCount, timeLimit, bubbleCount, LEVELS, MAGNIFIER_SECONDS, SPECIAL_ID } from './logic/rules';
 const LOCK_SVG = '<svg class="lk" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#0B1A3A" stroke-width="6" stroke-linecap="round"/><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="20" height="15" rx="4" fill="#fff" stroke="#0B1A3A" stroke-width="2.5"/><circle cx="12" cy="17.5" r="2.4" fill="#0B1A3A"/><path d="M12 18v4" stroke="#0B1A3A" stroke-width="2.4" stroke-linecap="round"/></svg>';
 import { applyResult, petsOf, unlockedLevel, themeStars, totalStars, completedThemes, specialOpen, dailyBonus, localDay } from './logic/progress';
@@ -294,28 +294,83 @@ export class App {
     $('tmore').hidden = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 8;
   }
 
-  private renderLevels() {
+  /** Posledný level, ktorý mapa témy ukázala odomknutý: z neho sa maznáčik po návrate pohne k novému. */
+  private mapCur: Record<string, number> = {};
+  private mapTok = 0;
+
+  private renderLevels(final = false) {
     const e = this.entry(this.themeId), stars = themeStars(this.p.progress, e.id), cur = unlockedLevel(this.p.progress, e.id);
-    const el = $('path'), W = el.clientWidth || 390, H = el.clientHeight || 700;
+    const el = $('path'), W = el.clientWidth || 390, H = mapHeight(LEVELS, el.clientHeight || 700), m = e.map;
+    const tok = ++this.mapTok, keep = final ? el.scrollTop : -1;
+    const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const shown = final || calm ? cur : Math.min(cur, this.mapCur[e.id] ?? cur); // levely odomknuté na obrazovke
+    this.mapCur[e.id] = cur;
     $('lvTitle').textContent = this.themeLabel(e);
     $('lvHint').textContent = cur < LEVELS ? t('need3', { n: cur + 1, s: UNLOCK_STARS, m: cur }) : '';
     $('lvStars').innerHTML = `${STAR} ${stars.reduce((a, b) => a + b, 0)}/${LEVELS * 3}`;
-    const pts = mapPoints(LEVELS, e.map, W, H);
-    const d = smoothPath(pts), pc = e.map?.path ?? '#FFF3D6';
+    const pts = mapPoints(LEVELS, m, W, H), sand = m?.sand ?? '#F6D58E', water = m?.water ?? [e.colors[0], e.colors[1]];
+    const d = smoothPath(pts), pc = m?.path ?? '#B98A4E';
     const petId = e.special ? (this.p.progress.specialWins < (e.pets?.length ?? 0) ? e.pets![this.p.progress.specialWins] : null) : e.pet;
-    el.innerHTML = `<svg class="rd" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="#0B1A3A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${pc}" stroke-width="14" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/></svg>` +
-      pts.map(([x, y], i) => {
-        const n = i + 1, lock = n > cur;
-        const q10 = n === LEVELS && stars[LEVELS - 1] < 3;
-        return `<button class="btn node${lock ? ' locked' : ''}${n === cur ? ' cur' : ''}" data-n="${n}" style="left:${x}px;top:${y}px" title="${t('items', { n: itemCount(n, !!e.special) })}" aria-label="${t('ariaLevel', { n })}${lock ? ', ' + t('ariaLockedNeed', { s: UNLOCK_STARS, m: n - 1 }) : stars[i] ? ', ' + t('ariaStars', { n: stars[i] }) : ''}"${lock ? ' aria-disabled="true"' : ''}>${q10 ? '<span class="q10">?</span>' : lock ? LOCK_SVG : n}${n === cur ? `<span class="pp">${this.petImg(this.p.pet)}</span>` : ''}${lock ? '' : `<span class="ns">${[1, 2, 3].map(k => (k <= stars[i] ? STAR : STAR_E)).join('')}</span>`}</button>`;
-      }).join('') + (petId ? this.rewardPop(petId, e.special ? false : stars[LEVELS - 1] >= 3, cur >= LEVELS, pts[LEVELS - 1]) : '');
-  }
+    const got = !e.special && stars[LEVELS - 1] >= 3;
+    const land = `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="150" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${sand}" stroke-width="124" stroke-linecap="round" stroke-linejoin="round"/>` +
+      pts.map(([x, y]) => `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="104" ry="82" fill="#fff" fill-opacity=".45"/><ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="92" ry="70" fill="${sand}"/>`).join('');
+    const trail = `<path d="${d}" fill="none" stroke="${pc}" stroke-width="9" stroke-dasharray="2 17" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<mask id="trm" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><path id="trmp" d="${d}" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-dasharray="0 99999"/></mask>` +
+      `<path id="trdone" d="${d}" fill="none" stroke="#FFD21F" stroke-width="13" stroke-dasharray="2 17" stroke-linecap="round" stroke-linejoin="round" mask="url(#trm)" style="filter:drop-shadow(0 0 3px #fff) drop-shadow(0 1px 1px rgba(120,70,0,.6))"/>`;
+    const deco = decoPoints(m?.deco ?? [], pts, W, H).map(([em, x, y, sz]) => `<span class="dc" aria-hidden="true" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;font-size:${sz}px">${em}</span>`).join('');
+    const [tx, ty] = pts[LEVELS - 1], side = tx > W / 2 ? -1 : 1;
+    const pet = petId ? this.petOf(petId) : null;
+    const reward = pet ? `<div class="rwsil${got ? ' got' : ''}" aria-hidden="true" style="left:${Math.max(56, Math.min(W - 56, tx + side * 100))}px;top:${ty - 14}px">${this.petImg(petId!)}${got ? '' : '<b>?</b>'}</div>` +
+      `<div class="sign" style="left:${Math.max(96, Math.min(W - 96, tx))}px;top:${ty - 138}px"><span>${got ? esc(t('rwGot', { p: pet.name })) : esc(t('rwSign'))}</span></div>` : '';
+    const nodes = pts.map(([x, y], i) => {
+      const n = i + 1, lock = n > shown;
+      return `<button class="btn node${lock ? ' locked' : ''}${n === shown ? ' cur' : ''}" data-n="${n}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px" title="${t('items', { n: itemCount(n, !!e.special) })}" aria-label="${t('ariaLevel', { n })}${lock ? ', ' + t('ariaLockedNeed', { s: UNLOCK_STARS, m: n - 1 }) : stars[i] ? ', ' + t('ariaStars', { n: stars[i] }) : ''}"${lock ? ' aria-disabled="true"' : ''}>${n}${lock ? `<span class="lkb">${LOCK_SVG}</span>` : ''}${lock ? '' : `<span class="ns">${[1, 2, 3].map(k => (k <= stars[i] ? STAR : STAR_E)).join('')}</span>`}</button>`;
+    }).join('');
+    const rest = (i: number) => [pts[i][0] + (pts[i][0] > W / 2 ? -56 : 56), pts[i][1] + 30];
+    const [px, py] = rest(shown - 1);
+    el.innerHTML = `<div class="mapw" style="height:${H}px;background:linear-gradient(${water[0]},${water[1]})"><svg class="rd" viewBox="0 0 ${W} ${H}">${land}${trail}</svg>${deco}${reward}${nodes}<div class="mpetw" id="mpetw" style="left:${px}px;top:${py}px"><span class="pp">${this.petImg(this.p.pet)}</span></div></div>`;
+    const lv = $('lvPlay'); lv.textContent = t('playLevel', { n: shown }); lv.dataset.n = String(shown);
+    el.scrollTop = keep >= 0 ? keep : Math.max(0, pts[shown - 1][1] - el.clientHeight * 0.55);
 
-  private rewardPop(petId: string, got: boolean, canPlay: boolean, [x, y]: number[]) {
-    const pet = this.petOf(petId)!, left = Math.max(110, Math.min(280, x));
-    return `<div class="rwpop${got ? ' got' : ''}" id="rwpop" style="left:${left}px;top:${y + 48}px"><i style="left:${x - left + 100}px"></i>
-      <div class="rwimg">${this.petImg(petId)}<b>${got ? '✓' : '?'}</b></div><p>${got ? t('rwGot', { p: pet.name }) : t('rwHint', { p: pet.name })}</p>
-      ${!got && canPlay ? `<button class="btn pill" data-n="10" style="height:40px;width:150px;margin:4px auto 0;padding:0">${t('play')} ▶</button>` : ''}</div>`;
+    // dĺžky cesty po jednotlivé levely (cesta ide presne cez ich stredy)
+    const base = el.querySelector<SVGPathElement>('#trdone'), mask = el.querySelector<SVGPathElement>('#trmp');
+    if (!base || !mask || typeof base.getTotalLength !== 'function') return;
+    const L = base.getTotalLength(), lens: number[] = []; let at = 0;
+    for (const [x, y] of pts) {
+      let best = Infinity, bl = at;
+      for (let l = at; l <= L; l += 3) { const q = base.getPointAtLength(l), dd = (q.x - x) ** 2 + (q.y - y) ** 2; if (dd < best) { best = dd; bl = l; } else if (dd > best + 4000) break; }
+      lens.push(bl); at = bl;
+    }
+    const show = (len: number) => mask.setAttribute('stroke-dasharray', `${len.toFixed(1)} ${L + 100}`);
+    show(shown > 1 ? lens[shown - 1] : 0);
+    if (shown >= cur) return;
+
+    // maznáčik prejde po ceste k novému levelu a ten sa odomkne
+    const petEl = $('mpetw'), hop = petEl.firstElementChild as HTMLElement;
+    const la = lens[shown - 1], lb = lens[cur - 1], dur = Math.min(2600, Math.max(1100, (lb - la) * 7));
+    const alive = () => tok === this.mapTok && petEl.isConnected;
+    petEl.classList.add('walk');
+    let t0 = 0;
+    const step = (now: number) => {
+      if (!alive()) return;
+      t0 ||= now;
+      const k = Math.min(1, (now - t0) / dur), ez = k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) ** 2, len = la + (lb - la) * ez;
+      const q = base.getPointAtLength(len);
+      petEl.style.left = `${q.x}px`; petEl.style.top = `${q.y + 12}px`;
+      hop.style.transform = `translateY(${(-Math.abs(Math.sin(len / 13)) * 9).toFixed(1)}px)`;
+      show(len);
+      el.scrollTop = Math.max(0, q.y - el.clientHeight * 0.55);
+      if (k < 1) { requestAnimationFrame(step); return; }
+      const [rx, ry] = rest(cur - 1);
+      hop.style.transform = ''; petEl.classList.remove('walk'); petEl.style.left = `${rx}px`; petEl.style.top = `${ry}px`;
+      setTimeout(() => {
+        if (!alive()) return;
+        this.renderLevels(true);
+        const nd = $('path').querySelector<HTMLElement>(`.node[data-n="${cur}"]`);
+        nd?.classList.add('pop'); sfx.ok();
+      }, 360);
+    };
+    setTimeout(() => { if (alive()) requestAnimationFrame(step); }, 650);
   }
 
   /* ---------- level ---------- */
@@ -783,15 +838,11 @@ export class App {
       this.themeId = b.dataset.t!; sfx.tap(); this.show('s-levels');
     };
     $('path').onclick = e => {
-      const tg = e.target as HTMLElement, pop = $('rwpop');
-      const n10 = tg.closest('.node[data-n="10"]');
-      if (n10 && pop && !pop.classList.contains('on')) { sfx.tap(); pop.classList.add('on'); return; }
-      if (pop && !tg.closest('#rwpop')) pop.classList.remove('on');
-      if (tg.closest('#rwpop') && !tg.closest('[data-n]')) return;
-      const b = tg.closest<HTMLElement>('[data-n]');
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-n]');
       if (!b || b.classList.contains('locked')) { sfx.bad(); if (b) { const n = +b.dataset.n!; this.toast(t('need3', { n, s: UNLOCK_STARS, m: n - 1 })); } return; }
       sfx.ok(); this.startLevel(this.themeId, +b.dataset.n!);
     };
+    $('lvPlay').onclick = () => { sfx.ok(); this.startLevel(this.themeId, +$('lvPlay').dataset.n!); };
     $('back').onclick = () => {
       sfx.tap();
       const pl = this.play;

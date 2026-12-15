@@ -136,6 +136,8 @@
  "tip1": "Keď sa zasekneš, použi lupu.",
  "tip2": "Za 3 hviezdy dostaneš lupu navyše!",
  "tip3": "Ťukni na slovo a vypočuj si ho.",
+ "playLevel": "Hrať level {n}",
+ "rwSign": "Odmena za 3 ★ v leveli 10",
  "need3": "Level {n} sa otvorí po aspoň {s} ★ v leveli {m}.",
  "need3pet": "Získaj 3 hviezdy a maznáčik tejto témy je tvoj.",
  "demoOnly": "V ukážke sa dajú hrať Vianoce a Šport.",

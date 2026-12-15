@@ -4,7 +4,7 @@ import themes from '../content/catalog/themes.json';
 
 describe('šablóny mapy levelov', () => {
   for (const layout of MAP_LAYOUTS) {
-    for (const [W, H] of [[320, 480], [390, 700], [412, 760], [820, 900]]) {
+    for (const [W, H] of [[320, 1690], [390, 1690], [412, 1700], [820, 1800]]) {
       it(`${layout} ${W}x${H}: levely sa neprekrývajú a susedné sú ďaleko`, () => {
         const pts = mapPoints(10, { layout }, W, H);
         expect(pts).toHaveLength(10);
