@@ -12,7 +12,6 @@ import { checkNick } from './logic/nick';
 import { shuffleAvoiding } from './logic/random';
 import { pickForLevel } from './logic/difficulty';
 import { mapPoints, smoothPath, decoPoints, mapHeight } from './logic/levelmap';
-import { islandPath, islandDeco, bush, wavesLayer, sprite } from './logic/mapart';
 import { UNLOCK_STARS, COINS_PER_STAR, itemCount, timeLimit, bubbleCount, LEVELS, MAGNIFIER_SECONDS, SPECIAL_ID } from './logic/rules';
 const LOCK_SVG = '<svg class="lk" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#0B1A3A" stroke-width="6" stroke-linecap="round"/><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="20" height="15" rx="4" fill="#fff" stroke="#0B1A3A" stroke-width="2.5"/><circle cx="12" cy="17.5" r="2.4" fill="#0B1A3A"/><path d="M12 18v4" stroke="#0B1A3A" stroke-width="2.4" stroke-linecap="round"/></svg>';
 import { applyResult, petsOf, unlockedLevel, themeStars, totalStars, completedThemes, specialOpen, dailyBonus, localDay } from './logic/progress';
@@ -313,36 +312,15 @@ export class App {
     const d = smoothPath(pts), pc = m?.path ?? '#B98A4E';
     const petId = e.special ? (this.p.progress.specialWins < (e.pets?.length ?? 0) ? e.pets![this.p.progress.specialWins] : null) : e.pet;
     const got = !e.special && stars[LEVELS - 1] >= 3;
-    const isl = m?.style === 'islands';
-    const [tx, ty] = pts[LEVELS - 1], side = tx > W / 2 ? -1 : 1;
-    const sx = Math.max(56, Math.min(W - 56, tx + side * 100)); // silueta odmeny
-    let land: string, deco: string;
-    if (isl) {
-      // ostrovčeky: plytčina → pena → piesok, pod každým levelom ostrov, medzi nimi piesočná kosa
-      const spots = islandDeco(m?.deco ?? [], pts, W, H);
-      const isles: [number, number, number, number][] = pts.map(([x, y]) => [x, y, 90, 62]);
-      isles.push([sx, ty + 6, 64, 46]);
-      spots.forEach(sp => { if (sp.islet) isles.push([sp.x, sp.y + sp.size * 0.42, sp.islet[0], sp.islet[1]]); });
-      const lmX = Math.max(30, Math.min(W - 30, sx + side * 84));
-      const layer = (grow: number, bar: number, fill: string, op = 1) =>
-        `<g fill="${fill}" fill-opacity="${op}"><path d="${d}" fill="none" stroke="${fill}" stroke-opacity="${op}" stroke-width="${bar}" stroke-linecap="round" stroke-linejoin="round"/>${isles.map(([x, y, rx, ry], k) => `<path d="${islandPath(x, y, rx, ry, k, grow)}"/>`).join('')}</g>`;
-      const bushes = pts.slice(0, -1).map(([x, y], k) => { const o = x > W / 2 ? 1 : -1; return bush(x + o * 70, y + 36, 24, k) + (k % 2 ? bush(x - o * 26, y - 50, 18, k + 30) : ''); }).join('') +
-        bush(sx - side * 46, ty + 36, 22, 99);
-      land = wavesLayer(W, H) + layer(22, 92, '#8FEAF2', 0.7) + layer(6, 66, '#fff', 0.8) + layer(0, 54, sand) +
-        `<path d="${d}" fill="none" stroke="#000" stroke-opacity=".05" stroke-width="40" stroke-linecap="round"/>` + bushes;
-      deco = spots.map(sp => `<span class="dc sp" aria-hidden="true" style="left:${sp.x.toFixed(0)}px;top:${sp.y.toFixed(0)}px">${sprite(sp.name, sp.size)}</span>`).join('') +
-        (m?.landmark ? `<span class="dc sp" aria-hidden="true" style="left:${lmX.toFixed(0)}px;top:${(ty - 8).toFixed(0)}px">${sprite(m.landmark, 88)}</span>` : '');
-    } else {
-      land = `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="150" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${sand}" stroke-width="124" stroke-linecap="round" stroke-linejoin="round"/>` +
-        pts.map(([x, y]) => `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="104" ry="82" fill="#fff" fill-opacity=".45"/><ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="92" ry="70" fill="${sand}"/>`).join('');
-      deco = decoPoints(m?.deco ?? [], pts, W, H).map(([em, x, y, sz]) => `<span class="dc" aria-hidden="true" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;font-size:${sz}px">${em}</span>`).join('');
-    }
-    const dash = isl ? 'stroke-width="7" stroke-dasharray="7 12"' : 'stroke-width="9" stroke-dasharray="2 17"';
-    const trail = `<path d="${d}" fill="none" stroke="${pc}" ${dash} stroke-linecap="round" stroke-linejoin="round"/>` +
+    const land = `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="150" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${sand}" stroke-width="124" stroke-linecap="round" stroke-linejoin="round"/>` +
+      pts.map(([x, y]) => `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="104" ry="82" fill="#fff" fill-opacity=".45"/><ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="92" ry="70" fill="${sand}"/>`).join('');
+    const trail = `<path d="${d}" fill="none" stroke="${pc}" stroke-width="9" stroke-dasharray="2 17" stroke-linecap="round" stroke-linejoin="round"/>` +
       `<mask id="trm" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><path id="trmp" d="${d}" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-dasharray="0 99999"/></mask>` +
-      `<path id="trdone" d="${d}" fill="none" stroke="#FFD21F" ${isl ? 'stroke-width="10" stroke-dasharray="8 11"' : 'stroke-width="13" stroke-dasharray="2 17"'} stroke-linecap="round" stroke-linejoin="round" mask="url(#trm)" style="filter:drop-shadow(0 0 3px #fff) drop-shadow(0 1px 1px rgba(120,70,0,.6))"/>`;
+      `<path id="trdone" d="${d}" fill="none" stroke="#FFD21F" stroke-width="13" stroke-dasharray="2 17" stroke-linecap="round" stroke-linejoin="round" mask="url(#trm)" style="filter:drop-shadow(0 0 3px #fff) drop-shadow(0 1px 1px rgba(120,70,0,.6))"/>`;
+    const deco = decoPoints(m?.deco ?? [], pts, W, H).map(([em, x, y, sz]) => `<span class="dc" aria-hidden="true" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;font-size:${sz}px">${em}</span>`).join('');
+    const [tx, ty] = pts[LEVELS - 1], side = tx > W / 2 ? -1 : 1;
     const pet = petId ? this.petOf(petId) : null;
-    const reward = pet ? `<div class="rwsil${got ? ' got' : ''}" aria-hidden="true" style="left:${sx}px;top:${ty - 14}px">${this.petImg(petId!)}${got ? '' : '<b>?</b>'}</div>` +
+    const reward = pet ? `<div class="rwsil${got ? ' got' : ''}" aria-hidden="true" style="left:${Math.max(56, Math.min(W - 56, tx + side * 100))}px;top:${ty - 14}px">${this.petImg(petId!)}${got ? '' : '<b>?</b>'}</div>` +
       `<div class="sign" style="left:${Math.max(96, Math.min(W - 96, tx))}px;top:${ty - 138}px"><span>${got ? esc(t('rwGot', { p: pet.name })) : esc(t('rwSign'))}</span></div>` : '';
     const nodes = pts.map(([x, y], i) => {
       const n = i + 1, lock = n > shown;
@@ -350,7 +328,7 @@ export class App {
     }).join('');
     const rest = (i: number) => [pts[i][0] + (pts[i][0] > W / 2 ? -56 : 56), pts[i][1] + 30];
     const [px, py] = rest(shown - 1);
-    el.innerHTML = `<div class="mapw${isl ? ' isl' : ''}" style="height:${H}px;background:linear-gradient(${water[0]},${water[1]})"><svg class="rd" viewBox="0 0 ${W} ${H}">${land}${trail}</svg>${deco}${reward}${nodes}<div class="mpetw" id="mpetw" style="left:${px}px;top:${py}px"><span class="pp">${this.petImg(this.p.pet)}</span></div></div>`;
+    el.innerHTML = `<div class="mapw" style="height:${H}px;background:linear-gradient(${water[0]},${water[1]})"><svg class="rd" viewBox="0 0 ${W} ${H}">${land}${trail}</svg>${deco}${reward}${nodes}<div class="mpetw" id="mpetw" style="left:${px}px;top:${py}px"><span class="pp">${this.petImg(this.p.pet)}</span></div></div>`;
     const lv = $('lvPlay'); lv.textContent = t('playLevel', { n: shown }); lv.dataset.n = String(shown);
     el.scrollTop = keep >= 0 ? keep : Math.max(0, pts[shown - 1][1] - el.clientHeight * 0.55);
 
