@@ -4,7 +4,7 @@
  * Súradnice sú v pomeroch 0–1 (x zľava, y zhora), level 1 je dole, level 10 hore.
  * Šablóny sú navrhnuté tak, aby sa susedné levely nikdy neprekrývali.
  */
-export type MapLayout = 'zigzag' | 'wave' | 'serpentine';
+export type MapLayout = 'zigzag' | 'wave' | 'serpentine' | 'beach';
 export interface MapSpec {
   layout?: MapLayout;
   /** vlastné body 10 levelov [x,y]: x v pomere 0–1, y v pomere výšky mapy */
@@ -30,6 +30,8 @@ const X: Record<MapLayout, (i: number) => number> = {
   wave: i => 0.5 + 0.28 * Math.sin(i * Math.PI / 2),
   /** vľavo, stred, vpravo, stred… */
   serpentine: i => [0.22, 0.5, 0.78, 0.5][i % 4],
+  /** mierne kľukatá cestička bližšie k stredu (Halloween) */
+  beach: i => [0.4, 0.68, 0.3, 0.64, 0.32, 0.68, 0.3, 0.62, 0.4, 0.68][i % 10],
 };
 export const MAP_LAYOUTS = Object.keys(X) as MapLayout[];
 
