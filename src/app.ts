@@ -26,6 +26,9 @@ interface Play {
   run: LevelRun; items: Map<string, ThemeItem>; timer: number; ended: boolean; training: boolean;
 }
 
+/** Obrázok produktu z obchodu: vlastná grafika, nezávisí od emoji písma prehliadača. */
+const shopImg = (id: string) => `<img src="img/shop/${id}.webp" alt="" draggable="false">`;
+
 export class App {
   private ph = $('ph');
   private view = new SceneView($('game'));
@@ -87,7 +90,11 @@ export class App {
     el.textContent = msg; el.classList.add('on');
     clearTimeout(this.toastT); this.toastT = window.setTimeout(() => this.hideToast(), 3000);
   }
-  private hideToast() { clearTimeout(this.toastT); this.ph.querySelector('.toast')?.classList.remove('on'); }
+  private hideToast() {
+    clearTimeout(this.toastT);
+    const el = this.ph.querySelector<HTMLElement>('.toast');
+    if (el) { el.classList.remove('on'); el.textContent = ''; }
+  }
 
   /** Na tablete a počítači sa telefón 390 × 844 zmestí do okna. Na mobile vyplní celú obrazovku a jeho veľkosť sa prispôsobí displeju. */
   private fit() {
@@ -136,7 +143,7 @@ export class App {
     g.innerHTML = HELP_ITEMS.map(it => {
       const have = it.inv ? (p.inventory[it.inv] ?? 0) : 0;
       const poor = p.progress.coins < it.price;
-      return `<div class="sitem${poor ? ' poor' : ''}">${have > 0 ? `<span class="own">${have}</span>` : ''}<span class="ic">${it.icon}</span><b>${t('it_' + it.id)}</b><small>${t('itd_' + it.id)}</small><button class="btn buy" data-b="${it.id}"><svg class="s3"><use href="#coin3"/></svg>${it.price}</button></div>`;
+      return `<div class="sitem${poor ? ' poor' : ''}">${have > 0 ? `<span class="own">${have}</span>` : ''}<span class="ic">${shopImg(it.id)}</span><b>${t('it_' + it.id)}</b><small>${t('itd_' + it.id)}</small><button class="btn buy" data-b="${it.id}"><svg class="s3"><use href="#coin3"/></svg>${it.price}</button></div>`;
     }).join('');
     g.querySelectorAll<HTMLElement>('[data-b]').forEach(b => b.onclick = () => {
       const id = b.dataset.b!, it = HELP_ITEMS.find(i => i.id === id)!;
@@ -178,7 +185,7 @@ export class App {
       const btn = !has ? `<button class="btn buy" data-c="${it.id}"><svg class="s3"><use href="#coin3"/></svg>${it.price}</button>`
         : gr === 'deco' ? `<button class="btn buy on" disabled>✓ ${t('owned')}</button>`
         : `<button class="btn buy ${on ? 'on' : 'use'}" data-u="${it.id}">${on ? t('using') : t('use')}</button>`;
-      return `<div class="sitem${!has && p.progress.coins < it.price ? ' poor' : ''}">${has ? '<span class="own">✓</span>' : ''}<span class="ic">${it.icon}</span><b>${t('it_' + it.id)}</b>${btn}</div>`;
+      return `<div class="sitem${!has && p.progress.coins < it.price ? ' poor' : ''}">${has ? '<span class="own">✓</span>' : ''}<span class="ic">${shopImg(it.id)}</span><b>${t('it_' + it.id)}</b>${btn}</div>`;
     }).join('')).join('');
     g.querySelectorAll<HTMLElement>('[data-c]').forEach(b => b.onclick = () => {
       const id = b.dataset.c!, it = COS_ITEMS.find(i => i.id === id)!;
@@ -216,13 +223,13 @@ export class App {
   private renderRoom() {
     const p = this.p;
     const slots = ['left:6%;top:6%', 'right:6%;top:6%', 'left:3%;top:46%', 'right:3%;top:46%', 'left:18%;top:72%', 'right:18%;top:72%', 'left:12%;top:26%', 'right:12%;top:26%'];
-    $('deco').innerHTML = ownedDecos(p).map((d, i) => `<span style="${slots[i % slots.length]}">${d.icon}</span>`).join('');
+    $('deco').innerHTML = ownedDecos(p).map((d, i) => `<span style="${slots[i % slots.length]}">${shopImg(d.id)}</span>`).join('');
     const pet = this.petOf(p.pet);
     $('roomPet').innerHTML = this.petImg(p.pet);
     $('roomName').textContent = pet?.name ?? '';
     $('say2').textContent = t('hi', { n: p.nick });
     const acc = COS_ITEMS.find(i => i.id === p.equipped.acc && owns(p, i.id));
-    const ra = $('roomAcc'); ra.className = 'acc' + (acc ? ' ac-' + acc.key : ''); ra.textContent = acc ? acc.icon : '';
+    const ra = $('roomAcc'); ra.className = 'acc' + (acc ? ' ac-' + acc.key : ''); ra.innerHTML = acc ? shopImg(acc.id) : '';
     $('pgrid').innerHTML = this.cat.pets.map(pt => {
       const got = p.progress.pets.includes(pt.id) || pt.id === p.pet;
       return `<div class="pc${got ? '' : ' locked'}"><button class="av" data-pet="${pt.id}" ${got ? '' : 'disabled'} style="background:${pt.id === p.pet ? '#FFE27A' : '#9CC4F5'}">${this.petImg(pt.id)}</button></div>`;
@@ -381,8 +388,9 @@ export class App {
 
   /** Návod v 5 krokoch. Čas pritom stojí. Po dokončení sa uloží, že hráč návod videl. */
   private async tutorial() {
+    const untimed = !!this.play?.training;
     const pet = this.petOf(this.p.pet);
-    const steps = [['pills', 'tut1'], ['scene', 'tut2'], ['timer', 'tut3'], ['mag', 'tut4'], ['prog', 'tut5']]
+    const steps = [['pills', 'tut1'], ['scene', 'tut2'], ['timer', untimed ? 'tut3t' : 'tut3'], ['mag', 'tut4'], ['prog', 'tut5']]
       .map(([id, key]) => ({ el: $(id), text: t(key, { p: pet?.name ?? '' }) }));
     const all = await runTutorial(this.ph, this.petImg(this.p.pet), steps, { next: t('tutNext'), go: t('tutGo'), skip: t('tutSkip') });
     if (all) { this.p.tutorialDone = true; this.save(); } else if (!this.p.tutorialDone) this.toast(t('tutLater'));
@@ -444,6 +452,8 @@ export class App {
   private stopLevel() {
     this.clearWordCard();
     if (this.play) { clearInterval(this.play.timer); this.play = null; }
+    // Mimo hry nesmú v strome prístupnosti zostať staré hodnoty z posledného levelu.
+    for (const id of ['tsec', 'cnt', 'pills', 'subs', 'prog']) $(id).textContent = '';
     this.view.destroy();
     this.board.destroy();
   }
@@ -604,9 +614,9 @@ export class App {
     if (reward.specialOpened) { card.insertAdjacentHTML('afterbegin', `<div class="petwin"><b>${t('spOpenT')}</b><small>${t('spOpenM')}</small></div>`); this.confetti(true); sfx.fanfare(); }
     if (reward.pet) card.insertAdjacentHTML('afterbegin', `<div class="petwin">${this.petImg(reward.pet)}<b>${t('petNew')}</b><small>${t('petLupy')}</small></div>`);
     $('over').classList.add('on');
-    $('again').onclick = () => { sfx.tap(); this.startLevel(pl.entry.id, pl.level); };
+    $('again').onclick = () => { sfx.tap(); this.startLevel(pl.entry.id, pl.level, pl.training); };
     const next = document.getElementById('nextLv');
-    if (next) next.onclick = () => { sfx.ok(); this.startLevel(pl.entry.id, pl.level + 1); };
+    if (next) next.onclick = () => { sfx.ok(); this.startLevel(pl.entry.id, pl.level + 1, pl.training); };
     $('train').onclick = () => { sfx.tap(); this.startLevel(pl.entry.id, pl.level, true); };
     $('toMap').onclick = () => { sfx.tap(); $('over').classList.remove('on'); this.stopLevel(); this.show('s-levels'); };
     if (reward.pet) {
@@ -710,7 +720,8 @@ export class App {
       const kids = [...this.ph.children] as HTMLElement[];
       const overlays = kids.filter(k => k.classList.contains('over') && k.classList.contains('on'));
       const screens = kids.filter(k => k.classList.contains('scr') && k.classList.contains('on'));
-      const top = overlays.length ? overlays : screens;
+      const pol = kids.filter(k => k.classList.contains('polwrap'));
+      const top = pol.length ? pol : overlays.length ? overlays : screens;
       kids.forEach(k => {
         const off = top.length > 0 && !top.includes(k);
         k.inert = off;
@@ -733,7 +744,9 @@ export class App {
       $('hello').classList.remove('on'); sfx.ok(); this.show('s-profile');
     };
     $<HTMLInputElement>('nick').oninput = () => {
-      this.draftNick = $<HTMLInputElement>('nick').value.replace(/[<>]/g, '').slice(0, 12);
+      const inp = $<HTMLInputElement>('nick');
+      this.draftNick = inp.value.replace(/[<>]/g, '').slice(0, 12);
+      if (inp.value !== this.draftNick) inp.value = this.draftNick; // vložený alebo diktovaný text sa skráti hneď, nie až pri uložení
       this.nickCheck();
     };
     $('avs').onclick = e => {
