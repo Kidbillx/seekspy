@@ -1,6 +1,7 @@
 import { itemDifficulty } from './logic/difficulty';
 /** Načítanie obsahu z content/: katalógy pri štarte, témy až pri hraní. */
 import type { Lang } from './save/profile';
+import type { MapSpec } from './logic/levelmap';
 
 export type L10n = Record<Lang, string>;
 export type Rect = [number, number, number, number];
@@ -9,6 +10,8 @@ export interface ThemeEntry {
   id: string; order: number; folder: string | null; status: string; music: string; card: string;
   colors: [string, string]; icon: string; name?: L10n;
   pet?: string; avatar?: string; special?: boolean; pets?: string[]; unlock?: { completedThemes: number };
+  /** šablóna mapy levelov (pozri docs/05-sablona-mapy-levelov.md) */
+  map?: MapSpec;
 }
 export interface PetEntry { id: string; name: string; theme: string; image: string; secret?: boolean }
 export interface AvatarEntry { id: string; name: string; theme: string; voice: 'dievca' | 'chlapec'; image: string; color: string }

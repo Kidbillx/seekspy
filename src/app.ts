@@ -11,6 +11,7 @@ import { runTutorial } from './tutorial';
 import { checkNick } from './logic/nick';
 import { shuffleAvoiding } from './logic/random';
 import { pickForLevel } from './logic/difficulty';
+import { mapPoints, smoothPath } from './logic/levelmap';
 import { UNLOCK_STARS, COINS_PER_STAR, itemCount, timeLimit, bubbleCount, LEVELS, MAGNIFIER_SECONDS, SPECIAL_ID } from './logic/rules';
 const LOCK_SVG = '<svg class="lk" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#0B1A3A" stroke-width="6" stroke-linecap="round"/><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="20" height="15" rx="4" fill="#fff" stroke="#0B1A3A" stroke-width="2.5"/><circle cx="12" cy="17.5" r="2.4" fill="#0B1A3A"/><path d="M12 18v4" stroke="#0B1A3A" stroke-width="2.4" stroke-linecap="round"/></svg>';
 import { applyResult, petsOf, unlockedLevel, themeStars, totalStars, completedThemes, specialOpen, dailyBonus, localDay } from './logic/progress';
@@ -299,10 +300,10 @@ export class App {
     $('lvTitle').textContent = this.themeLabel(e);
     $('lvHint').textContent = cur < LEVELS ? t('need3', { n: cur + 1, s: UNLOCK_STARS, m: cur }) : '';
     $('lvStars').innerHTML = `${STAR} ${stars.reduce((a, b) => a + b, 0)}/${LEVELS * 3}`;
-    const pts = Array.from({ length: LEVELS }, (_, i) => [W / 2 + Math.sin(i * 1.25) * 120, H - 80 - i * (H - 150) / (LEVELS - 1)]);
-    const d = 'M' + pts.map(p => p.map(v => v.toFixed(0)).join(' ')).join(' L');
+    const pts = mapPoints(LEVELS, e.map, W, H);
+    const d = smoothPath(pts), pc = e.map?.path ?? '#FFF3D6';
     const petId = e.special ? (this.p.progress.specialWins < (e.pets?.length ?? 0) ? e.pets![this.p.progress.specialWins] : null) : e.pet;
-    el.innerHTML = `<svg class="rd" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="#0B1A3A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#FFF3D6" stroke-width="14" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/></svg>` +
+    el.innerHTML = `<svg class="rd" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="#0B1A3A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${pc}" stroke-width="14" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/></svg>` +
       pts.map(([x, y], i) => {
         const n = i + 1, lock = n > cur;
         const q10 = n === LEVELS && stars[LEVELS - 1] < 3;

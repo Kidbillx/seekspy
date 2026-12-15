@@ -21,7 +21,11 @@
     "#2E8B57"
    ],
    "icon": "🎄",
-   "card": "img/scenes/vianoce.webp"
+   "card": "img/scenes/vianoce.webp",
+   "map": {
+    "layout": "serpentine",
+    "path": "#FFF3D6"
+   }
   },
   {
    "id": "halloween",
@@ -43,7 +47,11 @@
     "#6B3FA0"
    ],
    "icon": "🎃",
-   "card": "img/scenes/halloween.webp"
+   "card": "img/scenes/halloween.webp",
+   "map": {
+    "layout": "zigzag",
+    "path": "#FFF3D6"
+   }
   },
   {
    "id": "dovolenka-pri-mori",
@@ -65,7 +73,11 @@
     "#F2C46D"
    ],
    "icon": "🏖️",
-   "card": "img/scenes/dovolenka-pri-mori.webp"
+   "card": "img/scenes/dovolenka-pri-mori.webp",
+   "map": {
+    "layout": "wave",
+    "path": "#FFF3D6"
+   }
   },
   {
    "id": "zvierata-a-farma",
@@ -87,7 +99,11 @@
     "#A0522D"
    ],
    "icon": "🐄",
-   "card": "img/scenes/zvierata-a-farma.webp"
+   "card": "img/scenes/zvierata-a-farma.webp",
+   "map": {
+    "layout": "serpentine",
+    "path": "#FFF3D6"
+   }
   },
   {
    "id": "skola",
@@ -109,7 +125,11 @@
     "#FFC83D"
    ],
    "icon": "🎒",
-   "card": "img/scenes/skola.webp"
+   "card": "img/scenes/skola.webp",
+   "map": {
+    "layout": "zigzag",
+    "path": "#FFF3D6"
+   }
   },
   {
    "id": "domov",
@@ -131,7 +151,11 @@
     "#F2A7A0"
    ],
    "icon": "🛋️",
-   "card": "img/scenes/domov.webp"
+   "card": "img/scenes/domov.webp",
+   "map": {
+    "layout": "wave",
+    "path": "#FFF3D6"
+   }
   },
   {
    "id": "zahrada-a-park",
@@ -153,7 +177,11 @@
     "#F48FB1"
    ],
    "icon": "🌷",
-   "card": "img/scenes/zahrada-a-park.webp"
+   "card": "img/scenes/zahrada-a-park.webp",
+   "map": {
+    "layout": "serpentine",
+    "path": "#FFF3D6"
+   }
   },
   {
    "id": "jedlo-a-napoje",
@@ -175,7 +203,11 @@
     "#E2483C"
    ],
    "icon": "🍎",
-   "card": "img/scenes/jedlo-a-napoje.webp"
+   "card": "img/scenes/jedlo-a-napoje.webp",
+   "map": {
+    "layout": "zigzag",
+    "path": "#FFF3D6"
+   }
   },
   {
    "id": "mesto-a-doprava",
@@ -197,7 +229,11 @@
     "#FFC83D"
    ],
    "icon": "🚕",
-   "card": "img/scenes/mesto-a-doprava.webp"
+   "card": "img/scenes/mesto-a-doprava.webp",
+   "map": {
+    "layout": "wave",
+    "path": "#FFF3D6"
+   }
   },
   {
    "id": "sport-a-pohyb",
@@ -219,7 +255,11 @@
     "#F28C38"
    ],
    "icon": "⚽",
-   "card": "img/scenes/sport-a-pohyb.webp"
+   "card": "img/scenes/sport-a-pohyb.webp",
+   "map": {
+    "layout": "zigzag",
+    "path": "#FFF3D6"
+   }
   },
   {
    "id": "special",
@@ -248,7 +288,11 @@
     "#1B2B6B"
    ],
    "icon": "🕵️",
-   "card": "img/board/tab-card.webp"
+   "card": "img/board/tab-card.webp",
+   "map": {
+    "layout": "wave",
+    "path": "#FFF3D6"
+   }
   }
  ]
 }
