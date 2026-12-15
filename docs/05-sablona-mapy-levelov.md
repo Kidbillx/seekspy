@@ -11,12 +11,8 @@ Každá téma má mapu 10 levelov (level 1 dole, level 10 hore s darom). Vzhľad
 | `zigzag` | striedavo vľavo a vpravo | dynamické témy (šport, Halloween) |
 | `wave` | jemná vlna cez stred | pokojné témy (more, domov, mesto) |
 | `serpentine` | vľavo, stred, vpravo, stred | témy s dlhším dejom (Vianoce, farma, záhrada) |
-| `beach` | nepravidelne vľavo a vpravo (koncept „Dovolenka pri mori“) | more, ostrovy |
 
 - `path`: farba bodkovanej cesty (voliteľné, predvolene krémová).
-- `style`: `band` (predvolené, súvislý pás piesku) alebo `islands` – ostrovček pod každým levelom, plytčina, pena, kríky a vlny na mori (Dovolenka pri mori).
-- `deco`: emoji, alebo pri `islands` mená kreslených ozdôb zo `src/logic/mapart.ts`: `umbrella`, `starfish`, `shell` idú na piesok ostrova, `palm` (na vlastnom ostrovčeku) a `rock` do vody k okraju.
-- `landmark`: kreslená dominanta pri odmene v leveli 10, napr. `lighthouse`.
 - `pts`: voliteľne vlastných 10 bodov `[x, y]` v pomeroch 0–1 (x zľava, y zhora, level 1 prvý). Použije sa namiesto šablóny.
 
 ## Nová téma alebo nová šablóna

@@ -23,32 +23,3 @@ describe('šablóny mapy levelov', () => {
     expect(smoothPath(mapPoints(10, undefined, 390, 700)).startsWith('M')).toBe(true);
   });
 });
-
-describe('ostrovčeky (koncept Dovolenka pri mori)', async () => {
-  const { islandDeco, islandPath, sprite, MAP_SPRITES } = await import('../src/logic/mapart');
-  it('kreslené ozdoby v témach existujú', () => {
-    for (const t of themes.themes) {
-      const m = (t as any).map;
-      if (m?.style !== 'islands') continue;
-      for (const d of m.deco ?? []) expect(MAP_SPRITES).toContain(d);
-      if (m.landmark) expect(MAP_SPRITES).toContain(m.landmark);
-    }
-  });
-  for (const [W, H] of [[320, 1690], [390, 1690], [412, 1700], [820, 1800]]) {
-    it(`ozdoby ${W}x${H} sú na mape a nezakrývajú levely`, () => {
-      const pts = mapPoints(10, { layout: 'beach' }, W, H);
-      const spots = islandDeco(['umbrella', 'starfish', 'shell', 'palm', 'rock'], pts, W, H);
-      expect(spots.length).toBeGreaterThan(10);
-      for (const s of spots) {
-        expect(s.y).toBeGreaterThan(0); expect(s.y).toBeLessThan(H);
-        expect(s.x).toBeGreaterThanOrEqual(0); expect(s.x).toBeLessThanOrEqual(W);
-        for (const [x, y] of pts) expect(Math.hypot(s.x - x, s.y - y)).toBeGreaterThan(44);
-      }
-    });
-  }
-  it('ostrov je uzavretá krivka a neznáma ozdoba ostane emoji', () => {
-    expect(islandPath(100, 100, 80, 60, 3)).toMatch(/^M.*Z$/);
-    expect(sprite('palm', 40)).toContain('<svg');
-    expect(sprite('🌴', 40)).toBe('🌴');
-  });
-});
