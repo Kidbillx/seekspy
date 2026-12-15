@@ -97,20 +97,22 @@
    "icon": "🏖️",
    "card": "img/scenes/dovolenka-pri-mori.webp",
    "map": {
-    "layout": "wave",
-    "path": "#B98A4E",
+    "layout": "beach",
+    "style": "islands",
+    "path": "#B07A45",
     "water": [
-     "#5CD3E8",
-     "#1E9BD6"
+     "#3FD0EC",
+     "#1C93D6"
     ],
-    "sand": "#F6D58E",
+    "sand": "#F7DA9C",
     "deco": [
-     "🌴",
-     "⛱️",
-     "🐚",
-     "🦀",
-     "🪨"
-    ]
+     "umbrella",
+     "starfish",
+     "shell",
+     "palm",
+     "rock"
+    ],
+    "landmark": "lighthouse"
    }
   },
   {
