@@ -21,7 +21,22 @@
     "#2E8B57"
    ],
    "icon": "🎄",
-   "card": "img/scenes/vianoce.webp"
+   "card": "img/scenes/vianoce.webp",
+   "map": {
+    "layout": "serpentine",
+    "path": "#B98A4E",
+    "water": [
+     "#C9E8FA",
+     "#7DB9E0"
+    ],
+    "sand": "#F6FAFD",
+    "deco": [
+     "🎄",
+     "⛄",
+     "🎁",
+     "❄️"
+    ]
+   }
   },
   {
    "id": "halloween",
@@ -43,7 +58,22 @@
     "#6B3FA0"
    ],
    "icon": "🎃",
-   "card": "img/scenes/halloween.webp"
+   "card": "img/scenes/halloween.webp",
+   "map": {
+    "layout": "zigzag",
+    "path": "#FFF3D6",
+    "water": [
+     "#5B3A8E",
+     "#2E1B57"
+    ],
+    "sand": "#C98A4B",
+    "deco": [
+     "🎃",
+     "🦇",
+     "👻",
+     "🕸️"
+    ]
+   }
   },
   {
    "id": "dovolenka-pri-mori",
@@ -65,7 +95,23 @@
     "#F2C46D"
    ],
    "icon": "🏖️",
-   "card": "img/scenes/dovolenka-pri-mori.webp"
+   "card": "img/scenes/dovolenka-pri-mori.webp",
+   "map": {
+    "layout": "wave",
+    "path": "#B98A4E",
+    "water": [
+     "#5CD3E8",
+     "#1E9BD6"
+    ],
+    "sand": "#F6D58E",
+    "deco": [
+     "🌴",
+     "⛱️",
+     "🐚",
+     "🦀",
+     "🪨"
+    ]
+   }
   },
   {
    "id": "zvierata-a-farma",
@@ -87,7 +133,22 @@
     "#A0522D"
    ],
    "icon": "🐄",
-   "card": "img/scenes/zvierata-a-farma.webp"
+   "card": "img/scenes/zvierata-a-farma.webp",
+   "map": {
+    "layout": "serpentine",
+    "path": "#B98A4E",
+    "water": [
+     "#B4E187",
+     "#6DB54A"
+    ],
+    "sand": "#E8C98A",
+    "deco": [
+     "🐄",
+     "🌾",
+     "🐓",
+     "🚜"
+    ]
+   }
   },
   {
    "id": "skola",
@@ -109,7 +170,22 @@
     "#FFC83D"
    ],
    "icon": "🎒",
-   "card": "img/scenes/skola.webp"
+   "card": "img/scenes/skola.webp",
+   "map": {
+    "layout": "zigzag",
+    "path": "#B98A4E",
+    "water": [
+     "#BCD7F5",
+     "#7FA8E0"
+    ],
+    "sand": "#F5E3B0",
+    "deco": [
+     "📚",
+     "✏️",
+     "🎒",
+     "🔔"
+    ]
+   }
   },
   {
    "id": "domov",
@@ -131,7 +207,22 @@
     "#F2A7A0"
    ],
    "icon": "🛋️",
-   "card": "img/scenes/domov.webp"
+   "card": "img/scenes/domov.webp",
+   "map": {
+    "layout": "wave",
+    "path": "#B98A4E",
+    "water": [
+     "#F6DFBA",
+     "#E0B27C"
+    ],
+    "sand": "#FFF1D6",
+    "deco": [
+     "🛋️",
+     "🪴",
+     "🧸",
+     "🖼️"
+    ]
+   }
   },
   {
    "id": "zahrada-a-park",
@@ -153,7 +244,22 @@
     "#F48FB1"
    ],
    "icon": "🌷",
-   "card": "img/scenes/zahrada-a-park.webp"
+   "card": "img/scenes/zahrada-a-park.webp",
+   "map": {
+    "layout": "serpentine",
+    "path": "#B98A4E",
+    "water": [
+     "#B5E48C",
+     "#5FB760"
+    ],
+    "sand": "#EBD39A",
+    "deco": [
+     "🌳",
+     "🌷",
+     "🦋",
+     "🐝"
+    ]
+   }
   },
   {
    "id": "jedlo-a-napoje",
@@ -175,7 +281,22 @@
     "#E2483C"
    ],
    "icon": "🍎",
-   "card": "img/scenes/jedlo-a-napoje.webp"
+   "card": "img/scenes/jedlo-a-napoje.webp",
+   "map": {
+    "layout": "zigzag",
+    "path": "#B98A4E",
+    "water": [
+     "#FFD9AA",
+     "#F59E6B"
+    ],
+    "sand": "#FFF0C9",
+    "deco": [
+     "🍎",
+     "🍕",
+     "🥕",
+     "🍰"
+    ]
+   }
   },
   {
    "id": "mesto-a-doprava",
@@ -197,7 +318,22 @@
     "#FFC83D"
    ],
    "icon": "🚕",
-   "card": "img/scenes/mesto-a-doprava.webp"
+   "card": "img/scenes/mesto-a-doprava.webp",
+   "map": {
+    "layout": "wave",
+    "path": "#B98A4E",
+    "water": [
+     "#C3CEDD",
+     "#8896AD"
+    ],
+    "sand": "#EDE8DC",
+    "deco": [
+     "🏢",
+     "🚗",
+     "🚦",
+     "🌆"
+    ]
+   }
   },
   {
    "id": "sport-a-pohyb",
@@ -219,7 +355,22 @@
     "#F28C38"
    ],
    "icon": "⚽",
-   "card": "img/scenes/sport-a-pohyb.webp"
+   "card": "img/scenes/sport-a-pohyb.webp",
+   "map": {
+    "layout": "zigzag",
+    "path": "#B98A4E",
+    "water": [
+     "#A5E0A0",
+     "#4FB265"
+    ],
+    "sand": "#E8D3A0",
+    "deco": [
+     "⚽",
+     "🏀",
+     "🥅",
+     "🏆"
+    ]
+   }
   },
   {
    "id": "special",
@@ -248,7 +399,21 @@
     "#1B2B6B"
    ],
    "icon": "🕵️",
-   "card": "img/board/tab-card.webp"
+   "card": "img/board/tab-card.webp",
+   "map": {
+    "layout": "wave",
+    "path": "#FFF3D6",
+    "water": [
+     "#7B5BD6",
+     "#3E2A8F"
+    ],
+    "sand": "#F2C46D",
+    "deco": [
+     "⭐",
+     "🎪",
+     "🎈"
+    ]
+   }
   }
  ]
 }
