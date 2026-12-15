@@ -833,7 +833,7 @@ export class App {
       this.p.wordLang = b.dataset.l as Lang; sfx.tap(); this.paintSettings(); this.drawPills(); this.save();
     };
     $('resume').onclick = () => { sfx.tap(); this.closeMenu(); };
-    $('restart').onclick = () => { this.closeMenu(); if (this.play) this.startLevel(this.play.entry.id, this.play.level); };
+    $('restart').onclick = () => { this.closeMenu(); if (this.play) this.startLevel(this.play.entry.id, this.play.level, this.play.training); };
     $('howto').onclick = () => { sfx.tap(); this.replayTutorial(); };
     $('privacy').onclick = () => {
       sfx.tap();
