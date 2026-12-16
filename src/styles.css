@@ -554,41 +554,41 @@ input:focus-visible{outline:4px solid #FFC83D;outline-offset:2px;box-shadow:none
 #s-levels.halloween-map,#over:has(.halloween-win){
   background:#211639 url('/img/maps/halloween.webp') center center/cover no-repeat;
 }
-#s-levels:is(.halloween-map,.christmas-map,.farm-map) .shead{
+#s-levels:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .shead{
   padding-top:12px;padding-bottom:5px;
   background:linear-gradient(180deg,rgba(18,9,47,.86),rgba(29,13,62,.32) 85%,transparent);
 }
-#s-levels:is(.halloween-map,.christmas-map,.farm-map) h3,.hw-win-title,:is(.halloween-win,.christmas-win,.farm-win) h2{
+#s-levels:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) h3,.hw-win-title,:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) h2{
   color:#fff;text-shadow:-2px -2px #1a1038,2px -2px #1a1038,-2px 2px #1a1038,2px 2px #1a1038,0 4px #120a23;
 }
-#s-levels:is(.halloween-map,.christmas-map,.farm-map) .lvhint:not(:empty){
+#s-levels:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .lvhint:not(:empty){
   align-self:center;margin:0 12px;border-radius:20px;padding:3px 12px;
   background:#211639e8;line-height:1.15;
 }
-#s-levels:is(.halloween-map,.christmas-map,.farm-map) .path{scroll-padding-bottom:83px}
-:is(.halloween-map,.christmas-map,.farm-map) .hw-route{stroke:#3e213f;stroke-width:22;stroke-opacity:.55}
-:is(.halloween-map,.christmas-map,.farm-map) .node:not(.locked),:is(.halloween-map,.christmas-map,.farm-map) .back,:is(.halloween-map,.christmas-map,.farm-map) .lvplay,
-.halloween-play .top .back,:is(.halloween-win,.christmas-win,.farm-win) .hw-room{
+#s-levels:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .path{scroll-padding-bottom:83px}
+:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .hw-route{stroke:#3e213f;stroke-width:22;stroke-opacity:.55}
+:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .node:not(.locked),:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .back,:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .lvplay,
+.halloween-play .top .back,:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) .hw-room{
   background:linear-gradient(#72dcff,#008cff 55%,#0043ba);
   color:#fff;border:4px solid #ffc32a;
   box-shadow:inset 0 2px 0 #eaf9ff,inset 0 -4px 0 #043e9c,0 4px 0 #926022,0 7px 0 #181126;
   text-shadow:0 2px 0 #071c4c;
 }
-:is(.halloween-map,.christmas-map,.farm-map) .node.locked{
+:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .node.locked{
   filter:none;background:linear-gradient(#b8bdcd,#51576a);border:4px solid #d5cfcc;
   box-shadow:inset 0 2px 0 #fff,0 4px 0 #30293a,0 7px 0 #17111e;
   text-shadow:0 2px #121727;
 }
-:is(.halloween-map,.christmas-map,.farm-map) .node .ns{top:calc(100% - 5px)}
-:is(.halloween-map,.christmas-map,.farm-map) .rwsil{z-index:1;isolation:isolate;width:104px;height:104px;margin:-52px 0 0 -52px}
-:is(.halloween-map,.christmas-map,.farm-map) .rwsil::before{
+:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .node .ns{top:calc(100% - 5px)}
+:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .rwsil{z-index:1;isolation:isolate;width:104px;height:104px;margin:-52px 0 0 -52px}
+:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .rwsil::before{
   content:'';position:absolute;inset:-24px;z-index:-1;
   background:radial-gradient(ellipse,#fff1a5 8%,#ffc259c2 35%,transparent 71%);
 }
-:is(.halloween-map,.christmas-map,.farm-map) .rwsil:not(.got) img{filter:brightness(0) opacity(.94)}
-:is(.halloween-map,.christmas-map,.farm-map) .sign{z-index:2;background:linear-gradient(#ffe6b4,#de9c57);box-shadow:inset 0 0 0 2px #ffe2a4,0 4px 0 #674322}
-:is(.halloween-map,.christmas-map,.farm-map) .lvplay{height:56px;bottom:15px;bottom:max(15px,env(safe-area-inset-bottom))}
-@media(prefers-reduced-motion:reduce){:is(.halloween-map,.christmas-map,.farm-map) .node.cur,:is(.halloween-win,.christmas-win,.farm-win),:is(.halloween-win,.christmas-win,.farm-win) .petwin img.jump{animation:none}}
+:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .rwsil:not(.got) img{filter:brightness(0) opacity(.94)}
+:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .sign{z-index:2;background:linear-gradient(#ffe6b4,#de9c57);box-shadow:inset 0 0 0 2px #ffe2a4,0 4px 0 #674322}
+:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .lvplay{height:56px;bottom:15px;bottom:max(15px,env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .node.cur,:is(.halloween-win,.christmas-win,.farm-win,.seaside-win),:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) .petwin img.jump{animation:none}}
 
 .phone.halloween-play{background:radial-gradient(ellipse at 70% 20%,#59357c,#25133e 75%)}
 .halloween-play .top .ttl{text-shadow:0 2px 0 #190d2c}
@@ -607,42 +607,42 @@ input:focus-visible{outline:4px solid #FFC83D;outline-offset:2px;box-shadow:none
   background:linear-gradient(#6c4696,#3a245a);box-shadow:inset 0 2px 0 #8e68b0,0 3px 0 #1b102b;
 }
 
-#over:has(:is(.halloween-win,.christmas-win,.farm-win)){
+#over:has(:is(.halloween-win,.christmas-win,.farm-win,.seaside-win)){
   overflow-y:auto;overscroll-behavior:contain;display:none;
   align-items:flex-start;justify-content:center;
 }
-#over.on:has(:is(.halloween-win,.christmas-win,.farm-win)){display:flex}
-#over:has(:is(.halloween-win,.christmas-win,.farm-win))::before{
+#over.on:has(:is(.halloween-win,.christmas-win,.farm-win,.seaside-win)){display:flex}
+#over:has(:is(.halloween-win,.christmas-win,.farm-win,.seaside-win))::before{
   content:'';position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(#160c32a8,transparent 36%,#21103983 58%,#160b29 100%);
 }
-:is(.halloween-win,.christmas-win,.farm-win){
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win){
   position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;
   width:min(100%,480px);min-height:100%;padding:14px 14px max(16px,env(safe-area-inset-bottom));
   border-radius:0;color:#fff;background:none;box-shadow:none;
 }
 .hw-win-title{font:800 31px/1 'Baloo 2',sans-serif}
-:is(.halloween-win,.christmas-win,.farm-win) .stars{margin:16px auto 4px}
-:is(.halloween-win,.christmas-win,.farm-win) h2{margin-bottom:6px}
-:is(.halloween-win,.christmas-win,.farm-win) .petwin{width:100%;position:relative;isolation:isolate;background:none;border:0;box-shadow:none;padding:0;margin:0 auto 6px}
-:is(.halloween-win,.christmas-win,.farm-win) .petwin::before{
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) .stars{margin:16px auto 4px}
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) h2{margin-bottom:6px}
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) .petwin{width:100%;position:relative;isolation:isolate;background:none;border:0;box-shadow:none;padding:0;margin:0 auto 6px}
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) .petwin::before{
   content:'';position:absolute;z-index:-1;inset:-12% 1% 0;
   background:radial-gradient(ellipse,#fff2a1 10%,#ffb039ab 37%,transparent 68%),repeating-conic-gradient(#ffdc7f8c 0 7deg,transparent 7deg 22deg);
   -webkit-mask:radial-gradient(ellipse,#000 32%,transparent 70%);mask:radial-gradient(ellipse,#000 32%,transparent 70%);
 }
-:is(.halloween-win,.christmas-win,.farm-win) .petwin img{display:block;width:min(85%,310px);max-width:none;height:clamp(124px,31vh,280px);object-fit:contain;filter:drop-shadow(0 8px 8px #2c152b);margin:0 auto}
-:is(.halloween-win,.christmas-win,.farm-win) .petwin small{display:inline-block;padding:3px 12px;border-radius:20px;background:#21183bea;color:#fff0af;text-shadow:none}
-:is(.halloween-win,.christmas-win,.farm-win) .hw-room{flex:none!important;height:52px;font-size:23px}
-:is(.halloween-win,.christmas-win,.farm-win) p,:is(.halloween-win,.christmas-win,.farm-win) p.why{
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) .petwin img{display:block;width:min(85%,310px);max-width:none;height:clamp(124px,31vh,280px);object-fit:contain;filter:drop-shadow(0 8px 8px #2c152b);margin:0 auto}
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) .petwin small{display:inline-block;padding:3px 12px;border-radius:20px;background:#21183bea;color:#fff0af;text-shadow:none}
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) .hw-room{flex:none!important;height:52px;font-size:23px}
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) p,:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) p.why{
   color:#fff;background:#21183be8;border-radius:14px;padding:3px 8px;font-size:13px;margin:2px 0;
 }
-:is(.halloween-win,.christmas-win,.farm-win) .lnk{color:#fff;background:#21183be8;border-radius:12px;margin:2px auto}
-:is(.halloween-win,.christmas-win,.farm-win) .btn:focus-visible,:is(.halloween-win,.christmas-win,.farm-win) .lnk:focus-visible{outline:4px solid #fff4bf;outline-offset:3px}
-:is(.halloween-map,.christmas-map,.farm-map) .btn.lvplay{height:56px;font-size:24px}
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) .lnk{color:#fff;background:#21183be8;border-radius:12px;margin:2px auto}
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) .btn:focus-visible,:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) .lnk:focus-visible{outline:4px solid #fff4bf;outline-offset:3px}
+:is(.halloween-map,.christmas-map,.farm-map,.seaside-map) .btn.lvplay{height:56px;font-size:24px}
 body.full .halloween-play .mid .mag{width:42px;height:42px}
-:is(.halloween-win,.christmas-win,.farm-win) .btn.hw-room{height:52px;font-size:23px}
-:is(.halloween-win,.christmas-win,.farm-win) .lnk{padding:3px 12px;line-height:1.2}
-:is(.halloween-win,.christmas-win,.farm-win) #again + .lnk{margin-top:9px}
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) .btn.hw-room{height:52px;font-size:23px}
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) .lnk{padding:3px 12px;line-height:1.2}
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win) #again + .lnk{margin-top:9px}
 
 /* Vianočná mapa: upravené pôvodné pozadie, teplé svetlo a zeleno-zlaté akcenty. */
 #s-levels.christmas-map,#over:has(.christmas-win){
@@ -689,3 +689,26 @@ body.full .halloween-play .mid .mag{width:42px;height:42px}
   background:linear-gradient(#1b3d2caa,#25391d18 35%,#263917a3 63%,#152913 100%);
 }
 .farm-win h2{font-size:clamp(22px,6.6vw,32px)}
+
+/* Dovolenka pri mori: pôvodný ilustrovaný koncept s majákom, bez zásahu do scény. */
+#s-levels.seaside-map,#over:has(.seaside-win){
+  background:#158fc3 url('/img/maps/dovolenka-pri-mori.webp') center center/cover no-repeat;
+}
+@media (max-aspect-ratio:9/16){
+  #s-levels.seaside-map,#over:has(.seaside-win){background-size:100% 100%}
+}
+#s-levels.seaside-map .shead{
+  grid-template-columns:56px minmax(0,1fr) 56px;
+  grid-template-rows:auto auto;row-gap:5px;padding-bottom:5px;
+  background:linear-gradient(180deg,#074570d9,#08639155 82%,transparent);
+}
+#s-levels.seaside-map .shead .back{grid-row:1/3;align-self:start}
+#s-levels.seaside-map .shead h3{grid-column:2;font-size:clamp(23px,6.6vw,32px);line-height:1;text-wrap:balance}
+#s-levels.seaside-map .shead .tstars{grid-column:2;grid-row:2;justify-self:center}
+#s-levels.seaside-map .lvhint:not(:empty){background:#0d4061ec}
+.seaside-map .hw-route{stroke:#ffe0a2;stroke-width:35;stroke-opacity:.92;filter:drop-shadow(0 2px 0 #fff8df)}
+.seaside-map .sign{background:linear-gradient(#fff0cc,#e1b581)}
+#over:has(.seaside-win)::before{
+  background:linear-gradient(#064777a8,#087baf04 34%,#1647707f 62%,#122e4b 100%);
+}
+.seaside-win h2{font-size:clamp(22px,6.6vw,32px)}
