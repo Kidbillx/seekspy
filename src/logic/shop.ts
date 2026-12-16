@@ -4,7 +4,7 @@ import type { Profile } from '../save/profile';
 export interface HelpItem { id: string; icon: string; price: number; mags?: number; inv?: 'time' | 'shield' }
 export const HELP_ITEMS: HelpItem[] = [
   { id: 'mag1', icon: '🔍', price: 10, mags: 1 },
-  { id: 'mag3', icon: '🔎', price: 30, mags: 3 },
+  { id: 'mag3', icon: '🔎', price: 25, mags: 3 },
   { id: 'time', icon: '⏱️', price: 15, inv: 'time' },
   { id: 'shield', icon: '🛡️', price: 20, inv: 'shield' },
 ];
