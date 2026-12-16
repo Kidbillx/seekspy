@@ -12,7 +12,7 @@ import { runTutorial } from './tutorial';
 import { checkNick } from './logic/nick';
 import { shuffleAvoiding } from './logic/random';
 import { pickForLevel } from './logic/difficulty';
-import { mapPoints, smoothPath, decoPoints, mapHeight } from './logic/levelmap';
+import { mapPoints, smoothPath, decoPoints, mapHeight, mapScroll } from './logic/levelmap';
 import { UNLOCK_STARS, COINS_PER_STAR, itemCount, timeLimit, bubbleCount, LEVELS, MAGNIFIER_SECONDS, SPECIAL_ID } from './logic/rules';
 const LOCK_SVG = '<svg class="lk" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#0B1A3A" stroke-width="6" stroke-linecap="round"/><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="20" height="15" rx="4" fill="#fff" stroke="#0B1A3A" stroke-width="2.5"/><circle cx="12" cy="17.5" r="2.4" fill="#0B1A3A"/><path d="M12 18v4" stroke="#0B1A3A" stroke-width="2.4" stroke-linecap="round"/></svg>';
 import { applyResult, petsOf, unlockedLevel, themeStars, totalStars, completedThemes, specialOpen, dailyBonus, localDay } from './logic/progress';
@@ -106,9 +106,13 @@ export class App {
     // Široké okno (počítač, tablet na šírku): scéna vľavo, slová a ukazovateľ vpravo.
     const wide = w >= 900 && h >= 500 && w / h >= 1.2;
     // Mobil a tablet na výšku: hra vyplní celý displej.
-    const full = !wide && (w < 600 || h > w * 1.1), m = full || wide ? 0 : 24;
+    // Mobil na šírku (napr. 812 × 375): scéna vľavo na celú výšku, ovládanie a slová vpravo, tlačidlá aspoň 44 px.
+    const land = !wide && w > h * 1.2 && h < 600;
+    const full = !wide && (land || w < 600 || h > w * 1.1), m = full || wide ? 0 : 24;
     let s: number, pw = 390, phh = 844;
-    if (wide) {
+    if (land) {
+      s = Math.min(1.3, Math.max(1, h / 400)); pw = w / s; phh = h / s;
+    } else if (wide) {
       s = Math.min((h - 24) / 700, (w - 24) / 900); pw = 900; phh = 700;
     } else if (full) {
       // Mierka podľa užšieho rozmeru, druhý rozmer sa natiahne po okraje displeja. Na tablete je mierka menšia, aby sa zmestilo viac obsahu.
@@ -116,11 +120,14 @@ export class App {
       pw = w / s; phh = h / s;
     } else s = Math.min((w - m) / 390, (h - 24) / 844);
     this.ph.classList.toggle('wide', wide);
+    this.ph.classList.toggle('land', land);
+    if (!land) this.ph.style.removeProperty('--scw');
     this.ph.style.setProperty('--s', String(s));
     this.ph.style.setProperty('--pw', pw + 'px');
     this.ph.style.setProperty('--phh', phh + 'px');
     document.body.classList.toggle('full', full);
     document.body.classList.toggle('wide', wide);
+    document.body.classList.toggle('land', land);
     if (this.play) this.layoutScene(this.play.theme);
     else if (this.screen === 's-levels' && (['halloween', 'vianoce', 'zvierata-a-farma', 'dovolenka-pri-mori', 'skola'].includes(this.themeId) || atlasMap(this.themeId))) this.renderLevels(true);
   }
@@ -352,7 +359,7 @@ export class App {
     const hideCompanion = christmas && shown === LEVELS && petId === this.p.pet;
     el.innerHTML = `<div class="mapw" style="height:${H}px${illustrated ? '' : `;background:linear-gradient(${water[0]},${water[1]})`}"><svg class="rd" viewBox="0 0 ${W} ${H}">${land}${trail}</svg>${deco}${reward}${nodes}<div class="mpetw" id="mpetw"${hideCompanion ? ' hidden' : ''} style="left:${px}px;top:${py}px"><span class="pp">${this.petImg(this.p.pet)}</span></div></div>`;
     const lv = $('lvPlay'); lv.textContent = t('playLevel', { n: shown }); lv.dataset.n = String(shown);
-    el.scrollTop = keep >= 0 ? keep : Math.max(0, pts[shown - 1][1] - el.clientHeight * 0.55);
+    el.scrollTop = keep >= 0 ? keep : mapScroll(pts.map(q => q[1]), shown, el.clientHeight, H);
 
     // dĺžky cesty po jednotlivé levely (cesta ide presne cez ich stredy)
     const base = el.querySelector<SVGPathElement>('#trdone'), mask = el.querySelector<SVGPathElement>('#trmp');
@@ -469,7 +476,7 @@ export class App {
   private async tutorial() {
     const untimed = !!this.play?.training;
     const pet = this.petOf(this.p.pet);
-    const steps = [['pills', 'tut1'], ['scene', 'tut2'], ['timer', untimed ? 'tut3t' : 'tut3'], ['mag', 'tut4'], ['prog', 'tut5']]
+    const steps = [['pills', 'tut1'], ['scene', 'tut2'], ['timer', untimed ? 'tut3t' : 'tut3'], ['mag', 'tut4'], ['prog', untimed ? 'tut5t' : 'tut5']]
       .map(([id, key]) => ({ el: $(id), text: t(key, { p: pet?.name ?? '' }) }));
     const all = await runTutorial(this.ph, this.petImg(this.p.pet), steps, { next: t('tutNext'), go: t('tutGo'), skip: t('tutSkip') });
     if (all) { this.p.tutorialDone = true; this.save(); } else if (!this.p.tutorialDone) this.toast(t('tutLater'));
@@ -496,7 +503,14 @@ export class App {
     const sc = $('scene'), ph = this.ph;
     const k0 = ph.getBoundingClientRect().width / ph.offsetWidth || 1;
     let sw: number, sh: number, k: number;
-    if (ph.classList.contains('wide')) {
+    if (ph.classList.contains('land')) {
+      // Na šírku: obrázok na celú výšku vľavo, šírka stĺpca podľa obrázka, zvyšok patrí ovládaniu.
+      const availH = ph.offsetHeight - 16 - 8, availW = ph.offsetWidth * 0.56 - 24;
+      k = Math.min(availW / th.w, availH / th.h); sw = Math.round(th.w * k); sh = Math.round(th.h * k);
+      sc.style.left = '10px';
+      sc.style.top = Math.round((ph.offsetHeight - sh - 8) / 2) + 'px';
+      ph.style.setProperty('--scw', sw + 8 + 20 + 'px');
+    } else if (ph.classList.contains('wide')) {
       const topB = (document.querySelector('.top')!.getBoundingClientRect().bottom - ph.getBoundingClientRect().top) / k0;
       const colW = ph.offsetWidth - 360, availW = colW - 32, availH = ph.offsetHeight - topB - 16;
       k = Math.min(availW / th.w, availH / th.h); sw = Math.round(th.w * k); sh = Math.round(th.h * k);
