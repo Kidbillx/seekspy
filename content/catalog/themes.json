@@ -143,18 +143,11 @@
    "icon": "🎒",
    "card": "img/scenes/skola.webp",
    "map": {
-    "layout": "zigzag",
-    "path": "#B98A4E",
+    "layout": "beach",
+    "path": "#FFF6DA",
     "water": [
-     "#BCD7F5",
-     "#7FA8E0"
-    ],
-    "sand": "#F5E3B0",
-    "deco": [
-     "📚",
-     "✏️",
-     "🎒",
-     "🔔"
+     "#D0E0EF",
+     "#D6A264"
     ]
    }
   },

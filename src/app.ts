@@ -122,7 +122,7 @@ export class App {
     document.body.classList.toggle('full', full);
     document.body.classList.toggle('wide', wide);
     if (this.play) this.layoutScene(this.play.theme);
-    else if (this.screen === 's-levels' && (['halloween', 'vianoce', 'zvierata-a-farma', 'dovolenka-pri-mori'].includes(this.themeId) || atlasMap(this.themeId))) this.renderLevels(true);
+    else if (this.screen === 's-levels' && (['halloween', 'vianoce', 'zvierata-a-farma', 'dovolenka-pri-mori', 'skola'].includes(this.themeId) || atlasMap(this.themeId))) this.renderLevels(true);
   }
 
   /* ---------- obrazovky ---------- */
@@ -308,9 +308,11 @@ export class App {
     const seaside = e.id === 'dovolenka-pri-mori';
     const atlas = atlasMap(e.id);
     paintAtlas($('s-levels'), atlas, 'atlas-map');
-    const illustrated = halloween || christmas || seaside || farm || !!atlas;
+    const school = e.id === 'skola';
+    const illustrated = halloween || christmas || seaside || farm || school || !!atlas;
     $('s-levels').classList.toggle('halloween-map', halloween);
     $('s-levels').classList.toggle('christmas-map', christmas);
+    $('s-levels').classList.toggle('school-map', school);
     $('s-levels').classList.toggle('seaside-map', seaside);
     $('s-levels').classList.toggle('farm-map', farm);
     const tok = ++this.mapTok, keep = final ? el.scrollTop : -1;
@@ -528,7 +530,7 @@ export class App {
 
   private stopLevel() {
     this.ph.classList.remove('halloween-play');
-    $('card').classList.remove('halloween-win', 'christmas-win', 'farm-win', 'seaside-win');
+    $('card').classList.remove('halloween-win', 'christmas-win', 'farm-win', 'seaside-win', 'school-win');
     paintAtlas($('card'), null, 'atlas-win');
     this.clearWordCard();
     if (this.play) { clearInterval(this.play.timer); this.play = null; }
@@ -688,11 +690,13 @@ export class App {
     const halloweenWin = namedReward && pl.entry.id === 'halloween';
     const farmWin = namedReward && pl.entry.id === 'zvierata-a-farma';
     const seasideWin = namedReward && pl.entry.id === 'dovolenka-pri-mori';
+    const schoolWin = namedReward && pl.entry.id === 'skola';
     const atlasWin = reward.pet ? atlasMap(pl.entry.id) : null;
     paintAtlas(card, atlasWin, 'atlas-win');
-    const illustratedWin = halloweenWin || christmasWin || farmWin || seasideWin || !!atlasWin;
+    const illustratedWin = halloweenWin || christmasWin || farmWin || seasideWin || schoolWin || !!atlasWin;
     card.classList.toggle('halloween-win', halloweenWin);
     card.classList.toggle('christmas-win', christmasWin);
+    card.classList.toggle('school-win', schoolWin);
     card.classList.toggle('seaside-win', seasideWin);
     card.classList.toggle('farm-win', farmWin);
     card.innerHTML = res.won
@@ -710,7 +714,7 @@ export class App {
       card.querySelector('h2')?.remove();
       card.querySelector('.stars')?.after(petWin);
       petWin.querySelector('b')?.remove();
-      petWin.insertAdjacentHTML('beforebegin', `<h2>${esc(t(christmasWin ? 'christmasRewardTitle' : farmWin ? 'farmRewardTitle' : atlasWin ? 'atlasRewardTitle' : 'petUnlockedTitle', { p: this.petOf(reward.pet)?.name ?? reward.pet }))}</h2>`);
+      petWin.insertAdjacentHTML('beforebegin', `<h2>${esc(t(christmasWin ? 'christmasRewardTitle' : farmWin ? 'farmRewardTitle' : schoolWin ? 'schoolRewardTitle' : atlasWin ? 'atlasRewardTitle' : 'petUnlockedTitle', { p: this.petOf(reward.pet)?.name ?? reward.pet }))}</h2>`);
       card.insertAdjacentHTML('afterbegin', `<div class="hw-win-title">${esc(this.themeLabel(pl.entry))}</div>`);
     }
     $('over').classList.add('on');
