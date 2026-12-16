@@ -126,6 +126,7 @@
  "secWin": "Al ganar",
  "rwGot": "¡{p} es tuyo! Lo encontrarás en Mi cuarto.",
  "rwHint": "¡Consigue 3 estrellas en el nivel 10 y gana a {p}!",
+ "christmasRewardTitle": "Premio navideño: {p}",
  "petUnlockedTitle": "¡{p} desbloqueado!",
  "petNew": "¡Enhorabuena!",
  "petMsg": "¡Has terminado todo el tema {t} y consigues una nueva mascota: {p}!",
