@@ -121,7 +121,7 @@ export class App {
     document.body.classList.toggle('full', full);
     document.body.classList.toggle('wide', wide);
     if (this.play) this.layoutScene(this.play.theme);
-    else if (this.screen === 's-levels' && ['halloween', 'vianoce', 'zvierata-a-farma'].includes(this.themeId)) this.renderLevels(true);
+    else if (this.screen === 's-levels' && ['halloween', 'vianoce', 'zvierata-a-farma', 'dovolenka-pri-mori'].includes(this.themeId)) this.renderLevels(true);
   }
 
   /* ---------- obrazovky ---------- */
@@ -304,9 +304,11 @@ export class App {
     const el = $('path'), W = el.clientWidth || 390, H = mapHeight(LEVELS, el.clientHeight || 700), m = e.map;
     const halloween = e.id === 'halloween';
     const christmas = e.id === 'vianoce', farm = e.id === 'zvierata-a-farma';
-    const illustrated = halloween || christmas || farm;
+    const seaside = e.id === 'dovolenka-pri-mori';
+    const illustrated = halloween || christmas || seaside || farm;
     $('s-levels').classList.toggle('halloween-map', halloween);
     $('s-levels').classList.toggle('christmas-map', christmas);
+    $('s-levels').classList.toggle('seaside-map', seaside);
     $('s-levels').classList.toggle('farm-map', farm);
     const tok = ++this.mapTok, keep = final ? el.scrollTop : -1;
     const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -520,7 +522,7 @@ export class App {
 
   private stopLevel() {
     this.ph.classList.remove('halloween-play');
-    $('card').classList.remove('halloween-win', 'christmas-win', 'farm-win');
+    $('card').classList.remove('halloween-win', 'christmas-win', 'farm-win', 'seaside-win');
     this.clearWordCard();
     if (this.play) { clearInterval(this.play.timer); this.play = null; }
     // Mimo hry nesmú v strome prístupnosti zostať staré hodnoty z posledného levelu.
@@ -678,9 +680,11 @@ export class App {
     const christmasWin = namedReward && pl.entry.id === 'vianoce';
     const halloweenWin = namedReward && pl.entry.id === 'halloween';
     const farmWin = namedReward && pl.entry.id === 'zvierata-a-farma';
-    const illustratedWin = halloweenWin || christmasWin || farmWin;
+    const seasideWin = namedReward && pl.entry.id === 'dovolenka-pri-mori';
+    const illustratedWin = halloweenWin || christmasWin || farmWin || seasideWin;
     card.classList.toggle('halloween-win', halloweenWin);
     card.classList.toggle('christmas-win', christmasWin);
+    card.classList.toggle('seaside-win', seasideWin);
     card.classList.toggle('farm-win', farmWin);
     card.innerHTML = res.won
       ? `<h2>${t('great')}</h2><div class="stars">${[1, 2, 3].map(i => (i <= res.stars ? `<em style="animation-delay:${i * 0.18}s"><svg class="s3"><use href="#st3"/></svg></em>` : `<s>${STAR_E}</s>`)).join('')}</div>
