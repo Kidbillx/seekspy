@@ -126,6 +126,7 @@
  "secWin": "Quand tu gagnes",
  "rwGot": "{p} est à toi ! Tu le trouveras dans Ma chambre.",
  "rwHint": "3 étoiles au niveau 10 et tu gagnes {p} !",
+ "farmRewardTitle": "Récompense de la ferme : {p}",
  "christmasRewardTitle": "Récompense de Noël : {p}",
  "petUnlockedTitle": "{p} débloqué !",
  "petNew": "Félicitations !",

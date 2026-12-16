@@ -121,18 +121,11 @@
    "icon": "🐄",
    "card": "img/scenes/zvierata-a-farma.webp",
    "map": {
-    "layout": "serpentine",
-    "path": "#B98A4E",
+    "layout": "beach",
+    "path": "#FFF0BB",
     "water": [
-     "#B4E187",
-     "#6DB54A"
-    ],
-    "sand": "#E8C98A",
-    "deco": [
-     "🐄",
-     "🌾",
-     "🐓",
-     "🚜"
+     "#83C5E5",
+     "#70A944"
     ]
    }
   },
