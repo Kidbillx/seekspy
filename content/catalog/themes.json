@@ -23,18 +23,11 @@
    "icon": "🎄",
    "card": "img/scenes/vianoce.webp",
    "map": {
-    "layout": "serpentine",
-    "path": "#B98A4E",
+    "layout": "beach",
+    "path": "#FFF0C6",
     "water": [
-     "#C9E8FA",
-     "#7DB9E0"
-    ],
-    "sand": "#F6FAFD",
-    "deco": [
-     "🎄",
-     "⛄",
-     "🎁",
-     "❄️"
+     "#5E3025",
+     "#213F32"
     ]
    }
   },
