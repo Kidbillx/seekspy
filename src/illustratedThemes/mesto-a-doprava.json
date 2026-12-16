@@ -1,0 +1,12 @@
+{
+  "layout": "beach",
+  "tint": "#25445F",
+  "route": "#4D617B",
+  "trail": "#FFEF9D",
+  "art": "img/maps/mesto-a-doprava.webp",
+  "props": [
+    "img/items/mesto-a-doprava/auto.webp",
+    "img/items/mesto-a-doprava/semafor.webp",
+    "img/items/mesto-a-doprava/znacka.webp"
+  ]
+}

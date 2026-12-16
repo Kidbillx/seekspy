@@ -1,0 +1,12 @@
+{
+  "layout": "serpentine",
+  "tint": "#14505A",
+  "route": "#2A6777",
+  "trail": "#FFF6BB",
+  "art": "img/maps/sport-a-pohyb.webp",
+  "props": [
+    "img/items/sport-a-pohyb/lopta.webp",
+    "img/items/sport-a-pohyb/kuzel.webp",
+    "img/items/sport-a-pohyb/pohar.webp"
+  ]
+}

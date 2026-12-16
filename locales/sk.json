@@ -127,6 +127,8 @@
  "rwGot": "Maznáčik {p} je tvoj! Nájdeš ho v Mojej izbe.",
  "rwHint": "Odmena za 3 hviezdy v leveli 10: maznáčik {p}!",
  "farmRewardTitle": "Odmena z farmy: {p}",
+ "atlasRewardTitle": "Odmena: {p}",
+ "atlasAllPets": "Všetci traja maznáčikovia sú tvoji!",
  "christmasRewardTitle": "Vianočná odmena: {p}",
  "petUnlockedTitle": "{p} odomknutý!",
  "petNew": "Gratulujeme!",
