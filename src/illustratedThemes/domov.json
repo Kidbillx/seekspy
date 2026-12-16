@@ -1,0 +1,12 @@
+{
+  "layout": "wave",
+  "tint": "#533643",
+  "route": "#805249",
+  "trail": "#FFEDD6",
+  "art": "img/maps/domov.webp",
+  "props": [
+    "img/items/domov/lampa.webp",
+    "img/items/domov/vankus.webp",
+    "img/items/domov/hodiny.webp"
+  ]
+}

@@ -127,6 +127,8 @@
  "rwGot": "{p} is yours! Find it in My room.",
  "rwHint": "Get 3 stars in level 10 to win {p}!",
  "farmRewardTitle": "Farm reward: {p}",
+ "atlasRewardTitle": "Reward: {p}",
+ "atlasAllPets": "All three pets are yours!",
  "christmasRewardTitle": "Christmas reward: {p}",
  "petUnlockedTitle": "{p} unlocked!",
  "petNew": "Congratulations!",

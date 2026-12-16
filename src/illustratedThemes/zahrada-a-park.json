@@ -1,0 +1,12 @@
+{
+  "layout": "beach",
+  "tint": "#173F35",
+  "route": "#276851",
+  "trail": "#F9E8A6",
+  "art": "img/maps/zahrada-a-park.webp",
+  "props": [
+    "img/items/zahrada-a-park/kanva.webp",
+    "img/items/zahrada-a-park/motyl.webp",
+    "img/items/zahrada-a-park/kosik.webp"
+  ]
+}

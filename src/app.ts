@@ -1,5 +1,6 @@
 /** Ovládanie obrazoviek a priebehu hry. Pravidlá sú v src/logic, obrázok levelu v src/game. */
 import { loadTheme, type Catalog, type Theme, type ThemeEntry, type ThemeItem } from './content';
+import { atlasMap, paintAtlas } from './atlasMaps';
 import { t, setLang, applyI18n, LANG_NAMES } from './i18n';
 import { sfx, buzz, playMusic, sayWord, refreshVolumes, vol } from './audio';
 import { SceneView } from './game/SceneView';
@@ -121,7 +122,7 @@ export class App {
     document.body.classList.toggle('full', full);
     document.body.classList.toggle('wide', wide);
     if (this.play) this.layoutScene(this.play.theme);
-    else if (this.screen === 's-levels' && ['halloween', 'vianoce', 'zvierata-a-farma', 'dovolenka-pri-mori'].includes(this.themeId)) this.renderLevels(true);
+    else if (this.screen === 's-levels' && (['halloween', 'vianoce', 'zvierata-a-farma', 'dovolenka-pri-mori'].includes(this.themeId) || atlasMap(this.themeId))) this.renderLevels(true);
   }
 
   /* ---------- obrazovky ---------- */
@@ -305,7 +306,9 @@ export class App {
     const halloween = e.id === 'halloween';
     const christmas = e.id === 'vianoce', farm = e.id === 'zvierata-a-farma';
     const seaside = e.id === 'dovolenka-pri-mori';
-    const illustrated = halloween || christmas || seaside || farm;
+    const atlas = atlasMap(e.id);
+    paintAtlas($('s-levels'), atlas, 'atlas-map');
+    const illustrated = halloween || christmas || seaside || farm || !!atlas;
     $('s-levels').classList.toggle('halloween-map', halloween);
     $('s-levels').classList.toggle('christmas-map', christmas);
     $('s-levels').classList.toggle('seaside-map', seaside);
@@ -317,8 +320,8 @@ export class App {
     $('lvTitle').textContent = this.themeLabel(e);
     $('lvHint').textContent = cur < LEVELS ? t('need3', { n: cur + 1, s: UNLOCK_STARS, m: cur }) : '';
     $('lvStars').innerHTML = `${STAR} ${stars.reduce((a, b) => a + b, 0)}/${LEVELS * 3}`;
-    const pts = mapPoints(LEVELS, m, W, H), sand = m?.sand ?? '#F6D58E', water = m?.water ?? [e.colors[0], e.colors[1]];
-    const d = smoothPath(pts), pc = m?.path ?? '#B98A4E';
+    const pts = mapPoints(LEVELS, atlas ? { ...m, layout: atlas.layout } : m, W, H), sand = m?.sand ?? '#F6D58E', water = m?.water ?? [e.colors[0], e.colors[1]];
+    const d = smoothPath(pts), pc = atlas?.trail ?? m?.path ?? '#B98A4E';
     const petId = e.special ? (this.p.progress.specialWins < (e.pets?.length ?? 0) ? e.pets![this.p.progress.specialWins] : null) : e.pet;
     const got = !e.special && stars[LEVELS - 1] >= 3;
     const land = illustrated
@@ -332,8 +335,11 @@ export class App {
     const deco = illustrated ? '' : decoPoints(m?.deco ?? [], pts, W, H).map(([em, x, y, sz]) => `<span class="dc" aria-hidden="true" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;font-size:${sz}px">${em}</span>`).join('');
     const [tx, ty] = pts[LEVELS - 1], side = tx > W / 2 ? -1 : 1;
     const pet = petId ? this.petOf(petId) : null;
+    const signX = Math.max(96, Math.min(W - 96, tx));
+    const allAtlasPets = !!atlas && !!e.special && !pet && !!e.pets?.length;
+    const finished = allAtlasPets ? `<div class="sign atlas-all-pets" style="left:${signX}px;top:${ty - 138}px"><span>${esc(t('atlasAllPets'))}</span><div>${e.pets!.map(id => this.petImg(id)).join('')}</div></div>` : '';
     const reward = pet ? `<div class="rwsil${got ? ' got' : ''}" aria-hidden="true" style="left:${Math.max(56, Math.min(W - 56, tx + side * 100))}px;top:${ty - 14}px">${this.petImg(petId!)}${got ? '' : '<b>?</b>'}</div>` +
-      `<div class="sign" style="left:${Math.max(96, Math.min(W - 96, tx))}px;top:${ty - 138}px"><span>${got ? esc(t('rwGot', { p: pet.name })) : esc(t('rwSign'))}</span></div>` : '';
+      `<div class="sign" style="left:${signX}px;top:${ty - 138}px"><span>${got ? esc(t('rwGot', { p: pet.name })) : esc(t('rwSign'))}</span></div>` : finished;
     const nodes = pts.map(([x, y], i) => {
       const n = i + 1, lock = n > shown;
       return `<button class="btn node${lock ? ' locked' : ''}${n === shown ? ' cur' : ''}" data-n="${n}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px" title="${t('items', { n: itemCount(n, !!e.special) })}" aria-label="${t('ariaLevel', { n })}${lock ? ', ' + t('ariaLockedNeed', { s: UNLOCK_STARS, m: n - 1 }) : stars[i] ? ', ' + t('ariaStars', { n: stars[i] }) : ''}"${lock ? ' aria-disabled="true"' : ''}>${n}${lock ? `<span class="lkb">${LOCK_SVG}</span>` : ''}${lock ? '' : `<span class="ns">${[1, 2, 3].map(k => (k <= stars[i] ? STAR : STAR_E)).join('')}</span>`}</button>`;
@@ -523,6 +529,7 @@ export class App {
   private stopLevel() {
     this.ph.classList.remove('halloween-play');
     $('card').classList.remove('halloween-win', 'christmas-win', 'farm-win', 'seaside-win');
+    paintAtlas($('card'), null, 'atlas-win');
     this.clearWordCard();
     if (this.play) { clearInterval(this.play.timer); this.play = null; }
     // Mimo hry nesmú v strome prístupnosti zostať staré hodnoty z posledného levelu.
@@ -681,7 +688,9 @@ export class App {
     const halloweenWin = namedReward && pl.entry.id === 'halloween';
     const farmWin = namedReward && pl.entry.id === 'zvierata-a-farma';
     const seasideWin = namedReward && pl.entry.id === 'dovolenka-pri-mori';
-    const illustratedWin = halloweenWin || christmasWin || farmWin || seasideWin;
+    const atlasWin = reward.pet ? atlasMap(pl.entry.id) : null;
+    paintAtlas(card, atlasWin, 'atlas-win');
+    const illustratedWin = halloweenWin || christmasWin || farmWin || seasideWin || !!atlasWin;
     card.classList.toggle('halloween-win', halloweenWin);
     card.classList.toggle('christmas-win', christmasWin);
     card.classList.toggle('seaside-win', seasideWin);
@@ -701,7 +710,7 @@ export class App {
       card.querySelector('h2')?.remove();
       card.querySelector('.stars')?.after(petWin);
       petWin.querySelector('b')?.remove();
-      petWin.insertAdjacentHTML('beforebegin', `<h2>${esc(t(christmasWin ? 'christmasRewardTitle' : farmWin ? 'farmRewardTitle' : 'petUnlockedTitle', { p: this.petOf(reward.pet)?.name ?? reward.pet }))}</h2>`);
+      petWin.insertAdjacentHTML('beforebegin', `<h2>${esc(t(christmasWin ? 'christmasRewardTitle' : farmWin ? 'farmRewardTitle' : atlasWin ? 'atlasRewardTitle' : 'petUnlockedTitle', { p: this.petOf(reward.pet)?.name ?? reward.pet }))}</h2>`);
       card.insertAdjacentHTML('afterbegin', `<div class="hw-win-title">${esc(this.themeLabel(pl.entry))}</div>`);
     }
     $('over').classList.add('on');

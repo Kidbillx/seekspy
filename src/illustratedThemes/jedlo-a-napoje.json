@@ -1,0 +1,12 @@
+{
+  "layout": "serpentine",
+  "tint": "#783D36",
+  "route": "#8B523C",
+  "trail": "#FFF2BE",
+  "art": "img/maps/jedlo-a-napoje.webp",
+  "props": [
+    "img/items/jedlo-a-napoje/kolac.webp",
+    "img/items/jedlo-a-napoje/jablko.webp",
+    "img/items/jedlo-a-napoje/dzus.webp"
+  ]
+}

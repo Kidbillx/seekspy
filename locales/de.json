@@ -127,6 +127,8 @@
  "rwGot": "{p} gehört dir! Du findest es in deinem Zimmer.",
  "rwHint": "3 Sterne in Level 10 und du bekommst {p}!",
  "farmRewardTitle": "Bauernhof-Belohnung: {p}",
+ "atlasRewardTitle": "Belohnung: {p}",
+ "atlasAllPets": "Alle drei Haustiere gehören dir!",
  "christmasRewardTitle": "Weihnachtsbelohnung: {p}",
  "petUnlockedTitle": "{p} freigeschaltet!",
  "petNew": "Herzlichen Glückwunsch!",

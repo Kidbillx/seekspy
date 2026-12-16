@@ -1,0 +1,12 @@
+{
+  "layout": "beach",
+  "tint": "#3B2562",
+  "route": "#62427F",
+  "trail": "#FFF1BE",
+  "art": "img/maps/special.webp",
+  "props": [
+    "img/items/vianoce/hviezda.webp",
+    "img/ui/lupy.webp",
+    "img/items/sport-a-pohyb/pohar.webp"
+  ]
+}
