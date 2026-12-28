@@ -206,5 +206,11 @@
  "coinsWhy": "Mince: {s} nových ★ × {p} mincí (level {n})",
  "coinsNone": "Mince sú len za nové hviezdy. Tento level už máš na {b} ★.",
  "coinsLose": "Za prehraný level nie sú hviezdy ani mince.",
- "ariaLockedNeed": "zamknutý, treba aspoň {s} ★ v leveli {m}"
+ "ariaLockedNeed": "zamknutý, treba aspoň {s} ★ v leveli {m}",
+  "sessionBusyTitle": "Hra už beží v inom okne",
+  "sessionBusyText": "Zatvor druhé okno hry a potom skús znova. Tak sa tvoj postup neprepíše.",
+  "sessionUnavailableTitle": "Prehliadač potrebuje aktualizáciu",
+  "sessionUnavailableText": "V tomto prehliadači nemôžeme bezpečne zabrániť prepisu postupu. Otvor hru v aktuálnom prehliadači.",
+  "sessionConflictTitle": "Postup sa zmenil v inom okne",
+  "sessionConflictText": "Hru sme zastavili, aby sa neprepísal posledný uložený postup. Skús znova."
 }

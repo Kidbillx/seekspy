@@ -206,5 +206,11 @@
  "coinsWhy": "Pièces : {s} ★ nouvelles × {p} pièces (niveau {n})",
  "coinsNone": "Les pièces sont données uniquement pour les nouvelles étoiles. Tu as déjà {b} ★ à ce niveau.",
  "coinsLose": "Un niveau perdu ne donne ni étoiles ni pièces.",
- "ariaLockedNeed": "verrouillé, nécessite au moins {s} ★ au niveau {m}"
+ "ariaLockedNeed": "verrouillé, nécessite au moins {s} ★ au niveau {m}",
+  "sessionBusyTitle": "Le jeu est déjà ouvert",
+  "sessionBusyText": "Ferme l’autre onglet du jeu, puis réessaie. Ainsi, ta progression reste protégée.",
+  "sessionUnavailableTitle": "Mise à jour du navigateur nécessaire",
+  "sessionUnavailableText": "Ce navigateur ne peut pas protéger ta progression contre l’écrasement. Ouvre le jeu dans un navigateur à jour.",
+  "sessionConflictTitle": "La progression a changé dans un autre onglet",
+  "sessionConflictText": "Nous avons mis le jeu en pause pour protéger la dernière progression enregistrée. Réessaie."
 }

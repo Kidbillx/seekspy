@@ -206,5 +206,11 @@
  "coinsWhy": "Monedas: {s} ★ nuevas × {p} monedas (nivel {n})",
  "coinsNone": "Las monedas son solo por estrellas nuevas. Ya tienes {b} ★ en este nivel.",
  "coinsLose": "Un nivel perdido no da estrellas ni monedas.",
- "ariaLockedNeed": "bloqueado, necesita al menos {s} ★ en el nivel {m}"
+ "ariaLockedNeed": "bloqueado, necesita al menos {s} ★ en el nivel {m}",
+  "sessionBusyTitle": "El juego ya está abierto",
+  "sessionBusyText": "Cierra la otra pestaña del juego y vuelve a intentarlo. Así protegemos tu progreso.",
+  "sessionUnavailableTitle": "Actualiza el navegador",
+  "sessionUnavailableText": "Este navegador no puede evitar de forma segura que se sobrescriba tu progreso. Abre el juego en un navegador actualizado.",
+  "sessionConflictTitle": "El progreso cambió en otra pestaña",
+  "sessionConflictText": "Hemos pausado el juego para proteger el último progreso guardado. Vuelve a intentarlo."
 }

@@ -17,7 +17,7 @@ import { UNLOCK_STARS, COINS_PER_STAR, itemCount, timeLimit, bubbleCount, LEVELS
 const LOCK_SVG = '<svg class="lk" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#0B1A3A" stroke-width="6" stroke-linecap="round"/><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="20" height="15" rx="4" fill="#fff" stroke="#0B1A3A" stroke-width="2.5"/><circle cx="12" cy="17.5" r="2.4" fill="#0B1A3A"/><path d="M12 18v4" stroke="#0B1A3A" stroke-width="2.4" stroke-linecap="round"/></svg>';
 import { applyResult, petsOf, unlockedLevel, themeStars, totalStars, completedThemes, specialOpen, dailyBonus, localDay } from './logic/progress';
 import { HELP_ITEMS, buyHelp, COS_ITEMS, buyCos, toggleEquip, equippedKey, ownedDecos, owns, ROOM_GROUPS, STYLE_GROUPS, type Group } from './logic/shop';
-import { LANGS, newProfile, saveProfile, saveSettings, wipe, type Lang, type Profile, type Settings } from './save/profile';
+import { LANGS, newProfile, saveProfile, saveSettings, wipe, type Lang, type Profile, type Settings, type KV } from './save/profile';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const esc = (s: string) => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -40,9 +40,7 @@ export class App {
   private themeId = '';
   private draftNick = '';
   private draftAvatar = '';
-  private store = localStorage;
-
-  constructor(private cat: Catalog, private profile: Profile | null, private settings: Settings) {
+  constructor(private cat: Catalog, private profile: Profile | null, private settings: Settings, private store: KV) {
     this.bind();
     this.fit();
     addEventListener('resize', () => this.fit());
@@ -61,6 +59,9 @@ export class App {
     }
     applyI18n(this.ph);
   }
+
+  /** Pri konflikte sa hra zastaví, profil už GuardedStore nezapíše. */
+  suspendForSession() { this.pause(true, true); }
 
   /* ---------- pomocné ---------- */
   private get p(): Profile { return this.profile!; }
@@ -961,7 +962,8 @@ export class App {
     $('wipe').onclick = () => {
       const b = $('wipe'); sfx.tap();
       if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = t('wipeSure'); clearTimeout(armT); armT = window.setTimeout(() => { b.classList.remove('arm'); b.textContent = t('wipe'); }, 4000); return; }
-      this.profile = null; wipe(this.store); location.reload();
+      try { wipe(this.store); } catch { return; }
+      this.profile = null; location.reload();
     };
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('menu').classList.contains('on')) this.closeMenu(); });
   }

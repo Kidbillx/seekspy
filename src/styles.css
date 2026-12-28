@@ -811,3 +811,8 @@ body.full .land .pill{height:46px;font-size:19px}
 .land .scr{overflow-y:auto}
 .land .over{overflow-y:auto;align-items:flex-start;padding:12px 0}
 .land .over>.card{margin:auto;flex-shrink:0}
+
+/* Bezpečné pokračovanie pri inej otvorenej karte. */
+.session-notice{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 70% 20%,#2F5597,#152B57 70%);overflow:auto}
+.session-card{width:min(100%,360px);padding:24px;box-sizing:border-box;border:3px solid #0B1A3A;border-radius:26px;background:linear-gradient(#D9F0FF,#B1D7FF);box-shadow:0 10px 0 #3F72BE,0 20px 40px #0006;text-align:center;color:#0B1A3A}
+.session-card h1{font:800 25px/1.2 'Baloo 2',Nunito,system-ui,sans-serif;margin:0 0 12px}.session-card p{margin:0 0 20px;font-weight:700}.session-card button{min-height:44px;width:100%;margin:0;padding:0 12px;background:linear-gradient(#438EE0,#1558B4);border:2px solid #0B1A3A;box-shadow:0 4px 0 #0B1A3A;color:#fff}.session-card button:focus-visible{outline:3px solid #0B1A3A;outline-offset:3px}

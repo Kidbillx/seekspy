@@ -206,5 +206,11 @@
  "coinsWhy": "Münzen: {s} neue ★ × {p} Münzen (Level {n})",
  "coinsNone": "Münzen gibt es nur für neue Sterne. Dieses Level hast du schon mit {b} ★.",
  "coinsLose": "Für ein verlorenes Level gibt es weder Sterne noch Münzen.",
- "ariaLockedNeed": "gesperrt, braucht mindestens {s} ★ in Level {m}"
+ "ariaLockedNeed": "gesperrt, braucht mindestens {s} ★ in Level {m}",
+  "sessionBusyTitle": "Das Spiel ist bereits geöffnet",
+  "sessionBusyText": "Schließe den anderen Spiel-Tab und versuche es erneut. So bleibt dein Fortschritt geschützt.",
+  "sessionUnavailableTitle": "Browser-Update erforderlich",
+  "sessionUnavailableText": "Dieser Browser kann deinen Fortschritt nicht sicher vor dem Überschreiben schützen. Öffne das Spiel in einem aktuellen Browser.",
+  "sessionConflictTitle": "Dein Fortschritt wurde in einem anderen Tab geändert",
+  "sessionConflictText": "Das Spiel wurde angehalten, um den zuletzt gespeicherten Fortschritt zu schützen. Versuche es erneut."
 }

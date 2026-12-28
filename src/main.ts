@@ -3,25 +3,46 @@ import { loadCatalog } from './content';
 import { loadProfile, loadSettings, type MigrationCatalog } from './save/profile';
 import { initAudio } from './audio';
 import { App } from './app';
+import { acquireSession, GuardedStore, SAVE_KEYS } from './save/session';
+import { showSessionNotice } from './save/sessionNotice';
 
 async function boot() {
-  const cat = await loadCatalog();
-  const regular = cat.themes.filter(t => !t.special);
-  const mig: MigrationCatalog = {
-    themes: regular.map(t => t.id),
-    pets: regular.map(t => t.pet!).filter(Boolean),
-    specialPets: cat.themes.find(t => t.special)?.pets ?? [],
-    avatars: cat.avatars.map(a => a.id),
-  };
-  const settings = loadSettings(localStorage);
-  const profile = loadProfile(localStorage, mig);
-  initAudio(settings);
-  new App(cat, profile, settings);
-  // Meranie štartu: čas od začiatku načítania stránky po prvú obrazovku (DevTools > Performance, tools/meraj-start.mjs)
-  performance.mark('ultraseek-ready');
-  // Phaser sa sťahuje až po prvej obrazovke, v pokoji, aby prvý level nečakal na sieť
-  const idle = (window as any).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 2000));
-  idle(() => { import('./game/PictureScene').catch(() => { /* načíta sa pri prvom leveli */ }); });
+  const result = await acquireSession(navigator.locks);
+  if (result.kind !== 'acquired') { showSessionNotice(result.kind === 'busy' ? 'Busy' : 'Unavailable'); return; }
+  const lease = result.lease;
+  // Kým sa hra načítava, nemá čo uložiť, preto môže zámok uvoľniť hneď.
+  const release = () => lease.release();
+  addEventListener('pagehide', release, { once: true });
+  addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+  let app: App | undefined;
+  try {
+    const raw = localStorage;
+    const store = new GuardedStore(raw, lease, () => { app?.suspendForSession(); showSessionNotice('Conflict', !!app); });
+    addEventListener('storage', event => {
+      if (event.storageArea === raw && (event.key === null || SAVE_KEYS.includes(event.key))) store.checkCurrent();
+    });
+    const cat = await loadCatalog();
+    if (!lease.active || !store.checkCurrent()) return;
+    const regular = cat.themes.filter(t => !t.special);
+    const mig: MigrationCatalog = {
+      themes: regular.map(t => t.id),
+      pets: regular.map(t => t.pet!).filter(Boolean),
+      specialPets: cat.themes.find(t => t.special)?.pets ?? [],
+      avatars: cat.avatars.map(a => a.id),
+    };
+    const settings = loadSettings(store);
+    const profile = loadProfile(store, mig);
+    initAudio(settings);
+    app = new App(cat, profile, settings, store);
+    // App ukladá pri pagehide synchrónne; tento listener musí bežať až po jej uložení.
+    removeEventListener('pagehide', release);
+    addEventListener('pagehide', release, { once: true });
+    // Meranie štartu: čas od začiatku načítania stránky po prvú obrazovku (DevTools > Performance, tools/meraj-start.mjs)
+    performance.mark('ultraseek-ready');
+    // Phaser sa sťahuje až po prvej obrazovke, v pokoji, aby prvý level nečakal na sieť
+    const idle = (window as any).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 2000));
+    idle(() => { import('./game/PictureScene').catch(() => { /* načíta sa pri prvom leveli */ }); });
+  } catch (error) { lease.release(); throw error; }
 }
 
 // PWA: offline hra a pridanie na plochu (len na https alebo localhost)
