@@ -12,6 +12,7 @@ import { LevelRun } from './logic/level';
 import { hitTest } from './logic/hit';
 import { runTutorial } from './tutorial';
 import { checkNick } from './logic/nick';
+import { bubbleTranslations } from './logic/wordcard';
 import { shuffleAvoiding } from './logic/random';
 import { pickForLevel } from './logic/difficulty';
 import { mapPoints, smoothPath, decoPoints, mapHeight, mapScroll } from './logic/levelmap';
@@ -202,7 +203,10 @@ export class App {
     document.body.classList.toggle('full', full);
     document.body.classList.toggle('wide', wide);
     document.body.classList.toggle('land', land);
-    if (this.play) this.layoutScene(this.play.theme);
+    if (this.play) {
+      this.layoutScene(this.play.theme);
+      if (this.wordCardItem && $('wcard').classList.contains('on')) this.placeWordCard($('wcard'), this.wordCardItem);
+    }
     else if (this.screen === 's-levels' && (['halloween', 'vianoce', 'zvierata-a-farma', 'dovolenka-pri-mori', 'skola'].includes(this.themeId) || atlasMap(this.themeId))) this.renderLevels(true);
   }
 
@@ -715,11 +719,13 @@ export class App {
     $('cnt').innerHTML = `<b>${pl.run.found.length}</b>/${pl.items.size}`;
   }
 
-  /** Po nájdení ukáže slovo vo všetkých 5 jazykoch (jazyk slov navrchu). */
+  /** Hlavné slovíčko je vždy navrchu; ostatné jazyky určuje hráč. */
   private wordCard(it: ThemeItem) {
     const wl = this.p.wordLang, el = $('wcard');
-    const rows = LANGS.filter(l => l !== wl).map(l => `<i>${l}</i><span>${esc(it.name[l])}</span>`).join('');
-    el.innerHTML = `<b>${esc(this.label(it))}</b><p>${rows}</p>`;
+    const rows = bubbleTranslations(wl, this.settings.bubbleLangs).map(l => `<i>${l}</i><span lang="${l}">${esc(it.name[l])}</span>`).join('');
+    el.innerHTML = `<b lang="${wl}">${esc(this.label(it))}</b>${rows ? `<p>${rows}</p>` : ''}`;
+    el.classList.toggle('single', !rows);
+    this.wordCardItem = it;
     el.setAttribute('role', 'button'); el.setAttribute('aria-label', `${t('repeatWord')}: ${this.label(it)}`);
     el.onclick = e => { e.stopPropagation(); this.say(it); };
     this.placeWordCard(el, it);
@@ -728,8 +734,9 @@ export class App {
     clearTimeout(this.wcT); this.wcT = window.setTimeout(() => this.hideWordCard(), 2200);
   }
   private wcT = 0;
+  private wordCardItem: ThemeItem | null = null;
   /** Skrytá karta nie je pre čítačku ani klávesnicu (opacity 0 ju zo stromu prístupnosti neodstráni). */
-  private hideWordCard() { const el = $('wcard'); el.classList.remove('on'); el.inert = true; el.setAttribute('aria-hidden', 'true'); }
+  private hideWordCard() { this.wordCardItem = null; const el = $('wcard'); el.classList.remove('on'); el.inert = true; el.setAttribute('aria-hidden', 'true'); }
   /** Pri reštarte, ďalšom leveli aj odchode zmizne aj obsah karty a jej výslovnosť, takže nezostane preklad z predošlého pokusu. */
   private clearWordCard() {
     clearTimeout(this.wcT); this.hideWordCard();
@@ -739,7 +746,9 @@ export class App {
   private placeWordCard(el: HTMLElement, it: ThemeItem) {
     // karta je potomok scény (orezáva ju jej okraj), preto sa rozmery berú z vnútra scény, bez mierky okna
     const sc = $('scene'), pl = this.play, w = sc.clientWidth, h = sc.clientHeight, gap = 8;
-    el.style.maxWidth = Math.max(120, w - 2 * gap - 4) + 'px';
+    const cw = Math.max(0, w - 2 * gap - 4), chMax = Math.max(0, h - 2 * gap);
+    el.style.maxWidth = cw + 'px'; el.style.minWidth = Math.min(200, cw) + 'px';
+    el.style.maxHeight = chMax + 'px'; el.classList.toggle('compact', w < 240 || h < 240);
     el.style.left = w / 2 + 'px';
     const th = pl?.theme, lower = !!th && !pl.entry.special && (it.box[1] + it.box[3]) / 2 > th.h * 0.5;
     const ch = el.offsetHeight || 120;
@@ -906,6 +915,16 @@ export class App {
       document.querySelectorAll<HTMLElement>('#mlangs [data-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === this.p.wordLang)));
       document.querySelectorAll<HTMLElement>('#ulangs [data-u]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.u === this.p.uiLang)));
     }
+    const wl = this.profile?.wordLang ?? 'sk';
+    for (const b of document.querySelectorAll<HTMLButtonElement>('#bubbleLangs [data-bubble]')) {
+      const lang = b.dataset.bubble as Lang;
+      const main = lang === wl;
+      b.disabled = main;
+      b.setAttribute('aria-pressed', String(main || this.settings.bubbleLangs.includes(lang)));
+      b.setAttribute('aria-label', LANG_NAMES[lang] + (main ? ` (${t('bubbleMain')})` : ''));
+      b.classList.toggle('bubble-main', main);
+    }
+    $('bubbleCount').textContent = t('bubbleCount', { n: 1 + bubbleTranslations(wl, this.settings.bubbleLangs).length });
     $('restart').style.display = this.play && !this.screen ? '' : 'none';
     refreshVolumes();
     this.saveSet();
@@ -945,6 +964,7 @@ export class App {
   private bind() {
     $('ulangs').innerHTML = LANGS.map(k => `<button class="chip2" data-u="${k}">${k.toUpperCase()}</button>`).join('');
     $('mlangs').innerHTML = LANGS.map(k => `<button class="chip2" data-l="${k}">${k.toUpperCase()}</button>`).join('');
+    $('bubbleLangs').innerHTML = LANGS.map(k => `<button type="button" class="chip2" data-bubble="${k}">${k.toUpperCase()}</button>`).join('');
 
     $('hlangs').onclick = e => {
       const b = (e.target as HTMLElement).closest<HTMLElement>('[data-u]'); if (!b) return;
@@ -1036,9 +1056,17 @@ export class App {
       const it = pl.items.get(b.dataset.id!); if (it) this.say(it);
     });
     $('ulangs').onclick = e => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-u]'); if (b) { sfx.tap(); this.setUiLang(b.dataset.u as Lang); } };
+    $('bubbleLangs').onclick = e => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-bubble]');
+      if (!b || b.disabled || !this.profile) return;
+      const lang = b.dataset.bubble as Lang;
+      if (lang === this.p.wordLang || !LANGS.includes(lang)) return;
+      this.settings.bubbleLangs = LANGS.filter(l => l === lang ? !this.settings.bubbleLangs.includes(l) : this.settings.bubbleLangs.includes(l));
+      this.clearWordCard(); sfx.tap(); this.paintSettings();
+    };
     $('mlangs').onclick = e => {
       const b = (e.target as HTMLElement).closest<HTMLElement>('[data-l]'); if (!b || !this.profile) return;
-      this.p.wordLang = b.dataset.l as Lang; sfx.tap(); this.paintSettings(); this.drawPills(); this.save();
+      this.p.wordLang = b.dataset.l as Lang; this.clearWordCard(); sfx.tap(); this.paintSettings(); this.drawPills(); this.save();
     };
     $('resume').onclick = () => { sfx.tap(); this.closeMenu(); };
     $('restart').onclick = () => { this.closeMenu(); if (this.play) this.startLevel(this.play.entry.id, this.play.level, this.play.training); };
