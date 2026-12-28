@@ -1,6 +1,6 @@
 name: Nasadenie hry
-# Po každom zlúčení do main: zbuilduje hru, nahrá ju na GitHub Pages (vetva gh-pages)
-# a, ak sú nastavené FTP tajomstvá, aj na ultraseek.eu/hra/ (Websupport).
+# Po zlúčení do main: GitHub Pages. Produkčný Websupport sa nasadzuje oddelene
+# podľa docs/02-3-bezpecne-vydanie.md (najprv nemenné súbory, potom index).
 on:
   push:
     branches: [main]
@@ -15,9 +15,8 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    env:
-      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,7 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npx vite build
+      - run: npm run build
+      - run: node tools/check-release.mjs dist
 
       - name: GitHub Pages (gh-pages)
         uses: peaceiris/actions-gh-pages@v4
@@ -34,15 +34,3 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: dist
           keep_files: true
-
-      - name: Websupport (FTP)
-        if: ${{ env.FTP_PASSWORD != '' }}
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: dist/
-          server-dir: ${{ secrets.FTP_DIR }}
-          dangerous-clean-slate: false

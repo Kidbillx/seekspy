@@ -1,3 +1,4 @@
+import { resource } from './release';
 import { itemDifficulty } from './logic/difficulty';
 /** Načítanie obsahu z content/: katalógy pri štarte, témy až pri hraní. */
 import type { Lang } from './save/profile';
@@ -33,7 +34,7 @@ export interface Theme { id: string; name: L10n; image: string; w: number; h: nu
 export interface Catalog { themes: ThemeEntry[]; pets: PetEntry[]; avatars: AvatarEntry[] }
 
 const get = async <T>(url: string): Promise<T> => {
-  const r = await fetch(url);
+  const r = await fetch(resource(url));
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   return r.json() as Promise<T>;
 };
@@ -44,7 +45,7 @@ export async function loadCatalog(): Promise<Catalog> {
     get<{ pets: PetEntry[] }>('content/catalog/pets.json'),
     get<{ avatars: AvatarEntry[] }>('content/catalog/avatars.json'),
   ]);
-  return { themes: t.themes.filter(x => x.status === 'published').sort((x, y) => x.order - y.order), pets: p.pets, avatars: a.avatars };
+  return { themes: t.themes.filter(x => x.status === 'published').sort((x, y) => x.order - y.order).map(x => ({ ...x, card: resource(x.card) })), pets: p.pets.map(x=>({...x,image:resource(x.image)})), avatars: a.avatars.map(x=>({...x,image:resource(x.image)})) };
 }
 
 const cache = new Map<string, Promise<Theme>>();
@@ -58,10 +59,10 @@ export function loadTheme(entry: ThemeEntry): Promise<Theme> {
       const byId = new Map<string, any>(th.predmety.map((x: any) => [x.id, x]));
       const items: ThemeItem[] = sc.items.filter((it: any) => byId.has(it.id)).map((it: any) => {
         const t = byId.get(it.id);
-        return { id: it.id, name: t.nazov, sound: t.zvuk, box: it.box, big: it.big, alts: it.alts, diff: it.diff, cut: it.cut, patch: it.patch };
+        return { id: it.id, name: t.nazov, sound: t.zvuk, box: it.box, big: it.big, alts: it.alts, diff: it.diff, cut: {...it.cut, src: resource(it.cut.src)}, patch: it.patch ? {...it.patch, src: resource(it.patch.src)} : undefined };
       });
       itemDifficulty(items, sc.w, sc.h).forEach((d, i) => { items[i].level = d; });
-      return { id: th.id, name: th.nazov, image: sc.image, w: sc.w, h: sc.h, items };
+      return { id: th.id, name: th.nazov, image: resource(sc.image), w: sc.w, h: sc.h, items };
     });
     cache.set(entry.id, p);
     p.catch(() => cache.delete(entry.id));

@@ -1,3 +1,5 @@
+import { OfflineSupport } from './offline';
+import { resource } from './release';
 /** Ovládanie obrazoviek a priebehu hry. Pravidlá sú v src/logic, obrázok levelu v src/game. */
 import { loadTheme, type Catalog, type Theme, type ThemeEntry, type ThemeItem } from './content';
 import { atlasMap, paintAtlas } from './atlasMaps';
@@ -30,7 +32,7 @@ interface Play {
 }
 
 /** Obrázok produktu z obchodu: vlastná grafika, nezávisí od emoji písma prehliadača. */
-const shopImg = (id: string) => `<img src="img/shop/${id}.webp" alt="" draggable="false">`;
+const shopImg = (id: string) => `<img src="${resource(`img/shop/${id}.webp`)}" alt="" draggable="false">`;
 
 export class App {
   private ph = $('ph');
@@ -41,6 +43,9 @@ export class App {
   private themeId = '';
   private draftNick = '';
   private draftAvatar = '';
+  private startingLevel = false;
+  private offline = new OfflineSupport(() => this.paintOffline());
+  private themeCheck = 0;
   constructor(private cat: Catalog, private profile: Profile | null, private settings: Settings, private store: KV, private migrationCatalog: MigrationCatalog) {
     this.bind();
     this.fit();
@@ -59,6 +64,49 @@ export class App {
       this.renderHello();
     }
     applyI18n(this.ph);
+    this.offline.start();
+    this.paintOffline();
+  }
+
+  private offlineGroups(id: string): string[] {
+    const entry=this.entry(id);
+    return entry?.special && this.profile ? [id,...completedThemes(this.p.progress,this.regularThemes())] : [id];
+  }
+  private paintOffline() {
+    const supported=this.offline.supported;
+    const home=this.screen==='s-home'&&!this.play&&!this.startingLevel;
+    const map=this.screen==='s-levels'&&!this.play&&!this.startingLevel&&!!this.themeId;
+    $('homeOffline').hidden=!supported||!home;
+    $('themeOffline').hidden=!supported||!map;
+    if(!supported)return;
+    const state=this.offline.state('shell');
+    $('homeOfflineText').textContent=t(state==='ready'?'offlineBaseReady':state==='saving'?'offlineSaving':'offlineBaseNotReady');
+    $('retryOffline').hidden=state==='ready'||state==='saving'||!navigator.onLine;
+    $('retryOffline').textContent=t('offlineRetry');
+    const states=map?this.offlineGroups(this.themeId).map(g=>this.offline.state(g)):[];
+    const ready=state==='ready'&&states.length>0&&states.every(s=>s==='ready');
+    const saving=state==='saving'||states.includes('saving');
+    $('themeOfflineText').textContent=t(ready?'offlineThemeReady':saving?'offlineSaving':'offlineThemeNotReady');
+    $('saveThemeOffline').hidden=ready||saving||!navigator.onLine;
+    $('saveThemeOffline').textContent=t('offlineSaveTheme');
+    for(const id of ['updateHome','updateMap']){
+      $(id).hidden=!this.offline.latest||!navigator.onLine;
+      $(id).textContent=t('updateGame');
+    }
+  }
+  private async refreshThemeOffline() {
+    if(!this.offline.supported||!this.themeId)return;
+    const token=++this.themeCheck;
+    const groups=this.offlineGroups(this.themeId);
+    await this.offline.ready(groups);
+    if(token===this.themeCheck)this.paintOffline();
+  }
+  private reloadUpdate() {
+    // Update is opt-in and only from a safe screen; never interrupt a level or a profile edit.
+    if(this.play||this.startingLevel||!['s-home','s-levels'].includes(this.screen??'')||!this.offline.latest||!navigator.onLine)return;
+    this.save();this.saveSet();
+    if(this.profileUnsaved||this.settingsUnsaved||this.backupUnsaved)return;
+    location.reload();
   }
 
   /** Pri konflikte sa hra zastaví, profil už GuardedStore nezapíše. */
@@ -166,6 +214,9 @@ export class App {
     this.applyStyle();
     this.ph.querySelectorAll('.scr').forEach(n => n.classList.toggle('on', n.id === id));
     if (id) { this.pause(true, true); this.render(id); playMusic(this.entry(this.themeId || this.cat.themes[0].id).music); }
+    this.paintOffline();
+    if(id==='s-levels')void this.refreshThemeOffline();
+    if(id==='s-home')void this.offline.status('shell');
   }
 
   private shopTab = 'help';
@@ -430,6 +481,14 @@ export class App {
 
   /* ---------- level ---------- */
   private async startLevel(themeId: string, level: number, training = this.settings.training) {
+    if(this.startingLevel)return;
+    this.startingLevel=true;this.paintOffline();
+    try {
+      if(!navigator.onLine && this.offline.supported && !await this.offline.ready(this.offlineGroups(themeId))) {this.toast(t('offlineNeed'));return;}
+      await this.startLevelInner(themeId,level,training);
+    } finally {this.startingLevel=false;this.paintOffline();}
+  }
+  private async startLevelInner(themeId: string, level: number, training: boolean) {
     this.clearWordCard();
     const entry = this.entry(themeId);
     const special = !!entry.special;
@@ -471,13 +530,14 @@ export class App {
     this.paintCount();
     this.clearWordCard();
     this.ph.classList.add('paused');
-    if (plan) {
+    try { if (plan) {
       await this.board.show(order, plan.pageOf, plan.pages, mainPage(plan.pages), {
         onTap: (id, x, y) => this.boardTap(id, x, y),
         onPage: p => { play.run.setPage(p); this.drawPills(); },
       });
       this.board.fit();
     } else await this.view.show(theme, order, (x, y) => this.tapAt(x, y));
+    } catch { if(this.play===play){this.stopLevel();this.show('s-levels');this.toast(t('offlineNeed'));}return; }
     if (this.play !== play) return;
     this.ph.classList.remove('paused');
     const intro = $('intro');
@@ -496,6 +556,8 @@ export class App {
     if (this.ph.classList.contains('paused') || this.screen) run.pause(performance.now());
     play.timer = window.setInterval(() => this.tick(), 200);
     this.save();
+    // Only the regular theme actually played; the special challenge can be saved explicitly.
+    if(!special&&navigator.onLine&&this.offline.supported&&this.offline.state(themeId)!=='ready')void this.offline.prepare(themeId);
   }
 
   /** Návod v 5 krokoch. Čas pritom stojí. Po dokončení sa uloží, že hráč návod videl. */
@@ -856,6 +918,7 @@ export class App {
     if (this.profile) this.p.uiLang = l;
     setLang(l); applyI18n(this.ph); this.paintSettings(); this.save();
     if (this.screen) this.render(this.screen);
+    this.paintOffline();
     if (this.play && this.play.entry) $('ttl').textContent = `${this.themeLabel(this.play.entry)} · ${t('levelN', { n: this.play.level })}`;
   }
 
@@ -911,6 +974,9 @@ export class App {
     };
     $('meBtn').onclick = () => { sfx.tap(); this.draftNick = this.p.nick; this.draftAvatar = this.p.avatar; this.show('s-profile'); };
     $('hGear').onclick = () => this.openMenu();
+    $('retryOffline').onclick=()=>void this.offline.prepare('shell');
+    $('saveThemeOffline').onclick=()=>{if(this.themeId&&!this.play&&navigator.onLine)void this.offline.saveGroups(this.offlineGroups(this.themeId));};
+    $('updateHome').onclick=$('updateMap').onclick=()=>this.reloadUpdate();
     $('playBtn').onclick = () => { sfx.tap(); this.show('s-themes'); };
     $('roomBtn').onclick = () => { sfx.tap(); this.show('s-room'); };
     $('roomPet').onclick = e => { const b = e.currentTarget as HTMLElement; b.classList.remove('jump'); void b.offsetWidth; b.classList.add('jump'); sfx.ok(); };
@@ -996,7 +1062,7 @@ export class App {
     $('privacy').onclick = () => {
       sfx.tap();
       const o = document.createElement('div'); o.className = 'polwrap';
-      o.innerHTML = `<iframe src="privacy.html#${document.documentElement.lang}" title="${t('privacy')}"></iframe><button class="btn ico polx" aria-label="OK">✕</button>`;
+      o.innerHTML = `<iframe src="${resource('privacy.html')}#${document.documentElement.lang}" title="${t('privacy')}"></iframe><button class="btn ico polx" aria-label="OK">✕</button>`;
       this.ph.appendChild(o); o.querySelector<HTMLElement>('.polx')!.onclick = () => { sfx.tap(); o.remove(); };
     };
     let armT = 0;

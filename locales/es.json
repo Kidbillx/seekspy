@@ -229,5 +229,14 @@
   "restoreConfirm": "¿Restaurar la copia disponible en lugar del guardado dañado?",
   "exportDamaged": "Descargar datos originales",
   "recoveryNew": "Crear un perfil nuevo",
-  "recoveryNewConfirm": "¿Borrar los datos guardados originales, incluida la copia de seguridad? Sin exportación no se puede deshacer."
+  "recoveryNewConfirm": "¿Borrar los datos guardados originales, incluida la copia de seguridad? Sin exportación no se puede deshacer.",
+  "offlineBaseReady": "Juego básico guardado sin conexión",
+  "offlineBaseNotReady": "Juego básico aún no guardado",
+  "offlineSaving": "Guardando archivos para jugar sin conexión…",
+  "offlineRetry": "Intentar guardar",
+  "offlineThemeReady": "Tema listo sin conexión",
+  "offlineThemeNotReady": "Tema aún no guardado sin conexión",
+  "offlineSaveTheme": "Guardar tema para jugar sin conexión",
+  "offlineNeed": "Este tema no está disponible. Conéctate a internet e inténtalo de nuevo.",
+  "updateGame": "Actualizar juego"
 }

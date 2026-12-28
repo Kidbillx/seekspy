@@ -229,5 +229,14 @@
   "restoreConfirm": "Restore the available backup instead of the damaged save?",
   "exportDamaged": "Download original data",
   "recoveryNew": "Start a new profile",
-  "recoveryNewConfirm": "Delete the original saved data, including the backup? Without an export this cannot be undone."
+  "recoveryNewConfirm": "Delete the original saved data, including the backup? Without an export this cannot be undone.",
+  "offlineBaseReady": "Game basics saved offline",
+  "offlineBaseNotReady": "Game basics not yet saved",
+  "offlineSaving": "Saving files for offline play…",
+  "offlineRetry": "Try saving",
+  "offlineThemeReady": "Theme ready offline",
+  "offlineThemeNotReady": "Theme not yet saved offline",
+  "offlineSaveTheme": "Save theme for offline play",
+  "offlineNeed": "This theme is unavailable. Connect to the internet and try again.",
+  "updateGame": "Update game"
 }

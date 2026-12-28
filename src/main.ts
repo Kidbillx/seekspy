@@ -51,11 +51,6 @@ async function boot() {
   } catch (error) { lease.release(); throw error; }
 }
 
-// PWA: offline hra a pridanie na plochu (len na https alebo localhost)
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { /* bez offline režimu */ }); });
-}
-
 boot().catch(err => {
   console.error(err);
   document.body.insertAdjacentHTML('beforeend', '<p style="position:fixed;inset:auto 0 20px;text-align:center;color:#fff;font:600 16px system-ui">UltraSeek sa nepodarilo načítať. Skús obnoviť stránku.</p>');

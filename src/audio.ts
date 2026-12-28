@@ -1,3 +1,4 @@
+import { resource } from './release';
 /** Zvuky: efekty (syntetizované), hudba tém (MP3 slučka) a výslovnosť slov (nahraté MP3). */
 import type { Settings, Lang, Voice } from './save/profile';
 
@@ -71,7 +72,7 @@ let wantMusic = '';
 function loadBuffer(url: string) {
   let p = buffers.get(url);
   if (!p) {
-    p = fetch(url).then(r => r.arrayBuffer()).then(b => new Promise<AudioBuffer>((ok, no) => ctx().decodeAudioData(b, ok, no))).catch(() => null);
+    p = fetch(resource(url)).then(r => r.arrayBuffer()).then(b => new Promise<AudioBuffer>((ok, no) => ctx().decodeAudioData(b, ok, no))).catch(() => null);
     buffers.set(url, p);
   }
   return p;
@@ -105,7 +106,7 @@ export function sayWord(soundTemplate: string | undefined, text: string, lang: L
   voiceEl?.pause();
   const fallback = () => speak(text, lang);
   if (!soundTemplate) return fallback();
-  const a = new Audio(soundTemplate.replace('{hlas}', voice));
+  const a = new Audio(resource(soundTemplate.replace('{hlas}', voice)));
   a.volume = vol('voice');
   a.preservesPitch = true;
   a.playbackRate = settings.rate < 1 ? 0.8 : 1;

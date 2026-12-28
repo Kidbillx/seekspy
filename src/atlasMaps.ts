@@ -1,3 +1,4 @@
+import { resource } from './release';
 import type { MapLayout } from './logic/levelmap';
 
 /** A pack only supplies art and optional decorations. Rewards always come from the game catalog. */
@@ -16,7 +17,7 @@ export function atlasMap(id: string): AtlasMap | null {
 }
 
 function asset(path?: string) {
-  return path && /^img\/[a-z\d/-]+\.webp$/.test(path) ? `url("${new URL(path, document.baseURI).href}")` : 'none';
+  return path && /^img\/[a-z\d/-]+\.webp$/.test(path) ? `url("${new URL(resource(path), document.baseURI).href}")` : 'none';
 }
 
 export function paintAtlas(el: HTMLElement, art: AtlasMap | null, kind: 'atlas-map' | 'atlas-win') {

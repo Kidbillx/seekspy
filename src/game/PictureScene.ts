@@ -11,6 +11,7 @@ export class PictureScene extends Phaser.Scene {
   theme!: Theme;
   items: ThemeItem[] = [];
   onTap: (x: number, y: number) => void = () => {};
+  loadFailed = false;
   private hintObj: Phaser.GameObjects.Container | null = null;
   ready = false;
 
@@ -22,6 +23,7 @@ export class PictureScene extends Phaser.Scene {
   }
 
   preload() {
+    this.load.on('loaderror',()=>{this.loadFailed=true;});
     const tex = this.textures;
     const add = (key: string, src: string) => { if (!tex.exists(key)) this.load.image(key, src); };
     add('bg:' + this.theme.id, this.theme.image);
@@ -33,6 +35,7 @@ export class PictureScene extends Phaser.Scene {
 
   create() {
     const { w, h } = this.theme;
+    if(this.loadFailed)return;
     this.add.image(0, 0, 'bg:' + this.theme.id).setOrigin(0).setDisplaySize(w, h);
     this.ready = true;
   }

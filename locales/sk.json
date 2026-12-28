@@ -229,5 +229,14 @@
   "restoreConfirm": "Obnoviť dostupnú zálohu namiesto poškodeného záznamu?",
   "exportDamaged": "Stiahnuť pôvodné údaje",
   "recoveryNew": "Začať nový profil",
-  "recoveryNewConfirm": "Naozaj vymazať pôvodné uložené údaje vrátane zálohy? Tento krok sa nedá vrátiť bez exportu."
+  "recoveryNewConfirm": "Naozaj vymazať pôvodné uložené údaje vrátane zálohy? Tento krok sa nedá vrátiť bez exportu.",
+  "offlineBaseReady": "Základ hry je uložený offline",
+  "offlineBaseNotReady": "Základ hry zatiaľ nie je uložený",
+  "offlineSaving": "Ukladám súbory na hranie offline…",
+  "offlineRetry": "Skúsiť uložiť",
+  "offlineThemeReady": "Téma je pripravená offline",
+  "offlineThemeNotReady": "Téma zatiaľ nie je uložená offline",
+  "offlineSaveTheme": "Uložiť tému na hranie offline",
+  "offlineNeed": "Táto téma nie je dostupná. Pripoj sa na internet a skús znova.",
+  "updateGame": "Aktualizovať hru"
 }

@@ -229,5 +229,14 @@
   "restoreConfirm": "Restaurer la sauvegarde disponible à la place du fichier endommagé ?",
   "exportDamaged": "Télécharger les données originales",
   "recoveryNew": "Créer un nouveau profil",
-  "recoveryNewConfirm": "Effacer les données originales, y compris la sauvegarde de secours ? Sans export, cette action est irréversible."
+  "recoveryNewConfirm": "Effacer les données originales, y compris la sauvegarde de secours ? Sans export, cette action est irréversible.",
+  "offlineBaseReady": "Base du jeu enregistrée hors ligne",
+  "offlineBaseNotReady": "Base du jeu pas encore enregistrée",
+  "offlineSaving": "Enregistrement des fichiers pour jouer hors ligne…",
+  "offlineRetry": "Réessayer",
+  "offlineThemeReady": "Thème prêt hors ligne",
+  "offlineThemeNotReady": "Thème pas encore enregistré hors ligne",
+  "offlineSaveTheme": "Enregistrer le thème pour jouer hors ligne",
+  "offlineNeed": "Ce thème est indisponible. Connecte-toi à Internet et réessaie.",
+  "updateGame": "Mettre à jour le jeu"
 }

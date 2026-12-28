@@ -35,10 +35,10 @@ export class SceneView {
     this.tapCb = onTap;
     const mod = await import('./PictureScene');
     if (gen !== this.gen) return; // medzitým sa level zavrel alebo otvoril iný
-    return new Promise(resolve => {
+    return new Promise((resolve,reject) => {
       const scene = new mod.PictureScene();
       this.scene = scene;
-      this.game = mod.createGame(this.parent, scene, theme, items, onTap, resolve);
+      this.game = mod.createGame(this.parent, scene, theme, items, onTap, () => scene.loadFailed ? reject(new Error('Scene assets unavailable')) : resolve());
     });
   }
 

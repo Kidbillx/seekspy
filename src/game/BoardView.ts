@@ -1,3 +1,4 @@
+import { resource } from '../release';
 /**
  * Veľká výzva: školská tabuľa so samostatnými výrezmi vecí (DOM, bez Phaseru).
  * Tabuľa má 1 až 3 strany, medzi stranami sa posúva ťahom, šípkami alebo klávesnicou.
@@ -113,7 +114,7 @@ export class BoardView {
     const b = this.board;
     b.innerHTML = ''; b.style.width = pages * PAGE_W + 'px'; b.style.height = PAGE_H + 'px'; b.style.transformOrigin = '0 0';
     const skins = pageSkins(pages), side = sidePages(pages);
-    const urls = skins.map(s => `img/board/tab-${s}.webp`);
+    const urls = skins.map(s => resource(`img/board/tab-${s}.webp`));
     for (let p = 0; p < pages; p++) {
       const pg = document.createElement('div');
       pg.className = 'pg'; pg.style.left = p * PAGE_W + 'px'; pg.style.width = PAGE_W + 'px';
@@ -148,7 +149,7 @@ export class BoardView {
       b.appendChild(pg);
     }
     this.goto(startPage); this.fit();
-    return Promise.all([...b.querySelectorAll('img')].map(im => im.complete ? Promise.resolve() : new Promise<void>(r => { im.onload = im.onerror = () => r(); }))).then(() => undefined);
+    return Promise.all([...b.querySelectorAll('img')].map(im => im.decode())).then(() => undefined);
   }
 
   private el(id: string) { return this.board.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`); }
