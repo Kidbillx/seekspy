@@ -367,15 +367,12 @@ h1{font:800 clamp(32px,4vw,46px)/1.05 'Baloo 2',sans-serif;letter-spacing:-.02em
 .opt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #D3E1F5;flex-wrap:wrap}
 .chip2{font:700 14px 'Baloo 2';border:2px solid #9BB8E0;background:#fff;color:#24406F;border-radius:14px;padding:3px 10px;cursor:pointer;margin-left:4px;min-height:32px}
 .chip2[aria-pressed=true]{background:#2F5597;border-color:#2F5597;color:#fff}
-.bubble-opt{display:block}
-.bubble-title{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
-.bubble-title output{font:800 13px Nunito;color:#2F5597;white-space:nowrap}
-.bubble-opt p{margin:5px 0 8px;font:700 13px/1.35 Nunito;color:#526A8E;text-align:left}
-#bubbleLangs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-#bubbleLangs .chip2{margin:0;padding:4px 2px;min-width:0;min-height:56px;white-space:nowrap;touch-action:manipulation}
-#bubbleLangs .chip2[aria-pressed=true]::before{content:"✓ ";font-weight:800}
-#bubbleLangs .chip2.bubble-main{background:#FFC83D;border-color:#B97F00;color:#172A4C;opacity:1;cursor:default}
-#bubbleLangs .chip2:focus-visible{outline:3px solid #E49A00;outline-offset:2px}
+.lang-opt{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.lang-opt>span{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.lang-opt .chip2{margin:0;padding:3px 1px;min-width:0;min-height:max(32px,calc(44px / var(--s,1)));white-space:nowrap;touch-action:manipulation}
+#bubbleLangs .chip2.bubble-main{opacity:1;cursor:default}
+#bubbleLangs .chip2.bubble-main::before{content:"✓ ";font-weight:800}
+.lang-opt .chip2:focus-visible{outline:3px solid #E49A00;outline-offset:2px}
 .tog{width:56px;height:32px;border-radius:16px;border:0;background:#C9D6EA;position:relative;cursor:pointer;box-shadow:inset 0 2px 3px rgba(0,0,0,.2)}
 .tog i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 3px rgba(0,0,0,.3);transition:left .2s}
 .tog[aria-checked=true]{background:#3DBE7A}.tog[aria-checked=true] i{left:27px}
@@ -543,7 +540,7 @@ input:focus-visible{outline:4px solid #FFC83D;outline-offset:2px;box-shadow:none
 .sitem .ic,.shb,.tplus,.deco,.acc,.pick .ic,.sgrid .ic{font-family:'Baloo 2','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji','Twemoji Mozilla',sans-serif}
 .pill.lupa{outline:4px solid #FFC83D;outline-offset:3px;animation:hintpill .6s ease-in-out infinite alternate}
 @keyframes hintpill{to{outline-offset:6px}}
-#s-profile .sbody{padding-bottom:24px}
+#s-profile .sbody{padding-bottom:24px;overflow-y:auto;overscroll-behavior:contain}
 #profBack{margin:0}
 .mag.used[title]{cursor:help}
 
@@ -832,7 +829,7 @@ body.full .land .pill{height:46px;font-size:19px}
 .session-card{width:min(100%,360px);padding:24px;box-sizing:border-box;border:3px solid #0B1A3A;border-radius:26px;background:linear-gradient(#D9F0FF,#B1D7FF);box-shadow:0 10px 0 #3F72BE,0 20px 40px #0006;text-align:center;color:#0B1A3A}
 .session-card h1{font:800 25px/1.2 'Baloo 2',Nunito,system-ui,sans-serif;margin:0 0 12px}.session-card p{margin:0 0 20px;font-weight:700}.session-card button{min-height:44px;width:100%;margin:0;padding:0 12px;background:linear-gradient(#438EE0,#1558B4);border:2px solid #0B1A3A;box-shadow:0 4px 0 #0B1A3A;color:#fff}.session-card button:focus-visible{outline:3px solid #0B1A3A;outline-offset:3px}
 
-.save-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin:6px 0}.save-tools button{min-height:44px}
+.save-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 0}.save-tools button{flex:1 1 125px;margin:0;min-height:max(36px,calc(44px / var(--s,1)));white-space:normal}.save-tools button[hidden]{display:none}
 .save-warning{position:fixed;z-index:9000;top:max(env(safe-area-inset-top),8px);left:50%;transform:translateX(-50%);width:min(92vw,480px);box-sizing:border-box;padding:10px 12px;background:#fff2c6;border:2px solid #9c4a00;color:#0b1a3a;border-radius:12px;box-shadow:0 4px 15px #0005;text-align:center}.save-warning p{font-weight:800;font-size:14px;line-height:1.3;margin:0 0 6px}.save-warning div{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.save-warning button{min-height:36px;border:2px solid #0b1a3a;border-radius:10px;background:#1558b4;color:white;font:700 14px Nunito,system-ui;padding:4px 10px}.recovery-card{max-height:calc(100dvh - 48px);overflow-y:auto}.recovery-card button{margin:8px 0}.recovery-card #recoveryStatus{color:#932b1b}
 
 /* Stav offline iba na bezpečných obrazovkách, nikdy cez bežiaci level. */
