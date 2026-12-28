@@ -1,0 +1,445 @@
+{
+  "id": "dovolenka-pri-mori",
+  "poradie": 3,
+  "nazov": {
+    "sk": "Dovolenka pri mori",
+    "en": "Seaside holiday",
+    "de": "Urlaub am Meer",
+    "es": "Vacaciones en la playa",
+    "fr": "Vacances à la mer"
+  },
+  "predmety": [
+    {
+      "id": "dovolenka-pri-mori-plaz",
+      "nazov": {
+        "sk": "pláž",
+        "en": "beach",
+        "de": "der Strand",
+        "es": "la playa",
+        "fr": "la plage"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-plaz.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-plaz.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-plaz.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-plaz.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-plaz.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-more",
+      "nazov": {
+        "sk": "more",
+        "en": "sea",
+        "de": "das Meer",
+        "es": "el mar",
+        "fr": "la mer"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-more.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-more.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-more.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-more.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-more.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-piesok",
+      "nazov": {
+        "sk": "piesok",
+        "en": "sand",
+        "de": "der Sand",
+        "es": "la arena",
+        "fr": "le sable"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-piesok.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-piesok.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-piesok.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-piesok.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-piesok.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-musla",
+      "nazov": {
+        "sk": "mušľa",
+        "en": "shell",
+        "de": "die Muschel",
+        "es": "la concha",
+        "fr": "le coquillage"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-musla.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-musla.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-musla.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-musla.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-musla.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-uterak",
+      "nazov": {
+        "sk": "uterák",
+        "en": "towel",
+        "de": "das Handtuch",
+        "es": "la toalla",
+        "fr": "la serviette"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-uterak.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-uterak.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-uterak.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-uterak.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-uterak.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-plavky",
+      "nazov": {
+        "sk": "plavky",
+        "en": "swimsuit",
+        "de": "der Badeanzug",
+        "es": "el bañador",
+        "fr": "le maillot de bain"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-plavky.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-plavky.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-plavky.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-plavky.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-plavky.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-okuliare",
+      "nazov": {
+        "sk": "okuliare",
+        "en": "sunglasses",
+        "de": "die Sonnenbrille",
+        "es": "las gafas de sol",
+        "fr": "les lunettes de soleil"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-okuliare.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-okuliare.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-okuliare.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-okuliare.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-okuliare.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-klobuk",
+      "nazov": {
+        "sk": "klobúk",
+        "en": "hat",
+        "de": "der Hut",
+        "es": "el sombrero",
+        "fr": "le chapeau"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-klobuk.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-klobuk.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-klobuk.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-klobuk.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-klobuk.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-opalovaci-krem",
+      "nazov": {
+        "sk": "opaľovací krém",
+        "en": "sun cream",
+        "de": "die Sonnencreme",
+        "es": "la crema solar",
+        "fr": "la crème solaire"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-opalovaci-krem.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-opalovaci-krem.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-opalovaci-krem.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-opalovaci-krem.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-opalovaci-krem.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-lopta",
+      "nazov": {
+        "sk": "lopta",
+        "en": "ball",
+        "de": "der Ball",
+        "es": "la pelota",
+        "fr": "le ballon"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-lopta.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-lopta.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-lopta.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-lopta.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-lopta.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-vedro",
+      "nazov": {
+        "sk": "vedro",
+        "en": "bucket",
+        "de": "der Eimer",
+        "es": "el cubo",
+        "fr": "le seau"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-vedro.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-vedro.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-vedro.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-vedro.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-vedro.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-lopatka",
+      "nazov": {
+        "sk": "lopatka",
+        "en": "spade",
+        "de": "die Schaufel",
+        "es": "la pala",
+        "fr": "la pelle"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-lopatka.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-lopatka.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-lopatka.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-lopatka.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-lopatka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-zmrzlina",
+      "nazov": {
+        "sk": "zmrzlina",
+        "en": "ice cream",
+        "de": "das Eis",
+        "es": "el helado",
+        "fr": "la glace"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-zmrzlina.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-zmrzlina.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-zmrzlina.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-zmrzlina.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-zmrzlina.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-voda",
+      "nazov": {
+        "sk": "voda",
+        "en": "water",
+        "de": "das Wasser",
+        "es": "el agua",
+        "fr": "l'eau"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-voda.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-voda.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-voda.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-voda.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-voda.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-lod",
+      "nazov": {
+        "sk": "loď",
+        "en": "boat",
+        "de": "das Boot",
+        "es": "el barco",
+        "fr": "le bateau"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-lod.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-lod.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-lod.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-lod.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-lod.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-ryba",
+      "nazov": {
+        "sk": "ryba",
+        "en": "fish",
+        "de": "der Fisch",
+        "es": "el pez",
+        "fr": "le poisson"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-ryba.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-ryba.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-ryba.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-ryba.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-ryba.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-krab",
+      "nazov": {
+        "sk": "krab",
+        "en": "crab",
+        "de": "die Krabbe",
+        "es": "el cangrejo",
+        "fr": "le crabe"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-krab.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-krab.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-krab.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-krab.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-krab.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-slnko",
+      "nazov": {
+        "sk": "slnko",
+        "en": "sun",
+        "de": "die Sonne",
+        "es": "el sol",
+        "fr": "le soleil"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-slnko.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-slnko.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-slnko.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-slnko.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-slnko.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-taska",
+      "nazov": {
+        "sk": "taška",
+        "en": "bag",
+        "de": "die Tasche",
+        "es": "la bolsa",
+        "fr": "le sac"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-taska.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-taska.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-taska.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-taska.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-taska.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "dovolenka-pri-mori-slapky",
+      "nazov": {
+        "sk": "šľapky",
+        "en": "flip-flops",
+        "de": "die Flip-Flops",
+        "es": "las chanclas",
+        "fr": "les tongs"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/dovolenka-pri-mori-slapky.mp3",
+        "en": "audio/{hlas}/en/dovolenka-pri-mori-slapky.mp3",
+        "de": "audio/{hlas}/de/dovolenka-pri-mori-slapky.mp3",
+        "es": "audio/{hlas}/es/dovolenka-pri-mori-slapky.mp3",
+        "fr": "audio/{hlas}/fr/dovolenka-pri-mori-slapky.mp3"
+      },
+      "oblast": null
+    }
+  ],
+  "levely": [
+    {
+      "cislo": 1,
+      "obrazok": "images/level-01.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 5,
+      "predmety": []
+    },
+    {
+      "cislo": 2,
+      "obrazok": "images/level-02.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 6,
+      "predmety": []
+    },
+    {
+      "cislo": 3,
+      "obrazok": "images/level-03.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 7,
+      "predmety": []
+    },
+    {
+      "cislo": 4,
+      "obrazok": "images/level-04.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 8,
+      "predmety": []
+    },
+    {
+      "cislo": 5,
+      "obrazok": "images/level-05.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 9,
+      "predmety": []
+    },
+    {
+      "cislo": 6,
+      "obrazok": "images/level-06.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 10,
+      "predmety": []
+    },
+    {
+      "cislo": 7,
+      "obrazok": "images/level-07.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 11,
+      "predmety": []
+    },
+    {
+      "cislo": 8,
+      "obrazok": "images/level-08.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 12,
+      "predmety": []
+    },
+    {
+      "cislo": 9,
+      "obrazok": "images/level-09.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 13,
+      "predmety": []
+    },
+    {
+      "cislo": 10,
+      "obrazok": "images/level-10.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 15,
+      "predmety": []
+    }
+  ]
+}
