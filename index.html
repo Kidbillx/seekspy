@@ -45,6 +45,7 @@
 <p class="lab" data-i="pickAvatar">Vyber si avatara</p>
 <div class="avs" id="avs"></div>
 <button class="btn pill big" id="profOk" data-i="done">Hotovo</button>
+<div class="save-tools"><button type="button" class="chip2" id="exportProgress" hidden data-i="exportProgress">Exportovať postup</button><button type="button" class="chip2" id="importProgress" data-i="importProgress">Importovať postup</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
 </div></div>
 <div class="scr" id="s-home">
 <div class="htop"><div class="hbar"><button class="me" id="meBtn" aria-label="Profil" data-ia="ariaProfile"><span class="av" id="meAv"></span><b id="meNick"></b></button><span class="hst" id="meStars"><svg class="s3"><use href="#st3"/></svg><i></i></span><span class="hst"><svg class="s3"><use href="#coin3"/></svg><i id="hCoins"></i></span><button class="hgear" id="hGear" aria-label="Nastavenia" data-ia="ariaSettings"><svg viewBox="0 0 28 28"><path fill="#fff" d="M12 1h4l.7 3.4 2.4 1 2.9-1.9 2.8 2.8-1.9 2.9 1 2.4L27 12v4l-3.4.7-1 2.4 1.9 2.9-2.8 2.8-2.9-1.9-2.4 1L16 27h-4l-.7-3.4-2.4-1-2.9 1.9-2.8-2.8 1.9-2.9-1-2.4L1 16v-4l3.4-.7 1-2.4-1.9-2.9 2.8-2.8 2.9 1.9 2.4-1z"/><circle cx="14" cy="14" r="4.5" fill="#1E3F7A"/></svg></button></div></div>
@@ -83,13 +84,12 @@
 <div class="opt"><b data-i="speed">Rýchlosť hlasu</b><span id="rates"><button class="chip2" data-r="0.7" data-i="slow">Pomaly</button><button class="chip2" data-r="1" data-i="normal">Normálne</button></span></div>
 <div class="opt"><b style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="7" y="3" width="10" height="18" rx="2.5" fill="#1E3F7A"/><path d="M4 8v8M20 8v8M1.5 10v4M22.5 10v4" stroke="#1E3F7A" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i="vib">Vibrácie</span></b><button class="tog" id="vib" role="switch" aria-checked="true"><i></i></button></div>
 <div class="opt"><b data-i="training">Tréning bez časovača</b><button class="tog" id="tr" role="switch" aria-checked="false"><i></i></button></div>
-<div class="opt"><b data-i="uiLang">Jazyk hry</b><span id="ulangs"></span></div>
-<div class="opt"><b data-i="wordLang">Jazyk slovíčok</b><span id="mlangs"></span></div>
-<div class="opt bubble-opt"><div class="bubble-title"><b id="bubbleTitle" data-i="bubbleTitle">Jazyky v bubline</b><output id="bubbleCount" aria-live="polite"></output></div><p data-i="bubbleHelp">Hlavný jazyk slovíčok je vždy zobrazený. Vyber ďalšie preklady.</p><div id="bubbleLangs" role="group" aria-labelledby="bubbleTitle"></div></div>
+<div class="opt lang-opt"><b id="uiLangTitle" data-i="uiLang">Jazyk hry</b><span id="ulangs" role="group" aria-labelledby="uiLangTitle"></span></div>
+<div class="opt lang-opt"><b id="wordLangTitle" data-i="wordLang">Jazyk slovíčok</b><span id="mlangs" role="group" aria-labelledby="wordLangTitle"></span></div>
+<div class="opt lang-opt"><b id="bubbleTitle" data-i="bubbleTitle">Jazyk v bublinke</b><span id="bubbleLangs" role="group" aria-labelledby="bubbleTitle"></span></div>
 <button class="btn pill" id="resume" style="width:210px;margin:14px auto 0;padding:0" data-i="resume">Pokračovať</button>
 <button class="lnk" id="restart" data-i="restart">Začať level odznova</button>
 <button class="lnk" id="howto" data-i="howto">Ako hrať?</button>
-<div class="save-tools"><button class="lnk" id="exportProgress" data-i="exportProgress">Exportovať postup</button><button class="lnk" id="importProgress" data-i="importProgress">Importovať postup</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
 <div class="setfoot"><button class="lnk" id="privacy" data-i="privacy">Zásady súkromia</button><button class="lnk del" id="wipe" data-i="wipe">Vymazať môj profil</button></div>
 </div></div>
 </div>

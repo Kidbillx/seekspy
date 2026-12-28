@@ -337,6 +337,7 @@ export class App {
       $('avs').innerHTML = avs.map(a => `<button class="av" data-a="${a.id}" style="background:${a.color}" aria-label="${t('avN_' + a.name)}" aria-pressed="${a.id === this.draftAvatar}">${this.avImg(a.id)}</button>`).join('');
       this.nickCheck();
       $('profBack').hidden = !this.profile;
+      $('exportProgress').hidden = !this.profile;
     }
     if (id === 's-home') {
       const a = this.avatar(this.p.avatar);
@@ -924,7 +925,6 @@ export class App {
       b.setAttribute('aria-label', LANG_NAMES[lang] + (main ? ` (${t('bubbleMain')})` : ''));
       b.classList.toggle('bubble-main', main);
     }
-    $('bubbleCount').textContent = t('bubbleCount', { n: 1 + bubbleTranslations(wl, this.settings.bubbleLangs).length });
     $('restart').style.display = this.play && !this.screen ? '' : 'none';
     refreshVolumes();
     this.saveSet();
