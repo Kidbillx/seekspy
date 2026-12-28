@@ -21,7 +21,10 @@ This data never leaves your device. We cannot access it and we don't know who is
 No real name, e-mail, phone number, photos, location or contacts. The game has no accounts, chat, ads, analytics, tracking cookies or real-money purchases. Coins can only be won in the game.
 
 ## Loading the game
-The game is hosted by Websupport (Websupport s.r.o., Slovakia) at ultraseek.eu. A copy is also on GitHub Pages (GitHub, Inc.). Like any website, the server may briefly log your IP address when the game is downloaded, to deliver the page and protect it from attacks. We don't see or use these logs. For the GitHub copy, see [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) for details. Fonts, pictures and sounds are part of the game, so it contacts no other services while you play.
+The game is hosted by Websupport (Websupport s.r.o., Slovakia) at ultraseek.eu. A copy is also on GitHub Pages (GitHub, Inc.). Like any website, the server may briefly log your IP address when the game is downloaded, to deliver the page and protect it from attacks. We don't see or use these logs. For the GitHub copy, see [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) for details. Fonts, pictures, music and recorded pronunciations are loaded from the game’s hosting service.
+
+## Word pronunciation
+The game plays its own recordings first. If a recording is unavailable, starting with update 3.3 it uses only a voice for the selected language that the browser explicitly identifies as local (on the device). If no such voice is available, the word remains visible without pronunciation. The game does not use a microphone or record your voice. Older versions could use a remote browser voice if a recording was missing; only a predefined game word was spoken, not your nickname, profile or game progress. Update the game to the latest version.
 
 ## How to delete your data
 In the game, open **Settings → Delete my profile** and tap twice. Your data is also removed when you clear the site data in your browser or uninstall the game.
