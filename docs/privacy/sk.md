@@ -21,7 +21,10 @@ Tieto údaje nikdy neopustia tvoje zariadenie. Nemáme k nim prístup a nevieme,
 Žiadne skutočné meno, e-mail, telefón, fotky, polohu ani kontakty. Hra nemá účty, chat, reklamy, analytiku, sledovacie cookies ani nákupy za skutočné peniaze. Mince sa dajú iba vyhrať v hre.
 
 ## Načítanie hry
-Hra je uložená na webhostingu Websupport (Websupport s.r.o., Slovensko) na adrese ultraseek.eu. Jej kópia je aj na GitHub Pages (GitHub, Inc.). Ako pri každej webovej stránke môže server pri stiahnutí hry dočasne zaznamenať IP adresu, aby stránku doručil a chránil pred útokmi. Tieto záznamy nevidíme a nepoužívame. Podrobnosti o kópii na GitHube sú v [zásadách GitHubu](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Písma, obrázky a zvuky sú súčasťou hry, takže hra počas hrania nekontaktuje žiadne iné služby.
+Hra je uložená na webhostingu Websupport (Websupport s.r.o., Slovensko) na adrese ultraseek.eu. Jej kópia je aj na GitHub Pages (GitHub, Inc.). Ako pri každej webovej stránke môže server pri stiahnutí hry dočasne zaznamenať IP adresu, aby stránku doručil a chránil pred útokmi. Tieto záznamy nevidíme a nepoužívame. Podrobnosti o kópii na GitHube sú v [zásadách GitHubu](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Písma, obrázky, hudba a nahraté výslovnosti sa načítavajú z hostingu hry.
+
+## Výslovnosť slov
+Hra prednostne prehráva vlastné nahrávky. Ak nahrávka nie je dostupná, od aktualizácie 3.3 použije iba hlas pre požadovaný jazyk, ktorý prehliadač výslovne označuje ako lokálny (v zariadení). Ak taký hlas nie je dostupný, slovo zostane zobrazené bez výslovnosti. Hra nepoužíva mikrofón ani nezaznamenáva tvoj hlas. Staršie verzie mohli pri chýbajúcej nahrávke použiť aj vzdialený hlas prehliadača; išlo len o vopred určené herné slovíčko, nie tvoju prezývku, profil ani herný postup. Aktualizuj hru na najnovšiu verziu.
 
 ## Ako údaje vymazať
 V hre otvor **Nastavenia → Vymazať môj profil** a ťukni dvakrát. Údaje zmiznú aj po vymazaní údajov stránky v prehliadači alebo po odinštalovaní hry.

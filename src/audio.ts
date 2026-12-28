@@ -26,7 +26,11 @@ function ctx(): AudioContext {
   return ac;
 }
 
-export function refreshVolumes() { if (musicGain) musicGain.gain.value = vol('music') * 0.5; }
+export function refreshVolumes() {
+  if (musicGain) musicGain.gain.value = vol('music') * 0.5;
+  if (!vol('voice')) stopVoice();
+  else if (voiceEl) voiceEl.volume = vol('voice');
+}
 
 function tone(f: number, d: number, type: OscillatorType = 'sine', v = 0.15, at = 0) {
   try {
@@ -99,26 +103,61 @@ export function playMusic(url: string) {
 
 /* ---- výslovnosť ---- */
 let voiceEl: HTMLAudioElement | null = null;
+let voiceRequest = 0;
 
-export function sayWord(soundTemplate: string | undefined, text: string, lang: Lang, voice: Voice) {
-  if (!vol('voice')) return;
-  try { speechSynthesis.cancel(); } catch { /* bez syntézy */ }
+function stopVoice() {
+  ++voiceRequest; // aj oneskorené zlyhanie predchádzajúceho MP3 je už neplatné
   voiceEl?.pause();
-  const fallback = () => speak(text, lang);
-  if (!soundTemplate) return fallback();
-  const a = new Audio(resource(soundTemplate.replace('{hlas}', voice)));
-  a.volume = vol('voice');
-  a.preservesPitch = true;
-  a.playbackRate = settings.rate < 1 ? 0.8 : 1;
-  a.play().catch(fallback);
-  voiceEl = a;
+  voiceEl = null;
+  try { speechSynthesis.cancel(); } catch { /* bez syntézy */ }
+}
+
+/** Hra načítava výlučne svoje súbory výslovnosti pre zvolený jazyk. */
+export function wordAudioPath(template: string | undefined, lang: Lang, voice: Voice): string | null {
+  const prefix = `audio/{hlas}/${lang}/`;
+  if (!template?.startsWith(prefix) || !/^[\p{L}\p{N}_-]+\.mp3$/u.test(template.slice(prefix.length))) return null;
+  return template.replace('{hlas}', voice);
 }
 
 const BCP: Record<Lang, string> = { sk: 'sk-SK', en: 'en-GB', de: 'de-DE', es: 'es-ES', fr: 'fr-FR' };
-function speak(text: string, lang: Lang) {
+/** Nikdy nepouži implicitný systémový hlas, vzdialený hlas ani iný jazyk. */
+export function localVoice(voices: SpeechSynthesisVoice[], lang: Lang): SpeechSynthesisVoice | undefined {
+  const norm = (v: string) => v.toLowerCase().replace(/_/g, '-');
+  const valid = voices.filter(v => v.localService === true && norm(v.lang).split('-')[0] === lang);
+  return valid.find(v => norm(v.lang) === norm(BCP[lang])) ?? valid[0];
+}
+
+export function sayWord(soundTemplate: string | undefined, text: string, lang: Lang, voice: Voice) {
+  stopVoice();
+  if (!vol('voice')) return;
+  const request = voiceRequest;
+  let fallbackUsed = false;
+  const fallback = () => {
+    if (request !== voiceRequest || fallbackUsed || !vol('voice')) return;
+    fallbackUsed = true;
+    voiceEl?.pause(); voiceEl = null;
+    speakLocally(text, lang);
+  };
+  const path = wordAudioPath(soundTemplate, lang, voice);
+  if (!path) return fallback();
   try {
+    const a = new Audio(resource(path));
+    a.volume = vol('voice');
+    a.preservesPitch = true;
+    a.playbackRate = settings.rate < 1 ? 0.8 : 1;
+    a.addEventListener('error', fallback, { once: true });
+    voiceEl = a;
+    Promise.resolve(a.play()).catch(fallback);
+  } catch { fallback(); }
+}
+
+function speakLocally(text: string, lang: Lang) {
+  try {
+    const voice = localVoice(speechSynthesis.getVoices(), lang);
+    if (!voice || !vol('voice')) return; // bez lokálneho hlasu sa slovo zobrazí textom
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = BCP[lang]; u.volume = vol('voice'); u.rate = settings.rate;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  } catch { /* bez syntézy */ }
+    u.voice = voice; // explicitne lokálny hlas, nikdy výber poskytovateľa prehliadačom
+    u.lang = voice.lang; u.volume = vol('voice'); u.rate = settings.rate;
+    speechSynthesis.speak(u);
+  } catch { /* bez syntézy; text slova ostáva dostupný */ }
 }
