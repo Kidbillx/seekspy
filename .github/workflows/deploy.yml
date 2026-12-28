@@ -1,35 +1,63 @@
 name: Nasadenie hry
-# Po zlúčení do main: GitHub Pages. Produkčný Websupport sa nasadzuje oddelene
-# podľa docs/02-3-bezpecne-vydanie.md (najprv nemenné súbory, potom index).
+# Main publikuje iba na GitHub Pages; Websupport sa nasadzuje oddelene.
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
-  group: deploy
+  group: deploy-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    if: github.ref == 'refs/heads/main'
+  build:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Overenie vstupov generovania hlasov bez API
+        run: |
+          python3 -m unittest discover -s tests -p 'test_voice_workflow.py'
+          IDS=vianoce-cukrovinka python3 tools/voice_workflow.py --dry-run
       - run: npm run build
       - run: node tools/check-release.mjs dist
+      - name: Uložiť presne otestovaný build
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ultraseek-dist
+          path: dist/
+          if-no-files-found: error
+          include-hidden-files: true # immutable release obsahuje audio/.gitkeep
+          retention-days: 1
 
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ultraseek-dist
+          path: dist
       - name: GitHub Pages (gh-pages)
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: dist
