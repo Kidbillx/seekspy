@@ -1,0 +1,692 @@
+{
+ "id": "mesto-a-doprava",
+ "image": "img/scenes/mesto-a-doprava.webp",
+ "w": 1051,
+ "h": 1496,
+ "items": [
+  {
+   "id": "mesto-a-doprava-ulica",
+   "box": [
+    233,
+    578,
+    305,
+    775
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/ulica.webp",
+    "rect": [
+     213,
+     558,
+     325,
+     795
+    ],
+    "alphaBox": [
+     20,
+     20,
+     93,
+     224,
+     112,
+     237
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/ulica.webp",
+    "rect": [
+     203,
+     548,
+     335,
+     811
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-cesta",
+   "box": [
+    200,
+    420,
+    950,
+    1040
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/cesta.webp",
+    "rect": [
+     180,
+     400,
+     970,
+     1060
+    ],
+    "alphaBox": [
+     53,
+     42,
+     777,
+     409,
+     790,
+     660
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-chodnik",
+   "box": [
+    0,
+    780,
+    440,
+    900
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/chodnik.webp",
+    "rect": [
+     0,
+     760,
+     460,
+     920
+    ],
+    "alphaBox": [
+     150,
+     13,
+     300,
+     131,
+     460,
+     160
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/chodnik.webp",
+    "rect": [
+     0,
+     750,
+     470,
+     936
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-dom",
+   "box": [
+    0,
+    187,
+    292,
+    430
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/dom.webp",
+    "rect": [
+     0,
+     167,
+     312,
+     450
+    ],
+    "alphaBox": [
+     0,
+     14,
+     289,
+     229,
+     312,
+     283
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/dom.webp",
+    "rect": [
+     0,
+     157,
+     322,
+     466
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-obchod",
+   "box": [
+    0,
+    465,
+    235,
+    830
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/obchod.webp",
+    "rect": [
+     0,
+     445,
+     255,
+     850
+    ],
+    "alphaBox": [
+     0,
+     20,
+     235,
+     385,
+     255,
+     405
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/obchod.webp",
+    "rect": [
+     0,
+     435,
+     265,
+     866
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-skola",
+   "box": [
+    140,
+    50,
+    530,
+    220
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/skola.webp",
+    "rect": [
+     120,
+     30,
+     550,
+     240
+    ],
+    "alphaBox": [
+     45,
+     23,
+     408,
+     197,
+     430,
+     210
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/skola.webp",
+    "rect": [
+     110,
+     20,
+     560,
+     256
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-park",
+   "box": [
+    0,
+    890,
+    420,
+    1300
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/park.webp",
+    "rect": [
+     0,
+     870,
+     440,
+     1320
+    ],
+    "alphaBox": [
+     0,
+     203,
+     427,
+     437,
+     440,
+     450
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-autobus",
+   "box": [
+    360,
+    425,
+    575,
+    600
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/autobus.webp",
+    "rect": [
+     340,
+     405,
+     595,
+     620
+    ],
+    "alphaBox": [
+     24,
+     13,
+     234,
+     195,
+     255,
+     215
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/autobus.webp",
+    "rect": [
+     330,
+     395,
+     605,
+     636
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-auto",
+   "box": [
+    332,
+    638,
+    495,
+    742
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/auto.webp",
+    "rect": [
+     312,
+     618,
+     515,
+     762
+    ],
+    "alphaBox": [
+     19,
+     23,
+     184,
+     131,
+     203,
+     144
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/auto.webp",
+    "rect": [
+     302,
+     608,
+     525,
+     778
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-bicykel",
+   "box": [
+    150,
+    765,
+    300,
+    890
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/bicykel.webp",
+    "rect": [
+     130,
+     745,
+     320,
+     910
+    ],
+    "alphaBox": [
+     20,
+     24,
+     170,
+     146,
+     190,
+     165
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/bicykel.webp",
+    "rect": [
+     120,
+     735,
+     330,
+     926
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-vlak",
+   "box": [
+    730,
+    232,
+    1035,
+    390
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/vlak.webp",
+    "rect": [
+     710,
+     212,
+     1051,
+     410
+    ],
+    "alphaBox": [
+     22,
+     22,
+     323,
+     183,
+     341,
+     198
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/vlak.webp",
+    "rect": [
+     700,
+     202,
+     1051,
+     426
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-elektricka",
+   "box": [
+    828,
+    490,
+    1051,
+    742
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/elektricka.webp",
+    "rect": [
+     808,
+     470,
+     1051,
+     762
+    ],
+    "alphaBox": [
+     21,
+     54,
+     243,
+     279,
+     243,
+     292
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/elektricka.webp",
+    "rect": [
+     798,
+     460,
+     1051,
+     778
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-semafor",
+   "box": [
+    620,
+    462,
+    672,
+    690
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/semafor.webp",
+    "rect": [
+     600,
+     442,
+     692,
+     710
+    ],
+    "alphaBox": [
+     21,
+     18,
+     71,
+     250,
+     92,
+     268
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/semafor.webp",
+    "rect": [
+     590,
+     432,
+     702,
+     726
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-znacka",
+   "box": [
+    760,
+    512,
+    830,
+    665
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/znacka.webp",
+    "rect": [
+     740,
+     492,
+     850,
+     685
+    ],
+    "alphaBox": [
+     21,
+     19,
+     90,
+     172,
+     110,
+     193
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/znacka.webp",
+    "rect": [
+     730,
+     482,
+     860,
+     701
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-zastavka",
+   "box": [
+    915,
+    785,
+    1008,
+    1015
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/zastavka.webp",
+    "rect": [
+     895,
+     765,
+     1028,
+     1035
+    ],
+    "alphaBox": [
+     21,
+     16,
+     112,
+     251,
+     133,
+     270
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/zastavka.webp",
+    "rect": [
+     885,
+     755,
+     1038,
+     1051
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-stanica",
+   "box": [
+    555,
+    75,
+    1051,
+    300
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/stanica.webp",
+    "rect": [
+     535,
+     55,
+     1051,
+     320
+    ],
+    "alphaBox": [
+     20,
+     20,
+     516,
+     245,
+     516,
+     265
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-most",
+   "box": [
+    610,
+    980,
+    1051,
+    1200
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/most.webp",
+    "rect": [
+     590,
+     960,
+     1051,
+     1220
+    ],
+    "alphaBox": [
+     21,
+     28,
+     436,
+     247,
+     461,
+     260
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-kluc",
+   "box": [
+    368,
+    1360,
+    420,
+    1385
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/kluc.webp",
+    "rect": [
+     348,
+     1340,
+     440,
+     1405
+    ],
+    "alphaBox": [
+     24,
+     21,
+     72,
+     44,
+     92,
+     65
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/kluc.webp",
+    "rect": [
+     338,
+     1330,
+     450,
+     1421
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-taska",
+   "box": [
+    440,
+    1212,
+    520,
+    1325
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/taska.webp",
+    "rect": [
+     420,
+     1192,
+     540,
+     1345
+    ],
+    "alphaBox": [
+     26,
+     22,
+     100,
+     131,
+     120,
+     153
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/taska.webp",
+    "rect": [
+     410,
+     1182,
+     550,
+     1361
+    ]
+   }
+  },
+  {
+   "id": "mesto-a-doprava-telefon",
+   "box": [
+    320,
+    1260,
+    372,
+    1290
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/mesto-a-doprava/telefon.webp",
+    "rect": [
+     300,
+     1240,
+     392,
+     1310
+    ],
+    "alphaBox": [
+     18,
+     21,
+     73,
+     55,
+     92,
+     70
+    ]
+   },
+   "patch": {
+    "src": "img/patches/mesto-a-doprava/telefon.webp",
+    "rect": [
+     290,
+     1230,
+     402,
+     1326
+    ]
+   }
+  }
+ ]
+}
