@@ -1,0 +1,710 @@
+{
+ "id": "dovolenka-pri-mori",
+ "image": "img/scenes/dovolenka-pri-mori.webp",
+ "w": 1054,
+ "h": 1492,
+ "items": [
+  {
+   "id": "dovolenka-pri-mori-plaz",
+   "box": [
+    62,
+    272,
+    245,
+    535
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/plaz.webp",
+    "rect": [
+     42,
+     252,
+     265,
+     555
+    ],
+    "alphaBox": [
+     22,
+     38,
+     201,
+     180,
+     223,
+     303
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/plaz.webp",
+    "rect": [
+     32,
+     242,
+     275,
+     571
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-more",
+   "box": [
+    0,
+    232,
+    1054,
+    700
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/more.webp",
+    "rect": [
+     0,
+     212,
+     1054,
+     720
+    ],
+    "alphaBox": [
+     0,
+     53,
+     1021,
+     495,
+     1054,
+     508
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-piesok",
+   "box": [
+    412,
+    925,
+    655,
+    1160
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/piesok.webp",
+    "rect": [
+     392,
+     905,
+     675,
+     1180
+    ],
+    "alphaBox": [
+     18,
+     18,
+     219,
+     255,
+     283,
+     275
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/piesok.webp",
+    "rect": [
+     382,
+     895,
+     685,
+     1196
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-musla",
+   "box": [
+    128,
+    1210,
+    245,
+    1312
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/musla.webp",
+    "rect": [
+     108,
+     1190,
+     265,
+     1332
+    ],
+    "alphaBox": [
+     21,
+     33,
+     133,
+     123,
+     157,
+     142
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/musla.webp",
+    "rect": [
+     98,
+     1180,
+     275,
+     1348
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-uterak",
+   "box": [
+    5,
+    745,
+    680,
+    978
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/uterak.webp",
+    "rect": [
+     0,
+     725,
+     700,
+     998
+    ],
+    "alphaBox": [
+     42,
+     13,
+     587,
+     187,
+     700,
+     273
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-plavky",
+   "box": [
+    295,
+    520,
+    445,
+    712
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/plavky.webp",
+    "rect": [
+     275,
+     500,
+     465,
+     732
+    ],
+    "alphaBox": [
+     25,
+     13,
+     145,
+     210,
+     190,
+     232
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/plavky.webp",
+    "rect": [
+     265,
+     490,
+     475,
+     748
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-okuliare",
+   "box": [
+    345,
+    790,
+    485,
+    850
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/okuliare.webp",
+    "rect": [
+     325,
+     770,
+     505,
+     870
+    ],
+    "alphaBox": [
+     24,
+     32,
+     161,
+     87,
+     180,
+     100
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/okuliare.webp",
+    "rect": [
+     315,
+     760,
+     515,
+     886
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-klobuk",
+   "box": [
+    35,
+    750,
+    320,
+    890
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/klobuk.webp",
+    "rect": [
+     15,
+     730,
+     340,
+     910
+    ],
+    "alphaBox": [
+     27,
+     20,
+     306,
+     167,
+     325,
+     180
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/klobuk.webp",
+    "rect": [
+     5,
+     720,
+     350,
+     926
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-opalovaci-krem",
+   "box": [
+    522,
+    738,
+    592,
+    855
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/opalovaci-krem.webp",
+    "rect": [
+     502,
+     718,
+     612,
+     875
+    ],
+    "alphaBox": [
+     23,
+     13,
+     85,
+     137,
+     110,
+     157
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/opalovaci-krem.webp",
+    "rect": [
+     492,
+     708,
+     622,
+     891
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-lopta",
+   "box": [
+    855,
+    740,
+    1028,
+    903
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/lopta.webp",
+    "rect": [
+     835,
+     720,
+     1048,
+     923
+    ],
+    "alphaBox": [
+     23,
+     22,
+     192,
+     182,
+     213,
+     203
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/lopta.webp",
+    "rect": [
+     825,
+     710,
+     1054,
+     939
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-vedro",
+   "box": [
+    55,
+    995,
+    215,
+    1158
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/vedro.webp",
+    "rect": [
+     35,
+     975,
+     235,
+     1178
+    ],
+    "alphaBox": [
+     20,
+     20,
+     178,
+     182,
+     200,
+     203
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/vedro.webp",
+    "rect": [
+     25,
+     965,
+     245,
+     1194
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-lopatka",
+   "box": [
+    210,
+    1010,
+    325,
+    1178
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/lopatka.webp",
+    "rect": [
+     190,
+     990,
+     345,
+     1198
+    ],
+    "alphaBox": [
+     22,
+     21,
+     133,
+     195,
+     155,
+     208
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/lopatka.webp",
+    "rect": [
+     180,
+     980,
+     355,
+     1214
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-zmrzlina",
+   "box": [
+    748,
+    718,
+    825,
+    855
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/zmrzlina.webp",
+    "rect": [
+     728,
+     698,
+     845,
+     875
+    ],
+    "alphaBox": [
+     21,
+     15,
+     96,
+     155,
+     117,
+     177
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/zmrzlina.webp",
+    "rect": [
+     718,
+     688,
+     855,
+     891
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-voda",
+   "box": [
+    640,
+    665,
+    710,
+    820
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/voda.webp",
+    "rect": [
+     620,
+     645,
+     730,
+     840
+    ],
+    "alphaBox": [
+     20,
+     20,
+     89,
+     182,
+     110,
+     195
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/voda.webp",
+    "rect": [
+     610,
+     635,
+     740,
+     856
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-lod",
+   "box": [
+    815,
+    372,
+    1022,
+    470
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/lod.webp",
+    "rect": [
+     795,
+     352,
+     1042,
+     490
+    ],
+    "alphaBox": [
+     22,
+     21,
+     227,
+     115,
+     247,
+     138
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/lod.webp",
+    "rect": [
+     785,
+     342,
+     1052,
+     506
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-ryba",
+   "box": [
+    535,
+    230,
+    612,
+    305
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/ryba.webp",
+    "rect": [
+     515,
+     210,
+     632,
+     325
+    ],
+    "alphaBox": [
+     31,
+     24,
+     95,
+     93,
+     117,
+     115
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/ryba.webp",
+    "rect": [
+     505,
+     200,
+     642,
+     341
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-krab",
+   "box": [
+    305,
+    1160,
+    510,
+    1360
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/krab.webp",
+    "rect": [
+     285,
+     1140,
+     530,
+     1380
+    ],
+    "alphaBox": [
+     22,
+     78,
+     224,
+     221,
+     245,
+     240
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/krab.webp",
+    "rect": [
+     275,
+     1130,
+     540,
+     1396
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-slnko",
+   "box": [
+    800,
+    40,
+    970,
+    140
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/slnko.webp",
+    "rect": [
+     780,
+     20,
+     990,
+     160
+    ],
+    "alphaBox": [
+     69,
+     30,
+     156,
+     113,
+     210,
+     140
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/slnko.webp",
+    "rect": [
+     770,
+     10,
+     1000,
+     176
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-taska",
+   "box": [
+    735,
+    905,
+    988,
+    1168
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/taska.webp",
+    "rect": [
+     715,
+     885,
+     1008,
+     1188
+    ],
+    "alphaBox": [
+     19,
+     19,
+     271,
+     280,
+     293,
+     303
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/taska.webp",
+    "rect": [
+     705,
+     875,
+     1018,
+     1204
+    ]
+   }
+  },
+  {
+   "id": "dovolenka-pri-mori-slapky",
+   "box": [
+    645,
+    1185,
+    885,
+    1370
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/dovolenka-pri-mori/slapky.webp",
+    "rect": [
+     625,
+     1165,
+     905,
+     1390
+    ],
+    "alphaBox": [
+     20,
+     19,
+     258,
+     204,
+     280,
+     225
+    ]
+   },
+   "patch": {
+    "src": "img/patches/dovolenka-pri-mori/slapky.webp",
+    "rect": [
+     615,
+     1155,
+     915,
+     1406
+    ]
+   }
+  }
+ ]
+}

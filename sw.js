@@ -6,6 +6,24 @@ const PREFIX = 'ultraseek-release:' + SCOPE.pathname + ':';
 const META = PREFIX + 'offline';
 const LEGACY = PREFIX + 'legacy-entry';
 const ID = /^[0-9a-f]{64}$/;
+// Keep offline navigation protected, including entries cached before security headers.
+const OFFLINE_MIN_CSP = "frame-ancestors 'self'; object-src 'none'; base-uri 'none'; form-action 'self'";
+function secureOfflineHtml(source, html) {
+  const headers = new Headers({
+    'Content-Type':'text/html;charset=utf-8',
+    'Cache-Control':'no-store',
+    'X-Frame-Options':'SAMEORIGIN',
+    'X-Content-Type-Options':'nosniff',
+    'Referrer-Policy':'strict-origin-when-cross-origin',
+    'Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
+  });
+  const strict = source?.headers.get('Content-Security-Policy');
+  headers.set('Content-Security-Policy',strict || OFFLINE_MIN_CSP);
+  const report = source?.headers.get('Content-Security-Policy-Report-Only');
+  if (report) headers.set('Content-Security-Policy-Report-Only', report);
+  // Never copy HSTS, encoding, length or cookies into an offline synthetic response.
+  return new Response(html,{headers});
+}
 const pathFor = (id, path='') => new URL('releases/' + id + '/' + path, SCOPE).href;
 const named = id => PREFIX + id;
 const own = url => url.origin===SCOPE.origin && url.pathname.startsWith(SCOPE.pathname);
@@ -37,7 +55,7 @@ async function legacyEntry() {
     if(!old)continue;
     const html=await old.text();
     if(/name=["']ultraseek-release["']/.test(html))continue;
-    return new Response(html,{headers:{'Content-Type':'text/html;charset=utf-8'}});
+    return secureOfflineHtml(old,html);
   }
 }
 self.addEventListener('activate', e => e.waitUntil((async()=>{
@@ -72,9 +90,9 @@ async function navigate(req) {
     if (r.status<500) return r;
   } catch { /* use last complete release */ }
   const offline=await safeMatch(META,ROOT);
-  if (offline) return offline;
+  if (offline) return secureOfflineHtml(offline,await offline.text());
   const old=await legacyEntry();
-  return old || new Response('<!doctype html><meta charset="utf-8"><title>UltraSeek</title><p>UltraSeek: offline. Pripoj sa na internet / Connect to the internet.</p>',{status:503,headers:{'Content-Type':'text/html;charset=utf-8'}});
+  return old ? secureOfflineHtml(old,await old.text()) : new Response('<!doctype html><meta charset="utf-8"><title>UltraSeek</title><p>UltraSeek: offline. Pripoj sa na internet / Connect to the internet.</p>',{status:503,headers:{'Content-Type':'text/html;charset=utf-8'}});
 }
 self.addEventListener('fetch', e => {
   const req=e.request,url=new URL(req.url);
@@ -134,7 +152,7 @@ async function groupWork(id,group,download) {
     if(!entry) return false;
     const html=await entry.text();
     if(!html.includes('name="ultraseek-release" content="'+id+'"'))return false;
-    return safePut(META,ROOT,new Response(html,{headers:{'Content-Type':'text/html;charset=utf-8'}}));
+    return safePut(META,ROOT,secureOfflineHtml(entry,html));
   }
   if(group!=='shell')return true;
   const active=await safeMatch(META,ROOT);
