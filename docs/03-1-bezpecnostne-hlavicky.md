@@ -64,3 +64,7 @@ loopback serveri neoveruje skutočné TLS správanie.
 ## Zopakovať test
 
 Spusti npm test a npm run build. Prehliadačový návrh testu a výsledky sú v balíku UltraSeek-3.1-navrh.zip.
+
+## Schválený ostrý režim CSP – 28.12.2026
+
+Presný produkčný build úspešne prešiel 36 kontrolami (12 na každom z rozmerov 390×844, 820×1180, 1366×900 v emulácii Chromium). Ochrana sa vynucuje nahradením jediného názvu HTTP hlavičky, pravidlá CSP, HSTS a súbory hry ostávajú rovnaké. Pôvodný report-only súbor je záloha. Staršie offline záznamy zostávajú kompatibilné s minimálnou ochranou, nové stiahnuté záznamy získajú plnú CSP. Skutočné iOS/Android zariadenia neboli overené.

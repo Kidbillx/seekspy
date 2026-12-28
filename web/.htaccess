@@ -24,6 +24,6 @@ RewriteRule ^ https://ultraseek.eu%{REQUEST_URI} [L,R=301]
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   <FilesMatch "\.(html|js)$">
-    Header always set Content-Security-Policy-Report-Only "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'sha256-iPCq9VYMkmvdC5UMNaScNt3/wiOH6KmxJPuVDMsDGnw=' 'sha256-6WZN2a1RarWZ3MbU+W0W9uMThpEDC1O6EYE9+47TzdY='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; frame-src 'self'; manifest-src 'self'"
+    Header always set Content-Security-Policy "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'sha256-iPCq9VYMkmvdC5UMNaScNt3/wiOH6KmxJPuVDMsDGnw=' 'sha256-6WZN2a1RarWZ3MbU+W0W9uMThpEDC1O6EYE9+47TzdY='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; frame-src 'self'; manifest-src 'self'"
   </FilesMatch>
 </IfModule>
