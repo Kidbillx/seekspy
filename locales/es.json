@@ -212,5 +212,22 @@
   "sessionUnavailableTitle": "Actualiza el navegador",
   "sessionUnavailableText": "Este navegador no puede evitar de forma segura que se sobrescriba tu progreso. Abre el juego en un navegador actualizado.",
   "sessionConflictTitle": "El progreso cambió en otra pestaña",
-  "sessionConflictText": "Hemos pausado el juego para proteger el último progreso guardado. Vuelve a intentarlo."
+  "sessionConflictText": "Hemos pausado el juego para proteger el último progreso guardado. Vuelve a intentarlo.",
+  "sessionStorageTitle": "Almacenamiento no disponible",
+  "sessionStorageText": "El juego no puede cargar tu progreso guardado de forma segura. Revisa el almacenamiento del navegador y vuelve a intentarlo.",
+  "saveFailed": "¡No se ha guardado el progreso! Intenta guardar de nuevo o descarga tu progreso actual.",
+  "settingsSaveFailed": "No se han podido guardar los ajustes. Vuelve a intentarlo.",
+  "backupSaveFailed": "El progreso está guardado, pero no se actualizó la copia de seguridad. Inténtalo de nuevo o exporta tu progreso.",
+  "retrySave": "Volver a guardar",
+  "exportProgress": "Exportar progreso",
+  "importProgress": "Importar progreso",
+  "importInvalid": "El archivo no es un perfil válido de UltraSeek o es demasiado grande. No se ha cambiado nada.",
+  "importConfirm": "¿Reemplazar tu progreso actual por el perfil importado?",
+  "recoveryTitle": "Recuperar progreso",
+  "recoveryText": "Encontramos un guardado dañado o incompleto. No hemos borrado tu progreso original.",
+  "restoreBackup": "Restaurar copia disponible",
+  "restoreConfirm": "¿Restaurar la copia disponible en lugar del guardado dañado?",
+  "exportDamaged": "Descargar datos originales",
+  "recoveryNew": "Crear un perfil nuevo",
+  "recoveryNewConfirm": "¿Borrar los datos guardados originales, incluida la copia de seguridad? Sin exportación no se puede deshacer."
 }

@@ -17,7 +17,8 @@ import { UNLOCK_STARS, COINS_PER_STAR, itemCount, timeLimit, bubbleCount, LEVELS
 const LOCK_SVG = '<svg class="lk" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#0B1A3A" stroke-width="6" stroke-linecap="round"/><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="20" height="15" rx="4" fill="#fff" stroke="#0B1A3A" stroke-width="2.5"/><circle cx="12" cy="17.5" r="2.4" fill="#0B1A3A"/><path d="M12 18v4" stroke="#0B1A3A" stroke-width="2.4" stroke-linecap="round"/></svg>';
 import { applyResult, petsOf, unlockedLevel, themeStars, totalStars, completedThemes, specialOpen, dailyBonus, localDay } from './logic/progress';
 import { HELP_ITEMS, buyHelp, COS_ITEMS, buyCos, toggleEquip, equippedKey, ownedDecos, owns, ROOM_GROUPS, STYLE_GROUPS, type Group } from './logic/shop';
-import { LANGS, newProfile, saveProfile, saveSettings, wipe, type Lang, type Profile, type Settings, type KV } from './save/profile';
+import { downloadProfile, readImport } from './save/transfer';
+import { LANGS, newProfile, saveProfile, saveSettings, wipe, type Lang, type Profile, type Settings, type KV, type MigrationCatalog } from './save/profile';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const esc = (s: string) => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -40,7 +41,7 @@ export class App {
   private themeId = '';
   private draftNick = '';
   private draftAvatar = '';
-  constructor(private cat: Catalog, private profile: Profile | null, private settings: Settings, private store: KV) {
+  constructor(private cat: Catalog, private profile: Profile | null, private settings: Settings, private store: KV, private migrationCatalog: MigrationCatalog) {
     this.bind();
     this.fit();
     addEventListener('resize', () => this.fit());
@@ -65,8 +66,32 @@ export class App {
 
   /* ---------- pomocné ---------- */
   private get p(): Profile { return this.profile!; }
-  private save() { if (this.profile) saveProfile(this.store, this.profile); }
-  private saveSet() { saveSettings(this.store, this.settings); }
+  private profileUnsaved = false;
+  private backupUnsaved = false;
+  private settingsUnsaved = false;
+  private save() {
+    if (!this.profile) return;
+    const result = saveProfile(this.store, this.profile);
+    this.profileUnsaved = !result.saved; this.backupUnsaved = result.saved && !result.backup;
+    this.paintSaveWarning();
+  }
+  private saveSet() { this.settingsUnsaved = !saveSettings(this.store, this.settings); this.paintSaveWarning(); }
+
+  /** Neúspešný zápis musí byť viditeľný a hráč si môže stiahnuť aj aktuálny neuložený stav. */
+  private paintSaveWarning() {
+    let el = document.getElementById('saveWarning');
+    if (!(this.profileUnsaved || this.backupUnsaved || this.settingsUnsaved)) { el?.remove(); return; }
+    if (!el) {
+      el = document.createElement('aside'); el.id = 'saveWarning'; el.className = 'save-warning';
+      const msg = document.createElement('p'); msg.setAttribute('role','status');msg.id='saveWarningText';
+      const controls=document.createElement('div');
+      const retry=document.createElement('button');retry.type='button';retry.id='retrySave';retry.onclick=()=>{this.save();this.saveSet();};
+      const exp=document.createElement('button');exp.type='button';exp.id='exportUnsaved';exp.onclick=()=>{if(this.profile)downloadProfile(this.profile,this.settings);};
+      controls.append(retry,exp);el.append(msg,controls);document.body.append(el);
+    }
+    $('saveWarningText').textContent = t(this.profileUnsaved ? 'saveFailed' : this.settingsUnsaved ? 'settingsSaveFailed' : 'backupSaveFailed');
+    $('retrySave').textContent=t('retrySave');$('exportUnsaved').textContent=t('exportProgress');$('exportUnsaved').hidden=!this.profile;
+  }
   private regularThemes() { return this.cat.themes.filter(e => !e.special).map(e => e.id); }
   private entry(id: string) { return this.cat.themes.find(e => e.id === id)!; }
   private petOf(id: string) { return this.cat.pets.find(p => p.id === id); }
@@ -952,6 +977,22 @@ export class App {
     $('resume').onclick = () => { sfx.tap(); this.closeMenu(); };
     $('restart').onclick = () => { this.closeMenu(); if (this.play) this.startLevel(this.play.entry.id, this.play.level, this.play.training); };
     $('howto').onclick = () => { sfx.tap(); this.replayTutorial(); };
+    $('exportProgress').onclick = () => { if (this.profile) downloadProfile(this.profile, this.settings); };
+    const importFile = $<HTMLInputElement>('importFile');
+    $('importProgress').onclick = () => importFile.click();
+    importFile.onchange = async () => {
+      const file = importFile.files?.[0]; importFile.value=''; if (!file) return;
+      const value=await readImport(file,this.migrationCatalog);
+      if (!value) { alert(t('importInvalid')); return; }
+      if (!confirm(t('importConfirm'))) return;
+      const result=saveProfile(this.store,value.profile);
+      if (!result.saved) { alert(t('saveFailed')); return; }
+      // Zmena je uložená: starý objekt už nesmie byť zapísaný ani pri pagehide/visibilitychange.
+      this.profile=null;
+      if (value.settings && !saveSettings(this.store,value.settings)) alert(t('settingsSaveFailed'));
+      else if (!result.backup) alert(t('backupSaveFailed'));
+      location.reload();
+    };
     $('privacy').onclick = () => {
       sfx.tap();
       const o = document.createElement('div'); o.className = 'polwrap';
@@ -962,7 +1003,7 @@ export class App {
     $('wipe').onclick = () => {
       const b = $('wipe'); sfx.tap();
       if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = t('wipeSure'); clearTimeout(armT); armT = window.setTimeout(() => { b.classList.remove('arm'); b.textContent = t('wipe'); }, 4000); return; }
-      try { wipe(this.store); } catch { return; }
+      try { wipe(this.store); } catch { alert(t('saveFailed')); return; }
       this.profile = null; location.reload();
     };
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('menu').classList.contains('on')) this.closeMenu(); });

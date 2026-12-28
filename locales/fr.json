@@ -212,5 +212,22 @@
   "sessionUnavailableTitle": "Mise à jour du navigateur nécessaire",
   "sessionUnavailableText": "Ce navigateur ne peut pas protéger ta progression contre l’écrasement. Ouvre le jeu dans un navigateur à jour.",
   "sessionConflictTitle": "La progression a changé dans un autre onglet",
-  "sessionConflictText": "Nous avons mis le jeu en pause pour protéger la dernière progression enregistrée. Réessaie."
+  "sessionConflictText": "Nous avons mis le jeu en pause pour protéger la dernière progression enregistrée. Réessaie.",
+  "sessionStorageTitle": "Stockage indisponible",
+  "sessionStorageText": "Le jeu ne peut pas charger ta progression en toute sécurité. Vérifie le stockage du navigateur et réessaie.",
+  "saveFailed": "La progression n’a pas été enregistrée ! Réessaie ou télécharge ta progression actuelle.",
+  "settingsSaveFailed": "Les réglages n’ont pas pu être enregistrés. Réessaie.",
+  "backupSaveFailed": "La progression est enregistrée, mais la sauvegarde de secours n’a pas été mise à jour. Réessaie ou exporte ta progression.",
+  "retrySave": "Réessayer d’enregistrer",
+  "exportProgress": "Exporter la progression",
+  "importProgress": "Importer la progression",
+  "importInvalid": "Ce fichier n’est pas un profil UltraSeek valide ou il est trop volumineux. Rien n’a été modifié.",
+  "importConfirm": "Remplacer la progression actuelle par le profil importé ?",
+  "recoveryTitle": "Récupérer la progression",
+  "recoveryText": "Nous avons trouvé une sauvegarde endommagée ou incomplète. Ta progression originale n’a pas été effacée.",
+  "restoreBackup": "Restaurer la sauvegarde disponible",
+  "restoreConfirm": "Restaurer la sauvegarde disponible à la place du fichier endommagé ?",
+  "exportDamaged": "Télécharger les données originales",
+  "recoveryNew": "Créer un nouveau profil",
+  "recoveryNewConfirm": "Effacer les données originales, y compris la sauvegarde de secours ? Sans export, cette action est irréversible."
 }

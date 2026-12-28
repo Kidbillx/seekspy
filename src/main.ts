@@ -1,10 +1,11 @@
 import './styles.css';
 import { loadCatalog } from './content';
-import { loadProfile, loadSettings, type MigrationCatalog } from './save/profile';
+import { loadProfileState, loadSettings, type MigrationCatalog } from './save/profile';
 import { initAudio } from './audio';
 import { App } from './app';
 import { acquireSession, GuardedStore, SAVE_KEYS } from './save/session';
 import { showSessionNotice } from './save/sessionNotice';
+import { showRecovery } from './save/recovery';
 
 async function boot() {
   const result = await acquireSession(navigator.locks);
@@ -16,8 +17,11 @@ async function boot() {
   addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
   let app: App | undefined;
   try {
-    const raw = localStorage;
-    const store = new GuardedStore(raw, lease, () => { app?.suspendForSession(); showSessionNotice('Conflict', !!app); });
+    let raw: Storage, store: GuardedStore;
+    try {
+      raw = localStorage;
+      store = new GuardedStore(raw, lease, () => { app?.suspendForSession(); showSessionNotice('Conflict', !!app); });
+    } catch { lease.release(); showSessionNotice('Storage'); return; }
     addEventListener('storage', event => {
       if (event.storageArea === raw && (event.key === null || SAVE_KEYS.includes(event.key))) store.checkCurrent();
     });
@@ -30,10 +34,12 @@ async function boot() {
       specialPets: cat.themes.find(t => t.special)?.pets ?? [],
       avatars: cat.avatars.map(a => a.id),
     };
+    const state = loadProfileState(store, mig);
+    if (state.kind === 'recovery') { showRecovery(store, state, mig, () => store.checkCurrent()); return; }
     const settings = loadSettings(store);
-    const profile = loadProfile(store, mig);
+    const profile = state.kind === 'ok' ? state.profile : null;
     initAudio(settings);
-    app = new App(cat, profile, settings, store);
+    app = new App(cat, profile, settings, store, mig);
     // App ukladá pri pagehide synchrónne; tento listener musí bežať až po jej uložení.
     removeEventListener('pagehide', release);
     addEventListener('pagehide', release, { once: true });

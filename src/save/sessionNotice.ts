@@ -1,7 +1,7 @@
 import { getLang, setLang, t } from '../i18n';
 import { LANGS, PROFILE_KEY, type Lang } from './profile';
 
-type Notice = 'Busy' | 'Unavailable' | 'Conflict';
+type Notice = 'Busy' | 'Unavailable' | 'Conflict' | 'Storage';
 const language = (): Lang => {
   const valid = (x: unknown): x is Lang => typeof x === 'string' && (LANGS as readonly string[]).includes(x);
   try {

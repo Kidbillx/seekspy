@@ -212,5 +212,22 @@
   "sessionUnavailableTitle": "Prehliadač potrebuje aktualizáciu",
   "sessionUnavailableText": "V tomto prehliadači nemôžeme bezpečne zabrániť prepisu postupu. Otvor hru v aktuálnom prehliadači.",
   "sessionConflictTitle": "Postup sa zmenil v inom okne",
-  "sessionConflictText": "Hru sme zastavili, aby sa neprepísal posledný uložený postup. Skús znova."
+  "sessionConflictText": "Hru sme zastavili, aby sa neprepísal posledný uložený postup. Skús znova.",
+  "sessionStorageTitle": "Úložisko nie je dostupné",
+  "sessionStorageText": "Hra nemôže bezpečne načítať uložený postup. Skontroluj úložisko prehliadača a skús znova.",
+  "saveFailed": "Postup sa neuložil! Skús uložiť znova alebo si stiahni aktuálny postup.",
+  "settingsSaveFailed": "Nastavenia sa nepodarilo uložiť. Skús znova.",
+  "backupSaveFailed": "Postup je uložený, ale záloha sa neaktualizovala. Skús znova alebo exportuj postup.",
+  "retrySave": "Uložiť znova",
+  "exportProgress": "Exportovať postup",
+  "importProgress": "Importovať postup",
+  "importInvalid": "Tento súbor nie je platný profil UltraSeek alebo je príliš veľký. Nič sa nezmenilo.",
+  "importConfirm": "Nahradiť aktuálny postup importovaným profilom?",
+  "recoveryTitle": "Obnovenie postupu",
+  "recoveryText": "Našli sme poškodený alebo neúplný záznam. Pôvodný postup sme nevymazali.",
+  "restoreBackup": "Obnoviť dostupnú zálohu",
+  "restoreConfirm": "Obnoviť dostupnú zálohu namiesto poškodeného záznamu?",
+  "exportDamaged": "Stiahnuť pôvodné údaje",
+  "recoveryNew": "Začať nový profil",
+  "recoveryNewConfirm": "Naozaj vymazať pôvodné uložené údaje vrátane zálohy? Tento krok sa nedá vrátiť bez exportu."
 }

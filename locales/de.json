@@ -212,5 +212,22 @@
   "sessionUnavailableTitle": "Browser-Update erforderlich",
   "sessionUnavailableText": "Dieser Browser kann deinen Fortschritt nicht sicher vor dem Überschreiben schützen. Öffne das Spiel in einem aktuellen Browser.",
   "sessionConflictTitle": "Dein Fortschritt wurde in einem anderen Tab geändert",
-  "sessionConflictText": "Das Spiel wurde angehalten, um den zuletzt gespeicherten Fortschritt zu schützen. Versuche es erneut."
+  "sessionConflictText": "Das Spiel wurde angehalten, um den zuletzt gespeicherten Fortschritt zu schützen. Versuche es erneut.",
+  "sessionStorageTitle": "Speicher nicht verfügbar",
+  "sessionStorageText": "Das Spiel kann deinen gespeicherten Fortschritt nicht sicher laden. Prüfe den Browserspeicher und versuche es erneut.",
+  "saveFailed": "Dein Fortschritt wurde nicht gespeichert! Versuche erneut zu speichern oder lade deinen aktuellen Fortschritt herunter.",
+  "settingsSaveFailed": "Die Einstellungen konnten nicht gespeichert werden. Versuche es erneut.",
+  "backupSaveFailed": "Der Fortschritt ist gespeichert, aber die Sicherung wurde nicht aktualisiert. Versuche es erneut oder exportiere deinen Fortschritt.",
+  "retrySave": "Erneut speichern",
+  "exportProgress": "Fortschritt exportieren",
+  "importProgress": "Fortschritt importieren",
+  "importInvalid": "Diese Datei ist kein gültiges UltraSeek-Profil oder zu groß. Es wurde nichts geändert.",
+  "importConfirm": "Aktuellen Fortschritt durch das importierte Profil ersetzen?",
+  "recoveryTitle": "Fortschritt wiederherstellen",
+  "recoveryText": "Wir haben einen beschädigten oder unvollständigen Spielstand gefunden. Dein ursprünglicher Fortschritt wurde nicht gelöscht.",
+  "restoreBackup": "Verfügbare Sicherung wiederherstellen",
+  "restoreConfirm": "Die verfügbare Sicherung anstelle des beschädigten Spielstands wiederherstellen?",
+  "exportDamaged": "Ursprüngliche Daten herunterladen",
+  "recoveryNew": "Neues Profil beginnen",
+  "recoveryNewConfirm": "Die ursprünglichen gespeicherten Daten einschließlich der Sicherung löschen? Ohne Export lässt sich das nicht rückgängig machen."
 }

@@ -1,8 +1,8 @@
 /** Jeden zapisujúci hráčsky profil na rovnakom origin-e (karta alebo PWA). */
-import { PROFILE_KEY, SETTINGS_KEY, LEGACY_PROFILE_KEY, LEGACY_SETTINGS_KEY, type KV } from './profile';
+import { PROFILE_KEY, BACKUP_PROFILE_KEY, SETTINGS_KEY, LEGACY_PROFILE_KEY, LEGACY_SETTINGS_KEY, type KV } from './profile';
 
 export const SESSION_LOCK = 'ultraseek:player-session';
-export const SAVE_KEYS: readonly string[] = [PROFILE_KEY, SETTINGS_KEY, LEGACY_PROFILE_KEY, LEGACY_SETTINGS_KEY];
+export const SAVE_KEYS: readonly string[] = [PROFILE_KEY, BACKUP_PROFILE_KEY, SETTINGS_KEY, LEGACY_PROFILE_KEY, LEGACY_SETTINGS_KEY];
 
 export interface Lease { readonly active: boolean; release(): void }
 export type Acquisition = { kind: 'acquired'; lease: Lease } | { kind: 'busy' } | { kind: 'unavailable' };

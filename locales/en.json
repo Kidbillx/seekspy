@@ -212,5 +212,22 @@
   "sessionUnavailableTitle": "Browser update needed",
   "sessionUnavailableText": "This browser cannot safely prevent progress from being overwritten. Open the game in an up-to-date browser.",
   "sessionConflictTitle": "Progress changed in another tab",
-  "sessionConflictText": "We paused the game to protect the latest saved progress. Try again."
+  "sessionConflictText": "We paused the game to protect the latest saved progress. Try again.",
+  "sessionStorageTitle": "Storage unavailable",
+  "sessionStorageText": "The game cannot safely load your saved progress. Check browser storage and try again.",
+  "saveFailed": "Progress was not saved! Retry saving or download your current progress.",
+  "settingsSaveFailed": "Settings could not be saved. Try again.",
+  "backupSaveFailed": "Progress is saved, but the backup was not updated. Retry or export your progress.",
+  "retrySave": "Retry saving",
+  "exportProgress": "Export progress",
+  "importProgress": "Import progress",
+  "importInvalid": "This file is not a valid UltraSeek profile or is too large. Nothing has changed.",
+  "importConfirm": "Replace your current progress with the imported profile?",
+  "recoveryTitle": "Recover progress",
+  "recoveryText": "We found a damaged or incomplete save. Your original progress has not been deleted.",
+  "restoreBackup": "Restore available backup",
+  "restoreConfirm": "Restore the available backup instead of the damaged save?",
+  "exportDamaged": "Download original data",
+  "recoveryNew": "Start a new profile",
+  "recoveryNewConfirm": "Delete the original saved data, including the backup? Without an export this cannot be undone."
 }
