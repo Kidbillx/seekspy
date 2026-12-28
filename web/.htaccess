@@ -14,3 +14,16 @@ RewriteRule ^ https://ultraseek.eu%{REQUEST_URI} [L,R=301]
   ExpiresByType image/png "access plus 7 days"
   ExpiresByType font/woff2 "access plus 30 days"
 </IfModule>
+
+# UltraSeek 3.1 — PRIPOJIŤ k existujúcemu web/.htaccess, nie ho nahradiť.
+# HSTS najprv len 5 minút, bez includeSubDomains a bez preload.
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=300" "expr=%{HTTPS} == 'on' || req('X-Forwarded-Proto') == 'https'"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  <FilesMatch "\.(html|js)$">
+    Header always set Content-Security-Policy-Report-Only "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'sha256-iPCq9VYMkmvdC5UMNaScNt3/wiOH6KmxJPuVDMsDGnw=' 'sha256-6WZN2a1RarWZ3MbU+W0W9uMThpEDC1O6EYE9+47TzdY='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; frame-src 'self'; manifest-src 'self'"
+  </FilesMatch>
+</IfModule>

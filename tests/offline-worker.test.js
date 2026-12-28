@@ -140,3 +140,44 @@ describe('immutable release worker', () => {
         expect(h.store.has('ultraseek-v1')).toBe(true);
     });
 });
+
+describe('security headers for offline navigation', () => {
+    it('preserves CSP and report-only policy on a newly cached entry but not HSTS or cookies', async () => {
+        const h = harness();
+        h.fixture(id);
+        const strict = "default-src 'self'; frame-ancestors 'self'";
+        const report = "script-src 'self'";
+        h.network.set(rev(id, 'entry.html'), new Response(entry(id), { headers: {
+            'Content-Type': 'text/html', 'Content-Security-Policy': strict,
+            'Content-Security-Policy-Report-Only': report, 'Strict-Transport-Security': 'max-age=300',
+            'Set-Cookie': 'test=fixture', 'Content-Length': '123'
+        } }));
+        expect(await h.msg(id, 'shell')).toBe(true);
+        h.network.clear();
+        const r = await h.get(scope, 'navigate');
+        expect(r.headers.get('content-security-policy')).toBe(strict);
+        expect(r.headers.get('content-security-policy-report-only')).toBe(report);
+        expect(r.headers.get('x-frame-options')).toBe('SAMEORIGIN');
+        expect(r.headers.get('strict-transport-security')).toBeNull();
+        expect(r.headers.get('set-cookie')).toBeNull();
+        expect(r.headers.get('content-length')).toBeNull();
+    });
+    it('applies minimum frame protection to entries cached before the headers', async () => {
+        const h = harness();
+        h.store.set('ultraseek-release:/hra/:offline', new Map([[root, response(entry(id), 'text/html')]]));
+        const r = await h.get(scope, 'navigate');
+        expect(await r.text()).toBe(entry(id));
+        expect(r.headers.get('content-security-policy')).toContain("frame-ancestors 'self'");
+        expect(r.headers.get('x-frame-options')).toBe('SAMEORIGIN');
+        expect(r.headers.get('x-content-type-options')).toBe('nosniff');
+        expect(r.headers.get('cache-control')).toBe('no-store');
+    });
+    it('applies minimum frame protection to the legacy offline cache without clearing it', async () => {
+        const h = harness();
+        h.store.set('ultraseek-v1', new Map([[scope, response('legacy', 'text/html')]]));
+        const r = await h.get(scope, 'navigate');
+        expect(await r.text()).toBe('legacy');
+        expect(r.headers.get('content-security-policy')).toContain("frame-ancestors 'self'");
+        expect(h.store.has('ultraseek-v1')).toBe(true);
+    });
+});
