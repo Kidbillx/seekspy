@@ -75,9 +75,12 @@ export function applyResult(p: Progress, theme: string, level: number, stars: nu
   return reward;
 }
 
-/** Denný bonus: +1 lupa pri prvom spustení v nový deň (podľa dátumu v zariadení). Prvý deň hry sa nepočíta. */
+/** Denný bonus: +1 lupa za nový, doposiaľ nedosiahnutý miestny deň; prvý deň hry sa nepočíta.
+ * Dátum posledného bonusu sa nikdy neposunie dozadu, ani pri zmene pásma/hodín.
+ * Offline hra bez dôveryhodného serverového času nemôže odhaliť všetky posuny do budúcnosti.
+ */
 export function dailyBonus(p: Progress, today: string): boolean {
-  if (p.lastDailyBonus === today) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(today) || (p.lastDailyBonus && today <= p.lastDailyBonus)) return false;
   const first = !p.lastDailyBonus;
   p.lastDailyBonus = today;
   if (first) return false;

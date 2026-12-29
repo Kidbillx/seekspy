@@ -21,15 +21,17 @@ function harness() {
                     throw new Error('quota'); c.set(k, r.clone()); } };
         } };
     const calls = [];
+    const delays=[];let now=0;
+    const clock={now:()=>now,parse:Date.parse};
     const fetch = async (req) => {
         const url = typeof req === 'string' ? req : req.url;
         calls.push(url);
         const r = network.get(url);
         if (!r)
             throw new Error('offline');
-        return r.clone();
+        return (Array.isArray(r)?r.shift():r).clone();
     };
-    runInNewContext(script, { self: { registration: { scope }, clients: { claim: async () => { } }, skipWaiting: async () => { }, addEventListener: (n, f) => handlers[n] = f }, Response, Headers, URL, caches, fetch, console });
+    runInNewContext(script, { self: { registration: { scope }, clients: { claim: async () => { } }, skipWaiting: async () => { }, addEventListener: (n, f) => handlers[n] = f }, Response, Headers, URL, caches, fetch, console, Date:clock, setTimeout:(f,ms)=>{delays.push(ms);now+=ms;f();} });
     async function get(url, mode = 'cors', range) {
         const headers = new Headers(range ? { range } : {});
         let result, wait;
@@ -52,7 +54,7 @@ function harness() {
         network.set(rev(r, 'assets/app.js'), response('app ' + r, 'application/javascript'));
         network.set(rev(r, 'audio/test.mp3'), response('0123456789abcdef', 'audio/mpeg'));
     }
-    return { network, store, get, msg, fixture, calls, denyOpen: () => { denyOpen = true; }, denyPut: () => { denyPut = true; } };
+    return { network, store, get, msg, fixture, calls, delays, denyOpen: () => { denyOpen = true; }, denyPut: () => { denyPut = true; } };
 }
 describe('immutable release worker', () => {
     it('serves distinct same-name assets from two releases', async () => {
@@ -179,5 +181,58 @@ describe('security headers for offline navigation', () => {
         expect(await r.text()).toBe('legacy');
         expect(r.headers.get('content-security-policy')).toContain("frame-ancestors 'self'");
         expect(h.store.has('ultraseek-v1')).toBe(true);
+    });
+});
+
+
+describe('rate-limited network and packed artwork',()=>{
+    it('retries 429 with Retry-After, never retries a 404',async()=>{
+        const h=harness();h.fixture(id);
+        const url=rev(id,'assets/app.js');
+        h.network.set(url,[new Response('slow',{status:429,headers:{'Retry-After':'2'}}),response('ok','text/javascript')]);
+        expect(await (await h.get(url)).text()).toBe('ok');
+        expect(h.calls.filter(x=>x===url)).toHaveLength(2);
+        expect(h.delays.some(ms=>ms>=2000)).toBe(true);
+        const missing=rev(id,'missing.js');h.network.set(missing,new Response('no',{status:404}));
+        expect((await h.get(missing)).status).toBe(404);
+        expect(h.calls.filter(x=>x===missing)).toHaveLength(1);
+    });
+    it('does not retry or send other requests before a long Retry-After',async()=>{
+        const h=harness();h.fixture(id);
+        const url=rev(id,'assets/app.js');h.network.set(url,new Response('slow',{status:429,headers:{'Retry-After':'90'}}));
+        expect((await h.get(url)).status).toBe(429);
+        expect((await h.get(rev(id,'other.js'))).status).toBe(429);
+        expect(h.calls).toEqual([url]);
+    });
+    it('one artwork pack serves simultaneous distinct assets and complete offline cache',async()=>{
+        const h=harness(), a='img/ui/a.png', b='img/ui/b.webp', pack='packs/shell-ui-1.bin';
+        h.fixture(id,['entry.html','assets/app.js',a,b]);
+        h.network.set(rev(id,'offline.json'),response(JSON.stringify({release:id,shell:['entry.html','assets/app.js',a,b],groups:{},packs:{[pack]:[{path:a,offset:0,size:3},{path:b,offset:3,size:4}]}}),'application/json'));
+        h.network.set(rev(id,pack),response('abc1234','application/octet-stream'));
+        const [ra,rb]=await Promise.all([h.get(rev(id,a)),h.get(rev(id,b))]);
+        expect(await ra.text()).toBe('abc');expect(await rb.text()).toBe('1234');
+        expect(ra.headers.get('content-type')).toBe('image/png');
+        expect(rb.headers.get('content-type')).toBe('image/webp');
+        expect(h.calls.filter(x=>x===rev(id,pack))).toHaveLength(1);
+        expect(h.calls).not.toContain(rev(id,a));expect(h.calls).not.toContain(rev(id,b));
+        expect(await h.msg(id,'shell')).toBe(true);
+        h.network.clear();expect(await (await h.get(rev(id,b))).text()).toBe('1234');
+    });
+    it('packed foreground remains available with denied persistent cache',async()=>{
+        const h=harness(), a='img/ui/a.png', b='img/ui/b.webp', pack='packs/shell-ui-1.bin';
+        h.fixture(id,[a,b]);h.denyPut();
+        h.network.set(rev(id,'offline.json'),response(JSON.stringify({release:id,shell:[a,b],groups:{},packs:{[pack]:[{path:a,offset:0,size:3},{path:b,offset:3,size:4}]}}),'application/json'));
+        h.network.set(rev(id,pack),response('abc1234','application/octet-stream'));
+        expect(await (await h.get(rev(id,a))).text()).toBe('abc');
+        expect(await (await h.get(rev(id,b))).text()).toBe('1234');
+        expect(h.calls.filter(x=>x===rev(id,pack))).toHaveLength(1);
+        expect(await h.msg(id,'shell')).toBe(false);
+    });
+    it('malformed pack response falls back to original file',async()=>{
+        const h=harness(), a='img/ui/a.webp', pack='packs/shell-ui-1.bin';
+        h.fixture(id,[a]);h.network.set(rev(id,'offline.json'),response(JSON.stringify({release:id,shell:[a],groups:{},packs:{[pack]:[{path:a,offset:0,size:4}]}}),'application/json'));
+        h.network.set(rev(id,pack),response('bad','application/octet-stream'));
+        h.network.set(rev(id,a),response('webp','image/webp'));
+        expect(await (await h.get(rev(id,a))).text()).toBe('webp');
     });
 });

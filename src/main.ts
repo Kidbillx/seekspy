@@ -1,8 +1,10 @@
 import './styles.css';
 import { loadCatalog } from './content';
-import { loadProfileState, loadSettings, type MigrationCatalog } from './save/profile';
+import { loadProfileState, loadSettings, LANGS, PROFILE_KEY, type Lang, type MigrationCatalog } from './save/profile';
 import { initAudio } from './audio';
+import { setLang, t } from './i18n';
 import { App } from './app';
+import { initOfflineWorker } from './offline';
 import { acquireSession, GuardedStore, SAVE_KEYS } from './save/session';
 import { showSessionNotice } from './save/sessionNotice';
 import { showRecovery } from './save/recovery';
@@ -25,6 +27,7 @@ async function boot() {
     addEventListener('storage', event => {
       if (event.storageArea === raw && (event.key === null || SAVE_KEYS.includes(event.key))) store.checkCurrent();
     });
+    await initOfflineWorker();
     const cat = await loadCatalog();
     if (!lease.active || !store.checkCurrent()) return;
     const regular = cat.themes.filter(t => !t.special);
@@ -45,13 +48,23 @@ async function boot() {
     addEventListener('pagehide', release, { once: true });
     // Meranie štartu: čas od začiatku načítania stránky po prvú obrazovku (DevTools > Performance, tools/meraj-start.mjs)
     performance.mark('ultraseek-ready');
-    // Phaser sa sťahuje až po prvej obrazovke, v pokoji, aby prvý level nečakal na sieť
-    const idle = (window as any).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 2000));
-    idle(() => { import('./game/PictureScene').catch(() => { /* načíta sa pri prvom leveli */ }); });
+    // Phaser remains lazy; the paced offline worker saves it after the first screen.
   } catch (error) { lease.release(); throw error; }
 }
 
 boot().catch(err => {
   console.error(err);
-  document.body.insertAdjacentHTML('beforeend', '<p style="position:fixed;inset:auto 0 20px;text-align:center;color:#fff;font:600 16px system-ui">UltraSeek sa nepodarilo načítať. Skús obnoviť stránku.</p>');
+  // Catalogue failure can happen before the App applies the saved language.
+  let lang: unknown;
+  try {
+    lang = JSON.parse(localStorage.getItem(PROFILE_KEY) ?? 'null')?.uiLang;
+    if (!LANGS.includes(lang as Lang)) lang = localStorage.getItem('ultraseek-web-lang');
+  } catch { /* storage may be inaccessible */ }
+  if (!LANGS.includes(lang as Lang)) lang=(navigator.language ?? 'en').slice(0,2);
+  setLang(LANGS.includes(lang as Lang) ? lang as Lang : 'en');
+  const fit = document.getElementById('fit');
+  if (fit) { fit.inert = true; fit.setAttribute('aria-hidden','true'); }
+  const msg = document.createElement('p');
+  msg.setAttribute('role','alert'); msg.className='load-error';msg.textContent=t('loadError');
+  document.body.appendChild(msg);
 });

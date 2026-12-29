@@ -8,10 +8,11 @@ let musicGain: GainNode | null = null;
 let music: MusicLoop | null = null;
 let wantMusic = '';
 let settings: Settings;
+let audioHidden = false;
 
 export function initAudio(s: Settings) {
   settings = s;
-  const unlock = () => { ctx(); ac?.resume(); };
+  const unlock = () => { if (!audioHidden) { ctx(); void ac?.resume().catch(() => {}); } };
   addEventListener('pointerdown', unlock, { once: true });
   addEventListener('keydown', unlock, { once: true });
 }
@@ -44,6 +45,7 @@ export function refreshVolumes() {
 }
 
 function tone(f: number, d: number, type: OscillatorType = 'sine', v = 0.15, at = 0) {
+  if (audioHidden) return;
   try {
     const a = ctx();
     v *= vol('sfx');
@@ -85,6 +87,13 @@ export function playMusic(url: string) {
   music?.choose(url);
 }
 
+/** Skrytá stránka nesmie hrať. Suspend zachová pozíciu hudobnej slučky aj nastavenie hlasitosti. */
+export function setAudioHidden(hidden: boolean) {
+  audioHidden = hidden;
+  if (hidden) { stopVoice(); void ac?.suspend().catch(() => {}); }
+  else void ac?.resume().catch(() => {});
+}
+
 /* ---- výslovnosť ---- */
 let voiceEl: HTMLAudioElement | null = null;
 let voiceRequest = 0;
@@ -113,11 +122,11 @@ export function localVoice(voices: SpeechSynthesisVoice[], lang: Lang): SpeechSy
 
 export function sayWord(soundTemplate: string | undefined, text: string, lang: Lang, voice: Voice) {
   stopVoice();
-  if (!vol('voice')) return;
+  if (audioHidden || !vol('voice')) return;
   const request = voiceRequest;
   let fallbackUsed = false;
   const fallback = () => {
-    if (request !== voiceRequest || fallbackUsed || !vol('voice')) return;
+    if (request !== voiceRequest || fallbackUsed || audioHidden || !vol('voice')) return;
     fallbackUsed = true;
     voiceEl?.pause(); voiceEl = null;
     speakLocally(text, lang);

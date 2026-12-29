@@ -1,7 +1,7 @@
 /** After Vite, pin every relative resource to one immutable release directory.
  * The only mutable publication entry is dist/index.html; sw.js is generic. */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync, rmSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 
 const dist = resolve(process.argv[2] ?? 'dist');
@@ -10,6 +10,8 @@ const json = p => JSON.parse(read(p));
 const files = (dir, root = dist) => readdirSync(dir, { withFileTypes: true })
   .flatMap(e => e.isDirectory() ? files(join(dir,e.name),root) : [relative(root,join(dir,e.name)).split(sep).join('/')]).sort();
 if (existsSync(join(dist, 'releases'))) throw new Error('Already versioned; run Vite clean build first');
+// A release test can rebuild from a prior release's unpacked source tree.
+if (existsSync(join(dist,'packs'))) rmSync(join(dist,'packs'),{recursive:true});
 const original = files(dist);
 const known = new Set(original);
 const hash = createHash('sha256');
@@ -51,6 +53,36 @@ const manifest = JSON.parse(readFileSync(join(target,'manifest.webmanifest'),'ut
 manifest.start_url='../../'; manifest.scope='../../'; manifest.id='../../';
 writeFileSync(join(target,'manifest.webmanifest'),JSON.stringify(manifest,null,2)+'\n');
 writeFileSync(join(target,'entry.html'),entry);
-writeFileSync(join(target,'offline.json'),JSON.stringify({release,shell:[...base,'entry.html'].sort(),groups},null,2)+'\n');
+// Bundle small artwork and offline voice recordings. Individual originals remain
+// available for older workers, direct URLs, and partial range requests.
+const packs = {};
+const packed = new Set();
+const maxPack = 1536 * 1024;
+function makePacks(label, paths) {
+  let chunks=[], members=[], size=0, seq=0;
+  const flush=()=>{
+    if(!members.length)return;
+    const name='packs/'+label+'-'+(++seq)+'.bin';
+    mkdirSync(join(target,'packs'),{recursive:true});
+    writeFileSync(join(target,name),Buffer.concat(chunks));
+    packs[name]=members;chunks=[];members=[];size=0;
+  };
+  for (const p of [...new Set(paths)].sort()) {
+    if(packed.has(p))continue;
+    const b=readFileSync(join(target,p));
+    if(b.length>maxPack)continue;
+    if(size+b.length>maxPack)flush();
+    packed.add(p);members.push({path:p,offset:size,size:b.length});chunks.push(b);size+=b.length;
+  }
+  flush();
+}
+for(const category of ['ui','avatars','pets','cards','board','shop','items']){
+  makePacks('shell-'+category,[...base].filter(p=>p.startsWith('img/'+category+'/')&&/\.(webp|png)$/.test(p)));
+}
+for(const [id,paths] of Object.entries(groups)){
+  makePacks(id+'-art',paths.filter(p=>/^img\/(items|patches)\//.test(p)&&p.endsWith('.webp')));
+  makePacks(id+'-voice',paths.filter(p=>p.startsWith('audio/')&&p.endsWith('.mp3')));
+}
+writeFileSync(join(target,'offline.json'),JSON.stringify({release,shell:[...base,'entry.html'].sort(),groups,packs},null,2)+'\n');
 writeFileSync(join(dist,'index.html'),entry);
 console.log('UltraSeek immutable release:',release,'shell:',base.size+1,'theme groups:',Object.keys(groups).length);

@@ -2,13 +2,48 @@ import { releaseId, releaseRoot, validRelease } from './release';
 
 type State = 'unknown' | 'saving' | 'ready' | 'unavailable';
 const timeout = (ms: number) => new Promise<null>(r => setTimeout(() => r(null), ms));
+let workerRegistration: Promise<ServiceWorkerRegistration | null> | null = null;
+function registration() {
+  if(!validRelease(releaseId)||!('serviceWorker' in navigator))return Promise.resolve(null);
+  if(!workerRegistration)workerRegistration=navigator.serviceWorker.register(new URL('sw.js',releaseRoot()),{scope:releaseRoot().pathname})
+    .then(async r=>r.active?r:await navigator.serviceWorker.ready)
+    .catch(()=>{workerRegistration=null;return null;});
+  return Promise.race([workerRegistration,timeout(12000)]);
+}
+/** First visit: give the worker a chance to coalesce image requests before App renders.
+ * A blocked/unsupported worker must never prevent online play. */
+export async function initOfflineWorker() {
+  if(!validRelease(releaseId)||!('serviceWorker' in navigator))return;
+  const sw=navigator.serviceWorker;
+  const supportsPacks=()=>new Promise<boolean>(resolve=>{
+    if(!sw.controller){resolve(false);return;}
+    const ch=new MessageChannel();
+    const done=(ok:boolean)=>{clearTimeout(timer);ch.port1.close();resolve(ok);};
+    const timer=setTimeout(()=>done(false),350);
+    ch.port1.onmessage=e=>done(e.data?.packs===true);
+    try{sw.controller.postMessage({type:'capabilities'},[ch.port2]);}catch{done(false);}
+  });
+  const register=registration();
+  if(await supportsPacks())return;
+  await Promise.race([
+    register.then(async r=>{
+      if(!r||await supportsPacks())return;
+      await new Promise<void>(resolve=>{
+        const finish=()=>{clearTimeout(timer);sw.removeEventListener('controllerchange',finish);resolve();};
+        const timer=setTimeout(finish,5000);
+        sw.addEventListener('controllerchange',finish,{once:true});
+        void supportsPacks().then(ok=>{if(ok)finish();});
+      });
+    }),
+    timeout(6000),
+  ]);
+}
 
 /** Client-side coordinator. No profile storage access, no automatic page reload. */
 export class OfflineSupport {
   private states = new Map<string, State>();
   private pending = new Map<string, Promise<boolean>>();
   private queue = Promise.resolve();
-  private worker: Promise<ServiceWorkerRegistration | null> | null = null;
   private started = false;
   private checking = false;
   latest = '';
@@ -16,17 +51,8 @@ export class OfflineSupport {
   get supported() { return validRelease(releaseId) && 'serviceWorker' in navigator; }
   state(group: string): State { return this.states.get(group) ?? 'unknown'; }
 
-  private registration() {
-    if (!this.supported) return Promise.resolve(null);
-    if (!this.worker) {
-      this.worker = navigator.serviceWorker.register(new URL('sw.js', releaseRoot()), {scope:releaseRoot().pathname})
-        .then(async r => r.active ? r : await navigator.serviceWorker.ready)
-        .catch(() => null);
-    }
-    return Promise.race([this.worker,timeout(12000)]);
-  }
   private async ask(type: 'prepare'|'status', group: string, id=releaseId): Promise<boolean> {
-    const reg = await this.registration();
+    const reg = await registration();
     if (!reg?.active || !validRelease(id)) return false;
     return new Promise(resolve => {
       const ch = new MessageChannel();
@@ -67,7 +93,10 @@ export class OfflineSupport {
     this.started=true;
     const refresh=async()=>{
       await this.checkUpdate();
-      if(this.state('shell')!=='saving' && !await this.status('shell') && navigator.onLine) void this.prepare('shell');
+      if(this.state('shell')!=='saving' && !await this.status('shell') && navigator.onLine) {
+        // Let first-screen requests and a quick player reach the level before background saving.
+        setTimeout(()=>{if(navigator.onLine&&!document.hidden&&this.state('shell')!=='ready'&&this.state('shell')!=='saving')void this.prepare('shell');},4000);
+      }
     };
     void refresh();
     addEventListener('online',()=>void refresh());

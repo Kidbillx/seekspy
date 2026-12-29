@@ -58,6 +58,33 @@ describe('postup', () => {
     expect(dailyBonus(p, '2026-12-12')).toBe(true);
     expect(p.magnifiers).toBe(4);
   });
+  it('posun dátumu dozadu a späť nevytvorí ďalší bonus ani po načítaní', () => {
+    const p = emptyProgress();
+    dailyBonus(p, '2026-12-29');
+    expect(dailyBonus(p, '2026-12-30')).toBe(true);
+    const saved: ReturnType<typeof emptyProgress> = JSON.parse(JSON.stringify(p));
+    expect(dailyBonus(saved, '2026-12-29')).toBe(false);
+    expect(dailyBonus(saved, '2026-12-30')).toBe(false);
+    expect(saved.lastDailyBonus).toBe('2026-12-30');
+    expect(saved.magnifiers).toBe(4);
+    expect(dailyBonus(saved, '2027-01-01')).toBe(true);
+    expect(saved.magnifiers).toBe(5);
+  });
+  it('preskok do budúcnosti dá iba jeden bonus a spätný posun neznižuje hranicu', () => {
+    const p = emptyProgress();
+    dailyBonus(p, '2026-12-29');
+    expect(dailyBonus(p, '2027-01-29')).toBe(true);
+    expect(dailyBonus(p, '2026-12-30')).toBe(false);
+    expect(dailyBonus(p, '2027-01-29')).toBe(false);
+    expect(p.lastDailyBonus).toBe('2027-01-29');
+    expect(p.magnifiers).toBe(4);
+  });
+  it('neplatný formát miestneho dňa nezmení postup', () => {
+    const p = emptyProgress();
+    expect(dailyBonus(p, 'NaN-NaN-NaN')).toBe(false);
+    expect(p.lastDailyBonus).toBe('');
+    expect(p.magnifiers).toBe(3);
+  });
 });
 
 describe('Veľká výzva: maznáčikovia za level 10 (spracovanie výsledku ako v hre)', () => {

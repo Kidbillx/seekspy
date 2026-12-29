@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { initAudio, localVoice, refreshVolumes, sayWord, wordAudioPath } from '../src/audio';
+import { initAudio, localVoice, refreshVolumes, sayWord, wordAudioPath, setAudioHidden } from '../src/audio';
 import { defaultSettings, LANGS, type Lang, type Settings } from '../src/save/profile';
 
 const voice = (lang: string, localService: unknown, name = lang) => ({ lang, localService, name }) as SpeechSynthesisVoice;
@@ -26,7 +26,7 @@ beforeEach(() => {
   speech.getVoices.mockReturnValue([]);
   settings = defaultSettings(); initAudio(settings);
 });
-afterEach(() => { settings.mute.voice = true; refreshVolumes(); vi.unstubAllGlobals(); });
+afterEach(() => { setAudioHidden(false); settings.mute.voice = true; refreshVolumes(); vi.unstubAllGlobals(); });
 
 describe('výslovnosť a súkromie', () => {
   it('vyberie len explicitne lokálny hlas rovnakého jazyka', () => {
@@ -79,6 +79,14 @@ describe('výslovnosť a súkromie', () => {
     settings.mute.voice = true; refreshVolumes(); old.reject(new Error('mute')); old.error?.(); await flush();
     expect(old.pause).toHaveBeenCalled(); expect(speech.cancel).toHaveBeenCalled(); expect(speech.speak).not.toHaveBeenCalled();
     sayWord(undefined, 'ďalšie', 'sk', 'dievca'); expect(speech.speak).not.toHaveBeenCalled();
+  });
+  it('skrytie zastaví aktuálnu nahrávku, zakáže fallback aj nové slová, po návrate sa dá hovoriť', async () => {
+    speech.getVoices.mockReturnValue([voice('sk-SK', true)]);
+    sayWord(mp3, 'stromček', 'sk', 'dievca'); const old = players[0];
+    setAudioHidden(true); old.reject(new Error('hidden')); old.error?.(); await flush();
+    expect(old.pause).toHaveBeenCalled(); expect(speech.speak).not.toHaveBeenCalled();
+    sayWord(mp3, 'darček', 'sk', 'dievca'); expect(players).toHaveLength(1);
+    setAudioHidden(false); sayWord(mp3, 'darček', 'sk', 'dievca'); expect(players).toHaveLength(2);
   });
   it('nastavenie hlasitosti a pomalšieho prednesu MP3 funguje', () => {
     settings.voice = 60; settings.rate = 0.8; sayWord(mp3, 'stromček', 'sk', 'dievca');

@@ -128,6 +128,7 @@ export function createGame(parent: HTMLElement, scene: PictureScene, theme: Them
     scale: { mode: Phaser.Scale.NONE },
     banner: false,
     audio: { noAudio: true },
+    loader: { maxParallelDownloads: 3 },
     input: { mouse: { preventDefaultWheel: false } },
     scene: [],
   });

@@ -240,5 +240,7 @@
   "offlineThemeNotReady": "Thème pas encore enregistré hors ligne",
   "offlineSaveTheme": "Enregistrer le thème pour jouer hors ligne",
   "offlineNeed": "Ce thème est indisponible. Connecte-toi à Internet et réessaie.",
-  "updateGame": "Mettre à jour le jeu"
+  "updateGame": "Mettre à jour le jeu",
+  "keyboardScene": "Scène de jeu : flèches pour viser, Maj pour les petits pas, Entrée ou Espace pour choisir",
+  "loadError": "Impossible de charger UltraSeek. Recharge la page."
 }

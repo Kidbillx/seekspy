@@ -13,6 +13,20 @@ for(const p of new Set([...m.shell,...Object.values(m.groups).flat()])) {
   assert.ok(statSync(join(dir,p)).isFile(),p);
 }
 assert.ok(!m.shell.some(p=>p.startsWith('audio/')),'voices must not be in base download');
+const packed=new Set();
+for(const [name,entries] of Object.entries(m.packs??{})){
+  assert.match(name,/^packs\/[a-z0-9-]+\.bin$/);
+  const bytes=readFileSync(join(dir,name));let offset=0;
+  assert.ok(bytes.length<=1536*1024);
+  for(const entry of entries){
+    assert.equal(entry.offset,offset);assert.ok(entry.size>0);assert.ok(!packed.has(entry.path));packed.add(entry.path);
+    assert.deepEqual(bytes.subarray(offset,offset+entry.size),readFileSync(join(dir,entry.path)),entry.path);
+    offset+=entry.size;
+  }
+  assert.equal(bytes.length,offset);
+}
+if(m.packs){assert.equal([...packed].filter(p=>p.startsWith('audio/')).length,new Set(Object.values(m.groups).flat().filter(p=>p.startsWith('audio/'))).size);console.log('Packed resources:',packed.size,'in',Object.keys(m.packs).length,'packs');}
+
 assert.ok(Object.keys(m.groups).length>0);
 for(const p of entry.matchAll(/(?:src|href)=["']([^"'#]+)["']/g)){
   if(p[1].startsWith('./releases/'))assert.ok(existsSync(join(root,p[1])),p[1]);

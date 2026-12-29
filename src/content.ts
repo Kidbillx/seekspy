@@ -34,9 +34,15 @@ export interface Theme { id: string; name: L10n; image: string; w: number; h: nu
 export interface Catalog { themes: ThemeEntry[]; pets: PetEntry[]; avatars: AvatarEntry[] }
 
 const get = async <T>(url: string): Promise<T> => {
-  const r = await fetch(resource(url));
-  if (!r.ok) throw new Error(`${url}: ${r.status}`);
-  return r.json() as Promise<T>;
+  for(let attempt=0;;attempt++){
+    const r=await fetch(resource(url));
+    if(r.ok)return r.json() as Promise<T>;
+    if((r.status!==429&&r.status!==503)||attempt>=2)throw new Error(`${url}: ${r.status}`);
+    const value=r.headers.get('Retry-After');
+    const hint=value&&/^\d+$/.test(value)?Number(value)*1000:value?Date.parse(value)-Date.now():NaN;
+    try{void r.body?.cancel().catch(()=>{});}catch{}
+    await new Promise(resolve=>setTimeout(resolve,Math.max(1000,Math.min(30000,Number.isFinite(hint)?hint:1000*2**attempt))));
+  }
 };
 
 export async function loadCatalog(): Promise<Catalog> {

@@ -34,7 +34,7 @@ export class BoardView {
   private hintEl: HTMLElement | null = null;
   private hintT = 0;
   private onKey = (e: KeyboardEvent) => {
-    if (!this.cb || this.pages < 2) return;
+    if (e.defaultPrevented || !this.cb || this.pages < 2) return;
     if (e.key === 'ArrowLeft') this.user(this.page - 1); else if (e.key === 'ArrowRight') this.user(this.page + 1);
   };
 
@@ -150,6 +150,17 @@ export class BoardView {
     }
     this.goto(startPage); this.fit();
     return Promise.all([...b.querySelectorAll('img')].map(im => im.decode())).then(() => undefined);
+  }
+
+  /** Keyboard pointer uses the same item coordinates and callback as a touch. */
+  keyboardTap(nx: number, ny: number) {
+    if (!this.cb) return;
+    const x = (this.page + nx) * PAGE_W, y = ny * PAGE_H;
+    const r = this.board.getBoundingClientRect(), u = this.unit();
+    const hit = document.elementsFromPoint(r.left+x*u,r.top+y*u)
+      .map(e=>e.closest<HTMLElement>('[data-id]'))
+      .find(e=>e && this.board.children[this.page]?.contains(e));
+    this.cb.onTap(hit?.dataset.id ?? null,x,y);
   }
 
   private el(id: string) { return this.board.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`); }

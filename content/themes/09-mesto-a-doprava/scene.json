@@ -52,54 +52,45 @@
    "cut": {
     "src": "img/items/mesto-a-doprava/cesta.webp",
     "rect": [
-     180,
-     400,
-     970,
-     1060
+     480,
+     795,
+     899,
+     1050
     ],
     "alphaBox": [
-     53,
-     42,
-     777,
-     409,
-     790,
-     660
+     0,
+     0,
+     418,
+     255,
+     419,
+     255
     ]
    }
   },
   {
    "id": "mesto-a-doprava-chodnik",
    "box": [
-    0,
-    780,
-    440,
-    900
+    302,
+    765,
+    441,
+    901
    ],
-   "big": false,
+   "big": true,
    "cut": {
     "src": "img/items/mesto-a-doprava/chodnik.webp",
     "rect": [
-     0,
-     760,
-     460,
-     920
+     302,
+     765,
+     441,
+     892
     ],
     "alphaBox": [
-     150,
-     13,
-     300,
-     131,
-     460,
-     160
-    ]
-   },
-   "patch": {
-    "src": "img/patches/mesto-a-doprava/chodnik.webp",
-    "rect": [
      0,
-     750,
-     470,
-     936
+     0,
+     139,
+     127,
+     139,
+     127
     ]
    }
   },
@@ -111,31 +102,22 @@
     292,
     430
    ],
-   "big": false,
+   "big": true,
    "cut": {
     "src": "img/items/mesto-a-doprava/dom.webp",
     "rect": [
      0,
-     167,
-     312,
-     450
+     184,
+     294,
+     463
     ],
     "alphaBox": [
      0,
-     14,
-     289,
-     229,
-     312,
-     283
-    ]
-   },
-   "patch": {
-    "src": "img/patches/mesto-a-doprava/dom.webp",
-    "rect": [
      0,
-     157,
-     322,
-     466
+     294,
+     277,
+     294,
+     279
     ]
    }
   },
@@ -224,17 +206,17 @@
     "src": "img/items/mesto-a-doprava/park.webp",
     "rect": [
      0,
-     870,
-     440,
-     1320
+     899,
+     425,
+     1313
     ],
     "alphaBox": [
      0,
-     203,
-     427,
-     437,
-     440,
-     450
+     0,
+     425,
+     414,
+     425,
+     414
     ]
    }
   },
@@ -493,36 +475,27 @@
   {
    "id": "mesto-a-doprava-zastavka",
    "box": [
-    915,
-    785,
-    1008,
-    1015
+    909,
+    777,
+    1013,
+    1014
    ],
-   "big": false,
+   "big": true,
    "cut": {
     "src": "img/items/mesto-a-doprava/zastavka.webp",
     "rect": [
-     895,
-     765,
-     1028,
-     1035
+     909,
+     777,
+     1013,
+     1014
     ],
     "alphaBox": [
-     21,
-     16,
-     112,
-     251,
-     133,
-     270
-    ]
-   },
-   "patch": {
-    "src": "img/patches/mesto-a-doprava/zastavka.webp",
-    "rect": [
-     885,
-     755,
-     1038,
-     1051
+     0,
+     0,
+     103,
+     237,
+     104,
+     237
     ]
    }
   },
