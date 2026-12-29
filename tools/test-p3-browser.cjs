@@ -1,5 +1,5 @@
 /** Nové menu, profil, slovník, výslovnosť, precvičovanie a rodičovský prehľad: celá cesta hráča na oddelenom profile.
-    Použitie: node tools/test-p3-browser.cjs [flow|audio|counts|edge|layout] (bez parametra všetko naraz). */
+    Použitie: node tools/test-p3-browser.cjs [flow|audio|counts|edge|offline|layout] (bez parametra všetko naraz). */
 const H=require('./p3-harness.cjs'),assert=require('node:assert/strict');
 const only=process.argv[2],fails=[],LANG=['sk','en','de','es','fr'];
 const on={music:0,sfx:0,voice:90};
@@ -91,6 +91,12 @@ const T={
     const hit=()=>p.touchscreen.tap(c.x+(it.box[0]+it.box[2])/2/sc.w*c.width,c.y+(it.box[1]+it.box[3])/2/sc.h*c.height);
     await hit();await p.waitForFunction(i=>JSON.parse(localStorage.getItem('ultraseek:profile')).learn.found.includes(i),id);await p.waitForTimeout(1500);await hit();await p.waitForTimeout(300);
     await p.reload();await p.locator('#s-home.on').waitFor();s=await p.saved();assert.deepEqual(s.learn.found,[id]);assert.ok(s.learn.playMs>500);assert.match(await text(p,'#dictBtn'),/1 \/ 200/);assert.deepEqual(p.errors,[]);await p.context().close();
+  },
+  async offline(){
+    const p=await H.open(390,844,{sw:'allow'});await p.waitForFunction(()=>/uložený/.test(homeOffline.textContent),null,{timeout:40000});await p.context().setOffline(true);
+    for(const id of ['s-me','s-parents','s-dict']){await p.reload();await p.locator('#s-home.on').waitFor();await H.goTo(p,id);
+      assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.scr.on img')].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src)),[],id+' bez internetu');}
+    assert.equal(await p.locator('#dRetry').count(),1,'neuložená téma ponúkne opakovanie');assert.deepEqual(p.errors,[]);await p.context().close();
   },
   async layout(){
     const sizes=[[390,844],[844,390],[360,800],[800,360],[768,1024],[1024,768],[1366,768],[1920,1080],[320,568],[568,320],[820,1180],[1180,820]],ids=['s-home','s-me','s-dict','s-word','s-parents','s-review','s-practice'],bad=[];

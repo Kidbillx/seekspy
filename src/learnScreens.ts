@@ -19,9 +19,9 @@ const WORD_ART: Record<string, string> = { 'vianoce-darcek': 'gift', 'vianoce-sa
 export const wordImg = (it: ThemeItem) => WORD_ART[it.id] ? art(WORD_ART[it.id]) : it.cut.src;
 const THEME_ART: Record<string, string> = {
   vianoce: 'img/ui/p3/tree.webp', halloween: 'img/ui/p3/pumpkin.webp', skola: 'img/ui/p3/books.webp', domov: 'img/ui/p3/thouse.webp',
-  'dovolenka-pri-mori': 'img/items/dovolenka-pri-mori/lopta.webp', 'zvierata-a-farma': 'img/items/zvierata-a-farma/krava.webp',
-  'zahrada-a-park': 'img/items/zahrada-a-park/kvet.webp', 'jedlo-a-napoje': 'img/items/jedlo-a-napoje/jablko.webp',
-  'mesto-a-doprava': 'img/items/mesto-a-doprava/autobus.webp', 'sport-a-pohyb': 'img/items/sport-a-pohyb/lopta.webp',
+  'dovolenka-pri-mori': 'img/ui/p3/t-more.webp', 'zvierata-a-farma': 'img/ui/p3/t-krava.webp',
+  'zahrada-a-park': 'img/ui/p3/t-kvet.webp', 'jedlo-a-napoje': 'img/ui/p3/t-jablko.webp',
+  'mesto-a-doprava': 'img/ui/p3/t-autobus.webp', 'sport-a-pohyb': 'img/ui/p3/t-sport.webp',
 };
 const themeImg = (id: string) => `<img src="${THEME_ART[id] ? resource(THEME_ART[id]) : art('star')}" alt="" draggable="false">`;
 const THEME_COLOR: Record<string, string> = { vianoce: 'g', halloween: 'p', skola: 'b', domov: 'o', 'dovolenka-pri-mori': 'c', 'zvierata-a-farma': 'g', 'zahrada-a-park': 'l', 'jedlo-a-napoje': 'r', 'mesto-a-doprava': 'b', 'sport-a-pohyb': 'o' };

@@ -18,5 +18,5 @@ Precvičovanie nedáva hviezdy, mince ani lupy. Zmazanie profilu zmaže aj učen
 
 ## Testy
 - `npx vitest run` – pravidlá, prenos starého profilu, 200 slov × 5 prekladov × 2 hlasy.
-- `npm run build && node tools/test-p3-browser.cjs [flow|audio|counts|edge|layout]` – celá cesta hráča; `layout` prejde 12 rozmerov v 5 jazykoch.
+- `npm run build && node tools/test-p3-browser.cjs [flow|audio|counts|edge|offline|layout]` – celá cesta hráča; `layout` prejde 12 rozmerov v 5 jazykoch.
 - `node tools/p3-reference-shots.cjs <priečinok> [hustota]` – päť obrazoviek v rozmeroch predlohy.
