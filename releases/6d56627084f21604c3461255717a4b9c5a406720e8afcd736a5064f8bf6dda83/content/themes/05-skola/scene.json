@@ -1,0 +1,692 @@
+{
+ "id": "skola",
+ "image": "img/scenes/skola.webp",
+ "w": 1052,
+ "h": 1495,
+ "items": [
+  {
+   "id": "skola-skola",
+   "box": [
+    235,
+    165,
+    395,
+    300
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/skola.webp",
+    "rect": [
+     215,
+     145,
+     415,
+     320
+    ],
+    "alphaBox": [
+     20,
+     13,
+     184,
+     153,
+     200,
+     175
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/skola.webp",
+    "rect": [
+     205,
+     135,
+     425,
+     336
+    ]
+   }
+  },
+  {
+   "id": "skola-trieda",
+   "box": [
+    455,
+    78,
+    615,
+    295
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/trieda.webp",
+    "rect": [
+     435,
+     58,
+     635,
+     315
+    ],
+    "alphaBox": [
+     34,
+     54,
+     100,
+     121,
+     200,
+     257
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/trieda.webp",
+    "rect": [
+     425,
+     48,
+     645,
+     331
+    ]
+   }
+  },
+  {
+   "id": "skola-ucitel",
+   "box": [
+    455,
+    415,
+    1005,
+    695
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/skola/ucitel.webp",
+    "rect": [
+     435,
+     395,
+     1025,
+     715
+    ],
+    "alphaBox": [
+     13,
+     13,
+     570,
+     307,
+     590,
+     320
+    ]
+   }
+  },
+  {
+   "id": "skola-ziak",
+   "box": [
+    285,
+    315,
+    350,
+    432
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/ziak.webp",
+    "rect": [
+     265,
+     295,
+     370,
+     452
+    ],
+    "alphaBox": [
+     18,
+     19,
+     82,
+     134,
+     105,
+     157
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/ziak.webp",
+    "rect": [
+     255,
+     285,
+     380,
+     468
+    ]
+   }
+  },
+  {
+   "id": "skola-lavica",
+   "box": [
+    10,
+    635,
+    975,
+    1120
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/skola/lavica.webp",
+    "rect": [
+     0,
+     615,
+     995,
+     1140
+    ],
+    "alphaBox": [
+     110,
+     34,
+     862,
+     464,
+     995,
+     525
+    ]
+   }
+  },
+  {
+   "id": "skola-stolicka",
+   "box": [
+    150,
+    1140,
+    615,
+    1495
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/skola/stolicka.webp",
+    "rect": [
+     130,
+     1120,
+     635,
+     1495
+    ],
+    "alphaBox": [
+     21,
+     18,
+     486,
+     375,
+     505,
+     375
+    ]
+   }
+  },
+  {
+   "id": "skola-tabula",
+   "box": [
+    625,
+    35,
+    1052,
+    365
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/skola/tabula.webp",
+    "rect": [
+     605,
+     15,
+     1052,
+     385
+    ],
+    "alphaBox": [
+     20,
+     20,
+     447,
+     350,
+     447,
+     370
+    ]
+   }
+  },
+  {
+   "id": "skola-kniha",
+   "box": [
+    180,
+    648,
+    368,
+    785
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/kniha.webp",
+    "rect": [
+     160,
+     628,
+     388,
+     805
+    ],
+    "alphaBox": [
+     21,
+     21,
+     208,
+     158,
+     228,
+     177
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/kniha.webp",
+    "rect": [
+     150,
+     618,
+     398,
+     821
+    ]
+   }
+  },
+  {
+   "id": "skola-zosit",
+   "box": [
+    412,
+    650,
+    595,
+    782
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/zosit.webp",
+    "rect": [
+     392,
+     630,
+     615,
+     802
+    ],
+    "alphaBox": [
+     22,
+     19,
+     202,
+     156,
+     223,
+     172
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/zosit.webp",
+    "rect": [
+     382,
+     620,
+     625,
+     818
+    ]
+   }
+  },
+  {
+   "id": "skola-papier",
+   "box": [
+    632,
+    655,
+    820,
+    782
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/papier.webp",
+    "rect": [
+     612,
+     635,
+     840,
+     802
+    ],
+    "alphaBox": [
+     21,
+     22,
+     206,
+     147,
+     228,
+     167
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/papier.webp",
+    "rect": [
+     602,
+     625,
+     850,
+     818
+    ]
+   }
+  },
+  {
+   "id": "skola-ceruzka",
+   "box": [
+    150,
+    812,
+    385,
+    840
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/ceruzka.webp",
+    "rect": [
+     130,
+     792,
+     405,
+     860
+    ],
+    "alphaBox": [
+     22,
+     23,
+     254,
+     46,
+     275,
+     68
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/ceruzka.webp",
+    "rect": [
+     120,
+     782,
+     415,
+     876
+    ]
+   }
+  },
+  {
+   "id": "skola-pero",
+   "box": [
+    422,
+    808,
+    627,
+    842
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/pero.webp",
+    "rect": [
+     402,
+     788,
+     647,
+     862
+    ],
+    "alphaBox": [
+     24,
+     23,
+     222,
+     53,
+     245,
+     74
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/pero.webp",
+    "rect": [
+     392,
+     778,
+     657,
+     878
+    ]
+   }
+  },
+  {
+   "id": "skola-guma",
+   "box": [
+    705,
+    800,
+    795,
+    845
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/guma.webp",
+    "rect": [
+     685,
+     780,
+     815,
+     865
+    ],
+    "alphaBox": [
+     23,
+     21,
+     107,
+     64,
+     130,
+     85
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/guma.webp",
+    "rect": [
+     675,
+     770,
+     825,
+     881
+    ]
+   }
+  },
+  {
+   "id": "skola-pravitko",
+   "box": [
+    110,
+    885,
+    375,
+    925
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/pravitko.webp",
+    "rect": [
+     90,
+     865,
+     395,
+     945
+    ],
+    "alphaBox": [
+     23,
+     22,
+     284,
+     62,
+     305,
+     80
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/pravitko.webp",
+    "rect": [
+     80,
+     855,
+     405,
+     961
+    ]
+   }
+  },
+  {
+   "id": "skola-taska",
+   "box": [
+    730,
+    1115,
+    990,
+    1400
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/taska.webp",
+    "rect": [
+     710,
+     1095,
+     1010,
+     1420
+    ],
+    "alphaBox": [
+     21,
+     20,
+     281,
+     307,
+     300,
+     325
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/taska.webp",
+    "rect": [
+     700,
+     1085,
+     1020,
+     1436
+    ]
+   }
+  },
+  {
+   "id": "skola-peracnik",
+   "box": [
+    108,
+    958,
+    352,
+    1060
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/peracnik.webp",
+    "rect": [
+     88,
+     938,
+     372,
+     1080
+    ],
+    "alphaBox": [
+     21,
+     19,
+     265,
+     121,
+     284,
+     142
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/peracnik.webp",
+    "rect": [
+     78,
+     928,
+     382,
+     1096
+    ]
+   }
+  },
+  {
+   "id": "skola-farbicka",
+   "box": [
+    415,
+    865,
+    592,
+    945
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/farbicka.webp",
+    "rect": [
+     395,
+     845,
+     612,
+     965
+    ],
+    "alphaBox": [
+     20,
+     22,
+     194,
+     98,
+     217,
+     120
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/farbicka.webp",
+    "rect": [
+     385,
+     835,
+     622,
+     981
+    ]
+   }
+  },
+  {
+   "id": "skola-noznice",
+   "box": [
+    640,
+    830,
+    800,
+    920
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/noznice.webp",
+    "rect": [
+     620,
+     810,
+     820,
+     940
+    ],
+    "alphaBox": [
+     22,
+     50,
+     181,
+     117,
+     200,
+     130
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/noznice.webp",
+    "rect": [
+     610,
+     800,
+     830,
+     956
+    ]
+   }
+  },
+  {
+   "id": "skola-lepidlo",
+   "box": [
+    815,
+    838,
+    862,
+    965
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/lepidlo.webp",
+    "rect": [
+     795,
+     818,
+     882,
+     985
+    ],
+    "alphaBox": [
+     22,
+     21,
+     67,
+     147,
+     87,
+     167
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/lepidlo.webp",
+    "rect": [
+     785,
+     808,
+     892,
+     1001
+    ]
+   }
+  },
+  {
+   "id": "skola-desiata",
+   "box": [
+    422,
+    955,
+    615,
+    1080
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/skola/desiata.webp",
+    "rect": [
+     402,
+     935,
+     635,
+     1100
+    ],
+    "alphaBox": [
+     20,
+     24,
+     215,
+     143,
+     233,
+     165
+    ]
+   },
+   "patch": {
+    "src": "img/patches/skola/desiata.webp",
+    "rect": [
+     392,
+     925,
+     645,
+     1116
+    ]
+   }
+  }
+ ]
+}
