@@ -332,7 +332,7 @@ body:not(.land):not(.wide) #s-dict .dfoot{margin-top:calc(6*var(--u))}
 body:not(.land):not(.wide) :is(#s-word,#s-parents) .dfoot .gbtn{height:calc(71*var(--u))}
 body:not(.land):not(.wide) #s-word .dfoot{margin:0 0 calc(22*var(--u))}
 body:not(.land):not(.wide) #s-word .wrows{margin-bottom:calc(38*var(--u))}
-body:not(.land):not(.wide) #s-parents .dfoot{margin:calc(17*var(--u)) 0 calc(16*var(--u))}
+body:not(.land):not(.wide) #s-parents .dfoot{margin:calc(17*var(--u)) 0 calc(22*var(--u))}
 
 /* ---------- opravy z kontroly ---------- */
 /* Slová v leveli, slová po tréningu a tlačidlá výsledkov majú najmenej 44 skutočných px. */
