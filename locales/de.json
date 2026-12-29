@@ -245,5 +245,7 @@
   "offlineNeed": "Dieses Thema ist nicht verfügbar. Verbinde dich mit dem Internet und versuche es erneut.",
   "updateGame": "Spiel aktualisieren",
   "keyboardScene": "Spielbild: Mit Pfeiltasten zielen, Umschalt für kleine Schritte, Eingabe oder Leertaste zum Auswählen",
-  "loadError": "UltraSeek konnte nicht geladen werden. Bitte lade die Seite neu."
+  "loadError": "UltraSeek konnte nicht geladen werden. Bitte lade die Seite neu.",
+  "landscapeAdvice": "Dreh dein Handy ins Hochformat, dann wird das Bild größer.",
+  "dismissLandscapeAdvice": "Tipp schließen"
 }

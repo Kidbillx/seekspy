@@ -245,5 +245,7 @@
   "offlineNeed": "This theme is unavailable. Connect to the internet and try again.",
   "updateGame": "Update game",
   "keyboardScene": "Game scene: use arrows to aim, Shift for smaller steps, Enter or Space to select",
-  "loadError": "UltraSeek could not load. Please reload the page."
+  "loadError": "UltraSeek could not load. Please reload the page.",
+  "landscapeAdvice": "Turn your phone upright to make the picture bigger.",
+  "dismissLandscapeAdvice": "Dismiss tip"
 }

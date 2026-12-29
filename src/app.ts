@@ -220,6 +220,7 @@ export class App {
     document.body.classList.toggle('full', full);
     document.body.classList.toggle('wide', wide);
     document.body.classList.toggle('land', land);
+    this.paintLandscapeAdvice();
     if (this.play) {
       this.layoutScene(this.play.theme);
       if (this.wordCardItem && $('wcard').classList.contains('on')) {
@@ -231,11 +232,17 @@ export class App {
     else if (this.screen === 's-levels' && (['halloween', 'vianoce', 'zvierata-a-farma', 'dovolenka-pri-mori', 'skola'].includes(this.themeId) || atlasMap(this.themeId))) this.renderLevels(true);
   }
 
+  /** Jednorazová, neblokujúca rada iba na mape mobilu na šírku. */
+  private paintLandscapeAdvice() {
+    $('landscapeAdvice').hidden = this.screen !== 's-levels' || !this.ph.classList.contains('land') || this.settings.landscapeAdviceDismissed;
+  }
+
   /* ---------- obrazovky ---------- */
   private show(id: string | null) {
     if (id && this.startingLevel) this.stopLevel();
     this.save();
     this.screen = id;
+    this.paintLandscapeAdvice();
     if (id !== 's-home' && (id !== 's-profile' || this.profile)) this.armBack();
     if (id !== 's-themes') { this.cardObserver?.disconnect(); this.cardObserver = null; }
     this.hideToast();
@@ -1120,6 +1127,9 @@ export class App {
     };
     $('meBtn').onclick = () => { sfx.tap(); this.draftNick = this.p.nick; this.draftAvatar = this.p.avatar; this.show('s-profile'); };
     $('hGear').onclick = () => this.openMenu();
+    $('dismissLandscapeAdvice').onclick = () => {
+      this.settings.landscapeAdviceDismissed = true; this.saveSet(); this.paintLandscapeAdvice();
+    };
     $('retryOffline').onclick=()=>void this.offline.prepare('shell');
     $('saveThemeOffline').onclick=()=>{if(this.themeId&&!this.play&&navigator.onLine)void this.offline.saveGroups(this.offlineGroups(this.themeId));};
     $('updateHome').onclick=$('updateMap').onclick=()=>this.reloadUpdate();

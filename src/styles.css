@@ -917,3 +917,62 @@ body.full .phone .mid{height:auto;min-height:calc(var(--target) + 8px);padding-b
 #menu input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#FFC83D var(--p,50%),#D3E1F5 var(--p,50%));box-shadow:inset 0 2px 3px rgba(0,0,0,.2)}
 #menu input[type=range]::-webkit-slider-thumb{margin-top:-7px}
 #menu input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#FFC83D var(--p,50%),#D3E1F5 var(--p,50%));box-shadow:inset 0 2px 3px rgba(0,0,0,.2)}
+
+/* Mobile landscape only: the portrait scene retains its original geometry.
+   The right column has room for two large, readable word tiles in each row. */
+body.full .phone.land .pills{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;
+  align-items:center;gap:6px 10px;padding:8px 12px 4px 8px;height:auto
+}
+body.full .phone.land .pills .pill[data-id]{
+  width:100%;height:54px;margin:0;padding:2px 6px 2px 50px;
+  font-size:clamp(16px,2.4vw,22px)!important;
+  line-height:1.04
+}
+body.full .phone.land .pills .pill[data-id] .th{
+  width:46px;height:46px;left:2px;top:50%;transform:translateY(-50%) translateZ(20px)
+}
+body.full .phone.land .pills .pill[data-id] .lbl{
+  white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.04
+}
+body.full .phone.land .pills .pill.more{
+  grid-column:1/-1;justify-self:center;height:26px;margin:0;padding:0 12px
+}
+
+/* The right-hand strip is already reserved for map actions in landscape.
+   Never cover a level node or the Play / offline controls. */
+#landscapeAdvice{display:none}
+.land #landscapeAdvice:not([hidden]){
+  position:absolute;right:16px;bottom:calc(82px + var(--target) + 10px);width:244px;
+  display:flex;align-items:center;gap:5px;padding:8px 5px 8px 10px;
+  background:#e6f2ff;color:#183263;border:2px solid #0b1a3a;
+  box-shadow:0 3px 0 #0b1a3a;border-radius:14px;z-index:3
+}
+#landscapeAdvice p{margin:0;flex:1;font:800 14px/1.2 Nunito,sans-serif}
+#landscapeAdvice button{flex:none;width:var(--target);height:var(--target);border-radius:11px;font-size:26px}
+/* A wrapped localized level heading must still leave space for the +N tile.
+   Shorter landscape phones retain the 44 px word-button target. */
+@media(max-width:720px) and (max-height:420px){
+  body.full .phone.land .pills{gap:4px 8px;padding:4px 10px 2px 7px}
+  body.full .phone.land .pills .pill[data-id]{height:52px}
+  body.full .phone.land .pills .pill.more{height:24px}
+}
+@media(max-height:350px){
+  body.full .phone.land .pills{gap:4px 8px;padding:3px 8px 2px 6px}
+  body.full .phone.land .pills .pill[data-id]{
+    height:44px;padding-left:41px;font-size:clamp(14px,2.4vw,16px)!important
+  }
+  body.full .phone.land .pills .pill[data-id] .th{width:38px;height:38px}
+  body.full .phone.land .pills .pill.more{height:22px}
+}
+@media(max-height:350px){
+  /* Compact the heading, not the scene or touch controls. Long localized
+     titles must not turn the top bar into four lines at 568 × 320. */
+  body.full .phone.land .top{gap:4px;padding-inline:6px}
+  body.full .phone.land .top .ttl{font-size:clamp(14px,2.4vw,18px);margin-inline-start:4px}
+  body.full .phone.land .top .gcoin{padding-inline:4px 8px;gap:4px;font-size:15px}
+  body.full .phone.land .top .gcoin .c{width:24px;height:24px}
+  body.full .phone.land .top .gcoin .c .cn{width:24px;height:24px}
+  body.full .phone.land .pills .pill[data-id]{font-size:clamp(13px,2.35vw,16px)!important;padding-left:40px;padding-right:4px}
+  body.full .phone.land .pills .pill[data-id] .th{left:1px}
+}
