@@ -31,3 +31,28 @@ describe('tabuľa', () => {
     expect(pl.items.every(i => !i.big)).toBe(true);
   });
 });
+
+describe('audit: plný počet aj pri nedostatku malých predmetov', () => {
+  it('chýbajúce malé položky nenahradí prázdne miesto, ale zmenšený veľký výrez', () => {
+    const pool = [...mk(60)].map((it, i) => ({ ...it, big: i < 7 }));
+    const pl = planBoard(pool, pool, () => 0.5);
+    expect(pl.items).toHaveLength(60); // pôvodne 59
+    expect(new Set(pl.items.map(i => i.id))).toEqual(new Set(pool.map(i => i.id)));
+    expect(pl.bigOnBoard.size).toBe(6);
+    expect(pl.items.filter(i => i.big && !pl.bigOnBoard.has(i.id))).toHaveLength(1);
+    expect(pool.filter(i => i.big)).toHaveLength(7);
+    expect(pl.items.filter(i => pl.bigOnBoard.has(i.id) && pl.pageOf[i.id] === 0)).toHaveLength(3);
+    expect(pl.items.filter(i => pl.bigOnBoard.has(i.id) && pl.pageOf[i.id] === 2)).toHaveLength(3);
+    expect(pl.items.filter(i => pl.pageOf[i.id] === 1)).toHaveLength(20);
+  });
+  it('najprv použije náhrady zo zvyšku, grid veľké až keď neexistujú', () => {
+    const chosen = mk(25, 2);
+    const replacements = [{ id: 'rep1', big: false }, { id: 'rep2', big: false }];
+    const pl = planBoard(chosen, [...chosen, ...replacements], () => 0.5);
+    expect(pl.items).toHaveLength(chosen.length);
+    expect(pl.bigOnBoard.size).toBe(3);
+    expect(pl.items.filter(i => i.big && !pl.bigOnBoard.has(i.id))).toHaveLength(8);
+    expect(pl.items.filter(i => i.id.startsWith('rep'))).toHaveLength(2);
+    expect(new Set(pl.items.map(i => i.id)).size).toBe(chosen.length);
+  });
+});

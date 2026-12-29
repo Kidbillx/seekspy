@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { MAP_LAYOUTS, mapPoints, minGap, smoothPath, mapHeight, mapScroll, MAP_NODE_ABOVE, MAP_NODE_BELOW } from '../src/logic/levelmap';
+import { MAP_LAYOUTS, mapPoints, minGap, smoothPath, mapHeight, mapScroll, MAP_NODE_ABOVE, MAP_NODE_BELOW, MAP_REWARD_ABOVE } from '../src/logic/levelmap';
 import themes from '../content/catalog/themes.json';
 
 describe('šablóny mapy levelov', () => {
@@ -39,5 +39,17 @@ describe('mapScroll – počiatočné posunutie mapy', () => {
   });
   it('na vysokej obrazovke ostane mapa celá viditeľná', () => {
     expect(mapScroll(ys, 2, 2000, mapHeight(10, 2000))).toBe(0);
+  });
+  for (const viewH of [400, 460, 530]) {
+    it(`level 9 aj tabuľka odmeny sú viditeľné pri výške mapy ${viewH}px`, () => {
+      const top = mapScroll(ys, 9, viewH, H);
+      expect(ys[9] - MAP_REWARD_ABOVE - top).toBeGreaterThanOrEqual(12);
+      expect(ys[8] + MAP_NODE_BELOW - top).toBeLessThanOrEqual(viewH);
+    });
+  }
+  it('krátka mapa na šírku uprednostní viditeľný aktuálny level', () => {
+    const top = mapScroll(ys, 9, 240, H);
+    expect(ys[8] - MAP_NODE_ABOVE - top).toBeGreaterThanOrEqual(0);
+    expect(ys[8] + MAP_NODE_BELOW - top).toBeLessThanOrEqual(240);
   });
 });

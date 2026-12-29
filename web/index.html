@@ -85,6 +85,7 @@ h2::after{content:"";display:block;width:56px;height:6px;border-radius:3px;backg
 .shot .frame{border:4px solid var(--gold);outline:3px solid var(--ink);border-radius:26px;overflow:hidden;
   box-shadow:0 7px 0 var(--ink);background:var(--ink);aspect-ratio:9/13}
 .shot img{width:100%;height:100%;object-fit:cover}
+img[data-src]:not([src]){visibility:hidden}
 .shot figcaption{font:800 18px/1.2 'Baloo 2',sans-serif;text-align:center;margin-top:12px;color:#fff}
 
 /* popis + vlastnosti */
@@ -180,16 +181,16 @@ footer .sp{margin-left:auto}
   <section>
     <h2 id="h-shots" data-t="h_shots">Témy</h2>
     <div class="shots" role="region" aria-labelledby="h-shots" tabindex="0">
-      <figure class="shot"><div class="frame"><img src="img/scenes/vianoce.webp?rev=c888651c4559" alt="" loading="lazy" width="540" height="959"></div><figcaption data-th="0">Vianoce</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/halloween.webp?rev=612b240d5ad5" alt="" loading="lazy" width="540" height="720"></div><figcaption data-th="1">Halloween</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/dovolenka-pri-mori.webp?rev=47f80226e199" alt="" loading="lazy" width="540" height="764"></div><figcaption data-th="2">Dovolenka pri mori</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/zvierata-a-farma.webp?rev=047eefa18126" alt="" loading="lazy" width="540" height="600"></div><figcaption data-th="3">Zvieratá a farma</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/skola.webp?rev=1ed5a0a64dcd" alt="" loading="lazy" width="540" height="767"></div><figcaption data-th="4">Škola</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/domov.webp?rev=7c46aa14d1ac" alt="" loading="lazy" width="540" height="765"></div><figcaption data-th="5">Domov</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/zahrada-a-park.webp?rev=fdbdf1194dff" alt="" loading="lazy" width="540" height="764"></div><figcaption data-th="6">Záhrada a park</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/jedlo-a-napoje.webp?rev=bb8ede7375fb" alt="" loading="lazy" width="540" height="769"></div><figcaption data-th="7">Jedlo a nápoje</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/mesto-a-doprava.webp?rev=79dd1d38fa51" alt="" loading="lazy" width="540" height="769"></div><figcaption data-th="8">Mesto a doprava</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/sport-a-pohyb.webp?rev=d8795f622e4c" alt="" loading="lazy" width="540" height="959"></div><figcaption data-th="9">Šport a pohyb</figcaption></figure>
+      <figure class="shot"><div class="frame"><img data-src="img/scenes/vianoce.webp?rev=c888651c4559" alt="" loading="lazy" width="540" height="959"></div><figcaption data-th="0">Vianoce</figcaption></figure>
+      <figure class="shot"><div class="frame"><img data-src="img/scenes/halloween.webp?rev=612b240d5ad5" alt="" loading="lazy" width="540" height="720"></div><figcaption data-th="1">Halloween</figcaption></figure>
+      <figure class="shot"><div class="frame"><img data-src="img/scenes/dovolenka-pri-mori.webp?rev=47f80226e199" alt="" loading="lazy" width="540" height="764"></div><figcaption data-th="2">Dovolenka pri mori</figcaption></figure>
+      <figure class="shot"><div class="frame"><img data-src="img/scenes/zvierata-a-farma.webp?rev=047eefa18126" alt="" loading="lazy" width="540" height="600"></div><figcaption data-th="3">Zvieratá a farma</figcaption></figure>
+      <figure class="shot"><div class="frame"><img data-src="img/scenes/skola.webp?rev=1ed5a0a64dcd" alt="" loading="lazy" width="540" height="767"></div><figcaption data-th="4">Škola</figcaption></figure>
+      <figure class="shot"><div class="frame"><img data-src="img/scenes/domov.webp?rev=7c46aa14d1ac" alt="" loading="lazy" width="540" height="765"></div><figcaption data-th="5">Domov</figcaption></figure>
+      <figure class="shot"><div class="frame"><img data-src="img/scenes/zahrada-a-park.webp?rev=fdbdf1194dff" alt="" loading="lazy" width="540" height="764"></div><figcaption data-th="6">Záhrada a park</figcaption></figure>
+      <figure class="shot"><div class="frame"><img data-src="img/scenes/jedlo-a-napoje.webp?rev=bb8ede7375fb" alt="" loading="lazy" width="540" height="769"></div><figcaption data-th="7">Jedlo a nápoje</figcaption></figure>
+      <figure class="shot"><div class="frame"><img data-src="img/scenes/mesto-a-doprava.webp?rev=79dd1d38fa51" alt="" loading="lazy" width="540" height="769"></div><figcaption data-th="8">Mesto a doprava</figcaption></figure>
+      <figure class="shot"><div class="frame"><img data-src="img/scenes/sport-a-pohyb.webp?rev=d8795f622e4c" alt="" loading="lazy" width="540" height="959"></div><figcaption data-th="9">Šport a pohyb</figcaption></figure>
     </div>
   </section>
 
@@ -214,16 +215,16 @@ footer .sp{margin-left:auto}
     <h2 id="h-pets" data-t="h_pets">Maznáčikovia</h2>
     <p data-t="pets_intro" style="margin:0 0 16px">Každá téma má svojho maznáčika. Dokonči ju a pridá sa k tebe. 3 ďalší tajní maznáčikovia čakajú vo Veľkej výzve, spolu ich je 13.</p>
     <div class="pets">
-      <div class="pet"><img src="img/pets/tinko-reindeer.webp" alt="" loading="lazy" width="289" height="320"><b>Tinko</b><span data-p="0">sobík</span></div>
-      <div class="pet"><img src="img/pets/flip-bat.webp" alt="" loading="lazy" width="320" height="209"><b>Flip</b><span data-p="1">netopierik</span></div>
-      <div class="pet"><img src="img/pets/kiko-crab.webp" alt="" loading="lazy" width="320" height="210"><b>Kiko</b><span data-p="2">krabík</span></div>
-      <div class="pet"><img src="img/pets/pipi-chick.webp" alt="" loading="lazy" width="287" height="320"><b>Pipi</b><span data-p="3">kuriatko</span></div>
-      <div class="pet"><img src="img/pets/lia-owl.webp" alt="" loading="lazy" width="299" height="320"><b>Lia</b><span data-p="4">sovička</span></div>
-      <div class="pet"><img src="img/pets/mimi-kitten.webp" alt="" loading="lazy" width="291" height="320"><b>Mimi</b><span data-p="5">mačiatko</span></div>
-      <div class="pet"><img src="img/pets/seeky-chameleon.webp" alt="" loading="lazy" width="320" height="295"><b>Seeky</b><span data-p="6">chameleón</span></div>
-      <div class="pet"><img src="img/pets/nibs-hamster.webp" alt="" loading="lazy" width="289" height="320"><b>Nibs</b><span data-p="7">škrečok</span></div>
-      <div class="pet"><img src="img/pets/rolo-pigeon.webp" alt="" loading="lazy" width="302" height="320"><b>Rolo</b><span data-p="8">holubík</span></div>
-      <div class="pet"><img src="img/pets/dash-dog.webp" alt="" loading="lazy" width="320" height="293"><b>Dash</b><span data-p="9">psík</span></div>
+      <div class="pet"><img data-src="img/pets/tinko-reindeer.webp" alt="" loading="lazy" width="289" height="320"><b>Tinko</b><span data-p="0">sobík</span></div>
+      <div class="pet"><img data-src="img/pets/flip-bat.webp" alt="" loading="lazy" width="320" height="209"><b>Flip</b><span data-p="1">netopierik</span></div>
+      <div class="pet"><img data-src="img/pets/kiko-crab.webp" alt="" loading="lazy" width="320" height="210"><b>Kiko</b><span data-p="2">krabík</span></div>
+      <div class="pet"><img data-src="img/pets/pipi-chick.webp" alt="" loading="lazy" width="287" height="320"><b>Pipi</b><span data-p="3">kuriatko</span></div>
+      <div class="pet"><img data-src="img/pets/lia-owl.webp" alt="" loading="lazy" width="299" height="320"><b>Lia</b><span data-p="4">sovička</span></div>
+      <div class="pet"><img data-src="img/pets/mimi-kitten.webp" alt="" loading="lazy" width="291" height="320"><b>Mimi</b><span data-p="5">mačiatko</span></div>
+      <div class="pet"><img data-src="img/pets/seeky-chameleon.webp" alt="" loading="lazy" width="320" height="295"><b>Seeky</b><span data-p="6">chameleón</span></div>
+      <div class="pet"><img data-src="img/pets/nibs-hamster.webp" alt="" loading="lazy" width="289" height="320"><b>Nibs</b><span data-p="7">škrečok</span></div>
+      <div class="pet"><img data-src="img/pets/rolo-pigeon.webp" alt="" loading="lazy" width="302" height="320"><b>Rolo</b><span data-p="8">holubík</span></div>
+      <div class="pet"><img data-src="img/pets/dash-dog.webp" alt="" loading="lazy" width="320" height="293"><b>Dash</b><span data-p="9">psík</span></div>
     </div>
   </section>
 
@@ -354,6 +355,37 @@ var h=location.hash.slice(1),s=null;try{s=localStorage.getItem("ultraseek-web-la
 var n=(navigator.language||"sk").slice(0,2).toLowerCase();
 var l=L.indexOf(h)>=0?h:L.indexOf(s)>=0?s:n==="cs"?"sk":L.indexOf(n)>=0?n:"en";
 if(l!=="sk")set(l);
+})();
+</script>
+<script>
+(function(){
+  var queue=[], busy=false, suspended=false, observer, nextStart=0, wake=0;
+  var images=Array.from(document.querySelectorAll('img[data-src]'));
+  function pump(){
+    if(busy||suspended||!queue.length)return;
+    if(Date.now()<nextStart){clearTimeout(wake);wake=setTimeout(pump,nextStart-Date.now());return;}
+    var img=queue.shift(),url=img.dataset.src;
+    if(!url){pump();return;}
+    busy=true;nextStart=Date.now()+300;
+    function next(delay){busy=false;nextStart=Math.max(nextStart,Date.now()+delay);pump();}
+    var done=false;
+    function finish(ok){
+      if(done)return;done=true;clearTimeout(timer);img.onload=null;img.onerror=null;
+      if(ok){delete img.dataset.src;next(300);return;}
+      img.removeAttribute('src');var attempts=Number(img.dataset.tries||0)+1;img.dataset.tries=attempts;
+      if(attempts<4)setTimeout(function(){queue.push(img);pump();},Math.min(8000,1500*Math.pow(2,attempts-1)));
+      next(300);
+    }
+    var timer=setTimeout(function(){finish(false);},20000);
+    img.onload=function(){finish(true);};img.onerror=function(){finish(false);};img.removeAttribute('loading');img.src=url;
+  }
+  function enqueue(img){queue.push(img);pump();}
+  if('IntersectionObserver' in window){
+    observer=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){observer.unobserve(e.target);enqueue(e.target);}});},{rootMargin:'100px'});
+    images.forEach(function(i){observer.observe(i);});
+  }else images.forEach(enqueue);
+  addEventListener('pagehide',function(){suspended=true;});
+  addEventListener('pageshow',function(){suspended=false;pump();});
 })();
 </script>
 </body>

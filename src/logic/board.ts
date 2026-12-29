@@ -16,20 +16,27 @@ export const BIG_PER_SIDE = 3;
 
 const shuffle = <T,>(a: readonly T[], rng: Rng): T[] => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 
-export interface BoardPlan<T> { items: T[]; pageOf: Record<string, number>; pages: number }
+export interface BoardPlan<T> {
+  items: T[]; pageOf: Record<string, number>; pages: number;
+  /** IDs of cutouts displayed in special large edge slots, not the regular grid. */
+  bigOnBoard: ReadonlySet<string>;
+}
 
 /**
  * Z vybraných vecí urobí plán tabule. Veľké veci smú byť len na bočných stranách (najviac 3 na stranu);
- * prebytočné sa vymenia za malé veci zo zvyšku (pool).
+ * prebytočné sa vymenia za malé veci zo zvyšku (pool). Ak nie je dosť malých vecí,
+ * nevyhadzujeme predmety z levelu: zvyšné výrezy patria do bežnej zmenšenej mriežky.
+ * Príznak `big` v pôvodnej scéne sa nemení.
  */
 export function planBoard<T extends { id: string; big: boolean }>(chosen: readonly T[], pool: readonly T[], rng: Rng = Math.random): BoardPlan<T> {
   const n = chosen.length, sizes = pageSizes(n), pages = sizes.length, side = sidePages(pages);
   const cap = side.length * BIG_PER_SIDE;
   let bigs = chosen.filter(i => i.big), regs = chosen.filter(i => !i.big);
   if (bigs.length > cap) {
-    const extra = bigs.length - cap; bigs = bigs.slice(0, cap);
+    const overflow = bigs.slice(cap); bigs = bigs.slice(0, cap);
     const used = new Set(chosen.map(i => i.id));
-    regs = regs.concat(shuffle(pool.filter(i => !i.big && !used.has(i.id)), rng).slice(0, extra));
+    const replacements = shuffle(pool.filter(i => !i.big && !used.has(i.id)), rng).slice(0, overflow.length);
+    regs = regs.concat(replacements, overflow.slice(replacements.length));
   }
   // kapacita strán: hlavná prvá, potom ostatné
   const order = pages === 3 ? [1, 0, 2] : pages === 2 ? [0, 1] : [0];
@@ -46,5 +53,5 @@ export function planBoard<T extends { id: string; big: boolean }>(chosen: readon
     pageOf[it.id] = pg; room[pg]--;
   }
   const items = shuffle([...bigs, ...regs].filter(i => i.id in pageOf), rng);
-  return { items, pageOf, pages };
+  return { items, pageOf, pages, bigOnBoard: new Set(bigs.map(i => i.id)) };
 }

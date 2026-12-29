@@ -7,7 +7,7 @@
 | Priečinok | Čo obsahuje | Licencia |
 | --- | --- | --- |
 | `art/` (scény, maznáčikovia, avatary, ikony) | grafika hry | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
-| `audio/` (výslovnosť slov) | hlasy vytvorené cez Google Cloud Text-to-Speech | CC BY-NC 4.0 |
+| `audio/` (výslovnosť slov) | hlasy vytvorené cez Google Cloud Text-to-Speech, 9 slovenských náhrad cez Piper | CC BY-NC 4.0 |
 | `music/` | nahrávky skladieb tém | CC BY-NC 4.0 (nahrávka), skladby sú voľné dielo |
 | `content/` (texty tém a predmetov) | názvy a preklady | CC BY-NC 4.0 |
 | `web/fonts/` | písma Baloo 2 a Nunito | [SIL OFL 1.1](web/fonts/) |
@@ -17,7 +17,7 @@
 ## Poznámky
 
 - Časť grafiky vznikla s pomocou nástrojov umelej inteligencie a autor ju upravil a vybral. Podľa súčasnej praxe (US Copyright Office 2025, Mestský súd v Prahe 2024) nemusí byť čisto strojovo vytvorený obsah chránený autorským právom. Licencia platí v rozsahu, v akom ochrana existuje.
-- Hlasy slov sú vytvorené službou Google Cloud Text-to-Speech. Podľa podmienok Google patrí výstup používateľovi služby.
+- Hlasy slov sú vytvorené prevažne službou Google Cloud Text-to-Speech. Podľa podmienok Google patrí výstup používateľovi služby. Deväť slovenských náhrad vzniklo offline pomocou Piper, hlasom [sk_SK-lili-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/sk/sk_SK/lili/medium) (dataset CC0); presné súbory a pôvod sú uvedené v [zázname opravy](docs/qa-2026-12-29-druhe-kolo-hlasy.md).
 - Hudba: skladby tém sú staré skladby, ktoré sú už voľným dielom (napr. Jingle Bells, 1857; Grieg, Vivaldi, Brahms, Čajkovskij, J. Strauss st.; ľudové piesne). Nahrávky vznikli v rámci projektu, bez cudzích nahrávok. Zvuky nástrojov pochádzajú zo sady FluidR3_GM (licencia MIT).
 - Názov **UltraSeek** a logo nie sú súčasťou tejto licencie.
 

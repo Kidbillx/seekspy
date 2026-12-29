@@ -17,7 +17,7 @@ import { checkNick } from './logic/nick';
 import { bubbleTranslations } from './logic/wordcard';
 import { shuffleAvoiding } from './logic/random';
 import { pickForLevel } from './logic/difficulty';
-import { mapPoints, smoothPath, decoPoints, mapHeight, mapScroll } from './logic/levelmap';
+import { mapPoints, smoothPath, decoPoints, mapHeight, mapScroll, MAP_REWARD_ABOVE } from './logic/levelmap';
 import { UNLOCK_STARS, COINS_PER_STAR, itemCount, timeLimit, bubbleCount, LEVELS, MAGNIFIER_SECONDS, SPECIAL_ID } from './logic/rules';
 const LOCK_SVG = '<svg class="lk" viewBox="0 0 24 28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#0B1A3A" stroke-width="6" stroke-linecap="round"/><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="20" height="15" rx="4" fill="#fff" stroke="#0B1A3A" stroke-width="2.5"/><circle cx="12" cy="17.5" r="2.4" fill="#0B1A3A"/><path d="M12 18v4" stroke="#0B1A3A" stroke-width="2.4" stroke-linecap="round"/></svg>';
 import { applyResult, petsOf, unlockedLevel, themeStars, totalStars, completedThemes, specialOpen, dailyBonus, localDay } from './logic/progress';
@@ -88,12 +88,12 @@ export class App {
     const supported=this.offline.supported;
     const home=this.screen==='s-home'&&!this.play&&!this.startingLevel;
     const map=this.screen==='s-levels'&&!this.play&&!this.startingLevel&&!!this.themeId;
-    $('homeOffline').hidden=!supported||!home;
+    const state=this.offline.state('shell');
+    $('homeOffline').hidden=!supported||!home||(state==='unknown'&&!this.offline.latest);
     $('themeOffline').hidden=!supported||!map;
     if(!supported)return;
-    const state=this.offline.state('shell');
-    $('homeOfflineText').textContent=t(state==='ready'?'offlineBaseReady':state==='saving'?'offlineSaving':'offlineBaseNotReady');
-    $('retryOffline').hidden=state==='ready'||state==='saving'||!navigator.onLine;
+    $('homeOfflineText').textContent=state==='unknown'?'':t(state==='ready'?'offlineBaseReady':state==='saving'?'offlineSaving':'offlineBaseNotReady');
+    $('retryOffline').hidden=state!=='unavailable'||!navigator.onLine;
     $('retryOffline').textContent=t('offlineRetry');
     const states=map?this.offlineGroups(this.themeId).map(g=>this.offline.state(g)):[];
     const ready=state==='ready'&&states.length>0&&states.every(s=>s==='ready');
@@ -474,9 +474,9 @@ export class App {
     const pet = petId ? this.petOf(petId) : null;
     const signX = Math.max(96, Math.min(W - 96, tx));
     const allAtlasPets = !!atlas && !!e.special && !pet && !!e.pets?.length;
-    const finished = allAtlasPets ? `<div class="sign atlas-all-pets" style="left:${signX}px;top:${ty - 138}px"><span>${esc(t('atlasAllPets'))}</span><div>${e.pets!.map(id => this.petImg(id)).join('')}</div></div>` : '';
+    const finished = allAtlasPets ? `<div class="sign atlas-all-pets" style="left:${signX}px;top:${ty - MAP_REWARD_ABOVE}px"><span>${esc(t('atlasAllPets'))}</span><div>${e.pets!.map(id => this.petImg(id)).join('')}</div></div>` : '';
     const reward = pet ? `<div class="rwsil${got ? ' got' : ''}" aria-hidden="true" style="left:${Math.max(56, Math.min(W - 56, tx + side * 100))}px;top:${ty - 14}px">${this.petImg(petId!)}${got ? '' : '<b>?</b>'}</div>` +
-      `<div class="sign" style="left:${signX}px;top:${ty - 138}px"><span>${got ? esc(t('rwGot', { p: pet.name })) : esc(t('rwSign'))}</span></div>` : finished;
+      `<div class="sign" style="left:${signX}px;top:${ty - MAP_REWARD_ABOVE}px"><span>${got ? esc(t('rwGot', { p: pet.name })) : esc(t('rwSign'))}</span></div>` : finished;
     const nodes = pts.map(([x, y], i) => {
       const n = i + 1, lock = n > shown;
       return `<button class="btn node${lock ? ' locked' : ''}${n === shown ? ' cur' : ''}" data-n="${n}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px" title="${t('items', { n: itemCount(n, !!e.special) })}" aria-label="${t('ariaLevel', { n })}${lock ? ', ' + t('ariaLockedNeed', { s: UNLOCK_STARS, m: n - 1 }) : stars[i] ? ', ' + t('ariaStars', { n: stars[i] }) : ''}"${lock ? ' aria-disabled="true"' : ''}>${n}${lock ? `<span class="lkb">${LOCK_SVG}</span>` : ''}${lock ? '' : `<span class="ns">${[1, 2, 3].map(k => (k <= stars[i] ? STAR : STAR_E)).join('')}</span>`}</button>`;
@@ -520,6 +520,7 @@ export class App {
       if (k < 1) { requestAnimationFrame(step); return; }
       const [rx, ry] = rest(cur - 1);
       hop.style.transform = ''; petEl.classList.remove('walk'); petEl.style.left = `${rx}px`; petEl.style.top = `${ry}px`;
+      if (cur >= LEVELS - 1) el.scrollTop = mapScroll(pts.map(q => q[1]), cur, el.clientHeight, H);
       setTimeout(() => {
         if (!alive()) return;
         this.renderLevels(true);
@@ -599,7 +600,7 @@ export class App {
     this.clearWordCard();
     this.ph.classList.add('paused');
     try { if (plan) {
-      await this.board.show(order, plan.pageOf, plan.pages, mainPage(plan.pages), {
+      await this.board.show(order, plan.pageOf, plan.pages, mainPage(plan.pages), plan.bigOnBoard, {
         onTap: (id, x, y) => { if (this.play === play) this.boardTap(id, x, y); },
         onPage: p => { if (this.play === play) { play.run.setPage(p); this.drawPills(); } },
       });

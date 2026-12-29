@@ -38,6 +38,11 @@ jobs:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           IDS: ${{ inputs.ids }}
         run: python3 tools/voice_workflow.py --stage "$RUNNER_TEMP/ultraseek-voices"
+      - name: Overiť hlasitosť nových nahrávok pred uložením
+        run: |
+          mapfile -d '' tracks < <(find "$RUNNER_TEMP/ultraseek-voices/audio" -type f -name '*.mp3' -print0)
+          test "${#tracks[@]}" -gt 0
+          python3 tools/check-voice-quality.py "${tracks[@]}"
       - name: Uložiť iba vybrané nahrávky
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

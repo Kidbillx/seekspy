@@ -35,6 +35,10 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p 'test_voice_workflow.py'
           IDS=vianoce-cukrovinka python3 tools/voice_workflow.py --dry-run
+      - name: Dekódovanie a hlasitosť všetkých nahrávok
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          python3 tools/check-voice-quality.py
       - run: npm run build
       - run: node tools/check-release.mjs dist
       - name: Uložiť presne otestovaný build

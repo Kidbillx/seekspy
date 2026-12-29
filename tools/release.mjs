@@ -17,6 +17,8 @@ const known = new Set(original);
 const hash = createHash('sha256');
 for (const p of original) hash.update(p + '\0').update(createHash('sha256').update(read(p)).digest());
 hash.update(readFileSync(new URL(import.meta.url)));
+const boot = readFileSync(new URL('boot-inline.js', import.meta.url), 'utf8');
+hash.update(boot);
 const release = hash.digest('hex');
 const themes = json('content/catalog/themes.json').themes.filter(t => t.status === 'published');
 const base = new Set(original.filter(p => /^(assets\/|fonts\/|icons\/|img\/(ui|avatars|pets|maps|shop|board)\/|content\/catalog\/)/.test(p) && !p.endsWith('.txt')));
@@ -44,8 +46,19 @@ for (const p of [...base, ...Object.values(groups).flat()]) if (!known.has(p)) t
 const html = read('index.html').toString('utf8');
 if (!html.includes('<head>') || /<base\s/i.test(html)) throw new Error('Unexpected index head');
 const prefix = './releases/' + release + '/';
-const entry = html.replace('<head>', '<head>\n<meta name="ultraseek-release" content="' + release + '">')
+let entry = html.replace('<head>', '<head>\n<meta name="ultraseek-release" content="' + release + '">')
   .replace(/((?:src|href)=['"])(?:\.\/)?((?:assets|img|fonts|icons)\/[^'"]+|manifest\.webmanifest)(['"])/g, (_,a,p,b)=>a+prefix+p+b);
+// Vite's normal module tag would start fetching before the worker can take over.
+// Re-versioning an already built entry (offline regression fixtures) preserves this bootstrap.
+if (!entry.includes('id="boot-loading"')) {
+  entry = entry
+    .replace(/<script\b[^>]*type="module"[^>]*src="([^"]+)"[^>]*><\/script>/, '<script type="application/json" data-boot-src="$1"></script>')
+    .replace(/(<img\b[^>]*?\s)src=/g, '$1data-boot-src=')
+    .replace(/(<link\b[^>]*?\s)href=/g, '$1data-boot-href=')
+    .replace('<div id="fit">', '<div id="fit" style="visibility:hidden">')
+    .replace('</body>', '<p id="boot-loading" role="status" style="position:fixed;inset:0;display:grid;place-items:center;background:#2F5597;color:white;font:700 22px system-ui;margin:0">UltraSeek…</p>\n<script>'+boot+'</script>\n</body>');
+}
+if (!entry.includes('data-boot-src=') || /<script\b[^>]*type="module"[^>]*src=/.test(entry)) throw new Error('Boot entry not deferred');
 const target = join(dist, 'releases', release);
 mkdirSync(target, {recursive:true});
 for (const name of readdirSync(dist)) if (!['releases','sw.js','index.html'].includes(name)) renameSync(join(dist,name),join(target,name));

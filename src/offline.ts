@@ -66,7 +66,11 @@ export class OfflineSupport {
     if(this.pending.has(group)) return false;
     const ok=await this.ask('status',group);
     // Don't overwrite a download state if it started during this check.
-    if(!this.pending.has(group)){this.states.set(group,ok?'ready':'unavailable');this.changed();}
+    if(!this.pending.has(group)){
+      const previous=this.state(group);
+      this.states.set(group,ok?'ready':group==='shell'&&navigator.onLine&&previous!=='unavailable'?'unknown':'unavailable');
+      this.changed();
+    }
     return ok;
   }
   prepare(group: string): Promise<boolean> {

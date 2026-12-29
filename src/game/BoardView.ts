@@ -5,7 +5,7 @@ import { resource } from '../release';
  * Súradnice sú v logických pixeloch strany 684 × 1040, o veľkosť sa stará CSS scale.
  */
 import type { ThemeItem } from '../content';
-import { pageSkins, sidePages } from '../logic/board';
+import { pageSkins } from '../logic/board';
 
 export const PAGE_W = 684, PAGE_H = 1040;
 const BIG = 150;
@@ -109,18 +109,18 @@ export class BoardView {
   }
 
   /** Rozloží veci po stranách a ukáže tabuľu. */
-  show(items: ThemeItem[], pageOf: Record<string, number>, pages: number, startPage: number, cb: BoardCallbacks, rng: () => number = Math.random): Promise<void> {
+  show(items: ThemeItem[], pageOf: Record<string, number>, pages: number, startPage: number, bigOnBoard: ReadonlySet<string>, cb: BoardCallbacks, rng: () => number = Math.random): Promise<void> {
     this.cb = cb; this.pages = pages; this.page = startPage;
     const b = this.board;
     b.innerHTML = ''; b.style.width = pages * PAGE_W + 'px'; b.style.height = PAGE_H + 'px'; b.style.transformOrigin = '0 0';
-    const skins = pageSkins(pages), side = sidePages(pages);
+    const skins = pageSkins(pages);
     const urls = skins.map(s => resource(`img/board/tab-${s}.webp`));
     for (let p = 0; p < pages; p++) {
       const pg = document.createElement('div');
       pg.className = 'pg'; pg.style.left = p * PAGE_W + 'px'; pg.style.width = PAGE_W + 'px';
       pg.style.backgroundImage = `url(${urls[p]})`;
       const mine = items.filter(i => pageOf[i.id] === p);
-      const bigs = side.includes(p) ? mine.filter(i => i.big).slice(0, 3) : [];
+      const bigs = mine.filter(i => bigOnBoard.has(i.id));
       const regs = mine.filter(i => !bigs.includes(i));
       const edge = p === 0 && pages === 3 ? 'left' : 'right';
       let ax = 34, aw = PAGE_W - 68;
