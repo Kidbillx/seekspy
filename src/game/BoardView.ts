@@ -68,9 +68,27 @@ export class BoardView {
     };
     board.addEventListener('pointerup', e => end(e, false));
     board.addEventListener('pointercancel', e => end(e, true));
-    scene.querySelector<HTMLElement>('#bL')!.onclick = () => this.user(this.page - 1);
-    scene.querySelector<HTMLElement>('#bR')!.onclick = () => this.user(this.page + 1);
+    for (const [id, dir] of [['#bL', -1], ['#bR', 1]] as const) {
+      const b = scene.querySelector<HTMLElement>(id)!;
+      let at: { x: number; y: number } | null = null; // skutočné miesto dotyku; súradnice kliknutia už bývajú posunuté na šípku
+      b.addEventListener('pointerdown', e => { at = { x: e.clientX, y: e.clientY }; });
+      b.addEventListener('pointercancel', () => { at = null; });
+      b.onclick = e => { const p = e.detail > 0 ? at : null; at = null; this.arrow(b, p, dir); };
+    }
     document.addEventListener('keydown', this.onKey);
+  }
+
+  /**
+   * Prehliadač na dotykovom displeji priradí ťuk najbližšiemu tlačidlu, aj keď prst mieril na predmet vedľa šípky.
+   * Ťuk mimo šípky preto patrí predmetu pod prstom. Klávesnica (detail 0) vždy listuje.
+   */
+  private arrow(btn: HTMLElement, at: { x: number; y: number } | null, dir: -1 | 1) {
+    const b = btn.getBoundingClientRect();
+    const outside = !!at && (at.x < b.left || at.x > b.right || at.y < b.top || at.y > b.bottom);
+    const item = at && outside ? document.elementFromPoint(at.x, at.y)?.closest<HTMLElement>('#board [data-id]') : null;
+    if (!at || !item) { this.user(this.page + dir); return; }
+    const r = this.board.getBoundingClientRect(), u = this.unit();
+    this.cb?.onTap(item.dataset.id!, (at.x - r.left) / u, (at.y - r.top) / u);
   }
 
   /** Logické pixely → obrazovka (mierka scény × mierka telefónu). */

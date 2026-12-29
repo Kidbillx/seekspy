@@ -1001,4 +1001,5 @@ body.full .phone:not(.land) .pills.tight .pill.more{padding:0 9px}
 #hGear{min-height:var(--target)}
 .hbar{height:auto;min-height:max(56px,calc(var(--target) + 6px))}
 #meBtn{min-height:var(--target)}
-.barr{min-height:var(--target)}
+/* Vypnutá šípka nesmie brať ťuknutia určené predmetu vedľa nej. */
+.barr:disabled{pointer-events:none}
