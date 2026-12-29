@@ -203,7 +203,7 @@ Extrémne ťažká bonusová téma, v ktorej hráč hľadá veci zo všetkých t
 - Do 20 vecí je všetko na hlavnej strane. Viac vecí sa rozdelí rovnomerne: 30 = 15 + 15, 45 = 15 + 15 + 15, 60 = 20 + 20 + 20.
 - Bubliny pod tabuľou ukazujú vždy len veci zo strany, ktorú hráč práve vidí. Pri prechode na inú stranu sa bubliny vymenia. Keď hráč nájde na strane všetko, tabuľa sa sama posunie na stranu, kde ešte niečo ostalo.
 - Medzi stranami sa posúva potiahnutím prstom alebo myšou, šípkami na okrajoch alebo šípkami na klávesnici. Bodky dole ukazujú, na ktorej strane hráč je.
-- Veľké veci zo scén (napríklad more, uterák, posteľ) nie sú na hlavnej strane. Sú len na bočných stranách, v okrúhlej bubline pri ľavom alebo pravom okraji, najviac 3 na stranu. Pri leveli s jednou stranou sa nepoužijú.
+- Veľké veci zo scén (napríklad more, uterák, posteľ) sa prednostne zobrazujú len na bočných stranách, v okrúhlej bubline pri ľavom alebo pravom okraji, najviac 3 na stranu. Prebytočné sa vymenia za malé veci zo zvyšku tém. Ak malých vecí nie je dosť (napr. level 10 z troch tém), zvyšné veľké výrezy sa vykreslia zmenšené v bežnej mriežke, bez zníženia predpísaného počtu predmetov. Bežné scény a ich zásahové zóny sa nemenia.
 - Nájdená vec zmizne a na jej mieste ostane kriedová fajka ✓. Ťuknutie na prázdnu tabuľu alebo na inú vec je chyba.
 - Lupa posunie tabuľu na stranu s vecou a vec ukáže.
 

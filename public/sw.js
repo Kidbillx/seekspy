@@ -77,7 +77,7 @@ async function admissionSlot() {
       if(delay>30000)return false;
       await wait(delay);
     }
-    nextStart=Date.now()+220;return true;
+    nextStart=Date.now()+275;return true;
   });
   admission=turn.catch(()=>{});return turn;
 }

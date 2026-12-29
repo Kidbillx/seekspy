@@ -20,6 +20,8 @@ export interface MapSpec {
 }
 /** Výška mapy: 10 levelov po STEP px, hore miesto na odmenu, dole na tlačidlo Hrať. */
 export const MAP_STEP = 150, MAP_TOP = 190, MAP_BOTTOM = 150;
+/** Vertikálna vzdialenosť tabuľky odmeny od stredu posledného levelu. */
+export const MAP_REWARD_ABOVE = 138;
 export function mapHeight(count: number, viewH: number) { return Math.max(viewH, MAP_TOP + MAP_BOTTOM + (count - 1) * MAP_STEP); }
 
 /** Vodorovná poloha levelu i (0 = prvý) pre každú šablónu. */
@@ -92,6 +94,13 @@ export function mapScroll(ys: readonly number[], shown: number, viewH: number, H
   const y = ys[Math.max(1, Math.min(ys.length, shown)) - 1] ?? 0;
   const low = clamp((ys[0] ?? 0) + MAP_NODE_BELOW - viewH); // level 1 tesne nad spodným okrajom
   if (y - MAP_NODE_ABOVE >= low) return low;
+  // Pri finále neodrezať vrchnú tabuľku odmeny, ak sa zmestí súčasne
+  // s aktuálnym levelom. Na krátkom displeji ostáva mapa posúvateľná.
+  if (shown >= ys.length - 1) {
+    const minTop = Math.max(0, Math.ceil(y + MAP_NODE_BELOW - viewH));
+    const maxTop = Math.min(max, Math.floor((ys[ys.length - 1] ?? 0) - MAP_REWARD_ABOVE - 12), Math.floor(y - MAP_NODE_ABOVE));
+    if (minTop <= maxTop) return Math.max(minTop, Math.min(maxTop, clamp(y - viewH / 2)));
+  }
   return clamp(y - viewH / 2);
 }
 /** Koľko miesta treba nad stredom levelu (bublina, ťahanie) a pod ním (hviezdičky, maznáčik). */
