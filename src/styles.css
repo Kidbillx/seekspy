@@ -1030,3 +1030,21 @@ body.full .phone:not(.land) .pills.tight .pill.more{padding:0 9px}
 .tut .coach.slim .bub::before{display:none}
 /* Pri prvom vytvorení profilu nie je kam ísť späť. */
 #profBack[hidden]{visibility:hidden}
+
+/* Načítavanie obrázka levelu (namiesto pauzy) */
+.lvload{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:rgba(14,29,59,.45);color:#fff;font:800 22px 'Baloo 2';line-height:1.2;text-align:center;text-shadow:0 2px 0 #0B1A3A}
+.lvload small{font:700 15px Nunito;line-height:1.35}
+.loading .lvload{display:flex}
+.loading .pause{display:none}
+.lvload .spin{width:46px;height:46px;border-radius:50%;border:6px solid rgba(255,255,255,.35);border-top-color:#FFC21A;animation:lvspin 1s linear infinite}
+@keyframes lvspin{to{transform:rotate(1turn)}}
+/* Karta slova vedľa obrázka (mobil naležato, počítač) */
+.wside{position:absolute;z-index:6;height:0;pointer-events:none}
+.wside:empty{display:none}
+.wside .wcard,.wide .wside .wcard{left:0;right:0;top:0;bottom:auto;margin:0 auto;width:fit-content;max-width:100%;transform:translateY(8px)}
+.wside .wcard.on{transform:none}
+.wside .wcard p{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
+.wside .wcard.compact{padding:3px 10px}
+.wside .wcard.compact b{margin-bottom:0}
+.wside .wcard.compact p{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+:is(.phone,.wide):has(.scr.on)>.wside{visibility:hidden}

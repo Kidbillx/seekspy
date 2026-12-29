@@ -561,6 +561,8 @@ export class App {
     }
   }
   private levelFailed(message: string) {
+    // Ďalší level sa spúšťa z okna výsledku; pri zlyhaní nesmie zostať visieť nad mapou.
+    $('over').classList.remove('on');
     this.stopLevel();
     this.show('s-levels');
     this.toast(t(message));
@@ -609,6 +611,7 @@ export class App {
     this.layoutScene(theme);
     this.clearWordCard();
     this.ph.classList.add('paused');
+    this.setLoading(true);
     try { if (plan) {
       await this.board.show(order, plan.pageOf, plan.pages, mainPage(plan.pages), plan.bigOnBoard, {
         onTap: (id, x, y) => { if (this.play === play) this.boardTap(id, x, y); },
@@ -618,6 +621,7 @@ export class App {
     } else await this.view.show(theme, order, (x, y) => { if (this.play === play) this.tapAt(x, y); });
     } catch { if (!signal.aborted && this.play === play) this.levelFailed('offlineNeed'); return; }
     if (signal.aborted || this.play !== play) return;
+    this.setLoading(false);
     this.ph.classList.toggle('paused', this.modalOpen() || document.hidden);
     const intro = $('intro');
     intro.innerHTML = `<span>${t('findN', { n: order.length })}<small>⏱ ${training ? '∞' : timeLimit(level, special) + ' s'}</small></span>`;
@@ -642,6 +646,15 @@ export class App {
     this.save();
     // Only the regular theme actually played; the special challenge can be saved explicitly.
     if(!special&&navigator.onLine&&this.offline.supported&&this.offline.state(themeId)!=='ready')void this.offline.prepare(themeId);
+  }
+
+  private loadT = 0;
+  /** Kým sa sťahuje obrázok, hráč vidí načítavanie, nie pauzu. Hra sa v tom čase nedá odpauzovať. */
+  private setLoading(on: boolean) {
+    clearTimeout(this.loadT);
+    this.ph.classList.toggle('loading', on);
+    const slow = $('lvloadSlow'); slow.hidden = true; slow.textContent = '';
+    if (on) this.loadT = window.setTimeout(() => { slow.textContent = t('loadingSlow'); slow.hidden = false; }, 8000);
   }
 
   private introDelay(signal: AbortSignal) {
@@ -751,6 +764,7 @@ export class App {
   private stopLevel() {
     this.levelStart?.abort(); this.levelStart = null;
     this.tutorialStart?.abort(); this.tutorialStart = null;
+    this.setLoading(false);
     this.ph.classList.remove('halloween-play', 'introing', 'paused');
     $('intro').classList.remove('on');
     $('card').classList.remove('halloween-win', 'christmas-win', 'farm-win', 'seaside-win', 'school-win');
@@ -818,16 +832,23 @@ export class App {
     };
     if (overflows()) P.classList.add('tight');
     while (overflows() && n++ < 3) P.querySelectorAll<HTMLElement>('.pill').forEach(b => { b.style.fontSize = parseFloat(b.style.fontSize) - 1 + 'px'; });
+    if (this.wordCardItem && this.sideBySide()) this.placeWordCard($('wcard'), this.wordCardItem); // slová sa mohli preskupiť
   }
 
   private tapAt(x: number, y: number) {
     const pl = this.play; if (!pl || pl.ended || this.ph.classList.contains('paused') || this.ph.classList.contains('introing') || this.screen) return;
     if (pl.run.locked) return; // trest za chyby: počas odpočtu sa kliky na scénu ignorujú
-    const k = Number($('scene').dataset.k) || 1, pad = 6 / k;
-    const target = (ids: string[]) => ids.flatMap(id => { const it = pl.items.get(id)!; return [it.box, ...(it.alts ?? [])].map((b, i) => ({ id, alt: i > 0, box: [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad] as const })); });
-    const id = hitTest(x, y, target(pl.run.shown), 36 / k) ?? hitTest(x, y, target(pl.run.found));
+    const id = this.shownAt(x, y) ?? hitTest(x, y, this.targets(pl.run.found));
     this.processTap(id, x, y);
   }
+
+  private sceneK() { return Number($('scene').dataset.k) || 1; }
+  private targets(ids: string[]) {
+    const pl = this.play!, pad = 6 / this.sceneK();
+    return ids.flatMap(id => { const it = pl.items.get(id)!; return [it.box, ...(it.alts ?? [])].map((b, i) => ({ id, alt: i > 0, box: [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad] as const })); });
+  }
+  /** Hľadaný predmet (z bublín) na danom mieste obrázka. */
+  private shownAt(x: number, y: number) { return hitTest(x, y, this.targets(this.play!.run.shown), 36 / this.sceneK()); }
 
   private processTap(id: string | null, x: number, y: number) {
     const pl = this.play!;
@@ -859,11 +880,29 @@ export class App {
     el.classList.toggle('single', !rows);
     this.wordCardItem = it;
     el.setAttribute('role', 'button'); el.setAttribute('aria-label', `${t('repeatWord')}: ${this.label(it)}`);
-    el.onclick = e => { e.stopPropagation(); this.say(it); };
+    el.onclick = e => { e.stopPropagation(); if (!this.tapUnderCard(e)) this.say(it); };
     this.placeWordCard(el, it);
     el.inert = false; el.removeAttribute('aria-hidden');
     el.classList.add('on');
     clearTimeout(this.wcT); this.wcT = window.setTimeout(() => this.hideWordCard(), 2200);
+  }
+  /** Karta nesmie blokovať hľadanie: ak je pod prstom hľadaný predmet, ťuk patrí jemu. Inak karta zopakuje slovo. */
+  private tapUnderCard(e: MouseEvent): boolean {
+    const pl = this.play;
+    if (!pl || pl.ended || pl.run.locked || e.detail === 0 || $('wcard').parentElement !== $('scene')) return false;
+    if (pl.entry.special) {
+      const id = document.elementsFromPoint(e.clientX, e.clientY).map(n => n.closest<HTMLElement>('#board [data-id]')).find(n => n)?.dataset.id;
+      const item = id ? pl.items.get(id) : undefined;
+      if (!item || !pl.run.shown.some(s => s === id || sameWord(item, pl.items.get(s)!, this.p.wordLang)) || pl.run.found.includes(item.id)) return false;
+      const r = $('board').getBoundingClientRect(), u = r.height / PAGE_H;
+      this.boardTap(item.id, (e.clientX - r.left) / u, (e.clientY - r.top) / u);
+      return true;
+    }
+    const c = $('game').querySelector('canvas')?.getBoundingClientRect(); if (!c?.width) return false;
+    const x = (e.clientX - c.left) * pl.theme.w / c.width, y = (e.clientY - c.top) * pl.theme.h / c.height;
+    if (!this.shownAt(x, y)) return false;
+    this.tapAt(x, y);
+    return true;
   }
   private wcT = 0;
   private wordCardItem: ThemeItem | null = null;
@@ -876,6 +915,8 @@ export class App {
   }
   /** Karta slova leží vždy celá vo vnútri scény: na tej polovici, kde nie je nájdený predmet (nezakrýva ho a neorezáva sa o okraj). */
   private placeWordCard(el: HTMLElement, it: ThemeItem) {
+    if (this.placeCardAside(el)) return;
+    if (el.parentElement !== $('scene')) $('scene').appendChild(el);
     // karta je potomok scény (orezáva ju jej okraj), preto sa rozmery berú z vnútra scény, bez mierky okna
     const sc = $('scene'), pl = this.play, w = sc.clientWidth, h = sc.clientHeight, gap = 8;
     const cw = Math.max(0, w - 2 * gap - 4), chMax = Math.max(0, h - 2 * gap);
@@ -887,6 +928,19 @@ export class App {
     const y = lower ? gap : h - ch - gap;
     el.style.bottom = 'auto';
     el.style.top = Math.min(Math.max(gap, y), Math.max(gap, h - ch - gap)) + 'px';
+  }
+
+  /** Naležato a na počítači patrí karta na voľné miesto pod slovami, aby nezakrývala obrázok. Ak sa nezmestí, ostane v scéne. */
+  private placeCardAside(el: HTMLElement): boolean {
+    if (!this.sideBySide()) return false;
+    const P = $('pills'), side = $('wside');
+    const bottom = Math.max(P.offsetTop, ...[...P.querySelectorAll<HTMLElement>('.pill')].map(b => b.offsetTop + b.offsetHeight));
+    const top = bottom + 7, free = this.ph.offsetHeight - top - 7;
+    side.style.cssText = `left:${P.offsetLeft}px;top:${top}px;width:${P.offsetWidth}px`;
+    if (el.parentElement !== side) side.appendChild(el);
+    el.classList.remove('compact'); el.style.cssText = '';
+    if (el.offsetHeight > free) el.classList.add('compact');
+    return el.offsetHeight <= free;
   }
 
   /** Povie slovo v jazyku slovíčok (výslovnosť sa dá opakovať ťuknutím na kartu, na slovo v zozname aj po leveli). */
@@ -1016,7 +1070,7 @@ export class App {
     const pl = this.play;
     if (!pl || pl.ended) { this.ph.classList.toggle('paused', false); return; }
     const now = performance.now();
-    const paused = on || document.hidden || !!this.screen || this.modalOpen();
+    const paused = on || this.ph.classList.contains('loading') || document.hidden || !!this.screen || this.modalOpen();
     if (paused) pl.run.pause(now); else pl.run.resume(now);
     this.ph.classList.toggle('paused', paused);
     if (!silent) sfx.tap();

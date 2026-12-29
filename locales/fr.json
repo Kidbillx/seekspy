@@ -243,6 +243,8 @@
   "offlineThemeReady": "Thème prêt hors ligne",
   "offlineThemeNotReady": "Thème pas encore enregistré hors ligne",
   "offlineSaveTheme": "Enregistrer le thème pour jouer hors ligne",
+  "loadingPic": "Chargement de l'image…",
+  "loadingSlow": "La connexion est lente, encore un instant. La flèche en haut permet de revenir.",
   "offlineNeed": "Ce thème est indisponible. Connecte-toi à Internet et réessaie.",
   "updateGame": "Mettre à jour le jeu",
   "keyboardScene": "Scène de jeu : flèches pour viser, Maj pour les petits pas, Entrée ou Espace pour choisir",
