@@ -16,14 +16,24 @@ RewriteRule ^ https://ultraseek.eu%{REQUEST_URI} [L,R=301]
 </IfModule>
 
 # UltraSeek 3.1 — PRIPOJIŤ k existujúcemu web/.htaccess, nie ho nahradiť.
-# HSTS najprv len 5 minút, bez includeSubDomains a bez preload.
+# HSTS po overeni TLS a presmerovani: 24 hodin, bez includeSubDomains a preload.
 <IfModule mod_headers.c>
-  Header always set Strict-Transport-Security "max-age=300" "expr=%{HTTPS} == 'on' || req('X-Forwarded-Proto') == 'https'"
+  Header always set Strict-Transport-Security "max-age=86400" "expr=%{HTTPS} == 'on' || req('X-Forwarded-Proto') == 'https'"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   <FilesMatch "\.(html|js)$">
     Header always set Content-Security-Policy "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'sha256-iPCq9VYMkmvdC5UMNaScNt3/wiOH6KmxJPuVDMsDGnw=' 'sha256-6WZN2a1RarWZ3MbU+W0W9uMThpEDC1O6EYE9+47TzdY='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; frame-src 'self'; manifest-src 'self'"
+  </FilesMatch>
+</IfModule>
+
+# UltraSeek 5: revalidate mutable landing pages and deny legacy backup copies.
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache, must-revalidate" "expr=%{REQUEST_URI} =~ m#^/(?:index\.html|privacy\.html|robots\.txt|sitemap\.xml)?$#"
+</IfModule>
+<IfModule mod_authz_core.c>
+  <FilesMatch "(?i)\.bak$">
+    Require all denied
   </FilesMatch>
 </IfModule>
