@@ -592,9 +592,9 @@ export class App {
     this.show(null);
     playMusic(entry.music);
     this.ph.classList.toggle('sp', special);
+    this.ph.classList.toggle('sp-many', special && bub >= 5);
     this.ph.classList.toggle('halloween-play', entry.id === 'halloween');
     this.paintLevelTitle();
-    this.layoutScene(theme);
     $('over').classList.remove('on');
     $('prog').innerHTML = order.map(() => '<i></i>').join('');
     $('timer').classList.remove('low');
@@ -605,6 +605,8 @@ export class App {
     this.drawPills();
     this.paintTime();
     this.paintCount();
+    // Až po mincách, názve a slovách: ich šírka môže zalomiť hornú lištu a posunúť obrázok aj zoznam.
+    this.layoutScene(theme);
     this.clearWordCard();
     this.ph.classList.add('paused');
     try { if (plan) {
@@ -803,7 +805,14 @@ export class App {
       return `<button class="btn pill" data-id="${id}" style="font-size:${fsize(w)}px"><span class="th" style="background-image:url(${it.cut.src}),radial-gradient(circle at 35% 30%,#fff,#CFE6FF)"></span><span class="lbl">${esc(w)}</span></button>`;
     }).join('') + this.moreTile(pl);
     const P = $('pills'); let n = 0;
-    while (P.scrollHeight > P.clientHeight + 2 && n++ < 2) P.querySelectorAll<HTMLElement>('.pill').forEach(b => { b.style.fontSize = parseFloat(b.style.fontSize) - 1 + 'px'; });
+    P.classList.remove('tight');
+    // Obsah je v strede zoznamu, takže môže pretekať aj hore: porovnáva sa poloha bublín, nie scrollHeight.
+    const overflows = () => {
+      const pills = [...P.querySelectorAll<HTMLElement>('.pill')], top = P.offsetTop - 4, bottom = P.offsetTop + P.offsetHeight + 4;
+      return pills.some(b => b.offsetTop < top || b.offsetTop + b.offsetHeight > bottom);
+    };
+    if (overflows()) P.classList.add('tight');
+    while (overflows() && n++ < 3) P.querySelectorAll<HTMLElement>('.pill').forEach(b => { b.style.fontSize = parseFloat(b.style.fontSize) - 1 + 'px'; });
   }
 
   private tapAt(x: number, y: number) {

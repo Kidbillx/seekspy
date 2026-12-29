@@ -976,3 +976,29 @@ body.full .phone.land .pills .pill.more{
   body.full .phone.land .pills .pill[data-id]{font-size:clamp(13px,2.35vw,16px)!important;padding-left:40px;padding-right:4px}
   body.full .phone.land .pills .pill[data-id] .th{left:1px}
 }
+
+/* ---- QA 4: Veľká výzva na malom mobile, panel na počítači, dotykové plochy ---- */
+/* 5–6 slov a dlaždica „+N“ potrebujú tri riadky; tabuľa sa podľa toho zmenší (layoutScene meria túto výšku). */
+body.full .phone.sp-many:not(.land) .pills{height:146px}
+/* Poistka pre najdlhšie slová: užšie bubliny, keď sa zoznam nezmestí ani s menším písmom. */
+body.full .phone:not(.land) .pills.tight{gap:0 4px;padding-inline:4px}
+body.full .phone:not(.land) .pills.tight .pill{height:40px;margin-top:5px;padding:0 7px 0 27px}
+body.full .phone:not(.land) .pills.tight .pill .th{width:29px;height:29px;left:-4px;top:-5px}
+body.full .phone:not(.land) .pills.tight .pill.more{padding:0 9px}
+
+/* Čas, počítadlo a pomôcky sa nikdy nezalomia ani neprekryjú. */
+.phone .mid :is(.timer,.cnt,.tplus){white-space:nowrap}
+.phone .mid :is(.timer,.cnt,.tplus,.shb,.mag){flex:none}
+.wide .mid{padding-inline:12px}
+.wide .mid .timer{padding-right:10px;gap:5px}
+.wide .mid .boosts{margin-inline:6px;gap:6px}
+.wide .mid .cnt{min-width:52px;padding:0 7px;font-size:17px}
+.wide .mid .tplus{padding:0 5px;font-size:15px}
+
+/* Najmenej 44 skutočných px aj na zmenšenom mobile. */
+.phone :is(#hlangs .hl,#profOk,#playBtn,#leaveStay,#cfYes,#bonusOk,#tmore,#card .btn,#card .lnk,.tut .nx,.tut .skip){min-height:var(--target)}
+.phone :is(#hGear,.tut .nx,.tut .skip){min-width:var(--target)}
+#hGear{min-height:var(--target)}
+.hbar{height:auto;min-height:max(56px,calc(var(--target) + 6px))}
+#meBtn{min-height:var(--target)}
+.barr{min-height:var(--target)}
