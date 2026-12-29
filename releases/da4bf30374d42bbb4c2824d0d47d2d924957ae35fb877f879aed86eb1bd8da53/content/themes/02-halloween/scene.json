@@ -1,0 +1,728 @@
+{
+ "id": "halloween",
+ "image": "img/scenes/halloween.webp",
+ "w": 1086,
+ "h": 1448,
+ "items": [
+  {
+   "id": "halloween-tekvica",
+   "box": [
+    335,
+    790,
+    490,
+    930
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/tekvica.webp",
+    "rect": [
+     315,
+     770,
+     510,
+     950
+    ],
+    "alphaBox": [
+     19,
+     19,
+     174,
+     157,
+     195,
+     180
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/tekvica.webp",
+    "rect": [
+     305,
+     760,
+     520,
+     966
+    ]
+   }
+  },
+  {
+   "id": "halloween-maska",
+   "box": [
+    85,
+    1185,
+    283,
+    1285
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/maska.webp",
+    "rect": [
+     65,
+     1165,
+     303,
+     1305
+    ],
+    "alphaBox": [
+     18,
+     13,
+     218,
+     119,
+     238,
+     140
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/maska.webp",
+    "rect": [
+     55,
+     1155,
+     313,
+     1321
+    ]
+   }
+  },
+  {
+   "id": "halloween-kostym",
+   "box": [
+    730,
+    368,
+    875,
+    578
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/kostym.webp",
+    "rect": [
+     710,
+     348,
+     895,
+     598
+    ],
+    "alphaBox": [
+     24,
+     26,
+     163,
+     230,
+     185,
+     250
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/kostym.webp",
+    "rect": [
+     700,
+     338,
+     905,
+     614
+    ]
+   }
+  },
+  {
+   "id": "halloween-klobuk",
+   "box": [
+    14,
+    735,
+    172,
+    893
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/klobuk.webp",
+    "rect": [
+     0,
+     715,
+     192,
+     913
+    ],
+    "alphaBox": [
+     37,
+     22,
+     164,
+     145,
+     192,
+     198
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/klobuk.webp",
+    "rect": [
+     0,
+     705,
+     202,
+     929
+    ]
+   }
+  },
+  {
+   "id": "halloween-metla",
+   "box": [
+    598,
+    470,
+    690,
+    785
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/metla.webp",
+    "rect": [
+     578,
+     450,
+     710,
+     805
+    ],
+    "alphaBox": [
+     13,
+     197,
+     105,
+     342,
+     132,
+     355
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/metla.webp",
+    "rect": [
+     568,
+     440,
+     720,
+     821
+    ]
+   }
+  },
+  {
+   "id": "halloween-duch",
+   "box": [
+    135,
+    660,
+    282,
+    812
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/duch.webp",
+    "rect": [
+     115,
+     640,
+     302,
+     832
+    ],
+    "alphaBox": [
+     21,
+     21,
+     169,
+     172,
+     187,
+     192
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/duch.webp",
+    "rect": [
+     105,
+     630,
+     312,
+     848
+    ]
+   }
+  },
+  {
+   "id": "halloween-netopier",
+   "box": [
+    365,
+    165,
+    540,
+    240
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/netopier.webp",
+    "rect": [
+     345,
+     145,
+     560,
+     260
+    ],
+    "alphaBox": [
+     21,
+     18,
+     195,
+     97,
+     215,
+     115
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/netopier.webp",
+    "rect": [
+     335,
+     135,
+     570,
+     276
+    ]
+   }
+  },
+  {
+   "id": "halloween-pavuk",
+   "box": [
+    548,
+    938,
+    680,
+    1014
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/pavuk.webp",
+    "rect": [
+     528,
+     918,
+     700,
+     1034
+    ],
+    "alphaBox": [
+     21,
+     22,
+     152,
+     91,
+     172,
+     116
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/pavuk.webp",
+    "rect": [
+     518,
+     908,
+     710,
+     1050
+    ]
+   }
+  },
+  {
+   "id": "halloween-pavucina",
+   "box": [
+    360,
+    418,
+    515,
+    545
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/pavucina.webp",
+    "rect": [
+     340,
+     398,
+     535,
+     565
+    ],
+    "alphaBox": [
+     20,
+     20,
+     175,
+     147,
+     195,
+     167
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/pavucina.webp",
+    "rect": [
+     330,
+     388,
+     545,
+     581
+    ]
+   }
+  },
+  {
+   "id": "halloween-cierna-macka",
+   "box": [
+    140,
+    925,
+    320,
+    1147
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/cierna-macka.webp",
+    "rect": [
+     120,
+     905,
+     340,
+     1167
+    ],
+    "alphaBox": [
+     21,
+     20,
+     194,
+     243,
+     220,
+     262
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/cierna-macka.webp",
+    "rect": [
+     110,
+     895,
+     350,
+     1183
+    ]
+   }
+  },
+  {
+   "id": "halloween-sladkost",
+   "box": [
+    464,
+    1135,
+    590,
+    1193
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/sladkost.webp",
+    "rect": [
+     444,
+     1115,
+     610,
+     1213
+    ],
+    "alphaBox": [
+     23,
+     20,
+     145,
+     78,
+     166,
+     98
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/sladkost.webp",
+    "rect": [
+     434,
+     1105,
+     620,
+     1229
+    ]
+   }
+  },
+  {
+   "id": "halloween-vedro",
+   "box": [
+    715,
+    1040,
+    860,
+    1228
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/vedro.webp",
+    "rect": [
+     695,
+     1020,
+     880,
+     1248
+    ],
+    "alphaBox": [
+     20,
+     59,
+     164,
+     207,
+     185,
+     228
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/vedro.webp",
+    "rect": [
+     685,
+     1010,
+     890,
+     1264
+    ]
+   }
+  },
+  {
+   "id": "halloween-sviecka",
+   "box": [
+    963,
+    448,
+    1005,
+    505
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/sviecka.webp",
+    "rect": [
+     943,
+     428,
+     1025,
+     525
+    ],
+    "alphaBox": [
+     25,
+     28,
+     59,
+     83,
+     82,
+     97
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/sviecka.webp",
+    "rect": [
+     933,
+     418,
+     1035,
+     541
+    ]
+   }
+  },
+  {
+   "id": "halloween-mesiac",
+   "box": [
+    190,
+    55,
+    412,
+    280
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/mesiac.webp",
+    "rect": [
+     170,
+     35,
+     432,
+     300
+    ],
+    "alphaBox": [
+     21,
+     16,
+     249,
+     225,
+     262,
+     265
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/mesiac.webp",
+    "rect": [
+     160,
+     25,
+     442,
+     316
+    ]
+   }
+  },
+  {
+   "id": "halloween-hviezda",
+   "box": [
+    465,
+    30,
+    525,
+    85
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/hviezda.webp",
+    "rect": [
+     445,
+     10,
+     545,
+     105
+    ],
+    "alphaBox": [
+     22,
+     31,
+     87,
+     82,
+     100,
+     95
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/hviezda.webp",
+    "rect": [
+     435,
+     0,
+     555,
+     121
+    ]
+   }
+  },
+  {
+   "id": "halloween-carodejnica",
+   "box": [
+    855,
+    522,
+    996,
+    690
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/carodejnica.webp",
+    "rect": [
+     835,
+     502,
+     1016,
+     710
+    ],
+    "alphaBox": [
+     23,
+     24,
+     157,
+     194,
+     181,
+     208
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/carodejnica.webp",
+    "rect": [
+     825,
+     492,
+     1026,
+     726
+    ]
+   }
+  },
+  {
+   "id": "halloween-kostra",
+   "box": [
+    50,
+    290,
+    170,
+    605
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/kostra.webp",
+    "rect": [
+     30,
+     270,
+     190,
+     625
+    ],
+    "alphaBox": [
+     23,
+     13,
+     134,
+     330,
+     160,
+     355
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/kostra.webp",
+    "rect": [
+     20,
+     260,
+     200,
+     641
+    ]
+   }
+  },
+  {
+   "id": "halloween-prisera",
+   "box": [
+    872,
+    700,
+    1050,
+    870
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/prisera.webp",
+    "rect": [
+     852,
+     680,
+     1070,
+     890
+    ],
+    "alphaBox": [
+     22,
+     26,
+     199,
+     191,
+     218,
+     210
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/prisera.webp",
+    "rect": [
+     842,
+     670,
+     1080,
+     906
+    ]
+   }
+  },
+  {
+   "id": "halloween-plast",
+   "box": [
+    188,
+    440,
+    345,
+    660
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/plast.webp",
+    "rect": [
+     168,
+     420,
+     365,
+     680
+    ],
+    "alphaBox": [
+     23,
+     25,
+     177,
+     239,
+     197,
+     260
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/plast.webp",
+    "rect": [
+     158,
+     410,
+     375,
+     696
+    ]
+   }
+  },
+  {
+   "id": "halloween-lampas",
+   "box": [
+    548,
+    272,
+    642,
+    430
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/halloween/lampas.webp",
+    "rect": [
+     528,
+     252,
+     662,
+     450
+    ],
+    "alphaBox": [
+     22,
+     22,
+     121,
+     185,
+     134,
+     198
+    ]
+   },
+   "patch": {
+    "src": "img/patches/halloween/lampas.webp",
+    "rect": [
+     518,
+     242,
+     672,
+     466
+    ]
+   }
+  }
+ ]
+}
