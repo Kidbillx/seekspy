@@ -1,9 +1,12 @@
 import { resource } from './release';
+import { MusicLoop } from './music-loop';
 /** Zvuky: efekty (syntetizované), hudba tém (MP3 slučka) a výslovnosť slov (nahraté MP3). */
 import type { Settings, Lang, Voice } from './save/profile';
 
 let ac: AudioContext | null = null;
 let musicGain: GainNode | null = null;
+let music: MusicLoop | null = null;
+let wantMusic = '';
 let settings: Settings;
 
 export function initAudio(s: Settings) {
@@ -21,7 +24,15 @@ function ctx(): AudioContext {
     musicGain = ac.createGain();
     musicGain.gain.value = vol('music') * 0.5;
     musicGain.connect(ac.destination);
-    if (wantMusic) playMusic(wantMusic);
+    const audio = ac;
+    music = new MusicLoop(audio, musicGain, async (url, signal) => {
+      const response = await fetch(resource(url), { signal });
+      if (!response.ok) throw new Error('Music unavailable');
+      const bytes = await response.arrayBuffer();
+      if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
+      return audio.decodeAudioData(bytes);
+    });
+    if (wantMusic) music.choose(wantMusic);
   }
   return ac;
 }
@@ -68,37 +79,10 @@ export const sfx = {
 export function buzz(ms: number) { if (settings.vibration && navigator.vibrate) navigator.vibrate(ms); }
 
 /* ---- hudba ---- */
-const buffers = new Map<string, Promise<AudioBuffer | null>>();
-let current: { src: AudioBufferSourceNode; gain: GainNode } | null = null;
-let currentUrl = '';
-let wantMusic = '';
-
-function loadBuffer(url: string) {
-  let p = buffers.get(url);
-  if (!p) {
-    p = fetch(resource(url)).then(r => r.arrayBuffer()).then(b => new Promise<AudioBuffer>((ok, no) => ctx().decodeAudioData(b, ok, no))).catch(() => null);
-    buffers.set(url, p);
-  }
-  return p;
-}
-
 /** Plynulo prepne hudbu na inú skladbu (slučka bez medzery). */
 export function playMusic(url: string) {
   wantMusic = url;
-  if (!ac || url === currentUrl) return;
-  currentUrl = url;
-  const old = current; current = null;
-  if (old) { old.gain.gain.setTargetAtTime(0, ac.currentTime, 0.25); setTimeout(() => { try { old.src.stop(); } catch { /* už stojí */ } }, 1500); }
-  loadBuffer(url).then(buf => {
-    if (!buf || !ac || !musicGain || currentUrl !== url) return;
-    const src = ac.createBufferSource(), gain = ac.createGain();
-    src.buffer = buf; src.loop = true;
-    gain.gain.setValueAtTime(0, ac.currentTime);
-    gain.gain.linearRampToValueAtTime(1, ac.currentTime + 0.8);
-    src.connect(gain).connect(musicGain);
-    src.start();
-    current = { src, gain };
-  });
+  music?.choose(url);
 }
 
 /* ---- výslovnosť ---- */
