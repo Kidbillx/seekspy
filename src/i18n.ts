@@ -19,9 +19,15 @@ export function t(key: string, vars: Record<string, string | number> = {}): stri
   return s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
 }
 
+/** Dynamické názvy ovládacích prvkov aktualizujeme iba pri skutočnej zmene textu. */
+export function setAriaLabel(node: HTMLElement, key: string, vars: Record<string, string | number> = {}) {
+  const name = t(key, vars);
+  if (node.getAttribute('aria-label') !== name) node.setAttribute('aria-label', name);
+}
+
 /** Prepíše všetky prvky s atribútom data-i. */
 export function applyI18n(root: ParentNode = document) {
   root.querySelectorAll<HTMLElement>('[data-i]').forEach(n => { n.textContent = t(n.dataset.i!); });
-  root.querySelectorAll<HTMLElement>('[data-ia]').forEach(n => { n.setAttribute('aria-label', t(n.dataset.ia!)); });
+  root.querySelectorAll<HTMLElement>('[data-ia]').forEach(n => { setAriaLabel(n, n.dataset.ia!); });
   root.querySelectorAll<HTMLElement>('[data-it]').forEach(n => { n.setAttribute('title', t(n.dataset.it!)); });
 }

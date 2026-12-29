@@ -4,7 +4,7 @@ import { resource } from './release';
 /** Ovládanie obrazoviek a priebehu hry. Pravidlá sú v src/logic, obrázok levelu v src/game. */
 import { loadTheme, type Catalog, type Theme, type ThemeEntry, type ThemeItem } from './content';
 import { atlasMap, paintAtlas } from './atlasMaps';
-import { t, setLang, applyI18n, LANG_NAMES } from './i18n';
+import { t, setLang, applyI18n, setAriaLabel, LANG_NAMES } from './i18n';
 import { sfx, buzz, playMusic, sayWord, refreshVolumes, vol, setAudioHidden } from './audio';
 import { SceneView } from './game/SceneView';
 import { BoardView, PAGE_W, PAGE_H } from './game/BoardView';
@@ -373,6 +373,7 @@ export class App {
       const a = this.avatar(this.p.avatar);
       $('meAv').innerHTML = this.avImg(a.id); $('meAv').style.background = a.color;
       $('meNick').textContent = this.p.nick;
+      setAriaLabel($('meBtn'), 'ariaProfileNamed', { n: this.p.nick });
       $('meStars').lastChild!.textContent = String(totalStars(this.p.progress));
       $('hCoins').textContent = String(this.p.progress.coins);
       $('lupyN').textContent = String(this.p.progress.magnifiers);
@@ -744,6 +745,7 @@ export class App {
     if (this.play) { clearInterval(this.play.timer); this.play = null; }
     // Mimo hry nesmú v strome prístupnosti zostať staré hodnoty z posledného levelu.
     for (const id of ['tsec', 'cnt', 'pills', 'subs', 'prog']) $(id).textContent = '';
+    setAriaLabel($('timer'), 'ariaPause');
     this.view.destroy();
     this.board.destroy();
   }
@@ -758,7 +760,9 @@ export class App {
   private paintTime() {
     const pl = this.play; if (!pl) return;
     const r = pl.run, left = r.timeLeft;
-    $('tsec').textContent = r.untimed ? '∞' : left + ' s';
+    const timeLabel = r.untimed ? '∞' : left + ' s';
+    if ($('tsec').textContent !== timeLabel) $('tsec').textContent = timeLabel;
+    setAriaLabel($('timer'), 'ariaPauseTime', { s: timeLabel });
     $('timer').classList.toggle('low', !r.untimed && left <= 10);
     const inv = this.p.inventory, haveTime = !pl.training && !r.extraTimeUsed && (inv.time ?? 0) > 0;
     $('tplus').classList.toggle('on', haveTime || r.canExtraTime);
@@ -772,8 +776,10 @@ export class App {
     $('magn').textContent = String(m);
     $('magn').style.display = pl?.run.magnifierUsed || pl?.training ? 'none' : '';
     $('mag').classList.toggle('used', !!pl?.run.magnifierUsed || (m <= 0 && !pl?.training));
-    const lupaTip = pl?.run.magnifierUsed ? t('oneLupa') : t('ariaLupa');
-    $('mag').title = pl?.run.magnifierUsed ? lupaTip : ''; $('mag').setAttribute('aria-label', lupaTip);
+    // Údaj o počte je súčasťou mena len vtedy, keď ho naozaj vidieť.
+    const used = !!pl?.run.magnifierUsed;
+    $('mag').title = used ? t('oneLupa') : '';
+    setAriaLabel($('mag'), used ? 'oneLupa' : pl?.training ? 'ariaLupa' : 'ariaLupaCount', { n: m });
   }
 
   /** Dlaždica „ešte N“: v zozname je menej vecí ako cieľ levelu, ostatné pribudnú po nájdení. */
@@ -1042,7 +1048,7 @@ export class App {
     setLang(l); applyI18n(this.ph); this.paintSettings(); this.save();
     if (this.screen) this.render(this.screen);
     this.paintOffline();
-    if (this.play) { this.paintLevelTitle(); this.layoutScene(this.play.theme); }
+    if (this.play) { this.paintLevelTitle(); this.paintTime(); this.paintMag(); this.layoutScene(this.play.theme); }
   }
 
   private paintLevelTitle() {
