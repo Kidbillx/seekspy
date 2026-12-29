@@ -240,5 +240,7 @@
   "offlineThemeNotReady": "Theme not yet saved offline",
   "offlineSaveTheme": "Save theme for offline play",
   "offlineNeed": "This theme is unavailable. Connect to the internet and try again.",
-  "updateGame": "Update game"
+  "updateGame": "Update game",
+  "keyboardScene": "Game scene: use arrows to aim, Shift for smaller steps, Enter or Space to select",
+  "loadError": "UltraSeek could not load. Please reload the page."
 }

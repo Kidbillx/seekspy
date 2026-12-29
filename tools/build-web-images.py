@@ -1,5 +1,7 @@
-"""Zmenší grafiku z art/ do web/img/ pre informačný web (WebP)."""
+"""Zmenší aktuálne herné scény a grafiku z art/ do web/img/ (WebP)."""
 from pathlib import Path
+from hashlib import sha256
+import re
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,8 +26,27 @@ def find(folder, name):
     return next((ROOT / "art" / folder).glob(name + ".*"))
 
 
+# Refresh existing landing image references, keeping the CSS/JS and gallery
+# controls untouched. A versioned URL also bypasses yesterday's browser cache.
+html_file = ROOT / "web/index.html"
+html = html_file.read_text()
 for s in SCENES:
-    save(find("scenes", s), OUT / "scenes" / f"{s}.webp", 540)
+    dst = OUT / "scenes" / f"{s}.webp"
+    save(ROOT / "public/img/scenes" / f"{s}.webp", dst, 540)
+    with Image.open(dst) as im:
+        w, h = im.size
+    version = sha256(dst.read_bytes()).hexdigest()[:12]
+    def update_tag(match):
+        tag = match[0]
+        tag = re.sub(r'(src="img/scenes/[^"?]+)(?:\?rev=[a-f0-9]+)?"',
+                     lambda m: f'{m[1]}?rev={version}"', tag)
+        tag = re.sub(r'width="\d+"', f'width="{w}"', tag)
+        tag = re.sub(r'height="\d+"', f'height="{h}"', tag)
+        return tag
+    html, updated = re.subn(rf'<img\b[^>]*src="img/scenes/{re.escape(s)}\.webp(?:\?rev=[a-f0-9]+)?"[^>]*>', update_tag, html)
+    if updated != 1:
+        raise ValueError(f"Očakávaný presne jeden obrázok galérie: {s} ({updated})")
+html_file.write_text(html)
 for p in PETS:
     im = Image.open(find("pets", p))
     im = im.crop(im.getbbox())

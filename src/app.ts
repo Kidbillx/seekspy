@@ -1,15 +1,17 @@
+import { gameHistory, watchGameFocus, keyboardScene } from './uiInteractions';
 import { OfflineSupport } from './offline';
 import { resource } from './release';
 /** Ovládanie obrazoviek a priebehu hry. Pravidlá sú v src/logic, obrázok levelu v src/game. */
 import { loadTheme, type Catalog, type Theme, type ThemeEntry, type ThemeItem } from './content';
 import { atlasMap, paintAtlas } from './atlasMaps';
 import { t, setLang, applyI18n, LANG_NAMES } from './i18n';
-import { sfx, buzz, playMusic, sayWord, refreshVolumes, vol } from './audio';
+import { sfx, buzz, playMusic, sayWord, refreshVolumes, vol, setAudioHidden } from './audio';
 import { SceneView } from './game/SceneView';
 import { BoardView, PAGE_W, PAGE_H } from './game/BoardView';
 import { planBoard, mainPage } from './logic/board';
 import { LevelRun } from './logic/level';
 import { hitTest } from './logic/hit';
+import { sameWord } from './logic/ambiguity';
 import { runTutorial } from './tutorial';
 import { checkNick } from './logic/nick';
 import { bubbleTranslations } from './logic/wordcard';
@@ -41,11 +43,14 @@ export class App {
   private board = new BoardView($('board'), $('scene'));
   private play: Play | null = null;
   private screen: string | null = null;
+  private armBack = gameHistory(() => this.goBack(), () => !!this.play || (this.screen !== null && this.screen !== 's-home' && (this.screen !== 's-profile' || !!this.profile)));
   private themeId = '';
   private cardObserver: IntersectionObserver | null = null;
   private draftNick = '';
   private draftAvatar = '';
-  private startingLevel = false;
+  private levelStart: AbortController | null = null;
+  private get startingLevel() { return this.levelStart !== null; }
+  private tutorialStart: AbortController | null = null;
   private offline = new OfflineSupport(() => this.paintOffline());
   private themeCheck = 0;
   constructor(private cat: Catalog, private profile: Profile | null, private settings: Settings, private store: KV, private migrationCatalog: MigrationCatalog) {
@@ -54,8 +59,13 @@ export class App {
     addEventListener('resize', () => this.fit());
     window.visualViewport?.addEventListener('resize', () => this.fit());
     this.watchInert();
-    document.addEventListener('visibilitychange', () => { if (document.hidden) { this.pause(true); this.save(); } });
-    addEventListener('pagehide', () => this.save());
+    setAudioHidden(document.hidden);
+    document.addEventListener('visibilitychange', () => {
+      setAudioHidden(document.hidden);
+      if (document.hidden) { this.pause(true, true); this.save(); }
+    });
+    addEventListener('pagehide', () => { setAudioHidden(true); this.save(); });
+    addEventListener('pageshow', () => setAudioHidden(document.hidden));
     if (profile) {
       setLang(profile.uiLang);
       $('hello').classList.remove('on');
@@ -89,11 +99,16 @@ export class App {
     const ready=state==='ready'&&states.length>0&&states.every(s=>s==='ready');
     const saving=state==='saving'||states.includes('saving');
     $('themeOfflineText').textContent=t(ready?'offlineThemeReady':saving?'offlineSaving':'offlineThemeNotReady');
+    $('themeOffline').title=$('themeOfflineText').textContent!;
+    $('themeOffline').dataset.state=ready?'ready':saving?'saving':'notready';
     $('saveThemeOffline').hidden=ready||saving||!navigator.onLine;
     $('saveThemeOffline').textContent=t('offlineSaveTheme');
+    $('saveThemeOffline').setAttribute('aria-label',t('offlineSaveTheme'));
+    $('saveThemeOffline').title=t('offlineSaveTheme');
     for(const id of ['updateHome','updateMap']){
       $(id).hidden=!this.offline.latest||!navigator.onLine;
       $(id).textContent=t('updateGame');
+      $(id).setAttribute('aria-label',t('updateGame')); $(id).title=t('updateGame');
     }
   }
   private async refreshThemeOffline() {
@@ -195,6 +210,7 @@ export class App {
       s = Math.min(w / 390, h / 700, w < 600 ? 9 : 1.2);
       pw = w / s; phh = h / s;
     } else s = Math.min((w - m) / 390, (h - 24) / 844);
+    const layoutChanged = this.ph.classList.contains('wide') !== wide || this.ph.classList.contains('land') !== land;
     this.ph.classList.toggle('wide', wide);
     this.ph.classList.toggle('land', land);
     if (!land) this.ph.style.removeProperty('--scw');
@@ -206,15 +222,21 @@ export class App {
     document.body.classList.toggle('land', land);
     if (this.play) {
       this.layoutScene(this.play.theme);
-      if (this.wordCardItem && $('wcard').classList.contains('on')) this.placeWordCard($('wcard'), this.wordCardItem);
+      if (this.wordCardItem && $('wcard').classList.contains('on')) {
+        this.placeWordCard($('wcard'), this.wordCardItem);
+        // Keep the new word readable when the player rotates the screen midway through its display.
+        if (layoutChanged) { clearTimeout(this.wcT); this.wcT = window.setTimeout(() => this.hideWordCard(), 2200); }
+      }
     }
     else if (this.screen === 's-levels' && (['halloween', 'vianoce', 'zvierata-a-farma', 'dovolenka-pri-mori', 'skola'].includes(this.themeId) || atlasMap(this.themeId))) this.renderLevels(true);
   }
 
   /* ---------- obrazovky ---------- */
   private show(id: string | null) {
+    if (id && this.startingLevel) this.stopLevel();
     this.save();
     this.screen = id;
+    if (id !== 's-home' && (id !== 's-profile' || this.profile)) this.armBack();
     if (id !== 's-themes') { this.cardObserver?.disconnect(); this.cardObserver = null; }
     this.hideToast();
     this.applyStyle();
@@ -331,7 +353,7 @@ export class App {
     const ra = $('roomAcc'); ra.className = 'acc' + (acc ? ' ac-' + acc.key : ''); ra.innerHTML = acc ? shopImg(acc.id) : '';
     $('pgrid').innerHTML = this.cat.pets.map(pt => {
       const got = p.progress.pets.includes(pt.id) || pt.id === p.pet;
-      return `<div class="pc${got ? '' : ' locked'}"><button class="av" data-pet="${pt.id}" ${got ? '' : 'disabled'} style="background:${pt.id === p.pet ? '#FFE27A' : '#9CC4F5'}">${this.petImg(pt.id)}</button></div>`;
+      return `<div class="pc${got ? '' : ' locked'}"><button class="av" data-pet="${pt.id}" aria-label="${esc(pt.name)}" aria-pressed="${pt.id === p.pet}" ${got ? '' : 'disabled'} style="background:${pt.id === p.pet ? '#FFE27A' : '#9CC4F5'}">${this.petImg(pt.id)}</button></div>`;
     }).join('');
     $('pgrid').querySelectorAll<HTMLElement>('[data-pet]').forEach(b => b.onclick = () => { sfx.ok(); this.p.pet = b.dataset.pet!; this.save(); this.renderRoom(); });
   }
@@ -461,8 +483,8 @@ export class App {
     }).join('');
     const rest = (i: number) => [pts[i][0] + (pts[i][0] > W / 2 ? -56 : 56), pts[i][1] + 30];
     const [px, py] = rest(shown - 1);
-    // Tinko je aj štartovací maznáčik; pri cieli ho ukáž iba raz, na mieste odmeny.
-    const hideCompanion = christmas && shown === LEVELS && petId === this.p.pet;
+    // Pri cieli odmena nesmie byť zakrytá vlastným maznáčikom.
+    const hideCompanion = shown === LEVELS && !!pet;
     el.innerHTML = `<div class="mapw" style="height:${H}px${illustrated ? '' : `;background:linear-gradient(${water[0]},${water[1]})`}"><svg class="rd" viewBox="0 0 ${W} ${H}">${land}${trail}</svg>${deco}${reward}${nodes}<div class="mpetw" id="mpetw"${hideCompanion ? ' hidden' : ''} style="left:${px}px;top:${py}px"><span class="pp">${this.petImg(this.p.pet)}</span></div></div>`;
     const lv = $('lvPlay'); lv.textContent = t('playLevel', { n: shown }); lv.dataset.n = String(shown);
     el.scrollTop = keep >= 0 ? keep : mapScroll(pts.map(q => q[1]), shown, el.clientHeight, H);
@@ -510,22 +532,40 @@ export class App {
 
   /* ---------- level ---------- */
   private async startLevel(themeId: string, level: number, training = this.settings.training) {
-    if(this.startingLevel)return;
-    this.startingLevel=true;this.paintOffline();
+    // A restart while the intro/assets are loading supersedes the old attempt.
+    // Repeated clicks on a map while the same theme is still loading stay coalesced.
+    if (this.startingLevel && !this.play) return;
+    this.stopLevel();
+    const startup = new AbortController();
+    this.levelStart = startup;
+    this.themeId = themeId;
+    this.paintOffline();
     try {
-      if(!navigator.onLine && this.offline.supported && !await this.offline.ready(this.offlineGroups(themeId))) {this.toast(t('offlineNeed'));return;}
-      await this.startLevelInner(themeId,level,training);
-    } finally {this.startingLevel=false;this.paintOffline();}
+      if (!navigator.onLine && this.offline.supported && !await this.offline.ready(this.offlineGroups(themeId))) {
+        if (!startup.signal.aborted) this.levelFailed('offlineNeed');
+        return;
+      }
+      if (!startup.signal.aborted) await this.startLevelInner(themeId, level, training, startup.signal);
+    } finally {
+      // A stale promise must never clear the newer attempt's startup flag.
+      if (this.levelStart === startup) { this.levelStart = null; this.paintOffline(); }
+    }
   }
-  private async startLevelInner(themeId: string, level: number, training: boolean) {
+  private levelFailed(message: string) {
+    this.stopLevel();
+    this.show('s-levels');
+    this.toast(t(message));
+  }
+  private async startLevelInner(themeId: string, level: number, training: boolean, signal: AbortSignal) {
     this.clearWordCard();
     const entry = this.entry(themeId);
     const special = !!entry.special;
-    if (special && !specialOpen(this.p.progress, this.regularThemes())) { this.toast(t('soon')); return; }
+    if (special && !specialOpen(this.p.progress, this.regularThemes())) { this.levelFailed('soon'); return; }
     let theme: Theme;
-    try { theme = special ? await this.specialTheme(entry) : await loadTheme(entry); } catch { this.toast(t('soon')); return; }
+    try { theme = special ? await this.specialTheme(entry) : await loadTheme(entry); }
+    catch { if (!signal.aborted) this.levelFailed('offlineNeed'); return; }
+    if (signal.aborted) return;
     this.themeNames[entry.id] = theme.name;
-    this.stopLevel();
     const n = Math.min(theme.items.length, itemCount(level, special));
     const key = `${themeId}:${level}`;
     let chosen = pickForLevel(theme.items, theme.items.map(i => i.level ?? 0.5), level, n);
@@ -544,16 +584,15 @@ export class App {
     playMusic(entry.music);
     this.ph.classList.toggle('sp', special);
     this.ph.classList.toggle('halloween-play', entry.id === 'halloween');
+    this.paintLevelTitle();
     this.layoutScene(theme);
     $('over').classList.remove('on');
     $('prog').innerHTML = order.map(() => '<i></i>').join('');
     $('timer').classList.remove('low');
     $('tplus').classList.remove('on');
-    $('shb').classList.toggle('on', (inv.shield ?? 0) > 0); $('shb').classList.remove('used');
+    $('shb').classList.toggle('on', !training && (inv.shield ?? 0) > 0); $('shb').classList.remove('used');
     this.paintMag();
     $('coins').textContent = String(this.p.progress.coins);
-    $('ttl').textContent = `${this.themeLabel(entry)} · ${t('levelN', { n: level })}`;
-    { const tt = $('ttl'); let f = 23; tt.style.fontSize = f + 'px'; while (tt.scrollWidth > tt.clientWidth && f > 15) { f--; tt.style.fontSize = f + 'px'; } }
     this.drawPills();
     this.paintTime();
     this.paintCount();
@@ -561,41 +600,71 @@ export class App {
     this.ph.classList.add('paused');
     try { if (plan) {
       await this.board.show(order, plan.pageOf, plan.pages, mainPage(plan.pages), {
-        onTap: (id, x, y) => this.boardTap(id, x, y),
-        onPage: p => { play.run.setPage(p); this.drawPills(); },
+        onTap: (id, x, y) => { if (this.play === play) this.boardTap(id, x, y); },
+        onPage: p => { if (this.play === play) { play.run.setPage(p); this.drawPills(); } },
       });
-      this.board.fit();
-    } else await this.view.show(theme, order, (x, y) => this.tapAt(x, y));
-    } catch { if(this.play===play){this.stopLevel();this.show('s-levels');this.toast(t('offlineNeed'));}return; }
-    if (this.play !== play) return;
-    this.ph.classList.remove('paused');
+      if (this.play === play) this.board.fit();
+    } else await this.view.show(theme, order, (x, y) => { if (this.play === play) this.tapAt(x, y); });
+    } catch { if (!signal.aborted && this.play === play) this.levelFailed('offlineNeed'); return; }
+    if (signal.aborted || this.play !== play) return;
+    this.ph.classList.toggle('paused', this.modalOpen() || document.hidden);
     const intro = $('intro');
     intro.innerHTML = `<span>${t('findN', { n: order.length })}<small>⏱ ${training ? '∞' : timeLimit(level, special) + ' s'}</small></span>`;
     intro.classList.remove('on'); void intro.offsetWidth; intro.classList.add('on');
     this.ph.classList.add('introing');
-    await new Promise(r => setTimeout(r, 1550)); // aby sa čas spustil až po zmiznutí hlášky (animácia trvá 1,5 s)
-    this.ph.classList.remove('introing');
-    if (this.play !== play) return;
+    await this.introDelay(signal); // čas stojí až do zmiznutia hlášky
+    if (signal.aborted || this.play !== play) return;
+    intro.classList.remove('on'); this.ph.classList.remove('introing');
     if (!this.p.tutorialDone || this.forceTut) {
+      await this.waitForTutorial(signal);
+      if (signal.aborted || this.play !== play) return;
       this.forceTut = false;
-      await this.tutorial();
-      if (this.play !== play) return;
+      this.ph.classList.remove('paused'); // pozadie návodu, čas ešte nezačal
+      await this.tutorial(signal);
+      if (signal.aborted || this.play !== play) return;
     }
     run.start(performance.now());
-    if (this.ph.classList.contains('paused') || this.screen) run.pause(performance.now());
+    if (this.ph.classList.contains('paused') || this.screen || this.modalOpen() || document.hidden) {
+      run.pause(performance.now()); this.ph.classList.add('paused');
+    }
     play.timer = window.setInterval(() => this.tick(), 200);
     this.save();
     // Only the regular theme actually played; the special challenge can be saved explicitly.
     if(!special&&navigator.onLine&&this.offline.supported&&this.offline.state(themeId)!=='ready')void this.offline.prepare(themeId);
   }
 
+  private introDelay(signal: AbortSignal) {
+    return new Promise<void>(resolve => {
+      if (signal.aborted) return resolve();
+      const finish = () => { clearTimeout(timer); signal.removeEventListener('abort', finish); resolve(); };
+      const timer = window.setTimeout(finish, 1550);
+      signal.addEventListener('abort', finish, { once: true });
+    });
+  }
+
+  private modalOpen() { return !!this.ph.querySelector('.over.on,.polwrap'); }
+
+  /** Návod nesmie prekryť Nastavenia, potvrdenie odchodu ani skrytú stránku. */
+  private waitForTutorial(signal: AbortSignal) {
+    return new Promise<void>(resolve => {
+      const finish = () => { observer.disconnect(); signal.removeEventListener('abort', finish); document.removeEventListener('visibilitychange', check); resolve(); };
+      const check = () => { if (signal.aborted || (!this.modalOpen() && !document.hidden)) finish(); };
+      const observer = new MutationObserver(check);
+      observer.observe(this.ph, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
+      signal.addEventListener('abort', finish, { once: true });
+      document.addEventListener('visibilitychange', check);
+      check();
+    });
+  }
+
   /** Návod v 5 krokoch. Čas pritom stojí. Po dokončení sa uloží, že hráč návod videl. */
-  private async tutorial() {
+  private async tutorial(signal: AbortSignal) {
     const untimed = !!this.play?.training;
     const pet = this.petOf(this.p.pet);
     const steps = [['pills', 'tut1'], ['scene', 'tut2'], ['timer', untimed ? 'tut3t' : 'tut3'], ['mag', 'tut4'], ['prog', untimed ? 'tut5t' : 'tut5']]
       .map(([id, key]) => ({ el: $(id), text: t(key, { p: pet?.name ?? '' }) }));
-    const all = await runTutorial(this.ph, this.petImg(this.p.pet), steps, { next: t('tutNext'), go: t('tutGo'), skip: t('tutSkip') });
+    const all = await runTutorial(this.ph, this.petImg(this.p.pet), steps, { next: t('tutNext'), go: t('tutGo'), skip: t('tutSkip') }, signal);
+    if (signal.aborted) return;
     if (all) { this.p.tutorialDone = true; this.save(); } else if (!this.p.tutorialDone) this.toast(t('tutLater'));
   }
 
@@ -603,10 +672,14 @@ export class App {
   private async replayTutorial() {
     const pl = this.play;
     if (pl && !this.screen && !pl.ended) {
+      if (this.startingLevel) { this.forceTut = true; this.closeMenu(); return; }
+      this.tutorialStart?.abort();
+      const startup = new AbortController(); this.tutorialStart = startup;
       $('menu').classList.remove('on'); this.saveSet();
       this.ph.classList.remove('paused'); // len vzhľad, čas ostáva zastavený
-      await this.tutorial();
-      if (this.play === pl) this.pause(false, true);
+      await this.tutorial(startup.signal);
+      if (this.tutorialStart === startup) this.tutorialStart = null;
+      if (!startup.signal.aborted && this.play === pl && !document.hidden) this.pause(false, true);
       return;
     }
     if (!this.profile) return;
@@ -622,11 +695,11 @@ export class App {
     let sw: number, sh: number, k: number;
     if (ph.classList.contains('land')) {
       // Na šírku: obrázok na celú výšku vľavo, šírka stĺpca podľa obrázka, zvyšok patrí ovládaniu.
-      const availH = ph.offsetHeight - 16 - 8, availW = ph.offsetWidth * 0.56 - 24;
+      const availH = ph.offsetHeight - 12, availW = ph.offsetWidth * 0.62 - 12;
       k = Math.min(availW / th.w, availH / th.h); sw = Math.round(th.w * k); sh = Math.round(th.h * k);
-      sc.style.left = '10px';
+      sc.style.left = '4px';
       sc.style.top = Math.round((ph.offsetHeight - sh - 8) / 2) + 'px';
-      ph.style.setProperty('--scw', sw + 8 + 20 + 'px');
+      ph.style.setProperty('--scw', sw + 8 + 8 + 'px');
     } else if (ph.classList.contains('wide')) {
       const topB = (document.querySelector('.top')!.getBoundingClientRect().bottom - ph.getBoundingClientRect().top) / k0;
       const colW = ph.offsetWidth - 360, availW = colW - 32, availH = ph.offsetHeight - topB - 16;
@@ -660,7 +733,10 @@ export class App {
   }
 
   private stopLevel() {
-    this.ph.classList.remove('halloween-play');
+    this.levelStart?.abort(); this.levelStart = null;
+    this.tutorialStart?.abort(); this.tutorialStart = null;
+    this.ph.classList.remove('halloween-play', 'introing', 'paused');
+    $('intro').classList.remove('on');
     $('card').classList.remove('halloween-win', 'christmas-win', 'farm-win', 'seaside-win', 'school-win');
     paintAtlas($('card'), null, 'atlas-win');
     this.clearWordCard();
@@ -728,8 +804,11 @@ export class App {
   private processTap(id: string | null, x: number, y: number) {
     const pl = this.play!;
     if (pl.run.locked) return;
-    const r = pl.run.tap(id, performance.now());
-    if (r.kind === 'hit') return this.found(pl.items.get(r.id)!, r.won);
+    const it = id ? pl.items.get(id) : undefined;
+    const equivalent = pl.entry.special && it && !pl.run.shown.includes(it.id)
+      ? pl.run.shown.find(shown => sameWord(it, pl.items.get(shown)!, this.p.wordLang)) : undefined;
+    const r = pl.run.tap(id, performance.now(), equivalent);
+    if (r.kind === 'hit') return this.found(pl.items.get(r.id)!, r.won, equivalent);
     if (r.kind === 'shield') {
       this.p.inventory.shield = Math.max(0, (this.p.inventory.shield ?? 0) - 1);
       $('shb').classList.add('used'); sfx.tap(); this.toast(t('shGuard')); this.save(); return;
@@ -785,7 +864,7 @@ export class App {
   /** Povie slovo v jazyku slovíčok (výslovnosť sa dá opakovať ťuknutím na kartu, na slovo v zozname aj po leveli). */
   private say(it: ThemeItem) { sayWord(it.sound[this.p.wordLang], it.name[this.p.wordLang], this.p.wordLang, this.settings.voiceType); }
 
-  private found(it: ThemeItem, won: boolean) {
+  private found(it: ThemeItem, won: boolean, matchedPill = it.id) {
     const pl = this.play!;
     sfx.found(equippedKey(this.p, 'snd'));
     this.say(it);
@@ -794,7 +873,7 @@ export class App {
     $('prog').children[pl.run.found.length - 1]?.classList.add('on');
     this.paintCount();
     this.wordCard(it);
-    const pill = $('pills').querySelector(`[data-id="${CSS.escape(it.id)}"]`);
+    const pill = $('pills').querySelector(`[data-id="${CSS.escape(matchedPill)}"]`);
     pill?.classList.add('done');
     setTimeout(() => {
       if (this.play !== pl || pl.ended) return;
@@ -805,7 +884,7 @@ export class App {
       }
       this.drawPills();
     }, 650);
-    if (won) setTimeout(() => this.end(), 700);
+    if (won) setTimeout(() => { if (this.play === pl) this.end(); }, 700);
   }
 
   private end() {
@@ -813,7 +892,6 @@ export class App {
     pl.ended = true; clearInterval(pl.timer);
     if (pl.training) return this.endTraining(pl);
     const res = pl.run.result();
-    if (res.extraTimeUsed) this.p.inventory.time = Math.max(0, (this.p.inventory.time ?? 0) - 1);
     const regular = this.regularThemes();
     const before = themeStars(this.p.progress, pl.entry.id)[pl.level - 1] ?? 0;
     const reward = applyResult(this.p.progress, pl.entry.id, pl.level, res.stars, petsOf(pl.entry), regular);
@@ -910,8 +988,9 @@ export class App {
     const pl = this.play;
     if (!pl || pl.ended) { this.ph.classList.toggle('paused', false); return; }
     const now = performance.now();
-    if (on) pl.run.pause(now); else if (!this.screen && !$('menu').classList.contains('on')) pl.run.resume(now);
-    this.ph.classList.toggle('paused', on);
+    const paused = on || document.hidden || !!this.screen || this.modalOpen();
+    if (paused) pl.run.pause(now); else pl.run.resume(now);
+    this.ph.classList.toggle('paused', paused);
     if (!silent) sfx.tap();
   }
 
@@ -954,7 +1033,7 @@ export class App {
     this.saveSet();
   }
 
-  private openMenu() { this.pause(true, true); sfx.tap(); this.paintSettings(); $('menu').classList.add('on'); }
+  private openMenu() { this.armBack(); this.pause(true, true); sfx.tap(); this.paintSettings(); $('menu').classList.add('on'); }
   private closeMenu() { $('menu').classList.remove('on'); this.saveSet(); if (this.play && !this.screen && !this.play.ended) this.pause(false, true); }
 
   private setUiLang(l: Lang) {
@@ -962,28 +1041,44 @@ export class App {
     setLang(l); applyI18n(this.ph); this.paintSettings(); this.save();
     if (this.screen) this.render(this.screen);
     this.paintOffline();
-    if (this.play && this.play.entry) $('ttl').textContent = `${this.themeLabel(this.play.entry)} · ${t('levelN', { n: this.play.level })}`;
+    if (this.play) { this.paintLevelTitle(); this.layoutScene(this.play.theme); }
+  }
+
+  private paintLevelTitle() {
+    if (!this.play) return;
+    const title = document.createElement('span'), level = document.createElement('small');
+    title.textContent = this.themeLabel(this.play.entry);
+    level.textContent = t('levelN', { n: this.play.level });
+    $('ttl').replaceChildren(title, level);
+  }
+
+  private dismissModal(): boolean {
+    const privacy = this.ph.querySelector<HTMLButtonElement>('.polwrap .polx');
+    if (privacy) { privacy.click(); return true; }
+    const tut = this.ph.querySelector<HTMLButtonElement>('.tut .skip');
+    if (tut) { tut.click(); return true; }
+    if ($('confirm').classList.contains('on')) { $('cfNo').click(); return true; }
+    if ($('leave').classList.contains('on')) { $('leaveStay').click(); return true; }
+    if ($('menu').classList.contains('on')) { this.closeMenu(); return true; }
+    if ($('bonus').classList.contains('on')) { $('bonusOk').click(); return true; }
+    return false;
+  }
+
+  private goBack(): boolean {
+    if (this.dismissModal()) return true;
+    if ($('over').classList.contains('on')) { $('toMap').click(); return true; }
+    if (this.play && !this.screen) { $('back').click(); return true; }
+    if (this.screen === 's-levels') { this.ph.querySelector<HTMLButtonElement>('#s-levels [data-go]')?.click(); return true; }
+    if (this.screen === 's-profile' && this.profile) { $('profBack').click(); return true; }
+    if (this.screen && ['s-themes','s-shop','s-room'].includes(this.screen)) {
+      this.ph.querySelector<HTMLButtonElement>('#'+this.screen+' [data-go]')?.click(); return true;
+    }
+    return false;
   }
 
   /* ---------- udalosti ---------- */
   /** Čo je pod otvorenou obrazovkou alebo oknom, nie je pre klávesnicu ani čítačku obrazovky dostupné (inert). */
-  private watchInert() {
-    const sync = () => {
-      const kids = [...this.ph.children] as HTMLElement[];
-      const overlays = kids.filter(k => k.classList.contains('over') && k.classList.contains('on'));
-      const screens = kids.filter(k => k.classList.contains('scr') && k.classList.contains('on'));
-      const pol = kids.filter(k => k.classList.contains('polwrap'));
-      const top = pol.length ? pol : overlays.length ? overlays : screens;
-      kids.forEach(k => {
-        const off = top.length > 0 && !top.includes(k);
-        k.inert = off;
-        // aria-hidden doplňuje inert pre čítačky a nástroje, ktoré inert do stromu prístupnosti nepremietajú
-        if (off) k.setAttribute('aria-hidden', 'true'); else k.removeAttribute('aria-hidden');
-      });
-    };
-    new MutationObserver(sync).observe(this.ph, { attributes: true, attributeFilter: ['class'], subtree: true, childList: true });
-    sync();
-  }
+  private watchInert() { watchGameFocus(this.ph); }
 
   private bind() {
     $('ulangs').innerHTML = LANGS.map(k => `<button class="chip2" data-u="${k}">${k.toUpperCase()}</button>`).join('');
@@ -1057,12 +1152,15 @@ export class App {
     $('plb').onclick = e => { e.stopPropagation(); sfx.tap(); this.pause(false); };
     $('profBack').onclick = () => { sfx.tap(); this.show('s-home'); };
     $('mag').onclick = () => this.useMagnifier();
-    const shb = $('shb'); shb.onclick = () => { sfx.tap(); this.toast(t('shieldInfo')); };
+    const shb = $('shb'); shb.onclick = () => { if (this.play && !this.play.training) { sfx.tap(); this.toast(t('shieldInfo')); } };
     shb.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); shb.click(); } };
     $('tplus').onclick = e => {
       e.stopPropagation(); const pl = this.play; if (!pl) return;
       if (!pl.run.canExtraTime) { sfx.tap(); this.toast(t('plus15Info')); return; }
-      if (pl.run.useExtraTime(performance.now())) { sfx.ok(); this.paintTime(); }
+      if ((this.p.inventory.time ?? 0) > 0 && pl.run.useExtraTime(performance.now())) {
+        this.p.inventory.time = (this.p.inventory.time ?? 0) - 1; this.save(); // charge immediately, even if the player leaves or restarts
+        sfx.ok(); this.paintTime();
+      }
     };
     // nastavenia
     (['music', 'sfx', 'voice'] as const).forEach(ch => {
@@ -1124,6 +1222,14 @@ export class App {
       try { wipe(this.store); } catch { alert(t('saveFailed')); return; }
       this.profile = null; location.reload();
     };
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('menu').classList.contains('on')) this.closeMenu(); });
+    keyboardScene($('scene'), (x,y) => {
+      const pl = this.play;
+      if (!pl) return;
+      if (pl.entry.special) this.board.keyboardTap(x,y);
+      else this.tapAt(x*pl.theme.w,y*pl.theme.h);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && this.dismissModal()) { e.preventDefault(); }
+    });
   }
 }

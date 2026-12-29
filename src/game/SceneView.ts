@@ -11,6 +11,7 @@ export class SceneView {
   private game: Phaser.Game | null = null;
   private scene: PictureScene | null = null;
   private gen = 0;
+  private finishLoad: (() => void) | null = null;
 
   private tapCb: ((x: number, y: number) => void) | null = null;
 
@@ -38,7 +39,14 @@ export class SceneView {
     return new Promise((resolve,reject) => {
       const scene = new mod.PictureScene();
       this.scene = scene;
-      this.game = mod.createGame(this.parent, scene, theme, items, onTap, () => scene.loadFailed ? reject(new Error('Scene assets unavailable')) : resolve());
+      this.finishLoad = resolve;
+      try {
+        this.game = mod.createGame(this.parent, scene, theme, items, onTap, () => {
+          if (gen !== this.gen) return;
+          this.finishLoad = null;
+          if (scene.loadFailed) reject(new Error('Scene assets unavailable')); else resolve();
+        });
+      } catch (error) { this.finishLoad = null; reject(error); }
     });
   }
 
@@ -49,6 +57,8 @@ export class SceneView {
 
   destroy() {
     this.gen++;
+    this.finishLoad?.(); this.finishLoad = null; // release cancelled caller even if Phaser never reaches create
+    this.tapCb = null;
     this.game?.destroy(true);
     this.game = null; this.scene = null;
     this.parent.innerHTML = '';

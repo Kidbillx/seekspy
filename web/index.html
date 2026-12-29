@@ -80,6 +80,7 @@ h2::after{content:"";display:block;width:56px;height:6px;border-radius:3px;backg
 /* galéria ako snímky obrazovky */
 .shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 22px;
   margin:0 -20px;scrollbar-color:var(--sun) transparent}
+.shots:focus-visible{outline:3px solid var(--sun);outline-offset:-3px;border-radius:12px}
 .shot{flex:0 0 220px;scroll-snap-align:start;margin:0}
 .shot .frame{border:4px solid var(--gold);outline:3px solid var(--ink);border-radius:26px;overflow:hidden;
   box-shadow:0 7px 0 var(--ink);background:var(--ink);aspect-ratio:9/13}
@@ -142,7 +143,7 @@ footer .sp{margin-left:auto}
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><img src="img/logo.webp" alt="" width="38" height="38"><span class="word">ULTRA<b>SEEK</b></span></a>
+    <a class="brand" href="#" aria-label="UltraSeek"><img src="img/logo.webp" alt="" width="38" height="38"><span class="word">ULTRA<b>SEEK</b></span></a>
     <nav class="langs" aria-label="Jazyk / Language">
       <button type="button" data-l="sk" aria-pressed="true">SK</button>
       <button type="button" data-l="en" aria-pressed="false">EN</button>
@@ -176,19 +177,19 @@ footer .sp{margin-left:auto}
     <div class="stat"><strong>0</strong><span data-t="s_ads">reklám</span></div>
   </div>
 
-  <section aria-labelledby="h-shots">
+  <section>
     <h2 id="h-shots" data-t="h_shots">Témy</h2>
-    <div class="shots">
-      <figure class="shot"><div class="frame"><img src="img/scenes/vianoce.webp" alt="" loading="lazy" width="540" height="880"></div><figcaption data-th="0">Vianoce</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/halloween.webp" alt="" loading="lazy" width="540" height="720"></div><figcaption data-th="1">Halloween</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/dovolenka-pri-mori.webp" alt="" loading="lazy" width="540" height="764"></div><figcaption data-th="2">Dovolenka pri mori</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/zvierata-a-farma.webp" alt="" loading="lazy" width="540" height="600"></div><figcaption data-th="3">Zvieratá a farma</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/skola.webp" alt="" loading="lazy" width="540" height="767"></div><figcaption data-th="4">Škola</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/domov.webp" alt="" loading="lazy" width="540" height="765"></div><figcaption data-th="5">Domov</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/zahrada-a-park.webp" alt="" loading="lazy" width="540" height="764"></div><figcaption data-th="6">Záhrada a park</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/jedlo-a-napoje.webp" alt="" loading="lazy" width="540" height="769"></div><figcaption data-th="7">Jedlo a nápoje</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/mesto-a-doprava.webp" alt="" loading="lazy" width="540" height="769"></div><figcaption data-th="8">Mesto a doprava</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/scenes/sport-a-pohyb.webp" alt="" loading="lazy" width="540" height="880"></div><figcaption data-th="9">Šport a pohyb</figcaption></figure>
+    <div class="shots" role="region" aria-labelledby="h-shots" tabindex="0">
+      <figure class="shot"><div class="frame"><img src="img/scenes/vianoce.webp?rev=c888651c4559" alt="" loading="lazy" width="540" height="959"></div><figcaption data-th="0">Vianoce</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/halloween.webp?rev=612b240d5ad5" alt="" loading="lazy" width="540" height="720"></div><figcaption data-th="1">Halloween</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/dovolenka-pri-mori.webp?rev=47f80226e199" alt="" loading="lazy" width="540" height="764"></div><figcaption data-th="2">Dovolenka pri mori</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/zvierata-a-farma.webp?rev=047eefa18126" alt="" loading="lazy" width="540" height="600"></div><figcaption data-th="3">Zvieratá a farma</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/skola.webp?rev=1ed5a0a64dcd" alt="" loading="lazy" width="540" height="767"></div><figcaption data-th="4">Škola</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/domov.webp?rev=7c46aa14d1ac" alt="" loading="lazy" width="540" height="765"></div><figcaption data-th="5">Domov</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/zahrada-a-park.webp?rev=fdbdf1194dff" alt="" loading="lazy" width="540" height="764"></div><figcaption data-th="6">Záhrada a park</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/jedlo-a-napoje.webp?rev=bb8ede7375fb" alt="" loading="lazy" width="540" height="769"></div><figcaption data-th="7">Jedlo a nápoje</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/mesto-a-doprava.webp?rev=79dd1d38fa51" alt="" loading="lazy" width="540" height="769"></div><figcaption data-th="8">Mesto a doprava</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/scenes/sport-a-pohyb.webp?rev=d8795f622e4c" alt="" loading="lazy" width="540" height="959"></div><figcaption data-th="9">Šport a pohyb</figcaption></figure>
     </div>
   </section>
 

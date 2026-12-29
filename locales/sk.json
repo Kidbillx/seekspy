@@ -240,5 +240,7 @@
   "offlineThemeNotReady": "Téma zatiaľ nie je uložená offline",
   "offlineSaveTheme": "Uložiť tému na hranie offline",
   "offlineNeed": "Táto téma nie je dostupná. Pripoj sa na internet a skús znova.",
-  "updateGame": "Aktualizovať hru"
+  "updateGame": "Aktualizovať hru",
+  "keyboardScene": "Scéna levelu: šípky posunú kurzor, Shift spomalí, Enter alebo medzerník vyberie predmet",
+  "loadError": "UltraSeek sa nepodarilo načítať. Skús obnoviť stránku."
 }

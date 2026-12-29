@@ -48,31 +48,22 @@
     518,
     568
    ],
-   "big": false,
+   "big": true,
    "cut": {
     "src": "img/items/domov/izba.webp",
     "rect": [
-     368,
-     155,
-     538,
-     588
+     412,
+     267,
+     485,
+     329
     ],
     "alphaBox": [
-     45,
-     77,
-     119,
-     409,
-     170,
-     433
-    ]
-   },
-   "patch": {
-    "src": "img/patches/domov/izba.webp",
-    "rect": [
-     358,
-     145,
-     548,
-     604
+     0,
+     1,
+     73,
+     62,
+     73,
+     62
     ]
    }
   },
@@ -192,31 +183,22 @@
     330,
     470
    ],
-   "big": false,
+   "big": true,
    "cut": {
     "src": "img/items/domov/okno.webp",
     "rect": [
-     170,
-     75,
-     350,
-     490
+     184,
+     106,
+     335,
+     333
     ],
     "alphaBox": [
-     13,
-     225,
-     143,
-     364,
-     180,
-     415
-    ]
-   },
-   "patch": {
-    "src": "img/patches/domov/okno.webp",
-    "rect": [
-     160,
-     65,
-     360,
-     506
+     0,
+     0,
+     148,
+     227,
+     151,
+     227
     ]
    }
   },

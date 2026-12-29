@@ -240,5 +240,7 @@
   "offlineThemeNotReady": "Thema noch nicht offline gespeichert",
   "offlineSaveTheme": "Thema zum Offline-Spielen speichern",
   "offlineNeed": "Dieses Thema ist nicht verfügbar. Verbinde dich mit dem Internet und versuche es erneut.",
-  "updateGame": "Spiel aktualisieren"
+  "updateGame": "Spiel aktualisieren",
+  "keyboardScene": "Spielbild: Mit Pfeiltasten zielen, Umschalt für kleine Schritte, Eingabe oder Leertaste zum Auswählen",
+  "loadError": "UltraSeek konnte nicht geladen werden. Bitte lade die Seite neu."
 }

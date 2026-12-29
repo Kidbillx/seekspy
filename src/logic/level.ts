@@ -101,11 +101,17 @@ export class LevelRun {
   }
 
   /** Ťuknutie: id predmetu pod prstom (alebo null mimo predmetov). */
-  tap(id: string | null, now: number): TapResult {
+  tap(id: string | null, now: number, equivalentTo?: string): TapResult {
     if (this.state === 'ready') this.start(now);
     if (this.state !== 'running') return { kind: 'ignored' };
     // Ťuk v tej istej chvíli, ako vyprší čas, ešte platí (docs/02, hraničné prípady).
     this.advance(now);
+    // In the challenge, an identically named object on this page is also a valid answer.
+    // Swap only a queued object with its visible counterpart: both must still be found once.
+    if (!this.locked && this.o.special && id && equivalentTo && !this.shown.includes(id)) {
+      const qi = this.queue.indexOf(id), si = this.shown.indexOf(equivalentTo);
+      if (qi >= 0 && si >= 0) { this.queue[qi] = equivalentTo; this.shown[si] = id; }
+    }
     const r = this.handleTap(id);
     this.checkTime();
     return r;

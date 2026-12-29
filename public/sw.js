@@ -65,6 +65,100 @@ self.addEventListener('activate', e => e.waitUntil((async()=>{
 })()));
 // Leave older releases and v1 intact. Their active clients and offline saves are independent.
 
+
+// A single paced network admission queue covers both interactive fetches and
+// background saves. Honor server back-pressure without retrying permanent 4xx.
+const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
+let nextStart=0, blockedUntil=0, admission=Promise.resolve();
+async function admissionSlot() {
+  const turn=admission.then(async()=>{
+    while(Math.max(nextStart,blockedUntil)>Date.now()){
+      const delay=Math.max(nextStart,blockedUntil)-Date.now();
+      if(delay>30000)return false;
+      await wait(delay);
+    }
+    nextStart=Date.now()+220;return true;
+  });
+  admission=turn.catch(()=>{});return turn;
+}
+async function network(req, options) {
+  for(let attempt=0;;attempt++){
+    if(!await admissionSlot())return new Response('Retry later',{status:429,headers:{'Retry-After':String(Math.max(1,Math.ceil((blockedUntil-Date.now())/1000))),'Cache-Control':'no-store'}});
+    const response=await fetch(req,options);
+    if(response.status!==429 && response.status!==503)return response;
+    const hint=response.headers.get('Retry-After');
+    const seconds=hint && /^\d+$/.test(hint)?Number(hint)*1000:hint?Date.parse(hint)-Date.now():NaN;
+    const delay=Math.max(1000,Number.isFinite(seconds)?seconds:1000*2**attempt);
+    blockedUntil=Math.max(blockedUntil,Date.now()+delay);
+    if(attempt>=3||delay>30000)return response;
+    try{void response.body?.cancel().catch(()=>{});}catch{}
+  }
+}
+const manifests=new Map(), packReads=new Map(), recentUnstoredPacks=new Map();
+const packedType=path=>path.endsWith('.mp3')?'audio/mpeg':path.endsWith('.png')?'image/png':'image/webp';
+function validatePacks(m,valid){
+  const files=new Set([...m.shell,...Object.values(m.groups).flat()]), byPath=new Map();
+  for(const [name,entries] of Object.entries(m.packs??{})){
+    if(!/^packs\/[a-z0-9-]+\.bin$/.test(name)||!Array.isArray(entries)||!entries.length)throw Error('invalid pack');
+    let offset=0;
+    for(const entry of entries){
+      const p=entry.path;
+      if(!valid(p)||!files.has(p)||!(/^(img\/.*\.(webp|png)|audio\/.*\.mp3)$/.test(p))||byPath.has(p)||entry.offset!==offset||!Number.isSafeInteger(entry.size)||entry.size<=0)throw Error('invalid pack entry');
+      offset+=entry.size;if(offset>1536*1024)throw Error('oversize pack');
+      byPath.set(p,{name,entries,size:0});
+    }
+    for(const entry of entries)byPath.get(entry.path).size=offset;
+  }
+  return byPath;
+}
+async function getManifest(id){
+  if(!manifests.has(id)){
+    const task=manifest(id);
+    manifests.set(id,task);
+    task.catch(()=>{if(manifests.get(id)===task)manifests.delete(id);});
+  }
+  return manifests.get(id);
+}
+async function getPacked(id,url,background=false){
+  try{
+    const path=decodeURIComponent(new URL(url).pathname.slice(new URL(pathFor(id)).pathname.length));
+    if(!path.startsWith('img/')&&!(background&&path.startsWith('audio/')))return;
+    const m=await getManifest(id), pack=m.byPath.get(path);
+    if(!pack)return;
+    const cached=await safeMatch(named(id),url);if(cached)return cached;
+    const key=pathFor(id,pack.name);
+    const recent=recentUnstoredPacks.get(key); if(recent)return recent.get(path)?.clone();
+    let task=packReads.get(key);
+    if(!task){
+      task=(async()=>{
+        const r=await network(key);
+        if(!r.ok||r.redirected)throw Error('pack not available');
+        const bytes=await r.arrayBuffer();
+        if(bytes.byteLength!==pack.size)throw Error('wrong pack length');
+        const parts=new Map();let unstored=false;
+        for(const entry of pack.entries){
+          const response=new Response(bytes.slice(entry.offset,entry.offset+entry.size),{headers:{
+            'Content-Type':packedType(entry.path),'Cache-Control':'public, max-age=31536000, immutable',
+            'Content-Length':String(entry.size),'X-Content-Type-Options':'nosniff'
+          }});
+          parts.set(entry.path,response);
+          if(!await safePut(named(id),pathFor(id,entry.path),response.clone()))unstored=true;
+        }
+        // When cache quota is exhausted, retain at most two small in-memory
+        // packs to avoid re-downloading every sprite. Never claim offline readiness.
+        if(unstored){
+          recentUnstoredPacks.set(key,parts);
+          while(recentUnstoredPacks.size>2)recentUnstoredPacks.delete(recentUnstoredPacks.keys().next().value);
+        }
+        return parts;
+      })();
+      packReads.set(key,task);
+      task.finally(()=>packReads.delete(key)).catch(()=>{});
+    }
+    return (await task).get(path)?.clone();
+  }catch{return undefined;} // old release or unavailable pack: ordinary file fallback
+}
+
 async function immutable(req,id) {
   const url=req.url;
   const hit=await safeMatch(named(id),url);
@@ -72,7 +166,7 @@ async function immutable(req,id) {
   if (hit && range) {
     // HTMLAudio sends byte ranges. Only complete cached MP3s may supply them offline.
     const m=/^bytes=(\d*)-(\d*)$/.exec(range);
-    if (!m || (!m[1]&&!m[2])) return {response:await fetch(req)};
+    if (!m || (!m[1]&&!m[2])) return {response:await network(req)};
     const data=await hit.arrayBuffer(), n=data.byteLength;
     const start=m[1]?Number(m[1]):Math.max(0,n-Number(m[2]));
     const end=m[1]&&m[2]?Math.min(n-1,Number(m[2])):n-1;
@@ -80,14 +174,14 @@ async function immutable(req,id) {
     return {response:new Response(data.slice(start,end+1),{status:206,headers:{'Content-Type':hit.headers.get('content-type')||'audio/mpeg','Content-Range':'bytes '+start+'-'+end+'/'+n,'Content-Length':String(end-start+1),'Accept-Ranges':'bytes'}})};
   }
   if (hit) return {response:hit};
-  const response=await fetch(req);
+  const response=(!range&&await getPacked(id,url))||await network(req);
   // Clone before returning; cache write failure never changes the network response.
   return {response,stored:!range&&suitable(response,url)?safePut(named(id),url,response.clone()):Promise.resolve()};
 }
 async function navigate(req) {
   try {
-    const r=await fetch(req,{cache:'no-store'});
-    if (r.status<500) return r;
+    const r=await network(req,{cache:'no-store'});
+    if (r.status<500 && r.status!==429) return r;
   } catch { /* use last complete release */ }
   const offline=await safeMatch(META,ROOT);
   if (offline) return secureOfflineHtml(offline,await offline.text());
@@ -116,32 +210,33 @@ self.addEventListener('fetch', e => {
 async function manifest(id) {
   const url=pathFor(id,'offline.json');
   const cached=await safeMatch(named(id),url);
-  const r=cached||await fetch(url);
+  const r=cached||await network(url);
   if (!suitable(r,url)) throw new Error('manifest unavailable');
   const data=await r.clone().json();
   if (data.release!==id||!Array.isArray(data.shell)||!data.groups) throw new Error('wrong manifest');
   // Never allow a manifest path or message to cache unrelated origins/routes.
   const valid = p => typeof p==='string' && !p.includes('\\') && !p.includes('?') && !p.includes('#') && !p.split('/').includes('..') && pathFor(id,p).startsWith(pathFor(id)) && !p.startsWith('/');
   if (!data.shell.every(valid)||!Object.values(data.groups).every(a=>Array.isArray(a)&&a.every(valid))) throw new Error('bad paths');
-  if(!cached&&!await safePut(named(id),url,r))throw new Error('manifest storage unavailable');
+  data.byPath=validatePacks(data,valid);
+  if(!cached)await safePut(named(id),url,r);
   return data;
 }
 async function complete(id,paths,download) {
   let index=0,ok=true;
   const unique=[...new Set(paths)];
-  // Four requests at most; use existing cache and don't request all themes at startup.
+  // One background request at a time; interactive requests share the paced gate.
   const job=async()=>{while(index<unique.length){
     const path=unique[index++], url=pathFor(id,path);
     if (await safeMatch(named(id),url)) continue;
     if (!download) {ok=false;continue;}
-    try {const r=await fetch(url);if(!suitable(r,url)||!await safePut(named(id),url,r))ok=false;}
+    try {const packed=await getPacked(id,url,true);const r=packed||await network(url);if(!suitable(r,url)||!await safePut(named(id),url,r))ok=false;}
     catch{ok=false;}
   }};
-  await Promise.all(Array.from({length:Math.min(4,unique.length)},job));
+  await Promise.all(Array.from({length:Math.min(1,unique.length)},job));
   return ok;
 }
 async function groupWork(id,group,download) {
-  const m=await manifest(id);
+  const m=await getManifest(id);
   const paths=group==='shell'?m.shell:Object.hasOwn(m.groups,group)?m.groups[group]:null;
   if (!paths) return false;
   const ok=await complete(id,paths,download);
@@ -161,6 +256,7 @@ async function groupWork(id,group,download) {
 let prepQueue=Promise.resolve();
 self.addEventListener('message',e=>{
   const msg=e.data, port=e.ports[0];
+  if(port&&msg?.type==='capabilities'&&e.source?.url&&own(new URL(e.source.url))){port.postMessage({packs:true});return;}
   if(!port||!msg||!ID.test(msg.release)||typeof msg.group!=='string'||!['prepare','status'].includes(msg.type)||!e.source?.url||!own(new URL(e.source.url)))return;
   const prepare=msg.type==='prepare';
   const work=prepare?prepQueue.then(()=>groupWork(msg.release,msg.group,true)):groupWork(msg.release,msg.group,false);

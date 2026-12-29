@@ -240,5 +240,7 @@
   "offlineThemeNotReady": "Tema aún no guardado sin conexión",
   "offlineSaveTheme": "Guardar tema para jugar sin conexión",
   "offlineNeed": "Este tema no está disponible. Conéctate a internet e inténtalo de nuevo.",
-  "updateGame": "Actualizar juego"
+  "updateGame": "Actualizar juego",
+  "keyboardScene": "Escena del juego: flechas para apuntar, Mayús para pasos pequeños, Intro o Espacio para elegir",
+  "loadError": "No se pudo cargar UltraSeek. Recarga la página."
 }

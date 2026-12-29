@@ -107,3 +107,33 @@ describe('Veľká výzva: strany tabule', () => {
     expect(last.won).toBe(true);
   });
 });
+
+describe('Veľká výzva: rovnaké slovíčko na jednej strane', () => {
+  const mk = () => {
+    const r = new LevelRun({ items: ['ball1','cup','ball2','pen','ball3'], bubbles: 2, timeLimit: 60,
+      special:true, pageOf: {ball1:0,cup:0,ball2:0,pen:0,ball3:1} });
+    r.start(0); return r;
+  };
+  it('rovnaké slovo sa dá nájsť aj na druhom obrázku, ale každý predmet treba nájsť raz', () => {
+    const r = mk();
+    expect(r.shown).toEqual(['ball1','cup']);
+    expect(r.tap('ball2', 1, 'ball1')).toMatchObject({kind:'hit', id:'ball2'});
+    expect(r.found).toEqual(['ball2']);
+    expect(r.shown).toEqual(['ball1','cup']);
+    expect(r.tap('ball2', 2, 'ball1')).toEqual({kind:'ignored'});
+    expect(r.tap('ball1',3)).toMatchObject({kind:'hit', id:'ball1'});
+    expect(r.errors).toBe(0);
+    for(const id of ['cup','pen'])r.tap(id,4);
+    r.setPage(1);expect(r.tap('ball3',5)).toMatchObject({kind:'hit',won:true});
+    expect(r.found).toHaveLength(5);
+  });
+  it('rovnaké slovo na inej strane sa nedá nájsť z tejto strany',()=>{
+    const r=mk();expect(r.tap('ball3', 1,'ball1').kind).toBe('miss');
+    expect(r.found).toHaveLength(0);expect(r.shown).toEqual(['ball1','cup']);
+  });
+  it('pri treste sa front predmetov nezmení',()=>{
+    const r=mk();r.tap(null,0);r.tap(null,0);r.tap(null,0);
+    expect(r.tap('ball2', 1,'ball1').kind).toBe('locked');
+    expect(r.shown).toEqual(['ball1','cup']);
+  });
+});

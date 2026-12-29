@@ -839,3 +839,49 @@ body.full .land .pill{height:46px;font-size:19px}
 
 .land #s-home.on{grid-template-rows:auto auto auto 1fr auto}
 .land #homeOffline{grid-column:1/-1;grid-row:5;align-self:end;margin-bottom:4px}
+
+/* Accessible targets use real screen pixels even when the game frame is scaled. */
+.phone{--target:max(44px,calc(44px / var(--s,1)))}
+body.full .phone .top{height:auto;min-height:calc(var(--target) + 10px);padding-bottom:4px}
+body.full .phone .top .back,body.full .phone .top .gear{min-width:var(--target);min-height:var(--target)}
+body.full .phone .mid{height:auto;min-height:calc(var(--target) + 8px);padding-bottom:4px}
+.phone .mid :is(.timer,.mag,.tplus){min-width:var(--target);min-height:var(--target)}
+.phone .top .ttl{min-width:0;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.04;font-size:clamp(15px,4vw,23px)}
+.ttl span{display:block;overflow-wrap:anywhere}
+.ttl small{display:block;font-size:.78em;white-space:nowrap;margin-top:3px}
+#menu .lnk,#confirm .lnk,#leave .lnk{min-height:var(--target);padding:4px 8px}
+#menu .setfoot{gap:4px 8px}
+#menu :is(.ico,.tog){min-width:var(--target);min-height:var(--target)}
+#confirm .card,#leave .card{max-height:calc(100% - 16px);overflow-y:auto}
+#roomShop{min-height:var(--target)}
+/* All 13 pets flow into rows rather than producing clipped implicit columns. */
+.pgrid{grid-template-columns:repeat(2,minmax(0,111px));grid-template-rows:none;grid-auto-flow:row;gap:8px clamp(8px,6vw,36px);max-width:100%;box-sizing:border-box}
+.pgrid .pc .av{width:min(104px,100%);min-width:0}
+.pc .av[aria-pressed=true]{outline:4px solid #FFC83D;outline-offset:2px}
+/* Compact map status and commands share the fixed Play row rather than the map itself. */
+#themeOffline{position:absolute;z-index:5;right:10px;bottom:max(15px,env(safe-area-inset-bottom));min-height:var(--target);max-width:calc(2 * var(--target) + 8px);margin:0;padding:0;gap:3px;background:transparent;border:0}
+#themeOfflineText{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#themeOffline .offline-action{width:var(--target);height:var(--target);min-width:var(--target);padding:0;font-size:0;background:#1e3f7a;color:#fff;border:2px solid #fff;box-shadow:0 3px 0 #0b1a3a}
+#themeOffline .offline-action::before{font:800 26px/1 'Baloo 2',sans-serif}
+#saveThemeOffline::before{content:'↓'}
+#updateMap::before{content:'↻'}
+#themeOffline:not(:has(.offline-action:not([hidden])))::before{content:'↓';display:grid;place-items:center;width:var(--target);height:var(--target);border-radius:11px;background:#1e3f7a;color:#fff;border:2px solid #fff;font:800 26px/1 'Baloo 2',sans-serif}
+#themeOffline[data-state=ready]:not(:has(.offline-action:not([hidden])))::before{content:'✓';background:#237348}
+#themeOffline[data-state=saving]:not(:has(.offline-action:not([hidden])))::before{content:'…'}
+#s-levels:has(#themeOffline:not([hidden])) .lvplay{right:calc(var(--target) + 18px);left:14px}
+#s-levels:has(#saveThemeOffline:not([hidden]) + #updateMap:not([hidden])) .lvplay{right:calc(2 * var(--target) + 24px)}
+.land #s-levels:has(#themeOffline:not([hidden])) .lvplay{right:16px;left:auto}
+.land #themeOffline{bottom:82px;right:16px}
+/* Keyboard navigator does not cover the picture until the user tabs into it. */
+.keyboard-crosshair{display:none;pointer-events:none;position:absolute;z-index:8;width:22px;height:22px;border:2px solid white;box-shadow:0 0 0 2px #0b1a3a;border-radius:50%;transform:translate(-50%,-50%)}
+.keyboard-crosshair::before,.keyboard-crosshair::after{content:'';position:absolute;inset:50% auto auto 50%;background:#ffde40;box-shadow:0 0 2px #000;transform:translate(-50%,-50%)}
+.keyboard-crosshair::before{width:2px;height:30px}
+.keyboard-crosshair::after{width:30px;height:2px}
+.phone:not(.paused):not(.introing) .scene:focus-visible .keyboard-crosshair{display:block}
+.load-error{position:fixed;inset:auto 12px 20px;z-index:10001;text-align:center;color:#fff;background:#1e3f7a;border:2px solid white;border-radius:12px;padding:12px;font:600 16px system-ui}
+.phone .card{max-width:calc(100% - 16px);box-sizing:border-box}
+.phone .top{height:auto;min-height:calc(var(--target) + 10px);padding-bottom:4px}
+.phone .top :is(.back,.gear){min-width:var(--target);min-height:var(--target)}
+.phone .top .ttl{font-size:clamp(18px,4vw,23px)}
+#menu .lnk,#confirm .lnk,#leave .lnk{min-width:var(--target)}
+#s-room .shead{grid-template-columns:56px minmax(0,1fr) auto}
