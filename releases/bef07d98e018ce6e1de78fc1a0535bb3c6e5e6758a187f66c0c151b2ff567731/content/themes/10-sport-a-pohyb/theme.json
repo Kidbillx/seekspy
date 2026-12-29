@@ -1,0 +1,445 @@
+{
+  "id": "sport-a-pohyb",
+  "poradie": 10,
+  "nazov": {
+    "sk": "Šport a pohyb",
+    "en": "Sport and exercise",
+    "de": "Sport und Bewegung",
+    "es": "Deporte y movimiento",
+    "fr": "Sport et mouvement"
+  },
+  "predmety": [
+    {
+      "id": "sport-a-pohyb-lopta",
+      "nazov": {
+        "sk": "lopta",
+        "en": "ball",
+        "de": "der Ball",
+        "es": "la pelota",
+        "fr": "le ballon"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-lopta.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-lopta.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-lopta.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-lopta.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-lopta.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-teniska",
+      "nazov": {
+        "sk": "teniska",
+        "en": "trainer",
+        "de": "der Turnschuh",
+        "es": "la zapatilla",
+        "fr": "la basket"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-teniska.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-teniska.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-teniska.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-teniska.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-teniska.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-dres",
+      "nazov": {
+        "sk": "dres",
+        "en": "jersey",
+        "de": "das Trikot",
+        "es": "la camiseta",
+        "fr": "le maillot"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-dres.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-dres.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-dres.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-dres.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-dres.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-ponozka",
+      "nazov": {
+        "sk": "ponožka",
+        "en": "sock",
+        "de": "die Socke",
+        "es": "el calcetín",
+        "fr": "la chaussette"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-ponozka.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-ponozka.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-ponozka.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-ponozka.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-ponozka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-pistalka",
+      "nazov": {
+        "sk": "píšťalka",
+        "en": "whistle",
+        "de": "die Pfeife",
+        "es": "el silbato",
+        "fr": "le sifflet"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-pistalka.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-pistalka.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-pistalka.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-pistalka.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-pistalka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-medaila",
+      "nazov": {
+        "sk": "medaila",
+        "en": "medal",
+        "de": "die Medaille",
+        "es": "la medalla",
+        "fr": "la médaille"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-medaila.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-medaila.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-medaila.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-medaila.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-medaila.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-pohar",
+      "nazov": {
+        "sk": "pohár",
+        "en": "trophy",
+        "de": "der Pokal",
+        "es": "el trofeo",
+        "fr": "le trophée"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-pohar.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-pohar.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-pohar.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-pohar.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-pohar.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-prilba",
+      "nazov": {
+        "sk": "prilba",
+        "en": "helmet",
+        "de": "der Helm",
+        "es": "el casco",
+        "fr": "le casque"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-prilba.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-prilba.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-prilba.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-prilba.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-prilba.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-bicykel",
+      "nazov": {
+        "sk": "bicykel",
+        "en": "bicycle",
+        "de": "das Fahrrad",
+        "es": "la bicicleta",
+        "fr": "le vélo"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-bicykel.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-bicykel.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-bicykel.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-bicykel.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-bicykel.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-kolobezka",
+      "nazov": {
+        "sk": "kolobežka",
+        "en": "scooter",
+        "de": "der Roller",
+        "es": "el patinete",
+        "fr": "la trottinette"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-kolobezka.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-kolobezka.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-kolobezka.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-kolobezka.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-kolobezka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-raketa",
+      "nazov": {
+        "sk": "raketa",
+        "en": "racket",
+        "de": "der Tennisschläger",
+        "es": "la raqueta",
+        "fr": "la raquette"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-raketa.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-raketa.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-raketa.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-raketa.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-raketa.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-palka",
+      "nazov": {
+        "sk": "pálka",
+        "en": "bat",
+        "de": "der Baseballschläger",
+        "es": "el bate",
+        "fr": "la batte"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-palka.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-palka.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-palka.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-palka.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-palka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-branka",
+      "nazov": {
+        "sk": "bránka",
+        "en": "goal",
+        "de": "das Tor",
+        "es": "la portería",
+        "fr": "le but"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-branka.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-branka.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-branka.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-branka.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-branka.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-siet",
+      "nazov": {
+        "sk": "sieť",
+        "en": "net",
+        "de": "das Netz",
+        "es": "la red",
+        "fr": "le filet"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-siet.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-siet.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-siet.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-siet.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-siet.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-kuzel",
+      "nazov": {
+        "sk": "kužeľ",
+        "en": "cone",
+        "de": "das Hütchen",
+        "es": "el cono",
+        "fr": "le plot"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-kuzel.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-kuzel.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-kuzel.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-kuzel.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-kuzel.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-stopky",
+      "nazov": {
+        "sk": "stopky",
+        "en": "stopwatch",
+        "de": "die Stoppuhr",
+        "es": "el cronómetro",
+        "fr": "le chronomètre"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-stopky.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-stopky.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-stopky.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-stopky.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-stopky.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-flasa",
+      "nazov": {
+        "sk": "fľaša",
+        "en": "bottle",
+        "de": "die Flasche",
+        "es": "la botella",
+        "fr": "la bouteille"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-flasa.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-flasa.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-flasa.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-flasa.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-flasa.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-uterak",
+      "nazov": {
+        "sk": "uterák",
+        "en": "towel",
+        "de": "das Handtuch",
+        "es": "la toalla",
+        "fr": "la serviette"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-uterak.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-uterak.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-uterak.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-uterak.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-uterak.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-batoh",
+      "nazov": {
+        "sk": "batoh",
+        "en": "backpack",
+        "de": "der Rucksack",
+        "es": "la mochila",
+        "fr": "le sac à dos"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-batoh.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-batoh.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-batoh.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-batoh.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-batoh.mp3"
+      },
+      "oblast": null
+    },
+    {
+      "id": "sport-a-pohyb-chranic",
+      "nazov": {
+        "sk": "chránič",
+        "en": "knee pad",
+        "de": "der Knieschoner",
+        "es": "la rodillera",
+        "fr": "la genouillère"
+      },
+      "zvuk": {
+        "sk": "audio/{hlas}/sk/sport-a-pohyb-chranic.mp3",
+        "en": "audio/{hlas}/en/sport-a-pohyb-chranic.mp3",
+        "de": "audio/{hlas}/de/sport-a-pohyb-chranic.mp3",
+        "es": "audio/{hlas}/es/sport-a-pohyb-chranic.mp3",
+        "fr": "audio/{hlas}/fr/sport-a-pohyb-chranic.mp3"
+      },
+      "oblast": null
+    }
+  ],
+  "levely": [
+    {
+      "cislo": 1,
+      "obrazok": "images/level-01.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 5,
+      "predmety": []
+    },
+    {
+      "cislo": 2,
+      "obrazok": "images/level-02.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 6,
+      "predmety": []
+    },
+    {
+      "cislo": 3,
+      "obrazok": "images/level-03.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 7,
+      "predmety": []
+    },
+    {
+      "cislo": 4,
+      "obrazok": "images/level-04.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 8,
+      "predmety": []
+    },
+    {
+      "cislo": 5,
+      "obrazok": "images/level-05.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 9,
+      "predmety": []
+    },
+    {
+      "cislo": 6,
+      "obrazok": "images/level-06.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 10,
+      "predmety": []
+    },
+    {
+      "cislo": 7,
+      "obrazok": "images/level-07.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 11,
+      "predmety": []
+    },
+    {
+      "cislo": 8,
+      "obrazok": "images/level-08.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 12,
+      "predmety": []
+    },
+    {
+      "cislo": 9,
+      "obrazok": "images/level-09.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 13,
+      "predmety": []
+    },
+    {
+      "cislo": 10,
+      "obrazok": "images/level-10.webp",
+      "casovyLimit": 60,
+      "pocetPredmetov": 15,
+      "predmety": []
+    }
+  ]
+}
