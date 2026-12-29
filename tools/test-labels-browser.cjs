@@ -64,9 +64,12 @@ async function enterLevel(p){
     await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
     await checkProfile(p,d,'Testik');
     await scan(p,lang+' home');
-    await p.locator('#meBtn').click({noWaitAfter:true});
+    await p.locator('#meBtn').click({noWaitAfter:true});await p.waitForTimeout(470);
+    await p.locator('#pEdit').click({noWaitAfter:true});
     await p.locator('#nick').fill('Testik2');
-    await p.locator('#profOk').click({noWaitAfter:true});
+    await p.locator('#profOk').click({noWaitAfter:true});await p.locator('#s-me.on').waitFor();await p.waitForTimeout(470);
+    assert.equal(await p.locator('#pNick').textContent(),'Testik2');
+    await p.locator('#meBack').click({noWaitAfter:true});await p.locator('#s-home.on').waitFor();
     await checkProfile(p,d,'Testik2');
     // Change the language while the home screen exists, then change it back.
     const other=lang==='fr'?'sk':'fr',d2=dict(other);

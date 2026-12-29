@@ -98,11 +98,12 @@ export function setAudioHidden(hidden: boolean) {
 let voiceEl: HTMLAudioElement | null = null;
 let voiceRequest = 0;
 
-function stopVoice() {
+export function stopVoice() {
   ++voiceRequest; // aj oneskorené zlyhanie predchádzajúceho MP3 je už neplatné
   voiceEl?.pause();
   voiceEl = null;
   try { speechSynthesis.cancel(); } catch { /* bez syntézy */ }
+  const done = voiceDone; voiceDone = null; done?.('stopped');
 }
 
 /** Hra načítava výlučne svoje súbory výslovnosti pre zvolený jazyk. */
@@ -120,37 +121,55 @@ export function localVoice(voices: SpeechSynthesisVoice[], lang: Lang): SpeechSy
   return valid.find(v => norm(v.lang) === norm(BCP[lang])) ?? valid[0];
 }
 
-export function sayWord(soundTemplate: string | undefined, text: string, lang: Lang, voice: Voice) {
+/** Výsledok prehratia: dohrané, prerušené (iným zvukom, odchodom, stíšením) alebo nahrávka nie je dostupná. */
+export type PlayEnd = 'ended' | 'stopped' | 'missing';
+let voiceDone: ((r: PlayEnd) => void) | null = null;
+
+export function sayWord(soundTemplate: string | undefined, text: string, lang: Lang, voice: Voice) { void playWord(soundTemplate, text, lang, voice); }
+
+/** Prehrá slovo a povie, kedy naozaj skončilo. Nikdy nezostane visieť. */
+export function playWord(soundTemplate: string | undefined, text: string, lang: Lang, voice: Voice): Promise<PlayEnd> {
   stopVoice();
-  if (audioHidden || !vol('voice')) return;
+  if (audioHidden || !vol('voice')) return Promise.resolve('stopped');
   const request = voiceRequest;
-  let fallbackUsed = false;
-  const fallback = () => {
-    if (request !== voiceRequest || fallbackUsed || audioHidden || !vol('voice')) return;
-    fallbackUsed = true;
-    voiceEl?.pause(); voiceEl = null;
-    speakLocally(text, lang);
-  };
-  const path = wordAudioPath(soundTemplate, lang, voice);
-  if (!path) return fallback();
-  try {
-    const a = new Audio(resource(path));
-    a.volume = vol('voice');
-    a.preservesPitch = true;
-    a.playbackRate = settings.rate < 1 ? 0.8 : 1;
-    a.addEventListener('error', fallback, { once: true });
-    voiceEl = a;
-    Promise.resolve(a.play()).catch(fallback);
-  } catch { fallback(); }
+  return new Promise(resolve => {
+    let guard: ReturnType<typeof setTimeout> | undefined;
+    const done = (r: PlayEnd) => { clearTimeout(guard); if (voiceDone === done) voiceDone = null; resolve(r); };
+    voiceDone = done;
+    const limit = (ms: number, then: () => void) => { clearTimeout(guard); guard = setTimeout(() => { if (request === voiceRequest) then(); }, ms); };
+    let fallbackUsed = false;
+    const fallback = () => {
+      if (request !== voiceRequest || fallbackUsed) return;
+      fallbackUsed = true;
+      voiceEl?.pause(); voiceEl = null;
+      limit(8000, () => done('missing'));
+      if (!speakLocally(text, lang, () => done('ended'), () => done('missing'))) done('missing');
+    };
+    const path = wordAudioPath(soundTemplate, lang, voice);
+    if (!path) return fallback();
+    try {
+      const a = new Audio(resource(path));
+      a.volume = vol('voice');
+      a.preservesPitch = true;
+      a.playbackRate = settings.rate < 1 ? 0.8 : 1;
+      a.addEventListener('error', fallback, { once: true });
+      a.addEventListener('ended', () => { if (request === voiceRequest) done('ended'); }, { once: true });
+      voiceEl = a;
+      limit(12000, fallback); // zaseknuté sťahovanie
+      Promise.resolve(a.play()).catch(fallback);
+    } catch { fallback(); }
+  });
 }
 
-function speakLocally(text: string, lang: Lang) {
+function speakLocally(text: string, lang: Lang, ended: () => void, failed: () => void): boolean {
   try {
     const voice = localVoice(speechSynthesis.getVoices(), lang);
-    if (!voice || !vol('voice')) return; // bez lokálneho hlasu sa slovo zobrazí textom
+    if (!voice || !vol('voice')) return false; // bez lokálneho hlasu sa slovo zobrazí textom
     const u = new SpeechSynthesisUtterance(text);
     u.voice = voice; // explicitne lokálny hlas, nikdy výber poskytovateľa prehliadačom
     u.lang = voice.lang; u.volume = vol('voice'); u.rate = settings.rate;
+    u.onend = ended; u.onerror = failed;
     speechSynthesis.speak(u);
-  } catch { /* bez syntézy; text slova ostáva dostupný */ }
+    return true;
+  } catch { return false; /* bez syntézy; text slova ostáva dostupný */ }
 }
