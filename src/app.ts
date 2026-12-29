@@ -13,6 +13,9 @@ import { LevelRun } from './logic/level';
 import { hitTest } from './logic/hit';
 import { sameWord } from './logic/ambiguity';
 import { runTutorial } from './tutorial';
+import { LearnScreens, art, pct } from './learnScreens';
+import { addTime, markFound, markReview, percent } from './logic/learn';
+import { TOTAL_WORDS } from './words';
 import { checkNick } from './logic/nick';
 import { bubbleTranslations } from './logic/wordcard';
 import { shuffleAvoiding } from './logic/random';
@@ -53,7 +56,20 @@ export class App {
   private tutorialStart: AbortController | null = null;
   private offline = new OfflineSupport(() => this.paintOffline());
   private themeCheck = 0;
+  private learn: LearnScreens;
+  /** Odkiaľ sa otvorila izba: z menu alebo z profilu. */
+  private roomFrom = 's-home';
+  private lastTick = 0;
   constructor(private cat: Catalog, private profile: Profile | null, private settings: Settings, private store: KV, private migrationCatalog: MigrationCatalog) {
+    this.learn = new LearnScreens({
+      profile: () => this.p, settings, save: () => this.save(), saveSet: () => this.saveSet(),
+      screen: () => this.screen, show: id => this.show(id), themes: () => this.cat.themes.filter(e => !e.special),
+      themeLabel: e => this.themeLabel(e), label: it => this.label(it), toast: m => this.toast(m), modalOpen: () => this.modalOpen(),
+      avatar: () => ({ html: this.avImg(this.p.avatar), color: this.avatar(this.p.avatar).color }),
+      petHtml: el => this.paintPet(el, 'peek'), fit: id => this.shrink(id),
+      play: id => { this.themeId = id; this.show('s-levels'); },
+    });
+    this.sparkle();
     this.bind();
     this.fit();
     addEventListener('resize', () => this.fit());
@@ -62,7 +78,7 @@ export class App {
     setAudioHidden(document.hidden);
     document.addEventListener('visibilitychange', () => {
       setAudioHidden(document.hidden);
-      if (document.hidden) { this.pause(true, true); this.save(); }
+      if (document.hidden) { this.pause(true, true); if (this.screen === 's-dict') this.learn.keepScroll(); this.save(); }
     });
     addEventListener('pagehide', () => { setAudioHidden(true); this.save(); });
     addEventListener('pageshow', () => setAudioHidden(document.hidden));
@@ -76,6 +92,7 @@ export class App {
       this.renderHello();
     }
     applyI18n(this.ph);
+    void document.fonts?.ready.then(() => { if (this.profile && this.screen) { this.shrink(this.screen); if (this.screen === 's-home') this.fitNick(); } });
     this.offline.start();
     this.paintOffline();
   }
@@ -217,6 +234,10 @@ export class App {
     this.ph.style.setProperty('--s', String(s));
     this.ph.style.setProperty('--pw', pw + 'px');
     this.ph.style.setProperty('--phh', phh + 'px');
+    // Jednotka nových obrazoviek: 1/390 šírky a 1/789 výšky predlohy, naležato a na počítači dva stĺpce.
+    const u = land ? Math.min(pw / 740, phh / 372) : wide ? 1.14 : Math.min(pw / 390, phh / 789);
+    this.ph.style.setProperty('--u', u.toFixed(4) + 'px');
+    if (this.profile && this.screen) requestAnimationFrame(() => { if (this.screen) { this.shrink(this.screen); if (this.screen === 's-home') this.fitNick(); } });
     document.body.classList.toggle('full', full);
     document.body.classList.toggle('wide', wide);
     document.body.classList.toggle('land', land);
@@ -240,6 +261,8 @@ export class App {
   /* ---------- obrazovky ---------- */
   private show(id: string | null) {
     if (id && this.startingLevel) this.stopLevel();
+    this.learn.leave(id);
+    this.shownAt0 = performance.now();
     this.save();
     this.screen = id;
     this.paintLandscapeAdvice();
@@ -260,6 +283,7 @@ export class App {
     if(id==='s-home')void this.offline.status('shell');
   }
 
+  private shownAt0 = 0;
   private shopTab = 'help';
 
   private renderShop() {
@@ -290,6 +314,8 @@ export class App {
     w.textContent = r === 'bad' ? t('nickBad') : r === 'realname' ? t('nickReal') : '';
   }
 
+  private editing = false;
+  private voiceBefore: Settings['voiceType'] | null = null;
   private buyBusy = false;
   /** Potvrdenie nákupu. Ochrana proti dvojkliku: kým je okno otvorené a ešte chvíľu po ňom sa ďalšie ťuknutia ignorujú. */
   private askBuy(name: string, price: number, onYes: () => void) {
@@ -371,33 +397,82 @@ export class App {
       const nick = $<HTMLInputElement>('nick');
       nick.value = this.draftNick;
       const avs = [...this.cat.avatars].sort((a, b) => (a.voice === b.voice ? 0 : a.voice === 'dievca' ? -1 : 1));
-      $('avs').innerHTML = avs.map(a => `<button class="av" data-a="${a.id}" style="background:${a.color}" aria-label="${t('avN_' + a.name)}" aria-pressed="${a.id === this.draftAvatar}">${this.avImg(a.id)}</button>`).join('');
+      $('avs').innerHTML = avs.map(a => `<button class="av" data-a="${a.id}" data-v="${a.voice}" style="background:${a.color}" aria-label="${t('avN_' + a.name)}" aria-pressed="${a.id === this.draftAvatar}">${this.avImg(a.id)}</button>`).join('');
       this.nickCheck();
       $('profBack').hidden = !this.profile;
       $('exportProgress').hidden = !this.profile;
     }
+    if (id === 's-me') this.renderMe();
+    if (id.startsWith('s-') && ['s-dict', 's-word', 's-parents', 's-review', 's-practice'].includes(id)) this.learn.render(id);
     if (id === 's-home') {
       const a = this.avatar(this.p.avatar);
-      $('meAv').innerHTML = this.avImg(a.id); $('meAv').style.background = a.color;
+      $('meAv').innerHTML = this.avImg(a.id); $('meAv').style.setProperty('--av', a.color);
       $('meNick').textContent = this.p.nick;
       setAriaLabel($('meBtn'), 'ariaProfileNamed', { n: this.p.nick });
       $('meStars').lastChild!.textContent = String(totalStars(this.p.progress));
       $('hCoins').textContent = String(this.p.progress.coins);
       $('lupyN').textContent = String(this.p.progress.magnifiers);
-      $('homePet').innerHTML = this.petImg(this.p.pet);
-      $('say').textContent = t('hi', { n: this.p.nick });
+      setAriaLabel($('meStars'), 'starsN', { n: totalStars(this.p.progress) }); setAriaLabel($('meCoins'), 'coinsN', { n: this.p.progress.coins });
+      this.paintPet($('homePet'), 'reindeer');
+      const say = $('say'), longest = Math.max(...t('hiShort', { n: this.p.nick }).split(' ').map(w => w.length));
+      say.textContent = t('hiShort', { n: this.p.nick }); say.classList.toggle('l', longest > 8); say.classList.toggle('xl', longest > 10);
+      $('dictN').textContent = t('wordsOf', { n: this.learn.found, m: TOTAL_WORDS });
       this.fitNick();
     }
+    this.shrink(id);
     if (id === 's-shop') this.renderShop();
     if (id === 's-room') this.renderRoom();
     if (id === 's-themes') this.renderThemes();
     if (id === 's-levels') this.renderLevels();
   }
 
-  private fitNick() {
-    const b = $('meNick'); let f = 19; b.style.fontSize = f + 'px';
-    while (b.scrollWidth > b.clientWidth && f > 12) { f--; b.style.fontSize = f + 'px'; }
+  /** Na nových obrazovkách má Tinko kresbu z predlohy, ostatní maznáčikovia svoj herný obrázok. */
+  private paintPet(el: HTMLElement, pose: 'reindeer' | 'peek' | 'rhead') {
+    const tinko = this.p.pet === 'pet-tinko';
+    el.classList.toggle('own', !tinko);
+    el.innerHTML = tinko ? `<img src="${art(pose)}" alt="" draggable="false">` : this.petImg(this.p.pet);
   }
+  private renderMe() {
+    const p = this.p, a = this.avatar(p.avatar), n = this.learn.found, v = percent(n, TOTAL_WORDS), st = totalStars(p.progress);
+    $('pAv').innerHTML = this.avImg(a.id); $('pAv').style.setProperty('--av', a.color);
+    $('pNick').textContent = p.nick; $('pEdit').setAttribute('aria-label', `${p.nick}. ${t('editProfile')}`);
+    $('pStars').textContent = t('starsN', { n: st }); $('pCoins').textContent = t('coinsN', { n: p.progress.coins });
+    this.paintPet($('pPetHead'), 'rhead');
+    $('pFound').textContent = `${n} / ${TOTAL_WORDS}`; $('pBar').style.width = v + '%'; $('pPct').textContent = pct(v);
+    this.fitText($('pNick'), 39);
+  }
+  /** Iskry na pozadí podľa predlôh (x, y v %, veľkosť). Sú len ozdoba. */
+  private sparkle() {
+    const at: Record<string, number[][]> = {
+      's-home': [[6.5, 18.5, 18], [14, 23, 18], [92.5, 22.3, 26], [11.5, 30.3, 32], [7, 33.2, 13], [15.5, 41, 18], [75, 40.2, 28], [84, 38, 14], [67, 43.200, 13]],
+      's-me': [[23, 11.500, 22], [16, 16.300, 34], [11, 19.600, 14], [83.500, 13.200, 24], [78, 16.700, 14], [84, 24.900, 34], [17.500, 27.300, 18], [77, 28.800, 14]],
+      's-dict': [[15, 14.300, 30], [71, 9.700, 18], [82, 16.500, 26], [11.500, 10.800, 8], [66.500, 12.100, 8], [87.500, 11.800, 8]],
+      's-word': [[14.500, 13.700, 32], [23, 10.700, 14], [83, 15.500, 18], [85.500, 25.500, 36], [12.500, 30, 28], [89, 29.700, 9]],
+      's-parents': [[11, 12, 22], [6, 13.200, 8], [87, 11.800, 18], [92, 13.500, 16]],
+      's-practice': [[8, 14, 20], [90, 12, 24], [93, 20, 12]], 's-review': [[10, 11, 14], [90, 10.500, 18]],
+    };
+    for (const [id, list] of Object.entries(at)) $(id).insertAdjacentHTML('afterbegin', `<div class="spks" aria-hidden="true">${list.map(([x, y, z], i) => `<svg style="left:${x}%;top:${y}%;--z:${z};animation-delay:${(i % 5) * 0.7}s"><use href="#i-spark"/></svg>`).join('')}</div>`);
+  }
+
+  /** Dlhšie preklady sa zmenšia tak, aby sa zmestili na jeden riadok. */
+  private shrink(id: string) {
+    this.ph.querySelectorAll<HTMLElement>(`#${id} :is(.ph3 h3,.gbtn>span,.gbtn .tx b,.gbtn .tx small,.tile>span,.duo .cardw>b,.sel b,.gcard h4,.gcard p,.stat small,.stat b,.rth h4,.rname b,.rrow b)`).forEach(el => {
+      el.style.fontSize = '';
+      if (el.scrollWidth > el.clientWidth + 1) el.style.fontSize = Math.max(9, parseFloat(getComputedStyle(el).fontSize) * el.clientWidth / el.scrollWidth * 0.97) + 'px';
+    });
+    // Slovo so členom ostane na jednom riadku, kým je dobre čitateľné; dlhšie sa zalomí.
+    this.ph.querySelectorAll<HTMLElement>(`#${id} .wrow b`).forEach(el => {
+      el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
+      const k = el.clientWidth / el.scrollWidth;
+      if (k < 0.62) el.style.whiteSpace = ''; else if (k < 1) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * k * 0.97 + 'px';
+    });
+  }
+
+  private fitText(b: HTMLElement, max: number) {
+    let f = max; const set = () => { b.style.fontSize = `calc(${f} * var(--u))`; };
+    set(); while (b.scrollWidth > b.clientWidth + 1 && f > 11) { f--; set(); }
+  }
+  private fitNick() { this.fitText($('meNick'), 27); }
 
   private renderHello() {
     $('hlangs').innerHTML = LANGS.map(k => `<button class="btn pill hl" data-u="${k}">${LANG_NAMES[k]}</button>`).join('');
@@ -638,7 +713,7 @@ export class App {
       await this.tutorial(signal);
       if (signal.aborted || this.play !== play) return;
     }
-    run.start(performance.now());
+    run.start(performance.now()); this.lastTick = performance.now();
     if (this.ph.classList.contains('paused') || this.screen || this.modalOpen() || document.hidden) {
       run.pause(performance.now()); this.ph.classList.add('paused');
     }
@@ -780,7 +855,9 @@ export class App {
 
   private tick() {
     const pl = this.play; if (!pl || pl.ended) return;
-    const st = pl.run.update(performance.now());
+    const now = performance.now(), st = pl.run.update(now);
+    if (pl.run.state === 'running' && !document.hidden) addTime(this.p.learn, now - this.lastTick);
+    this.lastTick = now;
     this.paintTime();
     if (st === 'lost') this.end();
   }
@@ -857,6 +934,7 @@ export class App {
     const equivalent = pl.entry.special && it && !pl.run.shown.includes(it.id)
       ? pl.run.shown.find(shown => sameWord(it, pl.items.get(shown)!, this.p.wordLang)) : undefined;
     const r = pl.run.tap(id, performance.now(), equivalent);
+    if (r.kind === 'hit' && markFound(this.p.learn, r.id)) this.save(); // prvé nájdenie sa zapíše hneď
     if (r.kind === 'hit') return this.found(pl.items.get(r.id)!, r.won, equivalent);
     if (r.kind === 'shield') {
       this.p.inventory.shield = Math.max(0, (this.p.inventory.shield ?? 0) - 1);
@@ -1025,10 +1103,18 @@ export class App {
       card.querySelector('.petwin img')?.classList.add('jump');
       const room = document.createElement('button');
       room.className = 'btn pill'; room.style.cssText = 'width:220px;margin:0 auto 10px;padding:0'; room.textContent = t('toRoom');
-      room.onclick = () => { sfx.tap(); $('over').classList.remove('on'); this.stopLevel(); this.show('s-room'); };
+      room.onclick = () => { sfx.tap(); this.roomFrom = 's-home'; $('over').classList.remove('on'); this.stopLevel(); this.show('s-room'); };
       card.querySelector('.petwin')!.after(room);
       if (illustratedWin) room.classList.add('hw-room');
     }
+    this.splitCard(card);
+  }
+
+  /** Naležato stoja tlačidlá vedľa výsledku, aby boli vždy viditeľné; na výšku sa poradie nemení. */
+  private splitCard(card: HTMLElement) {
+    const info = document.createElement('div'), acts = document.createElement('div'); info.className = 'cinfo'; acts.className = 'cacts';
+    for (const n of [...card.children]) (n.matches('#nextLv,#again,#train,#toMap,#real') ? acts : info).append(n);
+    card.append(info, acts);
   }
 
   /** Koniec tréningu: bez hviezd, mincí a postupu. Dá sa slová si zopakovať, trénovať znova alebo hrať naozaj. */
@@ -1045,6 +1131,7 @@ export class App {
       const b = (e.target as HTMLElement).closest<HTMLElement>('[data-w]'); if (!b) return;
       const it = pl.items.get(b.dataset.w!); if (it) this.say(it);
     });
+    this.splitCard(card);
     $('real').onclick = () => { sfx.ok(); this.startLevel(pl.entry.id, pl.level, false); };
     $('again').onclick = () => { sfx.tap(); this.startLevel(pl.entry.id, pl.level, true); };
     $('toMap').onclick = () => { sfx.tap(); $('over').classList.remove('on'); this.stopLevel(); this.show('s-levels'); };
@@ -1055,7 +1142,9 @@ export class App {
     if (!pl.training && this.p.progress.magnifiers <= 0) { sfx.bad(); this.toast(t('noLupy')); return; }
     if (pl.run.magnifierUsed) { sfx.tap(); this.toast(t('oneLupa')); return; }
     const id = pl.run.useMagnifier(); if (!id) return;
-    if (!pl.training) { this.p.progress.magnifiers--; this.save(); }
+    markReview(this.p.learn, id); // slovo s nápovedou patrí na opakovanie, samo sa tým neodomkne
+    if (!pl.training) this.p.progress.magnifiers--;
+    this.save();
     sfx.tap(); this.paintMag();
     if (pl.entry.special) {
       const pg = pl.run.pageOfItem(id);
@@ -1110,6 +1199,9 @@ export class App {
       b.setAttribute('aria-label', `${lang.toUpperCase()}, ${LANG_NAMES[lang]}` + (main ? ` (${t('bubbleMain')})` : ''));
       b.classList.toggle('bubble-main', main);
     }
+    const pl = this.play, note = $('modeNote');
+    note.hidden = !pl || !!this.screen || pl.training === this.settings.training;
+    if (!note.hidden) note.textContent = t(pl!.training ? 'modeTraining' : 'modeTimed');
     $('restart').style.display = this.play && !this.screen ? '' : 'none';
     refreshVolumes();
     this.saveSet();
@@ -1141,6 +1233,8 @@ export class App {
     if (tut) { tut.click(); return true; }
     if ($('confirm').classList.contains('on')) { $('cfNo').click(); return true; }
     if ($('leave').classList.contains('on')) { $('leaveStay').click(); return true; }
+    if ($('pick').classList.contains('on')) { $('pickNo').click(); return true; }
+    if ($('info').classList.contains('on')) { $('infoOk').click(); return true; }
     if ($('menu').classList.contains('on')) { this.closeMenu(); return true; }
     if ($('bonus').classList.contains('on')) { $('bonusOk').click(); return true; }
     return false;
@@ -1150,6 +1244,8 @@ export class App {
     if (this.dismissModal()) return true;
     if ($('over').classList.contains('on')) { $('toMap').click(); return true; }
     if (this.play && !this.screen) { $('back').click(); return true; }
+    const back3: Record<string, string> = { 's-me': 'meBack', 's-dict': 'dBack', 's-word': 'wBack', 's-parents': 'rBack', 's-review': 'vBack', 's-practice': 'qBack' };
+    if (this.screen && back3[this.screen]) { $(back3[this.screen]).click(); return true; }
     if (this.screen === 's-levels') { this.ph.querySelector<HTMLButtonElement>('#s-levels [data-go]')?.click(); return true; }
     if (this.screen === 's-profile' && this.profile) { $('profBack').click(); return true; }
     if (this.screen && ['s-themes','s-shop','s-room'].includes(this.screen)) {
@@ -1191,9 +1287,17 @@ export class App {
         this.profile = newProfile(nick, this.draftAvatar, lang, this.cat.pets[0].id);
         this.profile.progress.pets = [this.cat.pets[0].id];
       } else { this.p.nick = nick; this.p.avatar = this.draftAvatar; }
-      sfx.ok(); this.show('s-home'); this.daily();
+      const first = this.screen === 's-profile' && !this.editing;
+      this.editing = false; sfx.ok(); this.show(first ? 's-home' : 's-me'); this.daily();
     };
-    $('meBtn').onclick = () => { sfx.tap(); this.draftNick = this.p.nick; this.draftAvatar = this.p.avatar; this.show('s-profile'); };
+    $('meBtn').onclick = () => { sfx.tap(); this.show('s-me'); };
+    $('pEdit').onclick = $('pAv').onclick = () => { sfx.tap(); this.editing = true; this.voiceBefore = this.settings.voiceType; this.draftNick = this.p.nick; this.draftAvatar = this.p.avatar; this.show('s-profile'); };
+    $('meBack').onclick = () => { sfx.tap(); this.show('s-home'); };
+    $('pReport').onclick = () => { sfx.tap(); this.show('s-parents'); };
+    $('pPets').onclick = () => { sfx.tap(); this.roomFrom = 's-me'; this.show('s-room'); };
+    $('dictBtn').onclick = () => { sfx.tap(); this.show('s-dict'); };
+    // Druhé ťuknutie dvojkliku nesmie nič otvoriť na obrazovke, ktorá sa práve zmenila.
+    this.ph.addEventListener('click', e => { if (e.detail > 1 && performance.now() - this.shownAt0 < 450) { e.stopPropagation(); e.preventDefault(); } }, true);
     $('hGear').onclick = () => this.openMenu();
     $('dismissLandscapeAdvice').onclick = () => {
       this.settings.landscapeAdviceDismissed = true; this.saveSet(); this.paintLandscapeAdvice();
@@ -1202,14 +1306,14 @@ export class App {
     $('saveThemeOffline').onclick=()=>{if(this.themeId&&!this.play&&navigator.onLine)void this.offline.saveGroups(this.offlineGroups(this.themeId));};
     $('updateHome').onclick=$('updateMap').onclick=()=>this.reloadUpdate();
     $('playBtn').onclick = () => { sfx.tap(); this.show('s-themes'); };
-    $('roomBtn').onclick = () => { sfx.tap(); this.show('s-room'); };
+    $('roomBtn').onclick = () => { sfx.tap(); this.roomFrom = 's-home'; this.show('s-room'); };
     $('roomPet').onclick = e => { const b = e.currentTarget as HTMLElement; b.classList.remove('jump'); void b.offsetWidth; b.classList.add('jump'); sfx.ok(); };
     $('roomShop').onclick = () => { sfx.tap(); this.shopTab = 'room'; this.show('s-shop'); };
     $('shopBtn').onclick = () => { sfx.tap(); this.shopTab = 'help'; this.show('s-shop'); };
     $('lupaInfo').onclick = () => { sfx.tap(); this.shopTab = 'help'; this.show('s-shop'); };
     $('stabs').querySelectorAll<HTMLElement>('[data-tab]').forEach(b => b.onclick = () => { sfx.tap(); this.shopTab = b.dataset.tab!; this.renderShop(); });
     $('homePet').onclick = e => { const b = e.currentTarget as HTMLElement; b.classList.remove('jump'); void b.offsetWidth; b.classList.add('jump'); sfx.ok(); };
-    this.ph.querySelectorAll<HTMLElement>('[data-go]').forEach(b => b.onclick = () => { sfx.tap(); this.show(b.dataset.go!); });
+    this.ph.querySelectorAll<HTMLElement>('[data-go]').forEach(b => b.onclick = () => { sfx.tap(); this.show(this.screen === 's-room' ? this.roomFrom : b.dataset.go!); });
     $('tscroll').addEventListener('scroll', () => this.moreThemes(), { passive: true });
     $('tmore').onclick = () => { sfx.tap(); const sc = $('tscroll'); sc.scrollBy({ top: Math.round(sc.clientHeight * 0.8), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
     $('tgrid').onclick = e => {
@@ -1235,7 +1339,10 @@ export class App {
     $('gear').onclick = () => { if (this.play && !this.play.ended) this.openMenu(); };
     $('timer').onclick = () => { if ($('menu').classList.contains('on') || !this.play || this.play.ended) return; this.pause(!this.ph.classList.contains('paused')); };
     $('plb').onclick = e => { e.stopPropagation(); sfx.tap(); this.pause(false); };
-    $('profBack').onclick = () => { sfx.tap(); this.show('s-home'); };
+    $('profBack').onclick = () => {
+      if (this.editing && this.voiceBefore) { this.settings.voiceType = this.voiceBefore; this.saveSet(); } // zrušenie vráti aj hlas podľa avatara
+      this.editing = false; sfx.tap(); this.show('s-me');
+    };
     $('mag').onclick = () => this.useMagnifier();
     const shb = $('shb'); shb.onclick = () => { if (this.play && !this.play.training) { sfx.tap(); this.toast(t('shieldInfo')); } };
     shb.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); shb.click(); } };

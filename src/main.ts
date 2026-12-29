@@ -1,4 +1,5 @@
 import './styles.css';
+import './p3.css';
 import { loadCatalog } from './content';
 import { loadProfileState, loadSettings, LANGS, PROFILE_KEY, type Lang, type MigrationCatalog } from './save/profile';
 import { initAudio } from './audio';

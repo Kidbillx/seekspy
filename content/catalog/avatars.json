@@ -90,6 +90,15 @@
    "image": "img/avatars/sports-boy.webp",
    "unlock": "start",
    "color": "#9CC3F5"
+  },
+  {
+   "id": "av-11",
+   "name": "blue-boy",
+   "theme": "domov",
+   "voice": "chlapec",
+   "image": "img/avatars/blue-boy.webp",
+   "unlock": "start",
+   "color": "#0F62D2"
   }
  ]
 }

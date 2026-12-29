@@ -17,7 +17,7 @@ export const getLang = () => cur;
 export function t(key: string, vars: Record<string, string | number> = {}): string {
   const s = DICT[cur][key] ?? DICT.sk[key] ?? key;
   // {n|jedna|dve až štyri|ostatné} vyberie tvar slova podľa počtu, {n} doplní hodnotu.
-  return s.replace(/\{(\w+)\|([^|}]*)\|([^|}]*)\|([^}]*)\}/g, (_, k, one, few, other) => { const n = Number(vars[k]); return n === 1 ? one : n >= 2 && n <= 4 ? few : other; })
+  return s.replace(/\{(\w+)\|([^|}]*)\|([^|}]*)\|([^}]*)\}/g, (_, k, one, few, other) => { const n = Number(vars[k]); return n === 1 || (cur === 'fr' && n === 0) ? one : n >= 2 && n <= 4 ? few : other; })
     .replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
 }
 

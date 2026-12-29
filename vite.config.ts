@@ -1,5 +1,5 @@
 import { defineConfig, type Plugin } from 'vite';
-import { cpSync, existsSync, createReadStream, statSync } from 'node:fs';
+import { cpSync, existsSync, createReadStream, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, extname, normalize } from 'node:path';
 
 /** Obsah, hlasy a hudba ležia v repe mimo public/. V dev režime sa servírujú, pri zostavení sa skopírujú. */
@@ -26,8 +26,29 @@ function repoDirs(): Plugin {
   };
 }
 
+/** Zoznam ID slov podľa tém priamo z obsahu, aby počty platili aj bez načítania všetkých tém. */
+function wordIds(): Plugin {
+  const id = 'virtual:word-ids', dir = resolve(__dirname, 'content/themes');
+  return {
+    name: 'ultraseek-word-ids',
+    resolveId(x) { return x === id ? '\0' + id : undefined; },
+    load(x) {
+      if (x !== '\0' + id) return;
+      const out: Record<string, string[]> = {};
+      for (const d of readdirSync(dir).sort()) {
+        const file = resolve(dir, d, 'theme.json');
+        if (!existsSync(file)) continue;
+        this.addWatchFile(file);
+        const th = JSON.parse(readFileSync(file, 'utf8'));
+        out[th.id] = th.predmety.map((i: { id: string }) => i.id);
+      }
+      return 'export default ' + JSON.stringify(out);
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
-  plugins: [repoDirs()],
+  plugins: [repoDirs(), wordIds()],
   build: { chunkSizeWarningLimit: 2000 },
 });

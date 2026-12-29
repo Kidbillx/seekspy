@@ -1,6 +1,7 @@
 /** Profil hráča uložený v zariadení. Má číslo verzie; starší profil sa pri načítaní prevedie. */
-import { emptyProgress, type Progress } from '../logic/progress';
+import { emptyProgress, localDay, type Progress } from '../logic/progress';
 import { LEVELS } from '../logic/rules';
+import { emptyLearn, normalizeLearn, type Learn } from '../logic/learn';
 
 export const LANGS = ['sk', 'en', 'de', 'es', 'fr'] as const;
 export type Lang = typeof LANGS[number];
@@ -21,6 +22,8 @@ export interface Profile {
   tutorialDone: boolean;
   /** Prvé 4 bubliny z predchádzajúcej hry v každom leveli, aby sa neopakovali. */
   lastFirst: Record<string, string[]>;
+  /** Objavené slová, precvičovanie a čas. Má vlastnú verziu; profil ostáva v2, aby ho otvorilo aj staršie vydanie. */
+  learn: Learn;
 }
 
 export interface Settings { music: number; sfx: number; voice: number; mute: Record<string, boolean>; voiceType: Voice; rate: number; vibration: boolean; training: boolean; bubbleLangs: Lang[]; landscapeAdviceDismissed: boolean }
@@ -37,7 +40,7 @@ export const LEGACY_SETTINGS_KEY = 'seekspy-set';
 export const defaultSettings = (): Settings => ({ music: 40, sfx: 80, voice: 90, mute: {}, voiceType: 'dievca', rate: 1, vibration: true, training: false, bubbleLangs: [...LANGS], landscapeAdviceDismissed: false });
 
 export function newProfile(nick: string, avatar: string, lang: Lang, firstPet: string): Profile {
-  return { v: 2, nick, avatar, pet: firstPet, uiLang: lang, wordLang: lang, progress: emptyProgress(), inventory: {}, equipped: {}, tutorialDone: false, lastFirst: {} };
+  return { v: 2, nick, avatar, pet: firstPet, uiLang: lang, wordLang: lang, progress: emptyProgress(), inventory: {}, equipped: {}, tutorialDone: false, lastFirst: {}, learn: emptyLearn(localDay()) };
 }
 
 const isLang = (x: unknown): x is Lang => typeof x === 'string' && (LANGS as readonly string[]).includes(x);
@@ -67,7 +70,7 @@ export function validateV2(raw: unknown): Profile | null {
   if (!values(inv, integer) || !values(eq, id) || !values(last, ids) || (raw.tutorialDone !== undefined && typeof raw.tutorialDone !== 'boolean')) return null;
   return { v: 2, nick: raw.nick, avatar: raw.avatar, pet: raw.pet, uiLang: raw.uiLang, wordLang: raw.wordLang,
     progress: { coins: p.coins, magnifiers: p.magnifiers, specialWins: p.specialWins, stars: p.stars, pets: p.pets, lastDailyBonus: p.lastDailyBonus },
-    inventory: inv, equipped: eq, tutorialDone: raw.tutorialDone === true, lastFirst: last };
+    inventory: inv, equipped: eq, tutorialDone: raw.tutorialDone === true, lastFirst: last, learn: normalizeLearn(raw.learn, localDay()) };
 }
 
 /** Prevedie profil z prototypu (v1) alebo vráti overený v2. */
