@@ -668,12 +668,17 @@ export class App {
     });
   }
 
+  /** Scéna vľavo, ovládanie a slová vpravo (mobil naležato, počítač). */
+  private sideBySide() { return this.ph.classList.contains('land') || this.ph.classList.contains('wide'); }
+
   /** Návod v 5 krokoch. Čas pritom stojí. Po dokončení sa uloží, že hráč návod videl. */
   private async tutorial(signal: AbortSignal) {
     const untimed = !!this.play?.training;
     const pet = this.petOf(this.p.pet);
     const steps = [['pills', 'tut1'], ['scene', 'tut2'], ['timer', untimed ? 'tut3t' : 'tut3'], ['mag', 'tut4'], ['prog', untimed ? 'tut5t' : 'tut5']]
-      .map(([id, key]) => ({ el: $(id), text: t(key, { p: pet?.name ?? '' }) }));
+      
+      // Naležato a na počítači sú slová vpravo; text sa vyberá pri každom vykreslení, lebo hráč môže displej otočiť.
+      .map(([id, key]) => ({ el: $(id), text: () => t(key === 'tut1' && this.sideBySide() ? 'tut1r' : key, { p: pet?.name ?? '' }) }));
     const all = await runTutorial(this.ph, this.petImg(this.p.pet), steps, { next: t('tutNext'), go: t('tutGo'), skip: t('tutSkip') }, signal);
     if (signal.aborted) return;
     if (all) { this.p.tutorialDone = true; this.save(); } else if (!this.p.tutorialDone) this.toast(t('tutLater'));
@@ -1048,7 +1053,7 @@ export class App {
       const main = lang === wl;
       b.disabled = main;
       b.setAttribute('aria-pressed', String(main || this.settings.bubbleLangs.includes(lang)));
-      b.setAttribute('aria-label', LANG_NAMES[lang] + (main ? ` (${t('bubbleMain')})` : ''));
+      b.setAttribute('aria-label', `${lang.toUpperCase()}, ${LANG_NAMES[lang]}` + (main ? ` (${t('bubbleMain')})` : ''));
       b.classList.toggle('bubble-main', main);
     }
     $('restart').style.display = this.play && !this.screen ? '' : 'none';

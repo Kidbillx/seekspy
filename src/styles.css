@@ -1003,3 +1003,30 @@ body.full .phone:not(.land) .pills.tight .pill.more{padding:0 9px}
 #meBtn{min-height:var(--target)}
 /* Vypnutá šípka nesmie brať ťuknutia určené predmetu vedľa nej. */
 .barr:disabled{pointer-events:none}
+
+/* Nízke body zo 4. kola kontroly. */
+/* Vytvorenie profilu naležato: vľavo prezývka a Hotovo, vpravo všetkých 10 avatarov (dievčatá hore, chlapci dole). */
+.land #s-profile .shead{padding:6px 12px 8px}
+.land #s-profile .sbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:auto auto auto auto auto 1fr;column-gap:20px;align-content:start;padding:0 14px 12px}
+.land #s-profile .sbody>*{grid-column:1;min-width:0}
+.land #s-profile .lab{margin:2px 0 4px}
+.land #s-profile .nhint{margin:4px 0 6px;font-size:13px}
+.land #s-profile #nick{padding:7px 16px}
+.land #s-profile p.lab{grid-column:2;grid-row:1}
+.land #s-profile .avs{grid-column:2;grid-row:2/7;grid-template:repeat(2,auto)/repeat(5,minmax(0,1fr));grid-auto-flow:row;gap:14px 12px;min-height:0;overflow:visible;padding:8px 4px}
+.land #s-profile .avs .av{width:100%}
+.land #s-profile #profOk{margin-top:6px;height:52px}
+.land #s-profile .save-tools{margin-top:12px}
+/* Odmena: maznáčik pri poskočení nezasiahne do nadpisu. */
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win,.atlas-win,.school-win) h2{position:relative;z-index:1}
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win,.atlas-win,.school-win) .petwin{padding-top:14px}
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win,.atlas-win,.school-win) .petwin img{height:clamp(114px,calc(31vh - 10px),270px)}
+:is(.halloween-win,.christmas-win,.farm-win,.seaside-win,.atlas-win,.school-win) .petwin img.jump{animation-name:jump-low}
+@keyframes jump-low{30%{transform:translateY(-6px) rotate(-3deg)}60%{transform:translateY(0) rotate(2deg)}80%{transform:translateY(-3px)}}
+/* Návod: v úzkom mieste vedľa slov stojí maznáčik nad bublinou, aby text ostal čitateľný. */
+.tut .coach.slim{flex-direction:column;align-items:stretch;gap:0}
+.tut .coach.slim .tp{width:64px;height:64px;margin-left:10px}
+.tut .coach.slim .bub{flex:none}
+.tut .coach.slim .bub::before{display:none}
+/* Pri prvom vytvorení profilu nie je kam ísť späť. */
+#profBack[hidden]{visibility:hidden}

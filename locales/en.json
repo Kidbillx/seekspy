@@ -97,6 +97,7 @@
  "tutSkip": "Skip",
  "tutLater": "The guide will show in your next game.",
  "tut1": "Hi! I’m {p}. Let me show you how to play. The bubbles below show the words: find these things in the picture.",
+ "tut1r": "Hi! I’m {p}. Let me show you how to play. The bubbles on the right show the words: find these things in the picture.",
  "tut2": "Tap the thing in the picture. When you find it, it flies to its bubble and a new word appears.",
  "tut3": "You have 60 seconds. Tap the clock to pause.",
  "tut3t": "Practice has no timer: search as long as you like. Tap the clock to pause.",
