@@ -10,7 +10,8 @@
 | `audio/` (výslovnosť slov) | hlasy vytvorené cez Google Cloud Text-to-Speech, 9 slovenských náhrad cez Piper | CC BY-NC 4.0 |
 | `music/` | nahrávky skladieb tém | CC BY-NC 4.0 (nahrávka), skladby sú voľné dielo |
 | `content/` (texty tém a predmetov) | názvy a preklady | CC BY-NC 4.0 |
-| `web/fonts/` | písma Baloo 2 a Nunito | [SIL OFL 1.1](web/fonts/) |
+| `public/img/ui/p3/`, `public/img/avatars/blue-boy.webp` | kresby nového menu, profilu, slovníka a prehľadu, vyrezané z predlôh autora | CC BY-NC 4.0 |
+| `web/fonts/`, `public/fonts/` | písma Baloo 2 a Nunito, zúžený rez Nunito pod názvom UltraSeek Rounded | [SIL OFL 1.1](web/fonts/) |
 
 **CC BY-NC 4.0** znamená: obsah môžeš kopírovať, upravovať a zdieľať, ak uvedieš autora („UltraSeek, Kidbillx“) a odkaz na licenciu, a **nepoužiješ ho na komerčné účely**.
 

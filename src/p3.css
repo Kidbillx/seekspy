@@ -4,8 +4,8 @@
   --w:min(100%,calc(480*var(--u)));--sat:calc(env(safe-area-inset-top,0px)/var(--s,1));--sab:calc(env(safe-area-inset-bottom,0px)/var(--s,1));
   align-items:center;isolation:isolate;overflow:hidden auto;overscroll-behavior:contain;padding:var(--sat) 0 var(--sab);
   background:radial-gradient(ellipse 78% 46% at 50% 36%,#4fd0ff 0%,#1ba6fb 26%,rgba(5,108,230,.85) 60%,rgba(3,64,190,0) 100%),linear-gradient(180deg,#0340bd 0%,#0158d6 46%,#024cc9 80%,#013ab4 100%);color:var(--navy)}
-.p3::before{content:'';position:absolute;z-index:-1;left:-30%;right:-30%;top:-12%;height:96%;pointer-events:none;
-  background:url(/img/ui/p3/rays.webp) center/100% 100% no-repeat;opacity:.85}
+.p3::before{content:'';position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:url(/img/ui/p3/rays.webp) 50% -300%/160% 96% no-repeat;opacity:.85}
 .p3 *{letter-spacing:-.005em;word-spacing:-.05em}
 .p3 button{font-family:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
 .p3 img{pointer-events:none}
@@ -242,7 +242,7 @@
 /* ---------- mobil naležato a počítač: kresba vedľa ovládania ---------- */
 .wide .p3{left:0;right:0;background:radial-gradient(ellipse 70% 60% at 30% 42%,#39c2ff 0%,#119bf7 24%,rgba(5,103,226,.85) 58%,rgba(3,64,190,0) 100%),linear-gradient(180deg,#0338b2,#0152ce 46%,#0130a6)}
 :is(.land,.wide) .p3{--w:100%}
-:is(.land,.wide) .p3::before{left:-60%;right:0;top:-40%;height:170%}
+:is(.land,.wide) .p3::before{background-position:100% 57%;background-size:160% 170%}
 :is(.land,.wide) .p3 .spks{right:50%}
 :is(.land,.wide) .p3.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:calc(14*var(--u));align-items:stretch;padding-left:calc(calc(6*var(--u)) + env(safe-area-inset-left,0px)/var(--s,1));padding-right:calc(calc(6*var(--u)) + env(safe-area-inset-right,0px)/var(--s,1))}
 .land .p3.on{height:100%}
@@ -258,6 +258,7 @@
 :is(.land,.wide) .hacts{grid-column:2;grid-row:1/4;align-self:center;width:auto;margin:0 calc(66*var(--u)) 0 0}
 .land .hacts{margin-top:calc(4*var(--u))}
 .land .logo2{height:calc(66*var(--u));margin-top:calc(10*var(--u))}.land .hero .petbig{height:calc(100% + calc(16*var(--u)));width:62%}.land .say2{left:62%;top:4%}
+:is(.land,.wide) .pool{bottom:0}
 .wide .hacts{margin-right:calc(14*var(--u))}.wide #playBtn{height:calc(96*var(--u))}.wide #dictBtn{height:calc(124*var(--u))}.wide .tile{height:calc(146*var(--u));font-size:calc(25*var(--u))}
 .wide .p3 .ph3 h3{font-size:calc(42*var(--u))}.wide .dfoot .gbtn{font-size:calc(29*var(--u))!important}.wide #rReview{font-size:calc(23*var(--u))!important}
 .wide .wrow{height:calc(78*var(--u))}.wide .wrow b{font-size:calc(36*var(--u))}.wide .wrow b.l{font-size:calc(29*var(--u))}.wide .wrows{gap:calc(13*var(--u))}
@@ -325,7 +326,7 @@ body:not(.land):not(.wide) #s-me .ph3{padding-right:calc(44*var(--u));margin-bot
 body:not(.land):not(.wide) #s-me .ph3 h3{font-size:calc(50*var(--u))}
 body:not(.land):not(.wide) #s-dict .ph3{padding-right:calc(30*var(--u))}
 body:not(.land):not(.wide) #s-word .ph3{padding-right:calc(48*var(--u))}
-body:not(.land):not(.wide) #s-parents .ph3{padding-right:calc(16*var(--u))}
+body:not(.land):not(.wide) :is(#s-parents,#s-review,#s-practice) .ph3{padding-right:calc(16*var(--u))}
 body:not(.land):not(.wide) :is(#s-dict,#s-word,#s-parents) .ph3 h3{transform:translateY(calc(-6*var(--u)))}
 body:not(.land):not(.wide) #s-dict .dfoot{margin-top:calc(6*var(--u))}
 body:not(.land):not(.wide) :is(#s-word,#s-parents) .dfoot .gbtn{height:calc(71*var(--u))}
@@ -352,5 +353,6 @@ body.full .phone.sp-many:not(.land) .pills{height:max(146px,calc(3*(var(--target
 /* Výber avatara: dievčatá vľavo, chlapci vpravo (jedenásty avatar podľa predlohy). */
 #avs{grid-template-rows:repeat(6,104px)}
 #avs [data-v=dievca]{grid-column:1}#avs [data-v=chlapec]{grid-column:2}
-.land #s-profile #avs{grid-template:repeat(2,auto)/repeat(6,minmax(0,1fr))}
+.land #s-profile #avs{grid-template:repeat(2,auto)/repeat(6,minmax(0,1fr));gap:14px 8px}
+.land #s-profile .sbody{grid-template-columns:minmax(0,1fr) minmax(0,1.62fr)}
 .land #s-profile #avs [data-v=dievca]{grid-column:auto;grid-row:1}.land #s-profile #avs [data-v=chlapec]{grid-column:auto;grid-row:2}

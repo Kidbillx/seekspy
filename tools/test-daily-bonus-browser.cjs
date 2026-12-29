@@ -26,7 +26,7 @@ const profile = {v:2,nick:'BonusTest',avatar:'av-1',pet:'pet-tinko',uiLang:'sk',
     page.on('requestfailed',r=>console.error('REQUEST',r.url(),r.failure()));
     await page.goto(base+'/seed.html');
     await page.evaluate(p=>localStorage.setItem('ultraseek:profile',JSON.stringify(p)),profile);
-    const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ultraseek:profile')));
+    const read=()=>page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('ultraseek:profile'));delete p.learn;return p;}); // učenie slov má vlastný test
     const date=async(day)=>page.clock.setFixedTime(new Date(day+'T11:00:00Z'));
     const ready=()=>page.locator('#s-home.on').waitFor({state:'visible'});
     await date('2026-12-31');

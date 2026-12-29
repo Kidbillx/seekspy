@@ -42,11 +42,11 @@ const click=(p,s)=>p.locator(s).first().evaluate(e=>e.click());
     for(let i=0;i<5;i++){for(const [w,h] of [[844,390],[390,844]]){await p.setViewportSize({width:w,height:h});await p.waitForTimeout(700);around(await box(p,'.tut .spot'),await box(p,'#'+ids[i]),`otočenie ${w}×${h} krok ${i+1}`);
         if(!i)assert.match(await p.locator('.tut .txt').textContent(),w>h?/Vpravo/:/Dole/);}if(i<4)await click(p,'.tut .nx');}
     await p.context().close();console.log('PASS otočenie počas návodu');}
-  // 2. Profil naležato: Hotovo aj všetkých 10 avatarov je na displeji bez posúvania.
+  // 2. Profil naležato: Hotovo aj všetkých 11 avatarov je na displeji bez posúvania.
   for(const [w,h] of [[568,320],[667,375],[812,375],[844,390]]){
     const p=await open(w,h);await click(p,'#hlangs .hl');await p.locator('#nick').fill('Testik');await p.waitForTimeout(200);
     const r=await p.evaluate(()=>[...document.querySelectorAll('#avs .av,#profOk')].map(e=>{const q=e.getBoundingClientRect();return[q.top,q.bottom,q.left,q.right,q.width,q.height];}));
-    assert.equal(r.length,11);for(const q of r){assert.ok(q[0]>=0&&q[1]<=h&&q[2]>=0&&q[3]<=w,w+' mimo displeja '+q);assert.ok(q[4]>=43.9&&q[5]>=43.9,w+' malý cieľ '+q);}
+    assert.equal(r.length,12);for(const q of r){assert.ok(q[0]>=0&&q[1]<=h&&q[2]>=0&&q[3]<=w,w+' mimo displeja '+q);assert.ok(q[4]>=43.9&&q[5]>=43.9,w+' malý cieľ '+q);}
     assert.equal(await p.locator('#profBack').isVisible(),false);
     await click(p,'#avs .av:nth-child(7)');await click(p,'#profOk');await p.locator('#s-home.on').waitFor();await p.context().close();console.log('PASS',w+'×'+h,'profil naležato');
   }
