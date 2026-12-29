@@ -42,6 +42,7 @@ export class App {
   private play: Play | null = null;
   private screen: string | null = null;
   private themeId = '';
+  private cardObserver: IntersectionObserver | null = null;
   private draftNick = '';
   private draftAvatar = '';
   private startingLevel = false;
@@ -214,12 +215,19 @@ export class App {
   private show(id: string | null) {
     this.save();
     this.screen = id;
+    if (id !== 's-themes') { this.cardObserver?.disconnect(); this.cardObserver = null; }
     this.hideToast();
     this.applyStyle();
     this.ph.querySelectorAll('.scr').forEach(n => n.classList.toggle('on', n.id === id));
     if (id) { this.pause(true, true); this.render(id); playMusic(this.entry(this.themeId || this.cat.themes[0].id).music); }
     this.paintOffline();
-    if(id==='s-levels')void this.refreshThemeOffline();
+    if(id==='s-levels') {
+      // Iba vybraná bežná téma: zdieľaný loadTheme sľub čaká aj pri okamžitom štarte levelu.
+      // Chyba prednačítania sa ignoruje, pri kliknutí sa normálne zopakuje.
+      const entry = this.entry(this.themeId);
+      if (navigator.onLine && !entry.special && entry.folder) void loadTheme(entry).catch(() => {});
+      void this.refreshThemeOffline();
+    }
     if(id==='s-home')void this.offline.status('shell');
   }
 
@@ -368,13 +376,29 @@ export class App {
 
   private renderThemes() {
     const regular = this.regularThemes(), done = completedThemes(this.p.progress, regular).length;
+    this.cardObserver?.disconnect();
     $('tgrid').innerHTML = this.cat.themes.map(e => {
       const locked = !!e.special && !specialOpen(this.p.progress, regular);
       const stars = themeStars(this.p.progress, e.id).reduce((a, b) => a + b, 0);
-      return `<button class="tc img${locked ? ' locked' : ''}" data-t="${e.id}" style="background:url(${e.card}) center 38%/cover,linear-gradient(150deg,${e.colors[0]},${e.colors[1]})">
+      return `<button class="tc img${locked ? ' locked' : ''}" data-t="${e.id}" style="background:linear-gradient(150deg,${e.colors[0]},${e.colors[1]})">
         <span class="ti">${e.icon}</span><span class="tn">${esc(this.themeLabel(e))}</span>
         ${locked ? `<small class="splock">${t('spNeed', { n: done })}</small>` : `<small>${STAR} ${stars}/${LEVELS * 3}</small>`}</button>`;
     }).join('');
+    // Karty používajú celé obrázky scén; mimo zobrazenej časti nesmú blokovať načítanie levelu.
+    const cards = [...$('tgrid').querySelectorAll<HTMLElement>('[data-t]')];
+    const paint = (card: HTMLElement) => {
+      const entry = this.entry(card.dataset.t!);
+      card.style.background = `url(${entry.card}) center 38%/cover,linear-gradient(150deg,${entry.colors[0]},${entry.colors[1]})`;
+    };
+    if (typeof IntersectionObserver !== 'undefined') {
+      this.cardObserver = new IntersectionObserver((entries, observer) => {
+        if (this.screen !== 's-themes' || observer !== this.cardObserver) return;
+        for (const e of entries) if (e.isIntersecting) {
+          paint(e.target as HTMLElement); observer.unobserve(e.target);
+        }
+      }, { root: $('tscroll'), rootMargin: '120px 0px' });
+      cards.forEach(card => this.cardObserver!.observe(card));
+    } else cards.forEach(paint);
     $('thint').textContent = t('themesHint', { n: this.cat.themes.length });
     requestAnimationFrame(() => this.moreThemes());
   }
