@@ -243,6 +243,8 @@
   "offlineThemeReady": "Téma je pripravená offline",
   "offlineThemeNotReady": "Téma zatiaľ nie je uložená offline",
   "offlineSaveTheme": "Uložiť tému na hranie offline",
+  "loadingPic": "Načítavam obrázok…",
+  "loadingSlow": "Internet je pomalý, ešte chvíľku. Šípkou hore sa dá vrátiť.",
   "offlineNeed": "Táto téma nie je dostupná. Pripoj sa na internet a skús znova.",
   "updateGame": "Aktualizovať hru",
   "keyboardScene": "Scéna levelu: šípky posunú kurzor, Shift spomalí, Enter alebo medzerník vyberie predmet",

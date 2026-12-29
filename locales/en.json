@@ -243,6 +243,8 @@
   "offlineThemeReady": "Theme ready offline",
   "offlineThemeNotReady": "Theme not yet saved offline",
   "offlineSaveTheme": "Save theme for offline play",
+  "loadingPic": "Loading the picture…",
+  "loadingSlow": "The connection is slow, just a moment. Use the arrow above to go back.",
   "offlineNeed": "This theme is unavailable. Connect to the internet and try again.",
   "updateGame": "Update game",
   "keyboardScene": "Game scene: use arrows to aim, Shift for smaller steps, Enter or Space to select",

@@ -243,6 +243,8 @@
   "offlineThemeReady": "Thema offline bereit",
   "offlineThemeNotReady": "Thema noch nicht offline gespeichert",
   "offlineSaveTheme": "Thema zum Offline-Spielen speichern",
+  "loadingPic": "Bild wird geladen…",
+  "loadingSlow": "Das Internet ist langsam, einen Moment noch. Mit dem Pfeil oben geht es zurück.",
   "offlineNeed": "Dieses Thema ist nicht verfügbar. Verbinde dich mit dem Internet und versuche es erneut.",
   "updateGame": "Spiel aktualisieren",
   "keyboardScene": "Spielbild: Mit Pfeiltasten zielen, Umschalt für kleine Schritte, Eingabe oder Leertaste zum Auswählen",

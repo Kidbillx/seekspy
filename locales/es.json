@@ -243,6 +243,8 @@
   "offlineThemeReady": "Tema listo sin conexión",
   "offlineThemeNotReady": "Tema aún no guardado sin conexión",
   "offlineSaveTheme": "Guardar tema para jugar sin conexión",
+  "loadingPic": "Cargando la imagen…",
+  "loadingSlow": "La conexión es lenta, espera un momento. Puedes volver con la flecha de arriba.",
   "offlineNeed": "Este tema no está disponible. Conéctate a internet e inténtalo de nuevo.",
   "updateGame": "Actualizar juego",
   "keyboardScene": "Escena del juego: flechas para apuntar, Mayús para pasos pequeños, Intro o Espacio para elegir",
