@@ -21,7 +21,7 @@
     "#2E8B57"
    ],
    "icon": "🎄",
-   "card": "img/scenes/vianoce.webp",
+   "card": "img/cards/vianoce.webp",
    "map": {
     "layout": "beach",
     "path": "#FFF0C6",
@@ -51,7 +51,7 @@
     "#6B3FA0"
    ],
    "icon": "🎃",
-   "card": "img/scenes/halloween.webp",
+   "card": "img/cards/halloween.webp",
    "map": {
     "layout": "beach",
     "path": "#F8B477",
@@ -81,7 +81,7 @@
     "#F2C46D"
    ],
    "icon": "🏖️",
-   "card": "img/scenes/dovolenka-pri-mori.webp",
+   "card": "img/cards/dovolenka-pri-mori.webp",
    "map": {
     "layout": "seaside",
     "path": "#96602E",
@@ -111,7 +111,7 @@
     "#A0522D"
    ],
    "icon": "🐄",
-   "card": "img/scenes/zvierata-a-farma.webp",
+   "card": "img/cards/zvierata-a-farma.webp",
    "map": {
     "layout": "beach",
     "path": "#FFF0BB",
@@ -141,7 +141,7 @@
     "#FFC83D"
    ],
    "icon": "🎒",
-   "card": "img/scenes/skola.webp",
+   "card": "img/cards/skola.webp",
    "map": {
     "layout": "beach",
     "path": "#FFF6DA",
@@ -171,7 +171,7 @@
     "#F2A7A0"
    ],
    "icon": "🛋️",
-   "card": "img/scenes/domov.webp",
+   "card": "img/cards/domov.webp",
    "map": {
     "layout": "wave",
     "path": "#B98A4E",
@@ -208,7 +208,7 @@
     "#F48FB1"
    ],
    "icon": "🌷",
-   "card": "img/scenes/zahrada-a-park.webp",
+   "card": "img/cards/zahrada-a-park.webp",
    "map": {
     "layout": "serpentine",
     "path": "#B98A4E",
@@ -245,7 +245,7 @@
     "#E2483C"
    ],
    "icon": "🍎",
-   "card": "img/scenes/jedlo-a-napoje.webp",
+   "card": "img/cards/jedlo-a-napoje.webp",
    "map": {
     "layout": "zigzag",
     "path": "#B98A4E",
@@ -282,7 +282,7 @@
     "#FFC83D"
    ],
    "icon": "🚕",
-   "card": "img/scenes/mesto-a-doprava.webp",
+   "card": "img/cards/mesto-a-doprava.webp",
    "map": {
     "layout": "wave",
     "path": "#B98A4E",
@@ -319,7 +319,7 @@
     "#F28C38"
    ],
    "icon": "⚽",
-   "card": "img/scenes/sport-a-pohyb.webp",
+   "card": "img/cards/sport-a-pohyb.webp",
    "map": {
     "layout": "zigzag",
     "path": "#B98A4E",
