@@ -1,0 +1,710 @@
+{
+ "id": "zvierata-a-farma",
+ "image": "img/scenes/zvierata-a-farma.webp",
+ "w": 1190,
+ "h": 1322,
+ "items": [
+  {
+   "id": "zvierata-a-farma-pes",
+   "box": [
+    40,
+    760,
+    260,
+    1000
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/pes.webp",
+    "rect": [
+     20,
+     740,
+     280,
+     1020
+    ],
+    "alphaBox": [
+     20,
+     23,
+     237,
+     262,
+     260,
+     280
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/pes.webp",
+    "rect": [
+     10,
+     730,
+     290,
+     1036
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-macka",
+   "box": [
+    285,
+    730,
+    430,
+    945
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/macka.webp",
+    "rect": [
+     265,
+     710,
+     450,
+     965
+    ],
+    "alphaBox": [
+     20,
+     20,
+     164,
+     236,
+     185,
+     255
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/macka.webp",
+    "rect": [
+     255,
+     700,
+     460,
+     981
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-krava",
+   "box": [
+    45,
+    235,
+    375,
+    500
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/krava.webp",
+    "rect": [
+     25,
+     215,
+     395,
+     520
+    ],
+    "alphaBox": [
+     24,
+     19,
+     349,
+     286,
+     370,
+     305
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/krava.webp",
+    "rect": [
+     15,
+     205,
+     405,
+     536
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-kon",
+   "box": [
+    485,
+    275,
+    780,
+    565
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/kon.webp",
+    "rect": [
+     465,
+     255,
+     800,
+     585
+    ],
+    "alphaBox": [
+     18,
+     23,
+     312,
+     313,
+     335,
+     330
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/kon.webp",
+    "rect": [
+     455,
+     245,
+     810,
+     601
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-ovca",
+   "box": [
+    900,
+    400,
+    1120,
+    590
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/ovca.webp",
+    "rect": [
+     880,
+     380,
+     1140,
+     610
+    ],
+    "alphaBox": [
+     23,
+     23,
+     242,
+     217,
+     260,
+     230
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/ovca.webp",
+    "rect": [
+     870,
+     370,
+     1150,
+     626
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-koza",
+   "box": [
+    235,
+    425,
+    440,
+    640
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/koza.webp",
+    "rect": [
+     215,
+     405,
+     460,
+     660
+    ],
+    "alphaBox": [
+     24,
+     21,
+     210,
+     240,
+     245,
+     255
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/koza.webp",
+    "rect": [
+     205,
+     395,
+     470,
+     676
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-prasa",
+   "box": [
+    418,
+    565,
+    605,
+    735
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/prasa.webp",
+    "rect": [
+     398,
+     545,
+     625,
+     755
+    ],
+    "alphaBox": [
+     24,
+     24,
+     209,
+     192,
+     227,
+     210
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/prasa.webp",
+    "rect": [
+     388,
+     535,
+     635,
+     771
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-sliepka",
+   "box": [
+    620,
+    665,
+    748,
+    845
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/sliepka.webp",
+    "rect": [
+     600,
+     645,
+     768,
+     865
+    ],
+    "alphaBox": [
+     20,
+     20,
+     145,
+     200,
+     168,
+     220
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/sliepka.webp",
+    "rect": [
+     590,
+     635,
+     778,
+     881
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-kohut",
+   "box": [
+    728,
+    535,
+    915,
+    750
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/kohut.webp",
+    "rect": [
+     708,
+     515,
+     935,
+     770
+    ],
+    "alphaBox": [
+     18,
+     22,
+     205,
+     242,
+     227,
+     255
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/kohut.webp",
+    "rect": [
+     698,
+     505,
+     945,
+     786
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-kacka",
+   "box": [
+    65,
+    600,
+    205,
+    760
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/kacka.webp",
+    "rect": [
+     45,
+     580,
+     225,
+     780
+    ],
+    "alphaBox": [
+     22,
+     17,
+     161,
+     182,
+     180,
+     200
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/kacka.webp",
+    "rect": [
+     35,
+     570,
+     235,
+     796
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-hus",
+   "box": [
+    1000,
+    600,
+    1145,
+    805
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/hus.webp",
+    "rect": [
+     980,
+     580,
+     1165,
+     825
+    ],
+    "alphaBox": [
+     24,
+     23,
+     162,
+     225,
+     185,
+     245
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/hus.webp",
+    "rect": [
+     970,
+     570,
+     1175,
+     841
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-kralik",
+   "box": [
+    492,
+    790,
+    635,
+    970
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/kralik.webp",
+    "rect": [
+     472,
+     770,
+     655,
+     990
+    ],
+    "alphaBox": [
+     41,
+     20,
+     163,
+     201,
+     183,
+     220
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/kralik.webp",
+    "rect": [
+     462,
+     760,
+     665,
+     1006
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-mys",
+   "box": [
+    800,
+    850,
+    890,
+    955
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/mys.webp",
+    "rect": [
+     780,
+     830,
+     910,
+     975
+    ],
+    "alphaBox": [
+     26,
+     26,
+     109,
+     127,
+     130,
+     145
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/mys.webp",
+    "rect": [
+     770,
+     820,
+     920,
+     991
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-stodola",
+   "box": [
+    260,
+    5,
+    800,
+    330
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/stodola.webp",
+    "rect": [
+     240,
+     0,
+     820,
+     350
+    ],
+    "alphaBox": [
+     13,
+     6,
+     561,
+     337,
+     580,
+     350
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-plot",
+   "box": [
+    0,
+    985,
+    1190,
+    1322
+   ],
+   "big": true,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/plot.webp",
+    "rect": [
+     0,
+     965,
+     1190,
+     1322
+    ],
+    "alphaBox": [
+     0,
+     25,
+     1190,
+     357,
+     1190,
+     357
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-seno",
+   "box": [
+    900,
+    800,
+    1165,
+    965
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/seno.webp",
+    "rect": [
+     880,
+     780,
+     1185,
+     985
+    ],
+    "alphaBox": [
+     17,
+     25,
+     283,
+     189,
+     305,
+     205
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/seno.webp",
+    "rect": [
+     870,
+     770,
+     1190,
+     1001
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-vedro",
+   "box": [
+    268,
+    960,
+    400,
+    1095
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/vedro.webp",
+    "rect": [
+     248,
+     940,
+     420,
+     1115
+    ],
+    "alphaBox": [
+     22,
+     22,
+     151,
+     155,
+     172,
+     175
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/vedro.webp",
+    "rect": [
+     238,
+     930,
+     430,
+     1131
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-vajce",
+   "box": [
+    445,
+    1000,
+    622,
+    1090
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/vajce.webp",
+    "rect": [
+     425,
+     980,
+     642,
+     1110
+    ],
+    "alphaBox": [
+     87,
+     25,
+     139,
+     70,
+     217,
+     130
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/vajce.webp",
+    "rect": [
+     415,
+     970,
+     652,
+     1126
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-mlieko",
+   "box": [
+    670,
+    905,
+    790,
+    1090
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/mlieko.webp",
+    "rect": [
+     650,
+     885,
+     810,
+     1110
+    ],
+    "alphaBox": [
+     21,
+     24,
+     139,
+     206,
+     160,
+     225
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/mlieko.webp",
+    "rect": [
+     640,
+     875,
+     820,
+     1126
+    ]
+   }
+  },
+  {
+   "id": "zvierata-a-farma-traktor",
+   "box": [
+    865,
+    185,
+    1140,
+    385
+   ],
+   "big": false,
+   "cut": {
+    "src": "img/items/zvierata-a-farma/traktor.webp",
+    "rect": [
+     845,
+     165,
+     1160,
+     405
+    ],
+    "alphaBox": [
+     22,
+     68,
+     295,
+     222,
+     315,
+     240
+    ]
+   },
+   "patch": {
+    "src": "img/patches/zvierata-a-farma/traktor.webp",
+    "rect": [
+     835,
+     155,
+     1170,
+     421
+    ]
+   }
+  }
+ ]
+}
