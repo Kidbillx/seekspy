@@ -75,12 +75,27 @@ export function applyResult(p: Progress, theme: string, level: number, stars: nu
   return reward;
 }
 
-/** Denný bonus: +1 lupa za nový, doposiaľ nedosiahnutý miestny deň; prvý deň hry sa nepočíta.
- * Dátum posledného bonusu sa nikdy neposunie dozadu, ani pri zmene pásma/hodín.
- * Offline hra bez dôveryhodného serverového času nemôže odhaliť všetky posuny do budúcnosti.
+/** Miestne kalendárne dni porovnávame ako UTC dátumy, nie ako miestny čas
+ * (prechod letného času ani koniec mesiaca/roka tak nezmenia dĺžku dňa).
+ */
+function calendarDay(day: string): number {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return NaN;
+  const ms = Date.parse(day + 'T00:00:00Z');
+  return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === day ? ms / 86_400_000 : NaN;
+}
+
+/** Denný bonus: +1 lupa za nový miestny deň; prvý deň hry sa nepočíta.
+ * Pri návrate o 1–2 dni (napr. zmena pásma) hranicu neposúvame.
+ * Väčší návrat opraví chybný budúci dátum bez bonusu; ďalší deň je opäť možný.
+ * Offline hra bez dôveryhodného serverového času neodhalí všetky posuny do budúcnosti.
  */
 export function dailyBonus(p: Progress, today: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(today) || (p.lastDailyBonus && today <= p.lastDailyBonus)) return false;
+  const day = calendarDay(today);
+  if (!Number.isFinite(day)) return false;
+  if (p.lastDailyBonus && today <= p.lastDailyBonus) {
+    if (calendarDay(p.lastDailyBonus) - day > 2) p.lastDailyBonus = today;
+    return false;
+  }
   const first = !p.lastDailyBonus;
   p.lastDailyBonus = today;
   if (first) return false;

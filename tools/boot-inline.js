@@ -1,6 +1,6 @@
 /* Included verbatim in the immutable HTML. Keep the CSP hash in web/.htaccess in sync.
- * Do not issue artwork/module requests until a pack-aware worker has taken control.
- * If the browser does not permit workers, online play remains possible. */
+ * Defer artwork/module requests until a pack-aware worker takes control or
+ * the shared four-second online fallback deadline is reached. */
 (async function(){
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const deadline=(p,ms)=>Promise.race([p,wait(ms).then(()=>null)]);
@@ -23,20 +23,28 @@
       sw.addEventListener('controllerchange',changed);void changed();
     });
   };
-  if(sw && !await capabilities()){
+  const prepareWorker=async()=>{
+    if(!sw)return false;
     // The browser's own worker-script request is outside the worker fetch handler.
     // Retry registration explicitly; a failed registration must not launch a burst.
     for(const pause of [0,1500,3000,5000]){
       if(pause)await wait(pause);
-      if(await capabilities())break;
+      if(await capabilities())return true;
       try{
         const reg=await deadline(sw.register(new URL('sw.js',root),{scope:root.pathname}),4500);
-        if(reg&&await control())break;
+        if(reg&&await control())return true;
       }catch(e){if(e?.name==='SecurityError'||e?.name==='NotSupportedError')break;}
     }
-  }
-  // Fonts/style/PWA links likewise wait; no CSS-side image request can escape
-  // before worker installation, even when the landing has used part of the limit.
+    return false;
+  };
+  // One startup budget covers all registration attempts and controller waits.
+  // Registration itself cannot be cancelled; let retries finish in the background.
+  // The app consumes this promise instead of repeating the same startup wait.
+  const worker=prepareWorker().catch(()=>false);
+  window.__ultraseekBootWorker=worker;
+  await deadline(worker,4000);
+  // Fonts/style/PWA links wait for the worker, or for the shared online fallback
+  // deadline; the fast retry usually takes control before these requests start.
   const links=Array.from(document.querySelectorAll('link[data-boot-href]'));
   const loadStyle=async link=>{
     const url=link.dataset.bootHref;

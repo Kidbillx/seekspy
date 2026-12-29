@@ -23,7 +23,7 @@ export interface Profile {
   lastFirst: Record<string, string[]>;
 }
 
-export interface Settings { music: number; sfx: number; voice: number; mute: Record<string, boolean>; voiceType: Voice; rate: number; vibration: boolean; training: boolean; bubbleLangs: Lang[] }
+export interface Settings { music: number; sfx: number; voice: number; mute: Record<string, boolean>; voiceType: Voice; rate: number; vibration: boolean; training: boolean; bubbleLangs: Lang[]; landscapeAdviceDismissed: boolean }
 
 export const PROFILE_KEY = 'ultraseek:profile';
 export const SETTINGS_KEY = 'ultraseek:settings';
@@ -34,7 +34,7 @@ const MAX_PROFILE_SIZE = MAX_SAVE_SIZE - 8192; // rezerva pre formát exportu a 
 export const LEGACY_PROFILE_KEY = 'seekspy-profil';
 export const LEGACY_SETTINGS_KEY = 'seekspy-set';
 
-export const defaultSettings = (): Settings => ({ music: 40, sfx: 80, voice: 90, mute: {}, voiceType: 'dievca', rate: 1, vibration: true, training: false, bubbleLangs: [...LANGS] });
+export const defaultSettings = (): Settings => ({ music: 40, sfx: 80, voice: 90, mute: {}, voiceType: 'dievca', rate: 1, vibration: true, training: false, bubbleLangs: [...LANGS], landscapeAdviceDismissed: false });
 
 export function newProfile(nick: string, avatar: string, lang: Lang, firstPet: string): Profile {
   return { v: 2, nick, avatar, pet: firstPet, uiLang: lang, wordLang: lang, progress: emptyProgress(), inventory: {}, equipped: {}, tutorialDone: false, lastFirst: {} };
@@ -163,7 +163,8 @@ export function normalizeSettings(raw: unknown, legacy = false): Settings {
     voiceType:(legacy ? raw.hlas : raw.voiceType) === 'chlapec' ? 'chlapec' : 'dievca',rate:n(raw.rate,d.rate,1,0.5),
     vibration:typeof (legacy ? raw.vib : raw.vibration) === 'boolean' ? (legacy ? raw.vib : raw.vibration) as boolean : d.vibration,
     training:!legacy && raw.training === true,
-    bubbleLangs: !legacy && Array.isArray(raw.bubbleLangs) ? LANGS.filter(l => (raw.bubbleLangs as unknown[]).includes(l)) : d.bubbleLangs};
+    bubbleLangs: !legacy && Array.isArray(raw.bubbleLangs) ? LANGS.filter(l => (raw.bubbleLangs as unknown[]).includes(l)) : d.bubbleLangs,
+    landscapeAdviceDismissed: !legacy && raw.landscapeAdviceDismissed === true};
 }
 export function loadSettings(store: KV): Settings {
   const s = parse(store.getItem(SETTINGS_KEY)); if (record(s)) return normalizeSettings(s);

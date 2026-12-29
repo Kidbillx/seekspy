@@ -2,18 +2,29 @@ import { releaseId, releaseRoot, validRelease } from './release';
 
 type State = 'unknown' | 'saving' | 'ready' | 'unavailable';
 const timeout = (ms: number) => new Promise<null>(r => setTimeout(() => r(null), ms));
+// The immutable HTML bootstrap owns the initial 4-second wait and retries.
+// Older/dev entries do not set this promise and retain their legacy path.
+const bootWorker = () => (window as Window & { __ultraseekBootWorker?: Promise<boolean> }).__ultraseekBootWorker;
 let workerRegistration: Promise<ServiceWorkerRegistration | null> | null = null;
 function registration() {
   if(!validRelease(releaseId)||!('serviceWorker' in navigator))return Promise.resolve(null);
-  if(!workerRegistration)workerRegistration=navigator.serviceWorker.register(new URL('sw.js',releaseRoot()),{scope:releaseRoot().pathname})
-    .then(async r=>r.active?r:await navigator.serviceWorker.ready)
-    .catch(()=>{workerRegistration=null;return null;});
+  if(!workerRegistration)workerRegistration=(async()=>{
+    const sw=navigator.serviceWorker;
+    // Avoid duplicate registration jobs while the bootstrap is retrying.
+    if(await bootWorker()){
+      const existing=await sw.getRegistration(releaseRoot().pathname);
+      if(existing?.active)return existing;
+    }
+    const r=await sw.register(new URL('sw.js',releaseRoot()),{scope:releaseRoot().pathname});
+    return r.active?r:await sw.ready;
+  })().catch(()=>{workerRegistration=null;return null;});
   return Promise.race([workerRegistration,timeout(12000)]);
 }
 /** First visit: give the worker a chance to coalesce image requests before App renders.
  * A blocked/unsupported worker must never prevent online play. */
 export async function initOfflineWorker() {
   if(!validRelease(releaseId)||!('serviceWorker' in navigator))return;
+  if(bootWorker())return; // Inline bootstrap has already waited or fallen back.
   const sw=navigator.serviceWorker;
   const supportsPacks=()=>new Promise<boolean>(resolve=>{
     if(!sw.controller){resolve(false);return;}

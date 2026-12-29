@@ -70,18 +70,40 @@ describe('postup', () => {
     expect(dailyBonus(saved, '2027-01-01')).toBe(true);
     expect(saved.magnifiers).toBe(5);
   });
-  it('preskok do budúcnosti dá iba jeden bonus a spätný posun neznižuje hranicu', () => {
+  it('preskok do budúcnosti dá iba jeden bonus; veľký spätný posun obnoví hranicu bez bonusu', () => {
     const p = emptyProgress();
+    finish(p, 'vianoce');
     dailyBonus(p, '2026-12-29');
-    expect(dailyBonus(p, '2027-01-29')).toBe(true);
-    expect(dailyBonus(p, '2026-12-30')).toBe(false);
-    expect(dailyBonus(p, '2027-01-29')).toBe(false);
-    expect(p.lastDailyBonus).toBe('2027-01-29');
+    expect(dailyBonus(p, '2099-12-31')).toBe(true);
+    const saved = JSON.parse(JSON.stringify(p)) as ReturnType<typeof emptyProgress>;
+    const before = JSON.parse(JSON.stringify(saved));
+    expect(dailyBonus(saved, '2026-12-30')).toBe(false);
+    expect(saved).toEqual({ ...before, lastDailyBonus: '2026-12-30' });
+    expect(dailyBonus(saved, '2026-12-30')).toBe(false);
+    expect(dailyBonus(saved, '2026-12-31')).toBe(true);
+    expect(saved).toEqual({ ...before, lastDailyBonus: '2026-12-31', magnifiers: before.magnifiers + 1 });
+  });
+  it.each([
+    ['2027-01-01', '2026-12-31', '2027-01-01', '2027-01-02'], // 1 deň cez nový rok
+    ['2027-01-02', '2026-12-31', '2027-01-02', '2027-01-03'], // 2 dni cez nový rok
+    ['2027-01-03', '2026-12-31', '2026-12-31', '2027-01-01'], // 3 dni cez nový rok
+    ['2028-03-02', '2028-02-28', '2028-02-28', '2028-02-29'], // 3 dni, priestupný rok
+    ['2026-03-30', '2026-03-28', '2026-03-30', '2026-03-31'], // 2 dni cez zmenu času
+  ])('hranica pri uloženom %s a návrate na %s je %s', (last, today, boundary, next) => {
+    const p = emptyProgress();
+    p.lastDailyBonus = last;
+    expect(dailyBonus(p, today)).toBe(false);
+    expect(p.lastDailyBonus).toBe(boundary);
+    expect(p.magnifiers).toBe(3);
+    expect(dailyBonus(p, boundary)).toBe(false);
+    expect(dailyBonus(p, next)).toBe(true);
     expect(p.magnifiers).toBe(4);
+    expect(p.lastDailyBonus).toBe(next);
   });
   it('neplatný formát miestneho dňa nezmení postup', () => {
     const p = emptyProgress();
     expect(dailyBonus(p, 'NaN-NaN-NaN')).toBe(false);
+    expect(dailyBonus(p, '2026-02-30')).toBe(false);
     expect(p.lastDailyBonus).toBe('');
     expect(p.magnifiers).toBe(3);
   });

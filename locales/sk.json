@@ -53,9 +53,12 @@
  "ariaBack": "Späť",
  "ariaSettings": "Nastavenia",
  "ariaPause": "Pauza",
+ "ariaPauseTime": "{s} Pauza",
  "ariaLupa": "Lupa",
+ "ariaLupaCount": "Lupa, {n}",
  "ariaScene": "Scéna levelu",
  "ariaProfile": "Profil",
+ "ariaProfileNamed": "{n}, Profil",
  "ariaPet": "Maznáčik",
  "ariaLeft": "Doľava",
  "ariaRight": "Doprava",
@@ -242,5 +245,7 @@
   "offlineNeed": "Táto téma nie je dostupná. Pripoj sa na internet a skús znova.",
   "updateGame": "Aktualizovať hru",
   "keyboardScene": "Scéna levelu: šípky posunú kurzor, Shift spomalí, Enter alebo medzerník vyberie predmet",
-  "loadError": "UltraSeek sa nepodarilo načítať. Skús obnoviť stránku."
+  "loadError": "UltraSeek sa nepodarilo načítať. Skús obnoviť stránku.",
+  "landscapeAdvice": "Otoč telefón na výšku, obrázok bude väčší.",
+  "dismissLandscapeAdvice": "Zavrieť radu"
 }

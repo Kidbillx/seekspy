@@ -53,9 +53,12 @@
  "ariaBack": "Atrás",
  "ariaSettings": "Ajustes",
  "ariaPause": "Pausa",
+ "ariaPauseTime": "{s} Pausa",
  "ariaLupa": "Lupa",
+ "ariaLupaCount": "Lupa, {n}",
  "ariaScene": "Escena del nivel",
  "ariaProfile": "Perfil",
+ "ariaProfileNamed": "{n}, Perfil",
  "ariaPet": "Mascota",
  "ariaLeft": "Izquierda",
  "ariaRight": "Derecha",
@@ -242,5 +245,7 @@
   "offlineNeed": "Este tema no está disponible. Conéctate a internet e inténtalo de nuevo.",
   "updateGame": "Actualizar juego",
   "keyboardScene": "Escena del juego: flechas para apuntar, Mayús para pasos pequeños, Intro o Espacio para elegir",
-  "loadError": "No se pudo cargar UltraSeek. Recarga la página."
+  "loadError": "No se pudo cargar UltraSeek. Recarga la página.",
+  "landscapeAdvice": "Gira el teléfono a la posición vertical para ver la imagen más grande.",
+  "dismissLandscapeAdvice": "Cerrar consejo"
 }
