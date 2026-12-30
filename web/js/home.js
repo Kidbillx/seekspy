@@ -82,7 +82,7 @@ eh:"Prêt à découvrir ton premier mot ?",e:"Joue gratuitement, apprends à ton
 };
 var L=["sk","en","de","es","fr"],D=document,meta=D.querySelector('meta[name=description]');
 function all(s){return Array.prototype.slice.call(D.querySelectorAll(s))}
-var sk=T.sk={title:D.title,desc:meta.content},texts=all("[data-t]"),labels=all("[data-tl]"),buttons=all(".langs button");
+var sk=T.sk={title:D.title,desc:meta.content},texts=all("[data-t]"),labels=all("[data-tl]"),buttons=all(".langs button"),shown="sk";
 texts.forEach(function(e){sk[e.getAttribute("data-t")]=e.textContent});
 labels.forEach(function(e){sk[e.getAttribute("data-tl")]=e.getAttribute("aria-label")});
 function set(l,save){
@@ -91,14 +91,29 @@ function set(l,save){
   labels.forEach(function(e){e.setAttribute("aria-label",t[e.getAttribute("data-tl")])});
   buttons.forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-l")===l))});
   D.getElementById("privacy").href="privacy.html#"+l;
-  if(save)try{localStorage.setItem("ultraseek-web-lang",l)}catch(e){}
+  shown=l;if(save)remember();
+}
+/* Jazyk spoločný s hrou (src/save/lang.ts): platí posledná voľba hráča. Adresa s #jazykom ju už nesmie prebiť.
+   Starší kľúč číta hlásenie hry, keď sa nepodarí načítať. */
+function remember(){
+  try{localStorage.setItem("ultraseek-lang",shown);localStorage.setItem("ultraseek-web-lang",shown)}catch(e){}
+  if(L.indexOf(location.hash.slice(1))>=0)history.replaceState(null,"",location.pathname+location.search);
 }
 buttons.forEach(function(b){b.addEventListener("click",function(){
-  var l=b.getAttribute("data-l");set(l,true);history.replaceState(null,"","#"+l)})});
-var h=location.hash.slice(1),s=null;try{s=localStorage.getItem("ultraseek-web-lang")}catch(e){}
-var n=(navigator.language||"sk").slice(0,2).toLowerCase();
-var l=L.indexOf(h)>=0?h:L.indexOf(s)>=0?s:n==="cs"?"sk":L.indexOf(n)>=0?n:"en";
-if(l!=="sk"||h==="sk")set(l,true);
+  set(b.getAttribute("data-l"),true)})});
+/* Hra sa otvorí v jazyku, v ktorom je práve zobrazený web. */
+all('a[href="/hra/"]').forEach(function(a){a.addEventListener("click",remember);a.addEventListener("auxclick",remember)});
+function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function inGame(){try{return JSON.parse(read("ultraseek:profile")).uiLang}catch(e){return null}}
+/* Poradie: adresa (#de), posledná voľba, jazyk v profile hry, starší záznam, prehliadač, inak angličtina. */
+function current(){
+  return [location.hash.slice(1),read("ultraseek-lang"),inGame(),read("ultraseek-web-lang"),(navigator.language||"").slice(0,2).toLowerCase()]
+    .filter(function(l){return L.indexOf(l)>=0})[0]||"en";
+}
+set(current());
+/* Návrat z hry tlačidlom Späť alebo hra v druhej karte: jazyk sa mohol zmeniť. */
+addEventListener("storage",function(e){if(e.key==="ultraseek-lang")set(current())});
+addEventListener("pageshow",function(e){if(e.persisted)set(current())});
 /* Mobil: riadok s odkazmi sa ukáže po začatí posúvania, prvý pohľad ostáva podľa predlohy. */
 var top=D.getElementById("top");
 function row(){top.classList.toggle("open",window.scrollY>40)}

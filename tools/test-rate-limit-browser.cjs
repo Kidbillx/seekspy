@@ -25,7 +25,7 @@ const waitReady=p=>p.waitForFunction(()=>performance.getEntriesByName('ultraseek
 (async()=>{let b;try{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/hra/';
  b=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
- const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,serviceWorkers:'allow'}),p=await ctx.newPage();
+ const ctx=await b.newContext({locale:'sk-SK',viewport:{width:390,height:844},hasTouch:true,serviceWorkers:'allow'}),p=await ctx.newPage();
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
  // The actual entry point in QA round 2: click the root landing immediately,
  // with the same limiter shared by both pages and a rejected first SW script.
@@ -36,7 +36,8 @@ const waitReady=p=>p.waitForFunction(()=>performance.getEntriesByName('ultraseek
  assert.equal(rejectWorker,false,'worker script refusal exercised');
  assert.ok(await p.evaluate(()=>!!navigator.serviceWorker.controller),'worker recovered before game');
  assert.ok(!await p.locator('#retryOffline').isVisible(),'not showing a retry during initial background wait');
- await p.locator('#hlangs [data-u=sk]').tap();await p.locator('#nick').fill('LimitTest');await p.locator('#profOk').tap();
+ // Z webu príde hráč s vybraným jazykom, pri priamom vstupe si ho zvolí v hre.
+ if(process.env.DIRECT_ENTRY==='1')await p.locator('#hlangs [data-u=sk]').tap();await p.locator('#nick').fill('LimitTest');await p.locator('#profOk').tap();
  if(await p.locator('#bonus.on').isVisible())await p.locator('#bonusOk').tap();
  assert.ok(!await p.locator('#retryOffline').isVisible(),'no premature home error/retry');
  assert.notEqual(await p.locator('#homeOfflineText').textContent(),'Základ hry zatiaľ nie je uložený');
