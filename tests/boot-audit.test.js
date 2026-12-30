@@ -12,7 +12,8 @@ describe('second audit: initial asset admission',()=>{
   });
   it('does not expose gallery images to the eager parser',()=>{
     const html=read('web/index.html');
-    expect([...html.matchAll(/<img\b[^>]*\sdata-src="img\/(?:scenes|pets)\//g)]).toHaveLength(20);
-    expect(html).not.toMatch(/<img\b[^>]*\ssrc="img\/(?:scenes|pets)\//);
+    const lazy=[...html.matchAll(/<img\b[^>]*\sdata-src="(img\/(?:scenes|pets)\/[^"?]+)/g)].map(m=>m[1]);
+    expect(new Set(lazy).size).toBe(20);
+    expect(html).not.toMatch(/<img\b[^>]*\ssrc="img\/(?:scenes|pets|home)\//);
   });
 });
