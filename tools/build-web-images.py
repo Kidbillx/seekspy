@@ -26,27 +26,14 @@ def find(folder, name):
     return next((ROOT / "art" / folder).glob(name + ".*"))
 
 
-# Refresh existing landing image references, keeping the CSS/JS and gallery
-# controls untouched. A versioned URL also bypasses yesterday's browser cache.
-html_file = ROOT / "web/index.html"
-html = html_file.read_text()
+# Ilustrácie úvodnej stránky: zmenšené kópie existujúcich herných súborov.
+HOME = {"mapa-more": ("maps/dovolenka-pri-mori", 480, 80), "jablko": ("items/jedlo-a-napoje/jablko", 200, 85),
+        "musla": ("items/dovolenka-pri-mori/musla", 200, 85), "krab": ("items/dovolenka-pri-mori/krab", 120, 85)}
+
 for s in SCENES:
-    dst = OUT / "scenes" / f"{s}.webp"
-    save(ROOT / "public/img/scenes" / f"{s}.webp", dst, 540)
-    with Image.open(dst) as im:
-        w, h = im.size
-    version = sha256(dst.read_bytes()).hexdigest()[:12]
-    def update_tag(match):
-        tag = match[0]
-        tag = re.sub(r'(src="img/scenes/[^"?]+)(?:\?rev=[a-f0-9]+)?"',
-                     lambda m: f'{m[1]}?rev={version}"', tag)
-        tag = re.sub(r'width="\d+"', f'width="{w}"', tag)
-        tag = re.sub(r'height="\d+"', f'height="{h}"', tag)
-        return tag
-    html, updated = re.subn(rf'<img\b[^>]*src="img/scenes/{re.escape(s)}\.webp(?:\?rev=[a-f0-9]+)?"[^>]*>', update_tag, html)
-    if updated != 1:
-        raise ValueError(f"Očakávaný presne jeden obrázok galérie: {s} ({updated})")
-html_file.write_text(html)
+    save(ROOT / "public/img/scenes" / f"{s}.webp", OUT / "scenes" / f"{s}.webp", 540)
+for name, (src, width, quality) in HOME.items():
+    save(ROOT / "public/img" / f"{src}.webp", OUT / "home" / f"{name}.webp", width, quality)
 for p in PETS:
     im = Image.open(find("pets", p))
     im = im.crop(im.getbbox())
@@ -55,6 +42,32 @@ for p in PETS:
     im.thumbnail((320, 320), Image.LANCZOS)
     im.save(tmp, "WEBP", quality=82, method=6)
     print(tmp.relative_to(ROOT), im.size, tmp.stat().st_size // 1024, "kB")
+
+# Každý odkaz na obrázok v úvodnej stránke dostane aktuálnu verziu (?rev=) a rozmery.
+# Verzia v adrese obíde starú cache prehliadača. Ten istý obrázok môže byť použitý viackrát.
+html_file = ROOT / "web/index.html"
+html = html_file.read_text(encoding="utf-8")
+
+
+def update_tag(match):
+    tag = match[0]
+    path = ROOT / "web" / match[1]
+    with Image.open(path) as im:
+        w, h = im.size
+    version = sha256(path.read_bytes()).hexdigest()[:12]
+    tag = re.sub(r'(data-src="[^"?]+)(?:\?rev=[a-f0-9]+)?"', lambda m: f'{m[1]}?rev={version}"', tag)
+    tag = re.sub(r'width="\d+"', f'width="{w}"', tag)
+    return re.sub(r'height="\d+"', f'height="{h}"', tag)
+
+
+html, updated = re.subn(r'<img\b[^>]*data-src="(img/(?:scenes|pets|home)/[^"?]+)[^>]*>', update_tag, html)
+missing = [s for s in SCENES if f"img/scenes/{s}.webp?rev=" not in html]
+if missing:
+    raise ValueError(f"V úvodnej stránke chýbajú scény: {missing}")
+script = sha256((ROOT / "web/js/home.js").read_bytes()).hexdigest()[:12]
+html = re.sub(r'src="js/home\.js(?:\?rev=[a-f0-9]+)?"', f'src="js/home.js?rev={script}"', html)
+html_file.write_text(html, encoding="utf-8")
+print("web/index.html:", updated, "obrázkov")
 save(ROOT / "art/ui/logo.webp", OUT / "logo.webp", 256, 90)
 Image.open(ROOT / "art/promo/ultraseek-og-1200x630.jpg").save(OUT / "og.jpg", quality=85)
 Image.open(ROOT / "art/ui/favicon.png").save(OUT / "favicon.png")

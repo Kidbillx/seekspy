@@ -73,11 +73,10 @@ const waitReady=p=>p.waitForFunction(()=>performance.getEntriesByName('ultraseek
    accepted=[];logs=[];rejectLanding=true;
    const visit=await b.newContext({viewport:{width:1280,height:800}}),land=await visit.newPage();
    await land.goto(origin);
-   await land.locator('.shots').scrollIntoViewIfNeeded();
-   const first=await land.locator('.shot img').first();
-   await first.waitFor();
-   await land.waitForFunction(()=>document.querySelector('.shot img')?.naturalWidth>0,null,{timeout:30000});
-   await land.locator('.pets').scrollIntoViewIfNeeded();
+   await land.waitForFunction(()=>document.querySelector('.c2 img')?.naturalWidth>0,null,{timeout:30000}); // prvý (odmietnutý) obrázok úvodu
+   await land.locator('.tiles').scrollIntoViewIfNeeded();
+   await land.waitForFunction(()=>document.querySelector('.tile img')?.naturalWidth>0,null,{timeout:30000});
+   await land.locator('.petl').scrollIntoViewIfNeeded();
    await land.waitForFunction(()=>Array.from(document.querySelectorAll('.pet img')).some(i=>i.naturalWidth>0),null,{timeout:30000});
    assert.equal(rejectLanding,false);assert.equal(logs.filter(x=>x.s===429&&!x.forced).length,0);
    console.log('PASS landing gallery retries refused image, pet gallery loads without natural 429');
