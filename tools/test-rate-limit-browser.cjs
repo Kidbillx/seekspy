@@ -25,7 +25,7 @@ const waitReady=p=>p.waitForFunction(()=>performance.getEntriesByName('ultraseek
 (async()=>{let b;try{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/hra/';
  b=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
- const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,serviceWorkers:'allow'}),p=await ctx.newPage();
+ const ctx=await b.newContext({locale:'sk-SK',viewport:{width:390,height:844},hasTouch:true,serviceWorkers:'allow'}),p=await ctx.newPage();
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
  // The actual entry point in QA round 2: click the root landing immediately,
  // with the same limiter shared by both pages and a rejected first SW script.
