@@ -36,7 +36,8 @@ const waitReady=p=>p.waitForFunction(()=>performance.getEntriesByName('ultraseek
  assert.equal(rejectWorker,false,'worker script refusal exercised');
  assert.ok(await p.evaluate(()=>!!navigator.serviceWorker.controller),'worker recovered before game');
  assert.ok(!await p.locator('#retryOffline').isVisible(),'not showing a retry during initial background wait');
- await p.locator('#hlangs [data-u=sk]').tap();await p.locator('#nick').fill('LimitTest');await p.locator('#profOk').tap();
+ // Z webu príde hráč s vybraným jazykom, pri priamom vstupe si ho zvolí v hre.
+ if(process.env.DIRECT_ENTRY==='1')await p.locator('#hlangs [data-u=sk]').tap();await p.locator('#nick').fill('LimitTest');await p.locator('#profOk').tap();
  if(await p.locator('#bonus.on').isVisible())await p.locator('#bonusOk').tap();
  assert.ok(!await p.locator('#retryOffline').isVisible(),'no premature home error/retry');
  assert.notEqual(await p.locator('#homeOfflineText').textContent(),'Základ hry zatiaľ nie je uložený');

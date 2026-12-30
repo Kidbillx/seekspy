@@ -27,6 +27,7 @@ import { applyResult, petsOf, unlockedLevel, themeStars, totalStars, completedTh
 import { HELP_ITEMS, buyHelp, COS_ITEMS, buyCos, toggleEquip, equippedKey, ownedDecos, owns, ROOM_GROUPS, STYLE_GROUPS, type Group } from './logic/shop';
 import { downloadProfile, readImport } from './save/transfer';
 import { LANGS, newProfile, saveProfile, saveSettings, wipe, type Lang, type Profile, type Settings, type KV, type MigrationCatalog } from './save/profile';
+import { chosenLang, guessLang, rememberLang } from './save/lang';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const esc = (s: string) => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -88,8 +89,9 @@ export class App {
       this.show('s-home');
       setTimeout(() => this.daily(), 600);
     } else {
-      setLang(this.guessLang());
-      this.renderHello();
+      setLang(guessLang());
+      if (chosenLang()) this.firstProfile(); // jazyk si hráč vybral už na webe
+      else this.renderHello();
     }
     applyI18n(this.ph);
     void document.fonts?.ready.then(() => { if (this.profile && this.screen) { this.shrink(this.screen); if (this.screen === 's-home') this.fitNick(); } });
@@ -184,13 +186,6 @@ export class App {
   private themeLabel(e: ThemeEntry) { return e.name?.[this.p.uiLang] ?? this.themeNames[e.id]?.[this.p.uiLang] ?? e.id; }
   private themeNames: Record<string, Record<Lang, string>> = {};
   private forceTut = false;
-
-  private guessLang(): Lang {
-    // jazyk zvolený na webe ultraseek.eu sa prenesie do hry
-    try { const w = localStorage.getItem('ultraseek-web-lang'); if (w && (LANGS as readonly string[]).includes(w)) return w as Lang; } catch { /* bez úložiska */ }
-    const l = (navigator.language || 'sk').slice(0, 2) as Lang;
-    return (LANGS as readonly string[]).includes(l) ? l : 'en';
-  }
 
   private toastT = 0;
   /** Hláška zmizne po 3 s a pri zmene obrazovky (nezostáva cez zoznam vecí v leveli). */
@@ -473,6 +468,12 @@ export class App {
     set(); while (b.scrollWidth > b.clientWidth + 1 && f > 11) { f--; set(); }
   }
   private fitNick() { this.fitText($('meNick'), 27); }
+
+  /** Nový hráč s vybraným jazykom ide rovno na vytvorenie profilu. */
+  private firstProfile() {
+    this.draftAvatar = this.cat.avatars[0].id;
+    $('hello').classList.remove('on'); this.show('s-profile');
+  }
 
   private renderHello() {
     $('hlangs').innerHTML = LANGS.map(k => `<button class="btn pill hl" data-u="${k}">${LANG_NAMES[k]}</button>`).join('');
@@ -1212,6 +1213,7 @@ export class App {
 
   private setUiLang(l: Lang) {
     if (this.profile) this.p.uiLang = l;
+    rememberLang(l);
     setLang(l); applyI18n(this.ph); this.paintSettings(); this.save();
     if (this.screen) this.render(this.screen);
     this.paintOffline();
@@ -1265,9 +1267,8 @@ export class App {
 
     $('hlangs').onclick = e => {
       const b = (e.target as HTMLElement).closest<HTMLElement>('[data-u]'); if (!b) return;
-      setLang(b.dataset.u as Lang); applyI18n(this.ph);
-      this.draftAvatar = this.cat.avatars[0].id;
-      $('hello').classList.remove('on'); sfx.ok(); this.show('s-profile');
+      setLang(b.dataset.u as Lang); rememberLang(b.dataset.u as Lang); applyI18n(this.ph);
+      sfx.ok(); this.firstProfile();
     };
     $<HTMLInputElement>('nick').oninput = () => {
       const inp = $<HTMLInputElement>('nick');
@@ -1395,6 +1396,7 @@ export class App {
       if (!confirm(t('importConfirm'))) return;
       const result=saveProfile(this.store,value.profile);
       if (!result.saved) { alert(t('saveFailed')); return; }
+      rememberLang(value.profile.uiLang);
       // Zmena je uložená: starý objekt už nesmie byť zapísaný ani pri pagehide/visibilitychange.
       this.profile=null;
       if (value.settings && !saveSettings(this.store,value.settings)) alert(t('settingsSaveFailed'));

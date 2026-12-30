@@ -1,22 +1,12 @@
 import { getLang, setLang, t } from '../i18n';
-import { LANGS, PROFILE_KEY, type Lang } from './profile';
+import { savedLang } from './lang';
 
 type Notice = 'Busy' | 'Unavailable' | 'Conflict' | 'Storage';
-const language = (): Lang => {
-  const valid = (x: unknown): x is Lang => typeof x === 'string' && (LANGS as readonly string[]).includes(x);
-  try {
-    const p = JSON.parse(localStorage.getItem(PROFILE_KEY) ?? 'null');
-    if (valid(p?.uiLang)) return p.uiLang;
-    const web = localStorage.getItem('ultraseek-web-lang'); if (valid(web)) return web;
-  } catch { /* žiadny zápis, ani poškodený profil nebráni hláške */ }
-  const lang = (navigator.language ?? 'sk').slice(0, 2);
-  return valid(lang) ? lang : 'en';
-};
 
 /** Blokovaná karta neobsahuje aktívny herný formulár. Dostupná aj klávesnicou a čítačkou. */
 export function showSessionNotice(type: Notice, hasApp = false) {
   if (document.getElementById('sessionNotice')) return;
-  setLang(hasApp ? getLang() : language());
+  setLang(hasApp ? getLang() : savedLang());
   const fit = document.getElementById('fit');
   if (fit) { fit.inert = true; fit.setAttribute('aria-hidden', 'true'); }
   const modal = document.createElement('section'); modal.id = 'sessionNotice'; modal.className = 'session-notice';

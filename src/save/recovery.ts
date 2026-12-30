@@ -1,11 +1,11 @@
 import { t, setLang } from '../i18n';
-import { LANGS, saveProfile, saveSettings, wipe, type KV, type MigrationCatalog, type ProfileState, type Lang } from './profile';
+import { chosenLang, guessLang, rememberLang } from './lang';
+import { saveProfile, saveSettings, wipe, type KV, type MigrationCatalog, type ProfileState } from './profile';
 import { downloadJson, readImport } from './transfer';
 
 /** Poškodený stav zostáva na disku, až kým hráč výslovne nepotvrdí obnovu alebo zmazanie. */
 export function showRecovery(store: KV, state: Extract<ProfileState,{kind:'recovery'}>, cat: MigrationCatalog, isCurrent: () => boolean) {
-  const preferred = state.candidate?.uiLang ?? navigator.language.slice(0,2);
-  setLang((LANGS as readonly string[]).includes(preferred) ? preferred as Lang : 'en');
+  setLang(chosenLang() ?? state.candidate?.uiLang ?? guessLang());
   const fit = document.getElementById('fit'); if (fit) { fit.inert = true; fit.setAttribute('aria-hidden','true'); }
   const modal = document.createElement('section'); modal.id='profileRecovery'; modal.className='session-notice';
   modal.setAttribute('role','alertdialog'); modal.setAttribute('aria-modal','true'); modal.setAttribute('aria-labelledby','recoveryTitle');
@@ -30,6 +30,7 @@ export function showRecovery(store: KV, state: Extract<ProfileState,{kind:'recov
     const data=await readImport(file,cat);if(!data){error(t('importInvalid'));return;}
     if(!isCurrent() || !confirm(t('importConfirm')))return;
     const result=saveProfile(store,data.profile);if(!result.saved){error(t('saveFailed'));return;}
+    rememberLang(data.profile.uiLang);
     if(data.settings && !saveSettings(store,data.settings)) alert(t('settingsSaveFailed'));
     else if(!result.backup) alert(t('backupSaveFailed'));
     location.reload();

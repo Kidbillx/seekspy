@@ -1,7 +1,8 @@
 import './styles.css';
 import './p3.css';
 import { loadCatalog } from './content';
-import { loadProfileState, loadSettings, LANGS, PROFILE_KEY, type Lang, type MigrationCatalog } from './save/profile';
+import { loadProfileState, loadSettings, type MigrationCatalog } from './save/profile';
+import { applyChosenLang, savedLang } from './save/lang';
 import { initAudio } from './audio';
 import { setLang, t } from './i18n';
 import { App } from './app';
@@ -42,6 +43,7 @@ async function boot() {
     if (state.kind === 'recovery') { showRecovery(store, state, mig, () => store.checkCurrent()); return; }
     const settings = loadSettings(store);
     const profile = state.kind === 'ok' ? state.profile : null;
+    if (profile) applyChosenLang(store, profile);
     initAudio(settings);
     app = new App(cat, profile, settings, store, mig);
     // App ukladá pri pagehide synchrónne; tento listener musí bežať až po jej uložení.
@@ -56,13 +58,7 @@ async function boot() {
 boot().catch(err => {
   console.error(err);
   // Catalogue failure can happen before the App applies the saved language.
-  let lang: unknown;
-  try {
-    lang = JSON.parse(localStorage.getItem(PROFILE_KEY) ?? 'null')?.uiLang;
-    if (!LANGS.includes(lang as Lang)) lang = localStorage.getItem('ultraseek-web-lang');
-  } catch { /* storage may be inaccessible */ }
-  if (!LANGS.includes(lang as Lang)) lang=(navigator.language ?? 'en').slice(0,2);
-  setLang(LANGS.includes(lang as Lang) ? lang as Lang : 'en');
+  setLang(savedLang());
   const fit = document.getElementById('fit');
   if (fit) { fit.inert = true; fit.setAttribute('aria-hidden','true'); }
   const msg = document.createElement('p');
